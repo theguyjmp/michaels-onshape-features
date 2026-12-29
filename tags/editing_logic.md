@@ -1,0 +1,66 @@
+# editing_logic
+
+Fill in or change parameters while the dialog is open. Shortest file first.
+
+| File | Lines | Where |
+|---|---|---|
+| [text/text.fs](../features/text/text.fs) | 54 | [L27](../features/text/text.fs#L27) |
+| [boolean-groups/boolean-groups.fs](../features/boolean-groups/boolean-groups.fs) | 56 | [L21](../features/boolean-groups/boolean-groups.fs#L21) |
+| [constrained-surface-plus/constrained-surface-plus.fs](../features/constrained-surface-plus/constrained-surface-plus.fs) | 57 | [L13](../features/constrained-surface-plus/constrained-surface-plus.fs#L13) |
+| [modify-composite/modify-composite.fs](../features/modify-composite/modify-composite.fs) | 61 | [L30](../features/modify-composite/modify-composite.fs#L30) |
+| [offset-adjacent-faces/offset-adjacent-faces.fs](../features/offset-adjacent-faces/offset-adjacent-faces.fs) | 65 | [L23](../features/offset-adjacent-faces/offset-adjacent-faces.fs#L23) |
+| [revolve-separate/revolve-separate.fs](../features/revolve-separate/revolve-separate.fs) | 67 | [L22](../features/revolve-separate/revolve-separate.fs#L22) |
+| [poly-loft/poly-loft.fs](../features/poly-loft/poly-loft.fs) | 71 | [L13](../features/poly-loft/poly-loft.fs#L13) |
+| [proximity-pattern/constrained-surface-plus.fs](../features/proximity-pattern/constrained-surface-plus.fs) | 100 | [L13](../features/proximity-pattern/constrained-surface-plus.fs#L13) |
+| [functions-library/q-finder-tester.fs](../features/functions-library/q-finder-tester.fs) | 103 | [L9](../features/functions-library/q-finder-tester.fs#L9) |
+| [capture-faces/capture-faces.fs](../features/capture-faces/capture-faces.fs) | 107 | [L12](../features/capture-faces/capture-faces.fs#L12) |
+| [polyline/polyline.fs](../features/polyline/polyline.fs) | 111 | [L13](../features/polyline/polyline.fs#L13) |
+| [single-edge-fillet/single-edge-fillet.fs](../features/single-edge-fillet/single-edge-fillet.fs) | 119 | [L13](../features/single-edge-fillet/single-edge-fillet.fs#L13) |
+| [query-finder-set-query-attribute/set-query-attribute.fs](../features/query-finder-set-query-attribute/set-query-attribute.fs) | 123 | [L22](../features/query-finder-set-query-attribute/set-query-attribute.fs#L22) |
+| [sweep-separate/sweep-separate.fs](../features/sweep-separate/sweep-separate.fs) | 129 | [L23](../features/sweep-separate/sweep-separate.fs#L23) |
+| [boolean-composites/boolean-composites.fs](../features/boolean-composites/boolean-composites.fs) | 135 | [L23](../features/boolean-composites/boolean-composites.fs#L23) |
+| [aligned-bounding-box/aligned-bounding-box.fs](../features/aligned-bounding-box/aligned-bounding-box.fs) | 161 | [L33](../features/aligned-bounding-box/aligned-bounding-box.fs#L33) |
+| [composite-plus/composite-plus.fs](../features/composite-plus/composite-plus.fs) | 173 | [L37](../features/composite-plus/composite-plus.fs#L37) |
+| [surface-mate-connector/surface-mate-connector.fs](../features/surface-mate-connector/surface-mate-connector.fs) | 174 | [L22](../features/surface-mate-connector/surface-mate-connector.fs#L22) |
+| [fill-voids/fill-voids.fs](../features/fill-voids/fill-voids.fs) | 180 | [L31](../features/fill-voids/fill-voids.fs#L31) |
+| [island-extrude/offset-extrude.fs](../features/island-extrude/offset-extrude.fs) | 180 | [L22](../features/island-extrude/offset-extrude.fs#L22) |
+| [drawer-slides/drawer-slides.fs](../features/drawer-slides/drawer-slides.fs) | 186 | [L26](../features/drawer-slides/drawer-slides.fs#L26) |
+| [validator/validator.fs](../features/validator/validator.fs) | 212 | [L52](../features/validator/validator.fs#L52) |
+| [grid/grid.fs](../features/grid/grid.fs) | 218 | [L40](../features/grid/grid.fs#L40) |
+| [shape/shape.fs](../features/shape/shape.fs) | 227 | [L48](../features/shape/shape.fs#L48) |
+| [variable-plus/variable-plus.fs](../features/variable-plus/variable-plus.fs) | 229 | [L69](../features/variable-plus/variable-plus.fs#L69) |
+| [zone-delete/zone-delete.fs](../features/zone-delete/zone-delete.fs) | 234 | [L32](../features/zone-delete/zone-delete.fs#L32) |
+| [reflected-ceiling-plan/reflected-ceiling-plan.fs](../features/reflected-ceiling-plan/reflected-ceiling-plan.fs) | 250 | [L25](../features/reflected-ceiling-plan/reflected-ceiling-plan.fs#L25) |
+| [intersect-views/intersect-views.fs](../features/intersect-views/intersect-views.fs) | 255 | [L28](../features/intersect-views/intersect-views.fs#L28) |
+| [inputs/inputs.fs](../features/inputs/inputs.fs) | 268 | [L39](../features/inputs/inputs.fs#L39) |
+| [measure/measure.fs](../features/measure/measure.fs) | 320 | [L31](../features/measure/measure.fs#L31) |
+| [chisel/chisel.fs](../features/chisel/chisel.fs) | 361 | [L57](../features/chisel/chisel.fs#L57) |
+| [compare/compare.fs](../features/compare/compare.fs) | 368 | [L37](../features/compare/compare.fs#L37) |
+| [volume-optimizer/volume-optimizer.fs](../features/volume-optimizer/volume-optimizer.fs) | 371 | [L122](../features/volume-optimizer/volume-optimizer.fs#L122) |
+| [image/image.fs](../features/image/image.fs) | 373 | [L44](../features/image/image.fs#L44) |
+| [section/section.fs](../features/section/section.fs) | 373 | [L25](../features/section/section.fs#L25) |
+| [hinge/hinges.fs](../features/hinge/hinges.fs) | 405 | [L73](../features/hinge/hinges.fs#L73) |
+| [shelves/shelves.fs](../features/shelves/shelves.fs) | 410 | [L30](../features/shelves/shelves.fs#L30) |
+| [topographinator/tographinator.fs](../features/topographinator/tographinator.fs) | 412 | [L23](../features/topographinator/tographinator.fs#L23) |
+| [digits/digits.fs](../features/digits/digits.fs) | 477 | [L25](../features/digits/digits.fs#L25) |
+| [pattern-and-sweep/pattern-and-sweep.fs](../features/pattern-and-sweep/pattern-and-sweep.fs) | 496 | [L19](../features/pattern-and-sweep/pattern-and-sweep.fs#L19) |
+| [sweep-blend/sweep-blend.fs](../features/sweep-blend/sweep-blend.fs) | 554 | [L53](../features/sweep-blend/sweep-blend.fs#L53) |
+| [thickness-analysis/thickness-analysis.fs](../features/thickness-analysis/thickness-analysis.fs) | 647 | [L94](../features/thickness-analysis/thickness-analysis.fs#L94) |
+| [spiral/spiral.fs](../features/spiral/spiral.fs) | 669 | [L26](../features/spiral/spiral.fs#L26) |
+| [laser-measure/laser-measure.fs](../features/laser-measure/laser-measure.fs) | 677 | [L94](../features/laser-measure/laser-measure.fs#L94) |
+| [door/door.fs](../features/door/door.fs) | 688 | [L26](../features/door/door.fs#L26) |
+| [measure-mate/measure-mate.fs](../features/measure-mate/measure-mate.fs) | 701 | [L82](../features/measure-mate/measure-mate.fs#L82) |
+| [approximate-face/approximate-face.fs](../features/approximate-face/approximate-face.fs) | 730 | [L30](../features/approximate-face/approximate-face.fs#L30) |
+| [draw/draw.fs](../features/draw/draw.fs) | 755 | [L124](../features/draw/draw.fs#L124) |
+| [analyze-fillet/analyze-fillet.fs](../features/analyze-fillet/analyze-fillet.fs) | 810 | [L89](../features/analyze-fillet/analyze-fillet.fs#L89) |
+| [frame-plus/frame-trim-plus.fs](../features/frame-plus/frame-trim-plus.fs) | 874 | [L64](../features/frame-plus/frame-trim-plus.fs#L64) |
+| [imprint/imprint.fs](../features/imprint/imprint.fs) | 890 | [L92](../features/imprint/imprint.fs#L92) |
+| [table/table.fs](../features/table/table.fs) | 947 | [L83](../features/table/table.fs#L83) |
+| [cut-list-plus/cut-list-plus.fs](../features/cut-list-plus/cut-list-plus.fs) | 979 | [L75](../features/cut-list-plus/cut-list-plus.fs#L75) |
+| [measure-cut-list/measure-cut-list.fs](../features/measure-cut-list/measure-cut-list.fs) | 1110 | [L82](../features/measure-cut-list/measure-cut-list.fs#L82) |
+| [property-attribute/set-property.fs](../features/property-attribute/set-property.fs) | 1332 | [L194](../features/property-attribute/set-property.fs#L194) |
+| [logic-driven-feature/logic-driven-feature.fs](../features/logic-driven-feature/logic-driven-feature.fs) | 1569 | [L140](../features/logic-driven-feature/logic-driven-feature.fs#L140) |
+| [frame-plus/frame-plus.fs](../features/frame-plus/frame-plus.fs) | 2109 | [L54](../features/frame-plus/frame-plus.fs#L54) |
+| [routing-curve-plus-pipe-routing-plus-assembly-imposters/routing-curve-plus.fs](../features/routing-curve-plus-pipe-routing-plus-assembly-imposters/routing-curve-plus.fs) | 2418 | [L493](../features/routing-curve-plus-pipe-routing-plus-assembly-imposters/routing-curve-plus.fs#L493) |
+| [texture/texture.fs](../features/texture/texture.fs) | 3263 | [L900](../features/texture/texture.fs#L900) |
+| [deform/deform.fs](../features/deform/deform.fs) | 6651 | [L130](../features/deform/deform.fs#L130) |

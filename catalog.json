@@ -1,0 +1,5005 @@
+[
+ {
+  "slug": "cut-list-plus",
+  "name": "Cut List+",
+  "description": "Frames cutlist but with part property and rounding options",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/3ef342976bcbf59ab1fab2a0/w/5f79cf18283f48b7f07279f9/e/7707d784b4c580d8122f592c",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "bounding_box",
+   "composite_parts",
+   "curvature_tangency",
+   "curves_splines",
+   "custom_tables",
+   "editing_logic",
+   "error_messages",
+   "feature_list_parameters",
+   "frames_cutlists",
+   "function_library",
+   "measuring",
+   "part_properties",
+   "patterns",
+   "string_formatting"
+  ],
+  "files": [
+   {
+    "file": "features/cut-list-plus/cut-list-plus.fs",
+    "studio": "Cut List+",
+    "url": "https://cad.onshape.com/documents/3ef342976bcbf59ab1fab2a0/w/5f79cf18283f48b7f07279f9/e/bd74cf74dc6f1cd99ffe7037",
+    "lines": 979,
+    "tags": {
+     "custom_tables": [946],
+     "editing_logic": [75],
+     "array_parameters": [224],
+     "feature_list_parameters": [93],
+     "part_properties": [398,407,416,432,441,450],
+     "frames_cutlists": [478,480,511,516,589,606,634,642,643,723,958,959],
+     "string_formatting": [336,344,349,426,428],
+     "booleans": [805],
+     "patterns": [788],
+     "composite_parts": [479,499,592,609,795,796,811,954,955]
+    },
+    "std": [
+     "onshape/std/booleanoperationtype.gen.fs",
+     "onshape/std/deleteBodies.fs",
+     "onshape/std/error.fs",
+     "onshape/std/feature.fs",
+     "onshape/std/frameAttributes.fs",
+     "onshape/std/frameUtils.fs",
+     "onshape/std/table.fs",
+     "onshape/std/topologyUtils.fs",
+     "onshape/std/transform.fs"
+    ],
+    "imports": [
+     {
+      "path": "b186a13804634fd48b71cc10",
+      "tab": "Icon",
+      "feature": "cut-list-plus"
+     },
+     {
+      "path": "ab1d8cc4e09503bbdec46636",
+      "file": "features/cut-list-plus/cutlist-math.fs"
+     },
+     {
+      "path": "12312312345abcabcabcdeff/b61084c68a86eaf27d3b94ce/532a337c28a6fe5a6eacd744",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "12312312345abcabcabcdeff/332ed135b73048f1c7bc0a68/46edea06688f450f801961e1",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "488de86c47c8a94e6a0ff7bb/186e2d39342bb5ebf603b970/33da9adb161930c55b053b85",
+      "external": "Assembly Imposters (CADSharp), https://cad.onshape.com/documents/488de86c47c8a94e6a0ff7bb"
+     }
+    ]
+   },
+   {
+    "file": "features/cut-list-plus/cutlist-math.fs",
+    "studio": "cutlistMath.fs",
+    "url": "https://cad.onshape.com/documents/3ef342976bcbf59ab1fab2a0/w/5f79cf18283f48b7f07279f9/e/ab1d8cc4e09503bbdec46636",
+    "lines": 597,
+    "tags": {
+     "frames_cutlists": [32,33,34,35],
+     "curves_splines": [397],
+     "measuring": [133,545],
+     "bounding_box": [247,304,310,346,514],
+     "curvature_tangency": [229,571],
+     "error_messages": [60,215,293,485,500,564],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/box.fs",
+     "onshape/std/containers.fs",
+     "onshape/std/context.fs",
+     "onshape/std/coordSystem.fs",
+     "onshape/std/error.fs",
+     "onshape/std/evaluate.fs",
+     "onshape/std/frameUtils.fs",
+     "onshape/std/geomOperations.fs",
+     "onshape/std/surfaceGeometry.fs",
+     "onshape/std/units.fs",
+     "onshape/std/vector.fs"
+    ],
+    "imports": [
+     {
+      "path": "12312312345abcabcabcdeff/86a9b34c22ba3251e92c1f5c/8c35c386abc54cc7af7f8a7c",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "12312312345abcabcabcdeff/332ed135b73048f1c7bc0a68/46edea06688f450f801961e1",
+      "external": "Onshape Standard Library document"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "deform",
+  "name": "Deform (Pascoe)",
+  "description": "Deform a part or surface along a path (twist, curve, scale)",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/303775db976a02780499bec3/w/80a914faf16b9cdbd2f23c0e/e/130ef1e2d19780a80fa5e049",
+  "tags": [
+   "array_parameters",
+   "attributes",
+   "booleans",
+   "bounding_box",
+   "computed_parameters",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "fillets",
+   "loft",
+   "manipulators",
+   "mate_connectors",
+   "measuring",
+   "paths",
+   "surfaces",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/deform/deform.fs",
+    "studio": "Deform (Pascoe)",
+    "url": "https://cad.onshape.com/documents/303775db976a02780499bec3/w/80a914faf16b9cdbd2f23c0e/e/acd2735ee3260d95b8101b3a",
+    "lines": 6651,
+    "tags": {
+     "manipulators": [129,2804,2810,2821,2966,2967,2979,2980,2992,2996,3001,3017,3025],
+     "editing_logic": [130],
+     "computed_parameters": [757],
+     "array_parameters": [309,420],
+     "attributes": [3685,3730,3746,3763,5756,5863,6044,6453,6465,6541,6546,6556,6561,6622],
+     "loft": [5357,5376,6263,6312],
+     "booleans": [5771,5884,6276,6410,6502,6635],
+     "fillets": [6122],
+     "transforms": [3878],
+     "surfaces": [5394,5579,5687,5715,5806,5897,6328,6352,6380],
+     "curves_splines": [4298,5610,5749],
+     "paths": [1671,1675,1676,2722,4847],
+     "mate_connectors": [1820],
+     "measuring": [2254,2892,4306,4887,5049],
+     "bounding_box": [1874,3861],
+     "curvature_tangency": [2034,2049,2257,2623,2642,2689,3984,4042,4058,4211,4272,4310,4871,4927,4946,4980,4981,5000,5006,5020,5031,5622,6054,6590],
+     "error_messages": [512,523,572,1667,1828,1904,1937,2957,2978,5040,5446,5837,5843],
+     "debug_preview": [597,697,715,716,717,4329,4330,5638,5639]
+    },
+    "std": [
+     "onshape/std/common.fs",
+     "onshape/std/manipulator.fs",
+     "onshape/std/modifyFillet.fs",
+     "onshape/std/surfaceGeometry.fs",
+     "onshape/std/splineUtils.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "a3178b5dd4240d791848d3a0",
+      "tab": "Icon",
+      "feature": "deform"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "logic-driven-feature",
+  "name": "Logic driven feature (Pascoe)",
+  "description": "Multi feature tool that can be suppressed by logic",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/82bc8404c8f8741e0fdff6a6/w/350f6b9785ebcd5f6afa958f/e/b3195d8351ad8934f9bc90af",
+  "tags": [
+   "booleans",
+   "composite_parts",
+   "curvature_tangency",
+   "debug_preview",
+   "derive_instantiate",
+   "editing_logic",
+   "error_messages",
+   "extrude",
+   "face_editing",
+   "feature_list_parameters",
+   "feature_name_template",
+   "fillets",
+   "imported_data",
+   "mate_connectors",
+   "measuring",
+   "part_properties",
+   "patterns",
+   "revolve",
+   "sweep",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/logic-driven-feature/logic-driven-feature.fs",
+    "studio": "Logic driven feature (Pascoe)",
+    "url": "https://cad.onshape.com/documents/82bc8404c8f8741e0fdff6a6/w/350f6b9785ebcd5f6afa958f/e/5647754896615068c76d79e6",
+    "lines": 1569,
+    "tags": {
+     "editing_logic": [140],
+     "feature_name_template": [139],
+     "feature_list_parameters": [760],
+     "part_properties": [805,814,823,833],
+     "derive_instantiate": [696,701],
+     "imported_data": [346],
+     "extrude": [383],
+     "revolve": [409],
+     "sweep": [423],
+     "booleans": [893],
+     "fillets": [514],
+     "patterns": [466,484,998],
+     "transforms": [477],
+     "face_editing": [539,596,620],
+     "composite_parts": [527],
+     "mate_connectors": [394,440,452,562,648,685,698,975],
+     "measuring": [577],
+     "curvature_tangency": [567],
+     "error_messages": [944,989],
+     "debug_preview": [607]
+    },
+    "std": [
+     "onshape/std/common.fs",
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "292c29c52b63c6c72bd8e886",
+      "tab": "Icon",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "f121e53b14129197a5d712e1",
+      "tab": "DescImage.png",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/c628767de5ffb422ae5366a5/0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "2c83b75b331d541175b157a4",
+      "tab": "extrude.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "160b0a664125eac198cc2e24",
+      "tab": "revolve.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "bfe597e5b25483c5a6e2251a",
+      "tab": "sweep.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "28e9c51aeeab68db089d43cd",
+      "tab": "mirror.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "b55d16730a13d2d2b52079fa",
+      "tab": "transform.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "23b0dfdb4f10bbb3ae8100b5",
+      "tab": "boolean.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "1cbc8ecd1fdf6441aa8d3c22",
+      "tab": "fillet.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "27df531eef1bf63fa6955a21",
+      "tab": "deletePart.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "d6e926add55b258198346ca1",
+      "tab": "deleteFace.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "5601283b1a47e601759ad525",
+      "tab": "moveFace.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "b79aa74d8343cc44643ace31",
+      "tab": "mateConnector.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "20a3d22034f5764d0e2d9088",
+      "tab": "importDerive.svg",
+      "feature": "logic-driven-feature"
+     },
+     {
+      "path": "5e97077ec1f3b58d97779892",
+      "tab": "subtracat2.svg",
+      "feature": "logic-driven-feature"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "property-attribute",
+  "name": "Property/Attribute (Pascoe)",
+  "description": "Set or get properties, attributes, identity, and transientID",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/b4484bef4a402febf00474e9",
+  "tags": [
+   "attributes",
+   "composite_parts",
+   "computed_parameters",
+   "dialog_buttons",
+   "editing_logic",
+   "error_messages",
+   "feature_name_template",
+   "frames_cutlists",
+   "function_library",
+   "json_serialization",
+   "part_properties",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/property-attribute/json-utilities.fs",
+    "studio": "Json Utilities",
+    "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/d1fca40def5aed812c059adf",
+    "lines": 137,
+    "tags": {
+     "json_serialization": [87],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/property-attribute/map-to-json.fs",
+    "studio": "Map to Json",
+    "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/90506588409eef8e06e9d862",
+    "lines": 21,
+    "tags": {
+     "variables": [19]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "d1fca40def5aed812c059adf",
+      "file": "features/property-attribute/json-utilities.fs"
+     }
+    ]
+   },
+   {
+    "file": "features/property-attribute/set-property.fs",
+    "studio": "Set Property (Pascoe)",
+    "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/30f1b225bf4ab0be37fc09b2",
+    "lines": 1332,
+    "tags": {
+     "editing_logic": [194],
+     "feature_name_template": [190],
+     "computed_parameters": [638],
+     "dialog_buttons": [249],
+     "variables": [435,485,565,612],
+     "attributes": [448,471,513,548,1282],
+     "part_properties": [458,526,650,659,670,679,688,697,706,715,724,733,742,751,760,769,789,799,809,819,1266,1270],
+     "frames_cutlists": [307,309,520,1085,1089],
+     "composite_parts": [505,538],
+     "error_messages": [428,434,486,490,509,542,566,570,579,594,602,646]
+    },
+    "std": [
+     "onshape/std/common.fs",
+     "onshape/std/frameAttributes.fs"
+    ],
+    "imports": [
+     {
+      "path": "2d40f24a0d8d273369d7a89f",
+      "tab": "Icon",
+      "feature": "property-attribute"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/3bc427217b140370d222e3c6/f5c0f1a094e248af44b52910",
+      "file": "features/functions-library/hex-to-rgb.fs"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/f7e4452612f025982491f803/0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "query-finder-set-query-attribute",
+  "name": "Query Finder - Set Query Attribute (Pascoe)",
+  "description": "Quickly tag entities to be found by the query finder",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/6c320907d96fc10d8a2791e5/w/3e39e152bfe89f607cffbd6e/e/6f5eb2d6124b0349532e4d38",
+  "tags": [
+   "attributes",
+   "computed_parameters",
+   "editing_logic",
+   "feature_name_template",
+   "query_variables",
+   "robust_queries",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/query-finder-set-query-attribute/set-query-attribute.fs",
+    "studio": "Set Query Attribute (Pascoe)",
+    "url": "https://cad.onshape.com/documents/6c320907d96fc10d8a2791e5/w/3e39e152bfe89f607cffbd6e/e/6aedc87f902ba08f57cbdc61",
+    "lines": 123,
+    "tags": {
+     "editing_logic": [22],
+     "feature_name_template": [23],
+     "computed_parameters": [80],
+     "query_variables": [73],
+     "variables": [77],
+     "attributes": [63],
+     "robust_queries": [55]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "12312312345abcabcabcdeff/afa81c655d65bb0d854a644e/2f3802712bd8620b3f97f4d3",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "8b742bc8b3f914a72f5e5169",
+      "tab": "Icon",
+      "feature": "query-finder-set-query-attribute"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/428044aea156e30f43a38edf/0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "routing-curve-plus-pipe-routing-plus-assembly-imposters",
+  "name": "Routing Curve + Pipe Routing + Assembly Imposters",
+  "description": "Route up to entities while maintaining references",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/d5e20cc1f2c6827b8def7012/w/818f50ab4ec097c71f9ee13d/e/761cc857fe99630e536768d7",
+  "tags": [
+   "array_parameters",
+   "computed_parameters",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "dialog_buttons",
+   "editing_logic",
+   "error_messages",
+   "feature_name_template",
+   "imported_data",
+   "manipulators",
+   "mate_connectors",
+   "measuring",
+   "paths"
+  ],
+  "files": [
+   {
+    "file": "features/routing-curve-plus-pipe-routing-plus-assembly-imposters/routing-curve-plus.fs",
+    "studio": "Routing Curve+ (Pascoe)",
+    "url": "https://cad.onshape.com/documents/d5e20cc1f2c6827b8def7012/w/818f50ab4ec097c71f9ee13d/e/415f5cc04f32594f08347396",
+    "lines": 2418,
+    "tags": {
+     "manipulators": [492,1172,1176,1184,1189,1199,1203],
+     "editing_logic": [493],
+     "feature_name_template": [491],
+     "computed_parameters": [537,2413],
+     "dialog_buttons": [240,303,473,476,479],
+     "array_parameters": [310],
+     "imported_data": [290,657,659,1024,1038],
+     "curves_splines": [2240,2321],
+     "paths": [650,1004,1639,1650],
+     "mate_connectors": [891,1125,1773,2259,2272,2280],
+     "measuring": [1654,1766,2410],
+     "curvature_tangency": [1658],
+     "error_messages": [581,585,654,667,675,682,1484,1632,1744],
+     "debug_preview": [901,1688,1689,1690,1704,1705,1706,1720,1721,1722,2332,2333,2334,2346,2359,2360,2362,2370]
+    },
+    "std": [
+     "onshape/std/coordSystem.fs",
+     "onshape/std/debug.fs",
+     "onshape/std/evaluate.fs",
+     "onshape/std/feature.fs",
+     "onshape/std/manipulator.fs",
+     "onshape/std/matrix.fs",
+     "onshape/std/path.fs",
+     "onshape/std/query.fs",
+     "onshape/std/table.fs",
+     "onshape/std/tabReferences.fs",
+     "onshape/std/topologyUtils.fs",
+     "onshape/std/transform.fs",
+     "onshape/std/units.fs",
+     "onshape/std/valueBounds.fs",
+     "onshape/std/vector.fs",
+     "onshape/std/icon.gen.fs",
+     "onshape/std/importForeign.fs"
+    ],
+    "imports": [
+     {
+      "path": "39f7c090df9a8c8df0a7a220",
+      "tab": "Icon",
+      "feature": "routing-curve-plus-pipe-routing-plus-assembly-imposters"
+     },
+     {
+      "path": "12312312345abcabcabcdeff/71192197e889b70f9e521a9c/84088a0d613e48ca96093b07",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "eb712303e88373103a085b5c/a9a6cd8113b979b1b10d9df1/5b9dfee9d3b70a36176bd8c5",
+      "external": "a document that is not public"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "table",
+  "name": "Table (Pascoe)",
+  "description": "Creates a custom table or frame cutlist table",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/01485b6de17aef414a25e778/w/926dfaef6b63d239b8d9d739/e/fb5da00aa581ddc9c53c4379",
+  "tags": [
+   "array_parameters",
+   "composite_parts",
+   "custom_tables",
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "feature_name_template",
+   "frames_cutlists",
+   "imported_data",
+   "part_properties",
+   "sketches",
+   "string_formatting",
+   "surfaces",
+   "text",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/table/table.fs",
+    "studio": "Table (Pascoe)",
+    "url": "https://cad.onshape.com/documents/01485b6de17aef414a25e778/w/926dfaef6b63d239b8d9d739/e/26d7a2790a21c453be99828d",
+    "lines": 947,
+    "tags": {
+     "editing_logic": [83],
+     "feature_name_template": [79],
+     "array_parameters": [160,187,214,241,268,295,322,349,376,403,430],
+     "variables": [488,507,511],
+     "part_properties": [826,834,842,849],
+     "frames_cutlists": [823,824],
+     "imported_data": [134,151,465,884],
+     "string_formatting": [575,579,583,588,593,598,603,608,613,618,623,624,629,630],
+     "sketches": [762,784],
+     "text": [768],
+     "surfaces": [788],
+     "composite_parts": [820,821],
+     "error_messages": [464,474],
+     "debug_preview": [495]
+    },
+    "std": [
+     "onshape/std/common.fs",
+     "onshape/std/frameAttributes.fs",
+     "onshape/std/frameUtils.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "3af3ed78a4ee4edb77e44430",
+      "tab": "Desc image.png",
+      "feature": "table"
+     },
+     {
+      "path": "4ea9bff59924d93da0beb03e",
+      "file": "features/table/custom-table-functions.fs"
+     }
+    ]
+   },
+   {
+    "file": "features/table/custom-table-functions.fs",
+    "studio": "Custom table functions",
+    "url": "https://cad.onshape.com/documents/01485b6de17aef414a25e778/w/926dfaef6b63d239b8d9d739/e/4ea9bff59924d93da0beb03e",
+    "lines": 106,
+    "tags": {
+     "custom_tables": [16,17,94],
+     "variables": [28,51]
+    },
+    "std": [],
+    "imports": [
+     {
+      "path": "12312312345abcabcabcdeff/786adae2f214595c70568f4a/0bb1ccbe071d83ab5f670342",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "bb65178d61f231e40fa5b7c1",
+      "tab": "Icon",
+      "feature": "table"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "texture",
+  "name": "Texture (Pascoe)",
+  "description": "Adds texture to the selected face",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/46897a2d60ade8dbb04077f3/w/fccbf6b94f25f785112ce57e/e/68452f8ffdcc0b0f041ffe43",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "dialog_buttons",
+   "driven_arrays",
+   "editing_logic",
+   "error_messages",
+   "imported_data",
+   "manipulators",
+   "measuring",
+   "patterns",
+   "raycast_collision",
+   "splitting"
+  ],
+  "files": [
+   {
+    "file": "features/texture/texture.fs",
+    "studio": "Texture (Pascoe)",
+    "url": "https://cad.onshape.com/documents/46897a2d60ade8dbb04077f3/w/fccbf6b94f25f785112ce57e/e/68452f8ffdcc0b0f041ffe43",
+    "lines": 3263,
+    "tags": {
+     "manipulators": [901,931,946,953],
+     "editing_logic": [900],
+     "dialog_buttons": [863,866],
+     "array_parameters": [868,879],
+     "driven_arrays": [869],
+     "imported_data": [786],
+     "booleans": [2952],
+     "patterns": [2930],
+     "splitting": [2968],
+     "curves_splines": [3025,3028],
+     "measuring": [2299,2300,3031,3034],
+     "raycast_collision": [2401],
+     "curvature_tangency": [2290,2394,2646,2658,3009],
+     "error_messages": [956,2421],
+     "debug_preview": [1177,2842,2845,2848,2890,2938,2962]
+    },
+    "std": [],
+    "imports": [
+     {
+      "path": "12312312345abcabcabcdeff/f2bb4cfe550d510254d4a301/b9a58548f6cc4fa7acef723a",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "dae90104023793fdfdd6177d/fc4390805b47d171c300612a/ee8dcaf04b4d7845de58e278",
+      "file": "features/approximate-face/approximate-face.fs"
+     },
+     {
+      "path": "9b00821c9e2a178dd430f378/999a8267cfdda763aec99c44/6308ccfbb5228d00e87bac96",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "d7428eb41863d0f768ef41bf/84239564506bc4fb4b02367e/eace04e321a04b5f2894990f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "4c21d0c3c89c0a81aadfdac6/636ff98c3710f0d81fcecbf8/3732a1478a38cc5723a9801f",
+      "external": "Alex's FeatureScript Utilities (Alex Kempen), https://cad.onshape.com/documents/4c21d0c3c89c0a81aadfdac6"
+     },
+     {
+      "path": "b6d9fec658d98a5d08c315a5",
+      "tab": "Bar grating",
+      "feature": "texture"
+     },
+     {
+      "path": "8afbe4e85a6a69d645b3d50d",
+      "tab": "Beaded board",
+      "feature": "texture"
+     },
+     {
+      "path": "f6d509eef72a6dd9b771aa53",
+      "tab": "Brick",
+      "feature": "texture"
+     },
+     {
+      "path": "ea95ed192b98d11e24e76916",
+      "tab": "Diamond plate",
+      "feature": "texture"
+     },
+     {
+      "path": "047aa5926e601baa91d5745a",
+      "tab": "Greek key",
+      "feature": "texture"
+     },
+     {
+      "path": "682e733007cc717039191f4d",
+      "tab": "Egg & dart",
+      "feature": "texture"
+     },
+     {
+      "path": "7839058185388b1efd3408d2",
+      "tab": "Expanded metal",
+      "feature": "texture"
+     },
+     {
+      "path": "5b2c082cb1afcc1b37f3fccc",
+      "tab": "Panel (Raised)",
+      "feature": "texture"
+     },
+     {
+      "path": "ebdfd6b9eeffbb384317c85d",
+      "tab": "Panel (Flat)",
+      "feature": "texture"
+     },
+     {
+      "path": "8c548d4c9f9c51b346a3d408",
+      "tab": "Tile",
+      "feature": "texture"
+     },
+     {
+      "path": "c81f13f0893d6b041bd243ee",
+      "tab": "Tongue & groove",
+      "feature": "texture"
+     },
+     {
+      "path": "2a55c27bcf5ec45848e643f7",
+      "tab": "Weave",
+      "feature": "texture"
+     },
+     {
+      "path": "4fb825cf7323dc12b25bcb71",
+      "tab": "Wire mesh",
+      "feature": "texture"
+     },
+     {
+      "path": "da4cf4daa4a1a9fabdb318ab",
+      "tab": "Wood plank (1)",
+      "feature": "texture"
+     },
+     {
+      "path": "f32d543c3fb90ce02d2c0fe8",
+      "tab": "Wood plank (2)",
+      "feature": "texture"
+     },
+     {
+      "path": "ea0d1a243d9b91cf5a56b599",
+      "tab": "Wood plank (3)",
+      "feature": "texture"
+     },
+     {
+      "path": "4917159009b6561e5b33fe25",
+      "tab": "Grass",
+      "feature": "texture"
+     },
+     {
+      "path": "7e9c5dbfd0191cc54e48cfe2",
+      "tab": "Stone",
+      "feature": "texture"
+     },
+     {
+      "path": "d2fb4670a270bf6f5c7be502",
+      "tab": "Circle",
+      "feature": "texture"
+     },
+     {
+      "path": "2a45a78998b22ec49a4801d7",
+      "tab": "Diamond",
+      "feature": "texture"
+     },
+     {
+      "path": "77930bcf60bd10cc9773b684",
+      "tab": "Hexagon",
+      "feature": "texture"
+     },
+     {
+      "path": "09861f7f8f2ae257a0d231fb",
+      "tab": "Onshape logo",
+      "feature": "texture"
+     },
+     {
+      "path": "f25e5f1b2bf2a31e0410fe4f",
+      "tab": "Pyramid",
+      "feature": "texture"
+     },
+     {
+      "path": "cf28bb3cd3812586beedb19f",
+      "tab": "Sphere",
+      "feature": "texture"
+     },
+     {
+      "path": "84784e5fa04cb6a8a5808ecb",
+      "tab": "Square",
+      "feature": "texture"
+     },
+     {
+      "path": "d4fd0753c992246c99fbaf3a",
+      "tab": "icon",
+      "feature": "texture"
+     },
+     {
+      "path": "22a4099e80e992da01e4e62d",
+      "tab": "settings.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "47ef2ef24df1f9cad9f8295c",
+      "tab": "paint.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "a29efc5cc2b835b6b2eaa44e",
+      "tab": "BAR_GRATING.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "6b08828b13c3ac8fb40f9862",
+      "tab": "BEADED_BOARD.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "714cf0359c229c0b51cd9cbb",
+      "tab": "BRICK.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "47419528846b1e4be50c7f15",
+      "tab": "HERRINGBONE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "be592fd05cce34a10474cb60",
+      "tab": "DIAMOND_PLATE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "c17fe689067e4a13115fb994",
+      "tab": "EGG_AND_DART.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "290aee87515b7180a5a210ce",
+      "tab": "EXPANDED_METAL.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "65788d71f12f238b44baaf78",
+      "tab": "GREEK_KEYS.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "9075434a4c6dfc1db7e8b546",
+      "tab": "PANEL__RAISED.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "bf73dbb03cef01152af2fcde",
+      "tab": "PANEL_FLAT.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "40db6c48652d146312a41f3e",
+      "tab": "TILE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "3aa541a519b00f53b1e154ef",
+      "tab": "TONGUE_AND_GROOVE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "bfec3586d8622d564d65e782",
+      "tab": "WIRE_MESH.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "466ddf11819d4bc268129169",
+      "tab": "WOOD_PLANK_ONE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "d0159fd54d5ed9321c895261",
+      "tab": "WOOD_PLANK_TWO.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "a300a7d3e8d90e20b35f6b9a",
+      "tab": "WOOD_PLANK_THREE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "36dbb40a6c6189f5554558e0",
+      "tab": "GRASS.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "c4de6404a0b0fe8682309f1f",
+      "tab": "STONE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "4ac2f166d32efd2afaf8c392",
+      "tab": "CIRCLE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "55780fae000e31c839e39312",
+      "tab": "DIAMOND.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "6ce65528febc1c4906232d04",
+      "tab": "HEXAGON.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "75a081307d7b96ea59752f00",
+      "tab": "ONSHAPE_LOGO.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "b746ae9f3576075e20c79369",
+      "tab": "PYRAMID.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "5e99dc48fdc1fe78d3592ade",
+      "tab": "SPHERE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "17c042cd3a61b00dfe893119",
+      "tab": "SQUARE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "505835dbebec48424b4ff421",
+      "tab": "GRID_RECTANGULAR.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "cf72738c2e3d009425406319",
+      "tab": "CIRCULAR.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "9b96ba30772bd783d8f4909e",
+      "tab": "STAGGERED_U.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "685555b732ac0470ff72cb66",
+      "tab": "STAGGERED_V.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "500de54bb3805ef86dd8db60",
+      "tab": "SUNFLOWER.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "8cac26614079c9e71e0b42e1",
+      "tab": "CHEVRON.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "c870fe1be86a447a4988b483",
+      "tab": "ALL.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "73968862a10228d443de7b28",
+      "tab": "SELECTIVE.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "a2741939b0040c314cd92ba0",
+      "tab": "EVEN_COLUMNS.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "562860d09cd6584c4a378ad7",
+      "tab": "ODD_COLUMNS.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "f886d2974dce96e60f4896b8",
+      "tab": "EVEN_ROWS.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "f3278dfb2943090763bf61a2",
+      "tab": "ODD_ROWS.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "9381d0985558715686abd7e3",
+      "tab": "move.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "9d207c25c9ec46cb68385286",
+      "tab": "mirror.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "242cf5b4ba37a43c8976a9d2",
+      "tab": "scale.svg",
+      "feature": "texture"
+     },
+     {
+      "path": "9aca3fcf36995f043ebdeadc",
+      "tab": "other.svg",
+      "feature": "texture"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "variable-to-string",
+  "name": "Variable to String (Pascoe)",
+  "description": "Converts a value with units to a readable string",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/19dacc01596e7c326bbfb137/w/0567dd7ffac5327836c9bb93/e/cd2c8c665d8a4b00ab3a0947",
+  "tags": [
+   "computed_parameters",
+   "error_messages",
+   "feature_name_template",
+   "string_formatting",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/variable-to-string/variable-to-string.fs",
+    "studio": "Variable to String (Pascoe)",
+    "url": "https://cad.onshape.com/documents/19dacc01596e7c326bbfb137/w/0567dd7ffac5327836c9bb93/e/16035d1ed4a973a81c4d8bc0",
+    "lines": 397,
+    "tags": {
+     "feature_name_template": [73],
+     "computed_parameters": [202,207],
+     "variables": [200],
+     "string_formatting": [245,263,334],
+     "error_messages": [212]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "1b7978ec3c19690900ea486e",
+      "tab": "Icon",
+      "feature": "variable-to-string"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "aligned-bounding-box",
+  "name": "Aligned bounding box (Pascoe)",
+  "description": "Creates a bounding box aligned with the part selection",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/1191ad078261c48e44f33209/w/ad03ae3a73f90ab2c688f99e/e/905d9c769056ba52d974e529",
+  "tags": [
+   "bounding_box",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "editing_logic",
+   "extrude",
+   "face_editing",
+   "function_library",
+   "mate_connectors",
+   "part_properties",
+   "robust_queries",
+   "sketches",
+   "surfaces",
+   "transforms",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/aligned-bounding-box/aligned-bounding-box.fs",
+    "studio": "Aligned bounding box (Pascoe)",
+    "url": "https://cad.onshape.com/documents/1191ad078261c48e44f33209/w/ad03ae3a73f90ab2c688f99e/e/4c39ed16c0185c62272d5c95",
+    "lines": 161,
+    "tags": {
+     "editing_logic": [33],
+     "debug_preview": [106]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "8df84641116a406e7415a397",
+      "tab": "Icon",
+      "feature": "aligned-bounding-box"
+     },
+     {
+      "path": "a78e15fc45b09cf35c3d11ac",
+      "tab": "Desc image.png",
+      "feature": "aligned-bounding-box"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "905d9c769056ba52d974e529",
+      "file": "features/aligned-bounding-box/aligned-bounding-box-functions.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/25bc950e6d6cf7a9a4eba62f/0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     }
+    ]
+   },
+   {
+    "file": "features/aligned-bounding-box/aligned-bounding-box-functions.fs",
+    "studio": "Aligned bounding box functions",
+    "url": "https://cad.onshape.com/documents/1191ad078261c48e44f33209/w/ad03ae3a73f90ab2c688f99e/e/905d9c769056ba52d974e529",
+    "lines": 1083,
+    "tags": {
+     "variables": [365,371,372,373],
+     "part_properties": [311,312,344,345],
+     "sketches": [825,827],
+     "extrude": [829],
+     "transforms": [280,751,843],
+     "face_editing": [297,333],
+     "surfaces": [291],
+     "curves_splines": [380],
+     "mate_connectors": [194],
+     "bounding_box": [682,908],
+     "curvature_tangency": [179],
+     "robust_queries": [290],
+     "debug_preview": [164,241,458,505,603],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   }
+  ]
+ },
+ {
+  "slug": "laser-measure",
+  "name": "Laser Measure",
+  "description": "Measures up to an entity, optionally keep the laser spline",
+  "developer": "Michael Pascoe",
+  "starred": true,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/11b3c35c86c54ad322793270/w/912fd62e61faa3b3e8c9412e/e/cb0fc0ce4e283cac82fa8488",
+  "tags": [
+   "attributes",
+   "computed_parameters",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "feature_name_template",
+   "mate_connectors",
+   "measuring",
+   "part_properties",
+   "raycast_collision",
+   "string_formatting",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/laser-measure/laser-measure.fs",
+    "studio": "Laser measure (Pascoe)",
+    "url": "https://cad.onshape.com/documents/11b3c35c86c54ad322793270/w/912fd62e61faa3b3e8c9412e/e/478fcc936494934559e95402",
+    "lines": 677,
+    "tags": {
+     "editing_logic": [94],
+     "feature_name_template": [95],
+     "computed_parameters": [395],
+     "variables": [381,392],
+     "attributes": [383],
+     "part_properties": [276,282,361],
+     "string_formatting": [220],
+     "curves_splines": [266,483,535,566],
+     "mate_connectors": [228,304,311,316,324,331,336],
+     "measuring": [598],
+     "raycast_collision": [462],
+     "curvature_tangency": [473],
+     "error_messages": [221,481],
+     "debug_preview": [256,257,543,574]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "12312312345abcabcabcdeff/afa81c655d65bb0d854a644e/439a28b770db621045a9d16c",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "572cba8269da3b3933716a7a",
+      "tab": "Laser measure.svg",
+      "feature": "laser-measure"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/44d8b2e8b7276dd13435be44/f5c0f1a094e248af44b52910",
+      "file": "features/functions-library/hex-to-rgb.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/8eeb4949ec5944ee00907648/af743c73c677355164494e79",
+      "file": "features/functions-library/functions.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/8a40b26f418abfe28b0aafbc/0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "analyze-fillet",
+  "name": "Analyze fillet (Pascoe)",
+  "description": "Analyzes fillets by showing the falure regions",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/14c94cfce8179a64cbb0dfcb",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "bounding_box",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "driven_arrays",
+   "editing_logic",
+   "error_messages",
+   "extrude",
+   "face_editing",
+   "fillets",
+   "function_library",
+   "loft",
+   "manipulators",
+   "mate_connectors",
+   "measuring",
+   "part_properties",
+   "patterns",
+   "robust_queries",
+   "sheet_metal",
+   "sketches",
+   "splitting",
+   "string_formatting",
+   "surfaces",
+   "sweep"
+  ],
+  "files": [
+   {
+    "file": "features/analyze-fillet/analyze-fillet.fs",
+    "studio": "Analyze fillet (Pascoe)",
+    "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/5464715a14822e8a2ce13bef",
+    "lines": 810,
+    "tags": {
+     "manipulators": [87,339,345,351,618,619,656,657],
+     "editing_logic": [89],
+     "array_parameters": [187,213],
+     "driven_arrays": [188],
+     "part_properties": [495],
+     "sheet_metal": [472,528],
+     "fillets": [448,477,564],
+     "splitting": [374],
+     "mate_connectors": [297],
+     "measuring": [781],
+     "bounding_box": [306],
+     "curvature_tangency": [288,587,653,782],
+     "robust_queries": [304],
+     "error_messages": [446,536,543,547,551,649],
+     "debug_preview": [476,491]
+    },
+    "std": [
+     "onshape/std/geometry.fs",
+     "onshape/std/query.fs",
+     "onshape/std/blendcontroltype.gen.fs",
+     "onshape/std/filletcrosssection.gen.fs",
+     "onshape/std/manipulator.fs",
+     "onshape/std/containers.fs",
+     "onshape/std/edgeconvexitytype.gen.fs",
+     "onshape/std/evaluate.fs",
+     "onshape/std/feature.fs",
+     "onshape/std/sheetMetalAttribute.fs",
+     "onshape/std/sheetMetalCornerBreak.fs",
+     "onshape/std/sheetMetalUtils.fs",
+     "onshape/std/string.fs",
+     "onshape/std/tool.fs",
+     "onshape/std/valueBounds.fs",
+     "onshape/std/vector.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "14c94cfce8179a64cbb0dfcb",
+      "tab": "AnalyzeFillet.svg",
+      "feature": "analyze-fillet"
+     },
+     {
+      "path": "11d17ecb740cd287c18a2ca4",
+      "tab": "Description image.jpg",
+      "feature": "analyze-fillet"
+     }
+    ]
+   },
+   {
+    "file": "features/analyze-fillet/split-sweep.fs",
+    "studio": "Split sweep",
+    "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/5b3dec37b7b9e9fdcfce0cf5",
+    "lines": 430,
+    "tags": {
+     "manipulators": [16,159,183,189,260],
+     "array_parameters": [32],
+     "sketches": [107,116],
+     "extrude": [202,222],
+     "sweep": [122],
+     "loft": [299],
+     "booleans": [242,377],
+     "patterns": [89],
+     "splitting": [269],
+     "face_editing": [214,234,285],
+     "surfaces": [361],
+     "curvature_tangency": [99,146,153,172,177,248,253],
+     "robust_queries": [277,278,282,283],
+     "error_messages": [129,318,355,372,384]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "c9843a93b580017fb7548abd",
+      "file": "features/analyze-fillet/sampled-spline.fs"
+     }
+    ]
+   },
+   {
+    "file": "features/analyze-fillet/sampled-spline.fs",
+    "studio": "Sampled spline",
+    "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/c9843a93b580017fb7548abd",
+    "lines": 176,
+    "tags": {
+     "array_parameters": [19],
+     "curves_splines": [164],
+     "measuring": [71,76,89,93],
+     "curvature_tangency": [145],
+     "debug_preview": [155]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/analyze-fillet/get-edge-chains-jacob-corder.fs",
+    "studio": "Get Edge Chains (Jacob Corder)",
+    "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/a174d651729f4f96292abdca",
+    "lines": 289,
+    "tags": {
+     "string_formatting": [210,211],
+     "measuring": [146,162,188,233,257],
+     "curvature_tangency": [212,216],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   }
+  ]
+ },
+ {
+  "slug": "approximate-face",
+  "name": "Approximate Face (Pascoe)",
+  "description": "Creates an approximated surface from multiple face inputs",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/dae90104023793fdfdd6177d/w/1a124ff7bfc6a5567e29dbcc/e/ee8dcaf04b4d7845de58e278",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "driven_arrays",
+   "editing_logic",
+   "face_editing",
+   "part_properties",
+   "robust_queries",
+   "splitting",
+   "surfaces"
+  ],
+  "files": [
+   {
+    "file": "features/approximate-face/approximate-face.fs",
+    "studio": "Approximate Face (Pascoe)",
+    "url": "https://cad.onshape.com/documents/dae90104023793fdfdd6177d/w/1a124ff7bfc6a5567e29dbcc/e/ee8dcaf04b4d7845de58e278",
+    "lines": 730,
+    "tags": {
+     "editing_logic": [30],
+     "array_parameters": [96],
+     "driven_arrays": [97],
+     "part_properties": [433],
+     "booleans": [340],
+     "splitting": [404],
+     "face_editing": [324,331,421],
+     "surfaces": [306,357,396],
+     "curves_splines": [581],
+     "curvature_tangency": [413,555,614,674,680],
+     "robust_queries": [208],
+     "debug_preview": [388,577]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "1b4b79baae7fb0ab5ec723e4",
+      "tab": "Icon",
+      "feature": "approximate-face"
+     },
+     {
+      "path": "12312312345abcabcabcdeff/f2bb4cfe550d510254d4a301/1609b2014b90745ff149a187",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "boolean-composites",
+  "name": "Boolean Composites (Pascoe)",
+  "description": "A boolean tool for composite parts",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/0078df234d4a19c825207d7b/w/c5fea2682f4985f5b8407e04/e/1875d9f368836ab7d30aef62",
+  "tags": [
+   "booleans",
+   "composite_parts",
+   "editing_logic"
+  ],
+  "files": [
+   {
+    "file": "features/boolean-composites/boolean-composites.fs",
+    "studio": "Boolean Composites (Pascoe)",
+    "url": "https://cad.onshape.com/documents/0078df234d4a19c825207d7b/w/c5fea2682f4985f5b8407e04/e/1875d9f368836ab7d30aef62",
+    "lines": 135,
+    "tags": {
+     "editing_logic": [23],
+     "booleans": [88,96,105],
+     "composite_parts": [67,68,80,82]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/9cc283975b51cc46c93878d1/dac5baeb73168dedecff52b9",
+      "file": "features/functions-library/suppress-by-logic.fs"
+     },
+     {
+      "path": "128336cb1dd5ff2b8d05714d",
+      "tab": "BooleanComposites.svg",
+      "feature": "boolean-composites"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "boolean-groups",
+  "name": "Boolean Groups (Pascoe)",
+  "description": "Boolean multiple groups of parts in one feature",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/8a8e419809a7dc3de36ff04d/w/0ed9e9d7984dea4c03a88617/e/cea8f2b22cc5318e286adaf6",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "editing_logic"
+  ],
+  "files": [
+   {
+    "file": "features/boolean-groups/boolean-groups.fs",
+    "studio": "Boolean Groups (Pascoe)",
+    "url": "https://cad.onshape.com/documents/8a8e419809a7dc3de36ff04d/w/0ed9e9d7984dea4c03a88617/e/3b07658a43284e036816907f",
+    "lines": 56,
+    "tags": {
+     "editing_logic": [21],
+     "array_parameters": [31],
+     "booleans": [46]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "0f7d915f0f44e8d20f1d5c8a",
+      "tab": "Icon.svg",
+      "feature": "boolean-groups"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "capture-faces",
+  "name": "Capture Faces (Pascoe)",
+  "description": "Capture faces + flood spread, for exporting then re-import performance boost",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/ed4065370d2d92eeb465ee1b/w/9f9bcdcb85276afccf178d18/e/f70e409bf1693fb46b064ce4",
+  "tags": [
+   "array_parameters",
+   "composite_parts",
+   "debug_preview",
+   "driven_arrays",
+   "editing_logic",
+   "part_properties",
+   "surfaces"
+  ],
+  "files": [
+   {
+    "file": "features/capture-faces/capture-faces.fs",
+    "studio": "Capture Faces (Pascoe)",
+    "url": "https://cad.onshape.com/documents/ed4065370d2d92eeb465ee1b/w/9f9bcdcb85276afccf178d18/e/096d5a390e33978d9aec3f2b",
+    "lines": 107,
+    "tags": {
+     "editing_logic": [12],
+     "array_parameters": [16],
+     "driven_arrays": [17],
+     "part_properties": [91],
+     "surfaces": [67],
+     "composite_parts": [76],
+     "debug_preview": [65]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "73914d313766a0019052d713",
+      "tab": "Icon",
+      "feature": "capture-faces"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "chisel",
+  "name": "Chisel (Pascoe)",
+  "description": "A freehand chisel tool for removing material",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/31c7201984aef5de7e0810c3/w/5512673869095638fe935365/e/63c692b8abd2c46e36bc7588",
+  "tags": [
+   "booleans",
+   "debug_preview",
+   "editing_logic",
+   "manipulators",
+   "patterns"
+  ],
+  "files": [
+   {
+    "file": "features/chisel/chisel.fs",
+    "studio": "Chisel (Pascoe)",
+    "url": "https://cad.onshape.com/documents/31c7201984aef5de7e0810c3/w/5512673869095638fe935365/e/63c692b8abd2c46e36bc7588",
+    "lines": 361,
+    "tags": {
+     "manipulators": [56,95,101,106],
+     "editing_logic": [57],
+     "booleans": [238],
+     "patterns": [228],
+     "debug_preview": [125,137,215]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "c0539ad227fa7550051e7656",
+      "tab": "Icon",
+      "feature": "chisel"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "compare",
+  "name": "Compare (Pascoe)",
+  "description": "Compare parts and view the compare data",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/8bcc926ebabd1dcafd35bd54/w/3850beeea25b91c0f0e0c699/e/84d3f289d3b8236342e444ad",
+  "tags": [
+   "computed_parameters",
+   "debug_preview",
+   "derive_instantiate",
+   "editing_logic",
+   "error_messages",
+   "feature_name_template",
+   "imported_data",
+   "measuring",
+   "part_properties",
+   "string_formatting"
+  ],
+  "files": [
+   {
+    "file": "features/compare/compare.fs",
+    "studio": "Compare (Pascoe)",
+    "url": "https://cad.onshape.com/documents/8bcc926ebabd1dcafd35bd54/w/3850beeea25b91c0f0e0c699/e/2d7aeef5dfe85af729a0bda8",
+    "lines": 368,
+    "tags": {
+     "editing_logic": [37],
+     "feature_name_template": [36],
+     "computed_parameters": [306],
+     "part_properties": [145,166],
+     "derive_instantiate": [134,135,155,156],
+     "imported_data": [80,102],
+     "string_formatting": [218,219,220,229,231,232,233,234,268,294],
+     "measuring": [177,182,187,191,195,199],
+     "error_messages": [304],
+     "debug_preview": [174,175,210,211]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/251c70da58e70a0ce6282d15/0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "30cff2150d7252ea272c2563",
+      "tab": "Icon",
+      "feature": "compare"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "composite-plus",
+  "name": "Composite+ (Pascoe)",
+  "description": "Create composites using dynamic selections",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/e26bd9429f2d13979fc8967a/w/47ef4cae26305ee880eb5584/e/9d4187222f8f0dbe4ee0b8fd",
+  "tags": [
+   "composite_parts",
+   "debug_preview",
+   "editing_logic",
+   "part_properties"
+  ],
+  "files": [
+   {
+    "file": "features/composite-plus/composite-plus.fs",
+    "studio": "Composite+ (Pascoe)",
+    "url": "https://cad.onshape.com/documents/e26bd9429f2d13979fc8967a/w/47ef4cae26305ee880eb5584/e/9d4187222f8f0dbe4ee0b8fd",
+    "lines": 173,
+    "tags": {
+     "editing_logic": [37],
+     "part_properties": [90],
+     "composite_parts": [75,81,109],
+     "debug_preview": [71,75]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "12312312345abcabcabcdeff/6d687e87817d06354132c94a/434d48af701685a970ed4547",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/251c70da58e70a0ce6282d15/0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "5b503aec08777d72b3991b9d",
+      "tab": "Icon",
+      "feature": "composite-plus"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "constrained-surface-plus",
+  "name": "Constrained Surface+ (Pascoe)",
+  "description": "Creates a constrained surface from a query variable.",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/03e17583f729788b354e8208/w/63d440976e0d45024c9d2b88/e/7f53295e95996fd3211fa4f5",
+  "tags": [
+   "editing_logic",
+   "error_messages",
+   "surfaces"
+  ],
+  "files": [
+   {
+    "file": "features/constrained-surface-plus/constrained-surface-plus.fs",
+    "studio": "Constrained Surface+ (Pascoe)",
+    "url": "https://cad.onshape.com/documents/03e17583f729788b354e8208/w/63d440976e0d45024c9d2b88/e/54a02dab21e5809a0b79acca",
+    "lines": 57,
+    "tags": {
+     "editing_logic": [13],
+     "surfaces": [45],
+     "error_messages": [43]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "9c122df895378e84dd3fb78b",
+      "tab": "Icon",
+      "feature": "constrained-surface-plus"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "custom-import",
+  "name": "Custom Import (Pascoe)",
+  "description": "A custom import tool in case you need to re-import",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/cded6e2e70f9fc9af79c88bf/w/f7b9dae8903a80f266541e4d/e/cceb1f6f15cd62ca254c855c",
+  "tags": [
+   "imported_data"
+  ],
+  "files": [
+   {
+    "file": "features/custom-import/custom-import.fs",
+    "studio": "Custom Import (Pascoe)",
+    "url": "https://cad.onshape.com/documents/cded6e2e70f9fc9af79c88bf/w/f7b9dae8903a80f266541e4d/e/ac3d7950882985b3f5099dc2",
+    "lines": 43,
+    "tags": {
+     "imported_data": [12,34]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "7ed009833e4e80c947cb2c3b",
+      "tab": "Icon",
+      "feature": "custom-import"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "decimal-to-fraction",
+  "name": "Decimal to fraction (Pascoe)",
+  "description": "Convert decimals to fractions",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/0ac50e48c2cd6af90faa62a8/w/256a5d01d7e4265ac46fedad/e/d122903d241aa59cade1cd09",
+  "tags": [
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/decimal-to-fraction/decimal-to-fraction.fs",
+    "studio": "Decimal to fraction (Pascoe)",
+    "url": "https://cad.onshape.com/documents/0ac50e48c2cd6af90faa62a8/w/256a5d01d7e4265ac46fedad/e/8ca961a643d61fe25f484317",
+    "lines": 32,
+    "tags": {
+     "variables": [30]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "7fff4d05dd2e2b0727b3ccd4",
+      "tab": "Icon",
+      "feature": "decimal-to-fraction"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/086a62a637585e5a5d42d2c8/0f412781b1b19b04fbb0b9aa",
+      "file": "features/functions-library/decimal-to-fractions.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "digits",
+  "name": "Digits (Pascoe)",
+  "description": "Creates a sequence of numbers in a pattern or the order you select",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/d798747a529d24838fb52786/w/4456cdfe52aefc22b5842768/e/693e5aefd71e2810caf7d899",
+  "tags": [
+   "array_parameters",
+   "bounding_box",
+   "curvature_tangency",
+   "driven_arrays",
+   "editing_logic",
+   "mate_connectors",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/digits/digits.fs",
+    "studio": "Digits (Pascoe)",
+    "url": "https://cad.onshape.com/documents/d798747a529d24838fb52786/w/4456cdfe52aefc22b5842768/e/f8199afc4f65f0baf40264f1",
+    "lines": 477,
+    "tags": {
+     "editing_logic": [25],
+     "array_parameters": [35],
+     "driven_arrays": [36],
+     "variables": [166,402],
+     "mate_connectors": [248],
+     "bounding_box": [206],
+     "curvature_tangency": [215,288]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "b1d09c5e0246be7b23c22292/e3f9bfbec1e35fa974d361b9/b2fd066143872bf1cd73ced7",
+      "file": "features/text/text-functions.fs"
+     },
+     {
+      "path": "12312312345abcabcabcdeff/2b6dbc70ad56e90f1930a5db/c286c303e24d4255bf459f53",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "b8bd624a23da581c0c2a4c25",
+      "tab": "Icon",
+      "feature": "digits"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "door",
+  "name": "Door (Pascoe)",
+  "description": "Creates a portal to another dimension",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/ae8148ea4eb1ffcef6d7a2e6/w/7d2e3cfe07ad047d5003a4a4/e/15e6fbd417bd77a86f6c2d5d",
+  "tags": [
+   "array_parameters",
+   "curvature_tangency",
+   "derive_instantiate",
+   "editing_logic",
+   "imported_data",
+   "measuring",
+   "part_properties",
+   "patterns",
+   "robust_queries",
+   "sweep"
+  ],
+  "files": [
+   {
+    "file": "features/door/door.fs",
+    "studio": "Door (Pascoe)",
+    "url": "https://cad.onshape.com/documents/ae8148ea4eb1ffcef6d7a2e6/w/7d2e3cfe07ad047d5003a4a4/e/d71aa3e3ae77df5ea2e6bd76",
+    "lines": 688,
+    "tags": {
+     "editing_logic": [26],
+     "array_parameters": [198],
+     "part_properties": [670],
+     "derive_instantiate": [241,308],
+     "imported_data": [119,169],
+     "sweep": [497,646],
+     "patterns": [530],
+     "measuring": [295,298],
+     "curvature_tangency": [283,432,438,572,586,592],
+     "robust_queries": [415,563]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "107e1c27bee91836ca6f6548",
+      "tab": "Icon.svg",
+      "feature": "door"
+     },
+     {
+      "path": "68881fd32bbdeed0456a30f4",
+      "tab": "Door",
+      "feature": "door"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/0e2196c32b0b5b68264fb055/f0868abba1da15c8f6e98137",
+      "file": "features/functions-library/measuring-function.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/9cc283975b51cc46c93878d1/dac5baeb73168dedecff52b9",
+      "file": "features/functions-library/suppress-by-logic.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/98df4e0add2de4723287b7ae/0a6ca3372b885f4c55a46bf3",
+      "file": "features/functions-library/profile-function.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "draw",
+  "name": "Draw (Pascoe)",
+  "description": "A freehand drawing tool",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/bad94104a5ecdd5d422a7b40/w/ce1f9d49a79762d0e2431752/e/ca9ccc3d64c8b8dda5d86414",
+  "tags": [
+   "bounding_box",
+   "composite_parts",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "derive_instantiate",
+   "editing_logic",
+   "imported_data",
+   "loft",
+   "manipulators",
+   "mate_connectors",
+   "measuring",
+   "part_properties",
+   "patterns",
+   "sketches",
+   "surfaces",
+   "sweep",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/draw/draw.fs",
+    "studio": "Draw (Pascoe)",
+    "url": "https://cad.onshape.com/documents/bad94104a5ecdd5d422a7b40/w/ce1f9d49a79762d0e2431752/e/ca9ccc3d64c8b8dda5d86414",
+    "lines": 755,
+    "tags": {
+     "manipulators": [123,250,257,262],
+     "editing_logic": [124],
+     "part_properties": [584,670,676],
+     "derive_instantiate": [412,415],
+     "imported_data": [182],
+     "sketches": [371,391],
+     "sweep": [548],
+     "loft": [568],
+     "patterns": [526,648],
+     "transforms": [466],
+     "surfaces": [513],
+     "curves_splines": [314,335,355,598],
+     "composite_parts": [658],
+     "mate_connectors": [479],
+     "measuring": [611],
+     "bounding_box": [428],
+     "curvature_tangency": [320,345,604,624],
+     "debug_preview": [281,293]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "06239fd3b497cd26c89d1569",
+      "tab": "Icon.svg",
+      "feature": "draw"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "drawer-slides",
+  "name": "Drawer Slides (Pascoe)",
+  "description": "Adds drawer slides to drawers",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/8246228b7912212e51e86f01/w/479318df4a783b9f5f23d3f5/e/d4fd26129be668cf563b9e99",
+  "tags": [
+   "booleans",
+   "curvature_tangency",
+   "editing_logic",
+   "imported_data",
+   "measuring",
+   "patterns",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/drawer-slides/drawer-slides.fs",
+    "studio": "Drawer Slides (Pascoe)",
+    "url": "https://cad.onshape.com/documents/8246228b7912212e51e86f01/w/479318df4a783b9f5f23d3f5/e/a5c3069e34dcef94cb8d28df",
+    "lines": 186,
+    "tags": {
+     "editing_logic": [26],
+     "imported_data": [59],
+     "booleans": [159],
+     "patterns": [142],
+     "transforms": [151],
+     "measuring": [103],
+     "curvature_tangency": [95]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "2b5dace4796ab224d32d528e",
+      "tab": "Icon.svg",
+      "feature": "drawer-slides"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/4004933772e36896e90f39bc/f0868abba1da15c8f6e98137",
+      "file": "features/functions-library/measuring-function.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/9cc283975b51cc46c93878d1/dac5baeb73168dedecff52b9",
+      "file": "features/functions-library/suppress-by-logic.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/98eb6173a5b1884ad999fb26/d52fc39f16fccc0799e50f5c",
+      "file": "features/functions-library/derive-part-function.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "fill-voids",
+  "name": "Fill voids (Pascoe)",
+  "description": "Fills difficult to reach voids within a part",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/079c67931205a23459a80e9d/w/d20645bdf21e8b980d811600/e/edad7314a9da7bf8d05cc998",
+  "tags": [
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "face_editing"
+  ],
+  "files": [
+   {
+    "file": "features/fill-voids/fill-voids.fs",
+    "studio": "Fill voids (Pascoe)",
+    "url": "https://cad.onshape.com/documents/079c67931205a23459a80e9d/w/d20645bdf21e8b980d811600/e/edad7314a9da7bf8d05cc998",
+    "lines": 180,
+    "tags": {
+     "editing_logic": [31],
+     "face_editing": [72,81,91],
+     "error_messages": [98],
+     "debug_preview": [66]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "03b7788313f4babcab4777a7",
+      "tab": "Icon",
+      "feature": "fill-voids"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "frame-plus",
+  "name": "(DEPRICATED) Frame+ (Pascoe)",
+  "description": "A frame tool but with alignment options (DEPRICATED)",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": true,
+  "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/c7170fc8d94dc7c474192536",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "bounding_box",
+   "composite_parts",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "derive_instantiate",
+   "driven_arrays",
+   "editing_logic",
+   "error_messages",
+   "face_editing",
+   "frames_cutlists",
+   "imported_data",
+   "manipulators",
+   "mate_connectors",
+   "measuring",
+   "paths",
+   "patterns",
+   "raycast_collision",
+   "robust_queries",
+   "surfaces",
+   "sweep",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/frame-plus/frame-plus.fs",
+    "studio": "Frame+ (Pascoe)",
+    "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/6e81b411076f0e3c61bb477f",
+    "lines": 2109,
+    "tags": {
+     "manipulators": [52,268,328,777,1677,1899],
+     "editing_logic": [54],
+     "array_parameters": [113],
+     "driven_arrays": [114],
+     "frames_cutlists": [224,225,228,230,231,237,238,298,299,301,304,305,307,311,1118,1119,1123,1124,1128,1157,1158,1161,1164,1293,1294],
+     "derive_instantiate": [1528,1538],
+     "imported_data": [66],
+     "sweep": [848],
+     "patterns": [699,2038],
+     "transforms": [720,2068],
+     "face_editing": [1056,1320,1845,1849],
+     "surfaces": [713,1566,2063],
+     "curves_splines": [1490],
+     "paths": [1514],
+     "composite_parts": [292,310],
+     "mate_connectors": [687],
+     "measuring": [1269,1273],
+     "bounding_box": [1312,1602,1878,1884],
+     "raycast_collision": [1191],
+     "curvature_tangency": [807],
+     "robust_queries": [685,986,994,1112,1317],
+     "error_messages": [815,852,981,1064,1328,1391,1542,1573,1584,1805]
+    },
+    "std": [
+     "onshape/std/attributes.fs",
+     "onshape/std/booleanoperationtype.gen.fs",
+     "onshape/std/bridgingCurve.fs",
+     "onshape/std/containers.fs",
+     "onshape/std/coordSystem.fs",
+     "onshape/std/curveGeometry.fs",
+     "onshape/std/error.fs",
+     "onshape/std/evaluate.fs",
+     "onshape/std/feature.fs",
+     "onshape/std/frameAttributes.fs",
+     "onshape/std/instantiator.fs",
+     "onshape/std/manipulator.fs",
+     "onshape/std/path.fs",
+     "onshape/std/surfaceGeometry.fs",
+     "onshape/std/tabReferences.fs",
+     "onshape/std/tagProfile.fs",
+     "onshape/std/tool.fs",
+     "onshape/std/topologyUtils.fs",
+     "onshape/std/transform.fs",
+     "onshape/std/valueBounds.fs",
+     "onshape/std/vector.fs",
+     "onshape/std/frameUtils.fs"
+    ],
+    "imports": [
+     {
+      "path": "83d85820322cedc1f4e5ffad",
+      "tab": "Frame.svg",
+      "feature": "frame-plus"
+     }
+    ]
+   },
+   {
+    "file": "features/frame-plus/frame-trim-plus.fs",
+    "studio": "Frame trim+ (Pascoe)",
+    "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/6c85694ce57bef174e355e3c",
+    "lines": 874,
+    "tags": {
+     "manipulators": [63],
+     "editing_logic": [64],
+     "array_parameters": [88],
+     "driven_arrays": [89],
+     "frames_cutlists": [437,438,460,465,486,497,498,504,505,508,512,532,540,547,553,565,566,567,593,663,681,682,687,688,747,748],
+     "booleans": [372],
+     "patterns": [258],
+     "face_editing": [264,326],
+     "composite_parts": [228,277],
+     "measuring": [726,730],
+     "bounding_box": [507,511],
+     "robust_queries": [255,257,304,360],
+     "error_messages": [295,397,431,661],
+     "debug_preview": [579]
+    },
+    "std": [
+     "onshape/std/common.fs",
+     "onshape/std/booleanoperationtype.gen.fs",
+     "onshape/std/containers.fs",
+     "onshape/std/error.fs",
+     "onshape/std/evaluate.fs",
+     "onshape/std/feature.fs",
+     "onshape/std/frameAttributes.fs",
+     "onshape/std/frameUtils.fs",
+     "onshape/std/manipulator.fs",
+     "onshape/std/frameTrim.fs"
+    ],
+    "imports": [
+     {
+      "path": "965d3cfe9a2f779cccfc788b",
+      "tab": "Frame trim plus.svg",
+      "feature": "frame-plus"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/428044aea156e30f43a38edf/0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     }
+    ]
+   },
+   {
+    "file": "features/frame-plus/collision-test.fs",
+    "studio": "Collision test",
+    "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/6b095969e26c8a2c721c89b3",
+    "lines": 22,
+    "tags": {
+     "raycast_collision": [15],
+     "debug_preview": [20]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   }
+  ]
+ },
+ {
+  "slug": "functions-feature",
+  "name": "Functions feature (Pascoe)",
+  "description": "Output a variable based on selection function. Loaded with tons of functions.",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/b84032493255d66ef7e8bb0e/w/c1403e68d93793d6815b8d37/e/5d62ef846c6af0623fc8f343",
+  "tags": [
+   "array_parameters",
+   "computed_parameters",
+   "error_messages",
+   "feature_name_template",
+   "json_serialization",
+   "sheet_metal",
+   "string_formatting",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/functions-feature/functions.fs",
+    "studio": "Functions (Pascoe)",
+    "url": "https://cad.onshape.com/documents/b84032493255d66ef7e8bb0e/w/c1403e68d93793d6815b8d37/e/c046c9b8844896c9f59834b1",
+    "lines": 8147,
+    "tags": {
+     "feature_name_template": [8080],
+     "computed_parameters": [8142],
+     "array_parameters": [7034,7045,7090,7106,7154],
+     "variables": [8140],
+     "sheet_metal": [5863,5944,6422,6427,6428,6429,6430,6431,6432,6433,6434,6435,6436,6441,6442,6443,6444,6445,6446,6447,6448,6449,6450,6451,6452,6457,6462,6463,6468,6473,6474,6475,6476,6477,6478,6479,6480,6485,6486,6487,6488,6489,7405],
+     "json_serialization": [4054,4058],
+     "string_formatting": [71,75,76,79,102,113,125,145,158,170,177,182,187,192,201,212,253,553,627,978,1233,1342,1377,1409,1431,2266,3931,3959,4011,4043,4047,4062,4086,8072],
+     "error_messages": [327,329,537,559,595,612,631,798,860,889,902,994,1003,1010,1023,1035,1074,1076,1087,1095,1125,1142,1210,1435,1443,1727,1740,1756,1758,1839,1854,2877,2894,3784,5873,5954,8130]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "bfd7dfdb7dbeb169bae962cc",
+      "tab": "Icon",
+      "feature": "functions-feature"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "functions-library",
+  "name": "Functions Library (Pascoe)",
+  "description": "A collection of useful FeatureScript functions for devs",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/f5c0f1a094e248af44b52910",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "bounding_box",
+   "computed_parameters",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "derive_instantiate",
+   "editing_logic",
+   "error_messages",
+   "extrude",
+   "feature_name_template",
+   "function_library",
+   "imported_data",
+   "json_serialization",
+   "manipulators",
+   "mate_connectors",
+   "measuring",
+   "part_properties",
+   "patterns",
+   "sheet_metal",
+   "sketches",
+   "splitting",
+   "string_formatting",
+   "surfaces",
+   "transforms",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/functions-library/measuring-function.fs",
+    "studio": "Measuring Function (Pascoe)",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/f0868abba1da15c8f6e98137",
+    "lines": 158,
+    "tags": {
+     "curves_splines": [110],
+     "measuring": [44,103],
+     "curvature_tangency": [88,96],
+     "debug_preview": [122],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/unit-conversion-functions.fs",
+    "studio": "Unit Conversion Functions",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/a750e31a32644262b972d9ff",
+    "lines": 60,
+    "tags": {
+     "string_formatting": [54],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/serialization-base-64.fs",
+    "studio": "Serialization Base 64",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/fc880278c6449b5519550c68",
+    "lines": 117,
+    "tags": {
+     "string_formatting": [26,43,83],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/decimal-to-fractions.fs",
+    "studio": "DecimalToFractions",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/0f412781b1b19b04fbb0b9aa",
+    "lines": 55,
+    "tags": {
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/q-matching-bodies.fs",
+    "studio": "qMatchingBodies",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/be9004406b5841b3a7443f48",
+    "lines": 42,
+    "tags": {
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/hex-to-rgb.fs",
+    "studio": "hexToRGB",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/f5c0f1a094e248af44b52910",
+    "lines": 79,
+    "tags": {
+     "string_formatting": [21],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/suppress-by-logic.fs",
+    "studio": "Suppress by Logic (Pascoe)",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/dac5baeb73168dedecff52b9",
+    "lines": 44,
+    "tags": {
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/profile-function.fs",
+    "studio": "Profile Function (Pascoe)",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/0a6ca3372b885f4c55a46bf3",
+    "lines": 294,
+    "tags": {
+     "derive_instantiate": [94,97],
+     "patterns": [228],
+     "transforms": [158],
+     "surfaces": [208],
+     "mate_connectors": [173],
+     "bounding_box": [110],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/extrude-between-vertices.fs",
+    "studio": "ExtrudeBetweenVertices (Pascoe)",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/3d885a6ea3f52fff5c1a8c37",
+    "lines": 51,
+    "tags": {
+     "extrude": [38],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/derive-part-function.fs",
+    "studio": "Derive Part Function (Pascoe)",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/d52fc39f16fccc0799e50f5c",
+    "lines": 165,
+    "tags": {
+     "derive_instantiate": [111,116],
+     "patterns": [135],
+     "mate_connectors": [85],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/node-transform-function.fs",
+    "studio": "Node Transform Function (Pascoe)",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/321b23ccfb1d1597a4af5c72",
+    "lines": 559,
+    "tags": {
+     "manipulators": [38,258,279,287],
+     "part_properties": [143],
+     "derive_instantiate": [168,171],
+     "imported_data": [68],
+     "patterns": [383],
+     "transforms": [180],
+     "mate_connectors": [326,364],
+     "bounding_box": [195],
+     "debug_preview": [201]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/query-finder.fs",
+    "studio": "Query Finder",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/0abb9be049d15f1839c40841",
+    "lines": 6913,
+    "tags": {
+     "feature_name_template": [6847],
+     "computed_parameters": [6908],
+     "array_parameters": [5666,5678,5690],
+     "variables": [6906],
+     "sheet_metal": [4637,4718,5196,5201,5202,5203,5204,5205,5206,5207,5208,5209,5210,5215,5216,5217,5218,5219,5220,5221,5222,5223,5224,5225,5226,5231,5236,5237,5242,5247,5248,5249,5250,5251,5252,5253,5254,5259,5260,5261,5262,5263,6172],
+     "json_serialization": [3246,3247],
+     "string_formatting": [69,73,74,77,100,111,123,143,156,168,175,180,185,190,199,210,251,551,625,967,1222,1331,1366,1398,1420,2115,3210,3217,3230,3238,3241,3248,3254,6839],
+     "error_messages": [325,327,535,557,593,610,629,787,849,878,891,983,992,999,1012,1024,1063,1065,1076,1084,1114,1131,1199,1424,1432,1716,1729,1745,1747,1828,1843,2518,2532,3083,4647,4728,6896]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/debug-shapes.fs",
+    "studio": "Debug Shapes",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/ce3ad315f2b33ef893f89f4d",
+    "lines": 285,
+    "tags": {
+     "array_parameters": [17],
+     "sketches": [101,103,117,156,169,222,239,279],
+     "mate_connectors": [77],
+     "debug_preview": [105,158,224,281]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/q-finder-tester.fs",
+    "studio": "qFinderTester",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/95f7817ff5864d9d171be609",
+    "lines": 103,
+    "tags": {
+     "editing_logic": [9],
+     "array_parameters": [20],
+     "debug_preview": [34,37]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     }
+    ]
+   },
+   {
+    "file": "features/functions-library/edge-chain-functions.fs",
+    "studio": "Edge Chain Functions",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/11dc63bcac44aec2587b5832",
+    "lines": 263,
+    "tags": {
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/mid-plane-function.fs",
+    "studio": "Mid Plane Function (Pascoe)",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/06b69d23b5090db826fdbeca",
+    "lines": 36,
+    "tags": {
+     "sketches": [13,26],
+     "curvature_tangency": [7,29],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/closest-edge-function.fs",
+    "studio": "Closest Edge Function (Pascoe)",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/08b626759c744ef85c7726a6",
+    "lines": 34,
+    "tags": {
+     "measuring": [16],
+     "curvature_tangency": [11],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/up-to-distance.fs",
+    "studio": "Up To Distance (Pascoe)",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/c90d75585e1f85ed6188845f",
+    "lines": 28,
+    "tags": {
+     "measuring": [12,17],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/enums.fs",
+    "studio": "Enums",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/5859f548d83656e6f7c0d427",
+    "lines": 17,
+    "tags": {
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/predicates.fs",
+    "studio": "Predicates",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/6b9d1a8ad65ac54fe2125581",
+    "lines": 23,
+    "tags": {
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/functions.fs",
+    "studio": "Functions",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/af743c73c677355164494e79",
+    "lines": 196,
+    "tags": {
+     "booleans": [90],
+     "patterns": [68],
+     "splitting": [101],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   },
+   {
+    "file": "features/functions-library/pretty-print-billy-and-anton.fs",
+    "studio": "Pretty Print (Billy & Anton)",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/9064c2e0210d7464ff67c66d",
+    "lines": 48,
+    "tags": {},
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   }
+  ]
+ },
+ {
+  "slug": "grid",
+  "name": "Grid (Pascoe)",
+  "description": "Creates a grid (x,y, or z) in your part studio, for snapping",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/5bf2ccb648f1c1187850c313/w/8c1b54b3df923ece0f5d30d2/e/85b514e82da121d60cc800e6",
+  "tags": [
+   "composite_parts",
+   "curvature_tangency",
+   "curves_splines",
+   "editing_logic",
+   "mate_connectors",
+   "part_properties",
+   "patterns",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/grid/grid.fs",
+    "studio": "Grid (Pascoe)",
+    "url": "https://cad.onshape.com/documents/5bf2ccb648f1c1187850c313/w/8c1b54b3df923ece0f5d30d2/e/19720bc750e025e7daa9b3b1",
+    "lines": 218,
+    "tags": {
+     "editing_logic": [40],
+     "part_properties": [110,116],
+     "patterns": [128,189,196],
+     "transforms": [105],
+     "curves_splines": [155],
+     "composite_parts": [85],
+     "mate_connectors": [76],
+     "curvature_tangency": [70]
+    },
+    "std": [
+     "onshape/std/common.fs",
+     "onshape/std/projectiontype.gen.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "fda26ee8353993161cdbc6c7",
+      "tab": "grid.svg",
+      "feature": "grid"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "hinge",
+  "name": "Hinge (Pascoe)",
+  "description": "Adds hinges to doors",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/03470f19b529ac9e890a8900/w/f7e8c4b43fecdda07128fd9b/e/b66aed79be06b98f22a0d4e8",
+  "tags": [
+   "booleans",
+   "curvature_tangency",
+   "editing_logic",
+   "imported_data",
+   "measuring",
+   "patterns",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/hinge/hinges.fs",
+    "studio": "Hinges (Pascoe)",
+    "url": "https://cad.onshape.com/documents/03470f19b529ac9e890a8900/w/f7e8c4b43fecdda07128fd9b/e/121f29b83f989f063a26143b",
+    "lines": 405,
+    "tags": {
+     "editing_logic": [73],
+     "imported_data": [131],
+     "booleans": [378],
+     "patterns": [360],
+     "transforms": [370],
+     "measuring": [252,262],
+     "curvature_tangency": [233,237]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "ecf580c1ec73f41d8671a74f",
+      "tab": "Icon.svg",
+      "feature": "hinge"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/4004933772e36896e90f39bc/f0868abba1da15c8f6e98137",
+      "file": "features/functions-library/measuring-function.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/9cc283975b51cc46c93878d1/dac5baeb73168dedecff52b9",
+      "file": "features/functions-library/suppress-by-logic.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/98eb6173a5b1884ad999fb26/d52fc39f16fccc0799e50f5c",
+      "file": "features/functions-library/derive-part-function.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "image",
+  "name": "Image (Pascoe)",
+  "description": "Overlays images onto your part without manual sketches",
+  "developer": "Michael Pascoe, Billy",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/f7a45d78c374497d37c1d2cb/w/04c6c220e40120d79db4c05e/e/557019cd8b843cc475681faf",
+  "tags": [
+   "debug_preview",
+   "editing_logic",
+   "images",
+   "imported_data",
+   "manipulators",
+   "mate_connectors",
+   "measuring",
+   "sketches",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/image/image.fs",
+    "studio": "Image (Pascoe)",
+    "url": "https://cad.onshape.com/documents/f7a45d78c374497d37c1d2cb/w/04c6c220e40120d79db4c05e/e/557019cd8b843cc475681faf",
+    "lines": 373,
+    "tags": {
+     "manipulators": [43,209,215,221,227,244],
+     "editing_logic": [44],
+     "imported_data": [57],
+     "sketches": [279,289],
+     "images": [57,283],
+     "transforms": [295,300],
+     "mate_connectors": [144,275],
+     "measuring": [160,338,359],
+     "debug_preview": [167,249,250,251,255,256,257]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "80ee78dc0c18250fb228247a",
+      "tab": "Icon",
+      "feature": "image"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "imprint",
+  "name": "Imprint (Pascoe)",
+  "description": "Imprints a shape from your library into the part",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/6033e1d7925a70f711e20b98/w/071afe3132f98e5ae311d927/e/ab5bb4a6a766bf52ed11b774",
+  "tags": [
+   "booleans",
+   "bounding_box",
+   "composite_parts",
+   "curvature_tangency",
+   "debug_preview",
+   "derive_instantiate",
+   "editing_logic",
+   "error_messages",
+   "extrude",
+   "imported_data",
+   "manipulators",
+   "mate_connectors",
+   "part_properties",
+   "patterns",
+   "raycast_collision",
+   "splitting",
+   "string_formatting",
+   "surfaces"
+  ],
+  "files": [
+   {
+    "file": "features/imprint/imprint.fs",
+    "studio": "Imprint (Pascoe)",
+    "url": "https://cad.onshape.com/documents/6033e1d7925a70f711e20b98/w/071afe3132f98e5ae311d927/e/ab5bb4a6a766bf52ed11b774",
+    "lines": 890,
+    "tags": {
+     "manipulators": [93,319,325,340],
+     "editing_logic": [92],
+     "part_properties": [680,701,711],
+     "derive_instantiate": [792,802],
+     "imported_data": [119],
+     "string_formatting": [832],
+     "extrude": [508,525,550],
+     "booleans": [652,656],
+     "patterns": [407,431],
+     "splitting": [581],
+     "surfaces": [418,609],
+     "composite_parts": [672],
+     "mate_connectors": [313],
+     "bounding_box": [228,270],
+     "raycast_collision": [353,769],
+     "curvature_tangency": [265,306,361,764],
+     "error_messages": [739,806],
+     "debug_preview": [401,510,511,512,513,514,534,535,536,537,538,553,554,555,556,557,725,726,727,728,729]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "2674c1d0e69800714c7c6573",
+      "tab": "Icon.svg",
+      "feature": "imprint"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/119d2395f2a061bfb69f36ad/9064c2e0210d7464ff67c66d",
+      "file": "features/functions-library/pretty-print-billy-and-anton.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "inputs",
+  "name": "Inputs (Pascoe)",
+  "description": "A place for users to input data, really useful for mobile",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/3099df8089a5e4f97f82eba3/w/6c2272b1d24ccecb95e939e3/e/98e7ea843e8fdda5f175806b",
+  "tags": [
+   "array_parameters",
+   "attributes",
+   "dialog_buttons",
+   "driven_arrays",
+   "editing_logic",
+   "error_messages",
+   "query_variables",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/inputs/inputs.fs",
+    "studio": "Inputs (Pascoe)",
+    "url": "https://cad.onshape.com/documents/3099df8089a5e4f97f82eba3/w/6c2272b1d24ccecb95e939e3/e/18c1b1847ead30a6435c5c86",
+    "lines": 268,
+    "tags": {
+     "editing_logic": [39],
+     "dialog_buttons": [65,144],
+     "array_parameters": [72],
+     "driven_arrays": [73],
+     "query_variables": [197],
+     "variables": [207,212],
+     "attributes": [201],
+     "error_messages": [217]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "12312312345abcabcabcdeff/afa81c655d65bb0d854a644e/2f3802712bd8620b3f97f4d3",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "483a7c244949d89fbd705b67",
+      "tab": "Icon",
+      "feature": "inputs"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "intersect-views",
+  "name": "Intersect views (Pascoe)",
+  "description": "Turn traditional 2d views into a 3d part",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/6c4ae7073bbb41d485299a31/w/a75a42c352a4a591769b844c/e/62d6fd41e2de780af28efcfe",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "bounding_box",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "extrude",
+   "function_library",
+   "mate_connectors",
+   "measuring",
+   "part_properties",
+   "revolve",
+   "splitting",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/intersect-views/intersect-views.fs",
+    "studio": "Intersect Views (Pascoe)",
+    "url": "https://cad.onshape.com/documents/6c4ae7073bbb41d485299a31/w/a75a42c352a4a591769b844c/e/4c0259e9b97c1ea93d85a723",
+    "lines": 255,
+    "tags": {
+     "editing_logic": [28],
+     "array_parameters": [83],
+     "part_properties": [180],
+     "booleans": [163],
+     "error_messages": [188],
+     "debug_preview": [250]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "38d6d04bd614c65542893a78",
+      "tab": "Icon.svg",
+      "feature": "intersect-views"
+     },
+     {
+      "path": "4347891e5a8f3931dc231b12",
+      "tab": "Instructions.PNG",
+      "feature": "intersect-views"
+     },
+     {
+      "path": "62d6fd41e2de780af28efcfe",
+      "file": "features/intersect-views/intersect-views-functions.fs"
+     }
+    ]
+   },
+   {
+    "file": "features/intersect-views/intersect-views-functions.fs",
+    "studio": "Intersect Views Functions (Pascoe)",
+    "url": "https://cad.onshape.com/documents/6c4ae7073bbb41d485299a31/w/a75a42c352a4a591769b844c/e/62d6fd41e2de780af28efcfe",
+    "lines": 930,
+    "tags": {
+     "part_properties": [456],
+     "extrude": [202,658,819],
+     "revolve": [860,868],
+     "booleans": [910,920],
+     "transforms": [466,878],
+     "splitting": [256],
+     "curves_splines": [189],
+     "mate_connectors": [621,630],
+     "measuring": [215,408],
+     "bounding_box": [106,138,353],
+     "curvature_tangency": [228],
+     "error_messages": [495,500,715,719,723,727,781],
+     "debug_preview": [288],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   }
+  ]
+ },
+ {
+  "slug": "island-extrude",
+  "name": "Island Extrude (Pascoe)",
+  "description": "Extrude with an offset around the extruded face",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/114db515c4c0555c858c84a3/w/d1dcd2c1c42702c1f49b1f02/e/7281a60aa4122f193c5a1aab",
+  "tags": [
+   "booleans",
+   "curvature_tangency",
+   "editing_logic",
+   "extrude",
+   "face_editing"
+  ],
+  "files": [
+   {
+    "file": "features/island-extrude/offset-extrude.fs",
+    "studio": "Offset Extrude (Pascoe)",
+    "url": "https://cad.onshape.com/documents/114db515c4c0555c858c84a3/w/d1dcd2c1c42702c1f49b1f02/e/a60b6c9250fa401c4c37bc4e",
+    "lines": 180,
+    "tags": {
+     "editing_logic": [22],
+     "extrude": [90],
+     "booleans": [137,146,154],
+     "face_editing": [122],
+     "curvature_tangency": [83]
+    },
+    "std": [
+     "onshape/std/geometry.fs",
+     "onshape/std/extrudeCommon.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "ee897d51881fbe2005fcb7d9",
+      "tab": "Icon.svg",
+      "feature": "island-extrude"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "measure",
+  "name": "Measure (Pascoe)",
+  "description": "Yet another measuring tool, I don't really use this one",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/e0c13dc3836c7dcba155622a/w/c3a138bc21a0284d4afbea62/e/a2290d1b855aec5d8f5af6f3",
+  "tags": [
+   "array_parameters",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "editing_logic",
+   "measuring",
+   "string_formatting",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/measure/measure.fs",
+    "studio": "Measure (Pascoe)",
+    "url": "https://cad.onshape.com/documents/e0c13dc3836c7dcba155622a/w/c3a138bc21a0284d4afbea62/e/a2290d1b855aec5d8f5af6f3",
+    "lines": 320,
+    "tags": {
+     "editing_logic": [31],
+     "array_parameters": [62],
+     "variables": [247,253],
+     "string_formatting": [241],
+     "curves_splines": [174],
+     "measuring": [130,169],
+     "curvature_tangency": [154,162],
+     "debug_preview": [185]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "4c21d0c3c89c0a81aadfdac6/636ff98c3710f0d81fcecbf8/3732a1478a38cc5723a9801f",
+      "external": "Alex's FeatureScript Utilities (Alex Kempen), https://cad.onshape.com/documents/4c21d0c3c89c0a81aadfdac6"
+     },
+     {
+      "path": "6bd3f12c5960af60fdf0d0eb",
+      "tab": "Icon.svg",
+      "feature": "measure"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "measure-cut-list",
+  "name": "Measure cut list (Pascoe)",
+  "description": "Automatically measures selected parts and makes a cutlist",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/395304920b30c3b382fd312d/w/86481637ad1e9da01b0e5d60/e/296c17e767add081ff718e6a",
+  "tags": [
+   "array_parameters",
+   "curvature_tangency",
+   "curves_splines",
+   "custom_tables",
+   "debug_preview",
+   "driven_arrays",
+   "editing_logic",
+   "error_messages",
+   "measuring",
+   "part_properties",
+   "patterns",
+   "string_formatting",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/measure-cut-list/measure-cut-list.fs",
+    "studio": "Measure Cut List (Pascoe)",
+    "url": "https://cad.onshape.com/documents/395304920b30c3b382fd312d/w/86481637ad1e9da01b0e5d60/e/296c17e767add081ff718e6a",
+    "lines": 1110,
+    "tags": {
+     "custom_tables": [876,877,909,910,911,912,913,914],
+     "editing_logic": [82],
+     "array_parameters": [194,209],
+     "driven_arrays": [193],
+     "variables": [675,683,760,761,762,823,824,827,828,887,888],
+     "part_properties": [787,796,806,1016,1043],
+     "string_formatting": [975],
+     "patterns": [336],
+     "curves_splines": [516],
+     "measuring": [467,511],
+     "curvature_tangency": [491,499],
+     "error_messages": [752],
+     "debug_preview": [397,535,540,545]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "4c21d0c3c89c0a81aadfdac6/636ff98c3710f0d81fcecbf8/3732a1478a38cc5723a9801f",
+      "external": "Alex's FeatureScript Utilities (Alex Kempen), https://cad.onshape.com/documents/4c21d0c3c89c0a81aadfdac6"
+     },
+     {
+      "path": "b2cc0d522c6fa22ed4a4447f",
+      "tab": "Icon",
+      "feature": "measure-cut-list"
+     },
+     {
+      "path": "1191ad078261c48e44f33209/71772266066c4d67841687c9/905d9c769056ba52d974e529",
+      "file": "features/aligned-bounding-box/aligned-bounding-box-functions.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/d2eda0957a9bebd31afb9143/be9004406b5841b3a7443f48",
+      "file": "features/functions-library/q-matching-bodies.fs"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/44d8b2e8b7276dd13435be44/0f412781b1b19b04fbb0b9aa",
+      "file": "features/functions-library/decimal-to-fractions.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "measure-mate",
+  "name": "Measure mate (Pascoe)",
+  "description": "Sign aware measureing from a mate coordinate system",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/f7408ded9153310ea3c288ca/w/0dfb2efb0cb5143f9407bbcd/e/cb5eda94643722ef36b25eba",
+  "tags": [
+   "bounding_box",
+   "computed_parameters",
+   "curvature_tangency",
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "feature_name_template",
+   "mate_connectors",
+   "measuring",
+   "sketches",
+   "string_formatting",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/measure-mate/measure-mate.fs",
+    "studio": "Measure mate (Pascoe)",
+    "url": "https://cad.onshape.com/documents/f7408ded9153310ea3c288ca/w/0dfb2efb0cb5143f9407bbcd/e/72bc95e441601def73d6276e",
+    "lines": 701,
+    "tags": {
+     "editing_logic": [82],
+     "feature_name_template": [79],
+     "computed_parameters": [594],
+     "variables": [591],
+     "string_formatting": [222,492,495,632],
+     "sketches": [560,577],
+     "mate_connectors": [296,305],
+     "measuring": [231,266,271,518],
+     "bounding_box": [226],
+     "curvature_tangency": [254,278,286],
+     "error_messages": [223,492,501,641,646],
+     "debug_preview": [481,485,531,532,533,534,540,544,581,582,583]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "da45549353d87dc4ec3c3d5e",
+      "tab": "Icon",
+      "feature": "measure-mate"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "modify-composite",
+  "name": "Modify composite (Pascoe)",
+  "description": "Add or remove parts from an existing composite part",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/9b787335e127af400658d0fe/w/f5e2831d57d897a851f37eaa/e/771c1cdda12ad928d6370688",
+  "tags": [
+   "composite_parts",
+   "editing_logic"
+  ],
+  "files": [
+   {
+    "file": "features/modify-composite/modify-composite.fs",
+    "studio": "Modify composite (Pascoe)",
+    "url": "https://cad.onshape.com/documents/9b787335e127af400658d0fe/w/f5e2831d57d897a851f37eaa/e/771c1cdda12ad928d6370688",
+    "lines": 61,
+    "tags": {
+     "editing_logic": [30],
+     "composite_parts": [59]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "efd2435658feb2dac05308f9",
+      "tab": "Icon",
+      "feature": "modify-composite"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "multi-fillet",
+  "name": "Multi fillet (Pascoe)",
+  "description": "Automated fillets with solving iterations",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/51ae5cd294f994bd5e497c10/w/e27a64b8660ccf2ce707d1c9/e/c58b83790095bd6d349174b9",
+  "tags": [
+   "array_parameters",
+   "debug_preview",
+   "error_messages",
+   "feature_list_parameters",
+   "fillets",
+   "measuring",
+   "robust_queries"
+  ],
+  "files": [
+   {
+    "file": "features/multi-fillet/multi-fillet.fs",
+    "studio": "Multi fillet",
+    "url": "https://cad.onshape.com/documents/51ae5cd294f994bd5e497c10/w/e27a64b8660ccf2ce707d1c9/e/1cb1c8f12dffd3007560a743",
+    "lines": 893,
+    "tags": {
+     "array_parameters": [132],
+     "feature_list_parameters": [249],
+     "fillets": [720,799],
+     "measuring": [616,633],
+     "robust_queries": [753],
+     "error_messages": [776,845],
+     "debug_preview": [710,711,712,842]
+    },
+    "std": [
+     "onshape/std/geometry.fs",
+     "onshape/std/feature.fs",
+     "onshape/std/filletcrosssection.gen.fs",
+     "onshape/std/chamfertype.gen.fs",
+     "onshape/std/valueBounds.fs"
+    ],
+    "imports": [
+     {
+      "path": "87a52fbbeb14b16930eb25df",
+      "tab": "Multi fillet.svg",
+      "feature": "multi-fillet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "offset-adjacent-faces",
+  "name": "Offset Adjacent Faces (Pascoe)",
+  "description": "Moves all of the adjacent faces inward or outward",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/725911b3d26eaad0ab951314/w/1915daf3a2ddbe886b6609db/e/f3f22f33144550c1ad9b5e4b",
+  "tags": [
+   "debug_preview",
+   "editing_logic",
+   "face_editing"
+  ],
+  "files": [
+   {
+    "file": "features/offset-adjacent-faces/offset-adjacent-faces.fs",
+    "studio": "Offset Adjacent Faces (Pascoe)",
+    "url": "https://cad.onshape.com/documents/725911b3d26eaad0ab951314/w/1915daf3a2ddbe886b6609db/e/6dee0c37cda944e0b01e5cb0",
+    "lines": 65,
+    "tags": {
+     "editing_logic": [23],
+     "face_editing": [59],
+     "debug_preview": [51,53,57]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "4004a1f7980bc0268da6f3e3",
+      "tab": "Icon",
+      "feature": "offset-adjacent-faces"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "pattern-and-sweep",
+  "name": "Pattern & Sweep (Pascoe)",
+  "description": "Sweep one profile along multiple different paths at once",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/76442daf92ce43df74883ec6/w/2f4ea4d52c5fb26051e11c55/e/cdac35e0ee54c70d46280df1",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "bounding_box",
+   "curvature_tangency",
+   "derive_instantiate",
+   "editing_logic",
+   "imported_data",
+   "mate_connectors",
+   "part_properties",
+   "patterns",
+   "robust_queries",
+   "surfaces",
+   "sweep",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/pattern-and-sweep/pattern-and-sweep.fs",
+    "studio": "Pattern & Sweep (Pascoe)",
+    "url": "https://cad.onshape.com/documents/76442daf92ce43df74883ec6/w/2f4ea4d52c5fb26051e11c55/e/cdac35e0ee54c70d46280df1",
+    "lines": 496,
+    "tags": {
+     "editing_logic": [19],
+     "array_parameters": [89],
+     "part_properties": [405],
+     "derive_instantiate": [133,136],
+     "imported_data": [45],
+     "sweep": [360],
+     "booleans": [380,390],
+     "patterns": [337],
+     "transforms": [189],
+     "surfaces": [322],
+     "mate_connectors": [204,292],
+     "bounding_box": [151],
+     "curvature_tangency": [266,272],
+     "robust_queries": [251]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "e99d4ff6bc37dba049095aa5",
+      "tab": "Icon",
+      "feature": "pattern-and-sweep"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "polyline",
+  "name": "Polyline (Pascoe)",
+  "description": "A simple polyline tool for creating segmented polylines in 3D",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/e3d3fa2e9b9315d90a022fd6/w/87d41ab722e131044c7f6343/e/2683e9af7df0ffeb50402382",
+  "tags": [
+   "array_parameters",
+   "composite_parts",
+   "curves_splines",
+   "debug_preview",
+   "driven_arrays",
+   "editing_logic",
+   "mate_connectors",
+   "part_properties"
+  ],
+  "files": [
+   {
+    "file": "features/polyline/polyline.fs",
+    "studio": "Polyline (Pascoe)",
+    "url": "https://cad.onshape.com/documents/e3d3fa2e9b9315d90a022fd6/w/87d41ab722e131044c7f6343/e/0626bfd85f3dad5eac2b66ec",
+    "lines": 111,
+    "tags": {
+     "editing_logic": [13],
+     "array_parameters": [17],
+     "driven_arrays": [18],
+     "part_properties": [105],
+     "curves_splines": [75,86],
+     "composite_parts": [94],
+     "mate_connectors": [48],
+     "debug_preview": [102]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "29233fe42b832a4ce6b6ffdd",
+      "tab": "Icon",
+      "feature": "polyline"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "poly-loft",
+  "name": "Poly Loft (Pascoe)",
+  "description": "Creates a series of zero tancency lofted surfaces between edges",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/8fe7a6620aad6c2461779c19/w/1ba3f9949c41673e959e96a6/e/a11b038800c90c8b3c89ee1d",
+  "tags": [
+   "booleans",
+   "editing_logic",
+   "loft"
+  ],
+  "files": [
+   {
+    "file": "features/poly-loft/poly-loft.fs",
+    "studio": "Poly Loft (Pascoe)",
+    "url": "https://cad.onshape.com/documents/8fe7a6620aad6c2461779c19/w/1ba3f9949c41673e959e96a6/e/7a801a3c9ac40ffd8e08a406",
+    "lines": 71,
+    "tags": {
+     "editing_logic": [13],
+     "loft": [47],
+     "booleans": [58]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "06e6adccfd78c3abb127644d",
+      "tab": "Icon",
+      "feature": "poly-loft"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "proximity-pattern",
+  "name": "Proximity pattern (Pascoe)",
+  "description": "Creates a query feature pattern applied by proximity to target",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/fce46e09d7b9f849340b23ea/w/c65d3d1713d0641f5fcd7bc1/e/d1b89da977b533c837ee6994",
+  "tags": [
+   "editing_logic",
+   "feature_list_parameters",
+   "mate_connectors",
+   "patterns",
+   "query_variables",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/proximity-pattern/constrained-surface-plus.fs",
+    "studio": "Constrained Surface+ (Pascoe)",
+    "url": "https://cad.onshape.com/documents/fce46e09d7b9f849340b23ea/w/c65d3d1713d0641f5fcd7bc1/e/d9911a4034791798ee880adc",
+    "lines": 100,
+    "tags": {
+     "editing_logic": [13],
+     "query_variables": [56],
+     "feature_list_parameters": [30],
+     "variables": [47,57],
+     "patterns": [61],
+     "mate_connectors": [50]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "a76a995de447903cdc557313",
+      "tab": "Icon",
+      "feature": "proximity-pattern"
+     },
+     {
+      "path": "12312312345abcabcabcdeff/30b599ee13557baf7abe062a/2f3802712bd8620b3f97f4d3",
+      "external": "Onshape Standard Library document"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "q-this-side",
+  "name": "qThisSide (Pascoe)",
+  "description": "Finds parts on one side of a mate connector (For developers)",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/3b7cb6cdfff8caa4fde98d8e/w/e656ed116b6492f6e01625fd/e/36ee53f33bea2a368d4066a5",
+  "tags": [
+   "debug_preview"
+  ],
+  "files": [
+   {
+    "file": "features/q-this-side/q-this-side.fs",
+    "studio": "qThisSide (Pascoe)",
+    "url": "https://cad.onshape.com/documents/3b7cb6cdfff8caa4fde98d8e/w/e656ed116b6492f6e01625fd/e/36ee53f33bea2a368d4066a5",
+    "lines": 59,
+    "tags": {
+     "debug_preview": [31]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   }
+  ]
+ },
+ {
+  "slug": "reflected-ceiling-plan",
+  "name": "Reflected Ceiling Plan (Pascoe)",
+  "description": "Creates a reflected ceiling plan by slicing and mirroring",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/ab920ce0dab5080d5baa11df/w/377c5a8041983e2921ffe98c/e/265d0431b84b892adb33745b",
+  "tags": [
+   "booleans",
+   "bounding_box",
+   "editing_logic",
+   "extrude",
+   "manipulators",
+   "patterns",
+   "sketches"
+  ],
+  "files": [
+   {
+    "file": "features/reflected-ceiling-plan/reflected-ceiling-plan.fs",
+    "studio": "Reflected Ceiling Plan (Pascoe)",
+    "url": "https://cad.onshape.com/documents/ab920ce0dab5080d5baa11df/w/377c5a8041983e2921ffe98c/e/aea7ca00dc68ff92c1ca3028",
+    "lines": 250,
+    "tags": {
+     "manipulators": [21,71,77],
+     "editing_logic": [25],
+     "sketches": [103,112],
+     "extrude": [116],
+     "booleans": [126],
+     "patterns": [134],
+     "bounding_box": [93]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "b005c6df2aeb5eb3236459bb",
+      "tab": "Icon",
+      "feature": "reflected-ceiling-plan"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "regen-sim",
+  "name": "Regen sim",
+  "description": "Simulates part creation, for testing Onshape's regen time",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/c85616a5dd4d6e947ab3f2e1/w/49804645a7af11e6153a876d/e/65fe4af74e7e18ab6a5c6805",
+  "tags": [
+   "error_messages",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/regen-sim/regen-sim.fs",
+    "studio": "Regen sim",
+    "url": "https://cad.onshape.com/documents/c85616a5dd4d6e947ab3f2e1/w/49804645a7af11e6153a876d/e/9dd75a77c4672a9d97ba18d3",
+    "lines": 115,
+    "tags": {
+     "variables": [100,112],
+     "error_messages": [81]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "8fc73943b11207220e466c25",
+      "tab": "Clock.svg",
+      "feature": "regen-sim"
+     },
+     {
+      "path": "c2943fc5f089b1d162550e53",
+      "tab": "Regen sim chart.png",
+      "feature": "regen-sim"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "revolve-separate",
+  "name": "Revolve Separate (Pascoe)",
+  "description": "Revolves adjacent sketch faces as seperate bodies",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/5c1a3df120488d41badd96ab/w/5f6780c698b05b958f3e08b8/e/6cce5a7593034b053b0db5bd",
+  "tags": [
+   "editing_logic",
+   "part_properties",
+   "revolve"
+  ],
+  "files": [
+   {
+    "file": "features/revolve-separate/revolve-separate.fs",
+    "studio": "Revolve Separate (Pascoe)",
+    "url": "https://cad.onshape.com/documents/5c1a3df120488d41badd96ab/w/5f6780c698b05b958f3e08b8/e/01232e8420360c384f6a94c0",
+    "lines": 67,
+    "tags": {
+     "editing_logic": [22],
+     "part_properties": [61],
+     "revolve": [53]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "48ceb2269116527897b97ff7",
+      "tab": "Icon.svg",
+      "feature": "revolve-separate"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "section",
+  "name": "Section (Pascoe)",
+  "description": "Split the selected parts, like a section view",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/bdffe7bf48f3b4155e85d073/w/4aa864c3858500b61d8570f5/e/433e168b78be95d2d6e248ec",
+  "tags": [
+   "booleans",
+   "bounding_box",
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "extrude",
+   "manipulators",
+   "sketches",
+   "splitting"
+  ],
+  "files": [
+   {
+    "file": "features/section/section.fs",
+    "studio": "Section (Pascoe)",
+    "url": "https://cad.onshape.com/documents/bdffe7bf48f3b4155e85d073/w/4aa864c3858500b61d8570f5/e/433e168b78be95d2d6e248ec",
+    "lines": 373,
+    "tags": {
+     "manipulators": [21,98,104],
+     "editing_logic": [25],
+     "sketches": [131,140],
+     "extrude": [144,207],
+     "booleans": [165],
+     "splitting": [221],
+     "bounding_box": [121],
+     "error_messages": [239],
+     "debug_preview": [195,205]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "32653366b1560b3242dd56ac",
+      "tab": "Icon",
+      "feature": "section"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "shape",
+  "name": "Shape (Pascoe)",
+  "description": "Quickly insert primative shapes",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/dccb6d6af4428b3de8f548f1/w/81059adfaccac737aaa37333/e/26463860dfecd5bc9c368b12",
+  "tags": [
+   "array_parameters",
+   "editing_logic",
+   "extrude",
+   "loft",
+   "mate_connectors",
+   "measuring",
+   "part_properties",
+   "sketches"
+  ],
+  "files": [
+   {
+    "file": "features/shape/shape.fs",
+    "studio": "Shape (Pascoe)",
+    "url": "https://cad.onshape.com/documents/dccb6d6af4428b3de8f548f1/w/81059adfaccac737aaa37333/e/e91279e6a86f7856901eeb83",
+    "lines": 227,
+    "tags": {
+     "editing_logic": [48],
+     "array_parameters": [53],
+     "part_properties": [217],
+     "sketches": [146,168],
+     "extrude": [175],
+     "loft": [193],
+     "mate_connectors": [136],
+     "measuring": [122]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "0ee61af6de5335dcdd6f7a92",
+      "tab": "Icon.svg",
+      "feature": "shape"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "shelves",
+  "name": "Shelves (Pascoe)",
+  "description": "Adds shelves and holes between two parts",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/0fd0d47d9fced5bd2f4e9a65/w/bc8c5451b55eed1b1f21d5c8/e/570ef44fc03ea112a17ce75f",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "bounding_box",
+   "curvature_tangency",
+   "curves_splines",
+   "editing_logic",
+   "extrude",
+   "measuring",
+   "part_properties",
+   "sketches"
+  ],
+  "files": [
+   {
+    "file": "features/shelves/shelves.fs",
+    "studio": "Shelves (Pascoe)",
+    "url": "https://cad.onshape.com/documents/0fd0d47d9fced5bd2f4e9a65/w/bc8c5451b55eed1b1f21d5c8/e/fa063cc724c97cce5e5faac2",
+    "lines": 410,
+    "tags": {
+     "editing_logic": [30],
+     "array_parameters": [83],
+     "part_properties": [327],
+     "sketches": [267,298],
+     "extrude": [303,312],
+     "booleans": [321],
+     "curves_splines": [167],
+     "measuring": [226],
+     "bounding_box": [191],
+     "curvature_tangency": [184,218,394]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "21abc3b4b8f40d72983d8e63",
+      "tab": "Icon",
+      "feature": "shelves"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/0e2196c32b0b5b68264fb055/f0868abba1da15c8f6e98137",
+      "file": "features/functions-library/measuring-function.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "single-edge-fillet",
+  "name": "Single Edge Fillet (Pascoe)",
+  "description": "Creates bulk single edge variable fillets.",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/8a2fcb9976107597036fb0bc/w/d2dd0e1deb92ecd54cf2ea8d/e/c5c12b739b4121f6d07275ae",
+  "tags": [
+   "curvature_tangency",
+   "editing_logic",
+   "fillets",
+   "measuring"
+  ],
+  "files": [
+   {
+    "file": "features/single-edge-fillet/single-edge-fillet.fs",
+    "studio": "Single Edge Fillet (Pascoe)",
+    "url": "https://cad.onshape.com/documents/8a2fcb9976107597036fb0bc/w/d2dd0e1deb92ecd54cf2ea8d/e/a70670c85675ee16f7cba4bc",
+    "lines": 119,
+    "tags": {
+     "editing_logic": [13],
+     "fillets": [109],
+     "measuring": [62],
+     "curvature_tangency": [52]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "ca97d4dc71afe943d7681118",
+      "tab": "Icon",
+      "feature": "single-edge-fillet"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "spiral",
+  "name": "Spiral (Pascoe)",
+  "description": "Creates a spiral part",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/abb998532f54a132a42bea8b/w/b0d311a0342c2b1e722bdaf1/e/fd1c85d2bd07ba022788d886",
+  "tags": [
+   "booleans",
+   "curvature_tangency",
+   "curves_splines",
+   "editing_logic",
+   "extrude",
+   "face_editing",
+   "loft",
+   "manipulators",
+   "mate_connectors",
+   "revolve",
+   "sketches",
+   "splitting",
+   "surfaces",
+   "sweep"
+  ],
+  "files": [
+   {
+    "file": "features/spiral/spiral.fs",
+    "studio": "Spiral (Pascoe)",
+    "url": "https://cad.onshape.com/documents/abb998532f54a132a42bea8b/w/b0d311a0342c2b1e722bdaf1/e/fd1c85d2bd07ba022788d886",
+    "lines": 669,
+    "tags": {
+     "manipulators": [23,125,132],
+     "editing_logic": [26],
+     "sketches": [395,410],
+     "extrude": [431,481,527,545],
+     "revolve": [250],
+     "sweep": [268],
+     "loft": [333],
+     "booleans": [445,537,554],
+     "splitting": [273,278],
+     "face_editing": [342,364,426],
+     "surfaces": [302,498],
+     "curves_splines": [198,206,215,222,229,258],
+     "mate_connectors": [118],
+     "curvature_tangency": [390]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "64634530bfe7fcc9d95e307f",
+      "tab": "Icon",
+      "feature": "spiral"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "split-joints",
+  "name": "Split Joints (Pascoe)",
+  "description": "Splits square empty \"frame\" like parts (DEPRICATED)",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": true,
+  "url": "https://cad.onshape.com/documents/55a675ab42d69e59cec13422/w/6c9a7e0449c7b3d48e26243b/e/dbf3faab678fa94cc754709b",
+  "tags": [
+   "bounding_box",
+   "debug_preview",
+   "extrude",
+   "sketches",
+   "splitting"
+  ],
+  "files": [
+   {
+    "file": "features/split-joints/split-joints.fs",
+    "studio": "Split Joints (Pascoe)",
+    "url": "https://cad.onshape.com/documents/55a675ab42d69e59cec13422/w/6c9a7e0449c7b3d48e26243b/e/dbf3faab678fa94cc754709b",
+    "lines": 203,
+    "tags": {
+     "sketches": [114,125],
+     "extrude": [134],
+     "splitting": [166],
+     "bounding_box": [47],
+     "debug_preview": [187]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "0a90f250e585a5d9e96d9f3b",
+      "tab": "Icon",
+      "feature": "split-joints"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "split-pattern",
+  "name": "Split Pattern (Pascoe)",
+  "description": "Patterns a split along a part",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/9846e66282d17a77d8f6cd98/w/ac0267666f82d3a23e68eb6e/e/a0c19721c7ca872dc7998df3",
+  "tags": [
+   "array_parameters",
+   "curvature_tangency",
+   "measuring",
+   "splitting"
+  ],
+  "files": [
+   {
+    "file": "features/split-pattern/split-pattern-beta.fs",
+    "studio": "Split Pattern (BETA) (Pascoe)",
+    "url": "https://cad.onshape.com/documents/9846e66282d17a77d8f6cd98/w/ac0267666f82d3a23e68eb6e/e/7019d5fbd170ce48304242f3",
+    "lines": 356,
+    "tags": {
+     "array_parameters": [38],
+     "splitting": [212,227,291,307],
+     "measuring": [121],
+     "curvature_tangency": [109,145,152,162,169]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "8a3bcd40d4e3b2607cf99ec9",
+      "tab": "(Onshape) Split pattern.svg (1)",
+      "feature": "split-pattern"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "spookify",
+  "name": "Spookify (Pascoe)",
+  "description": "Creates a spookie environment (For iPhone AR View)",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/1d0ce47ea5c653b0c737c885/w/44ba518ced34715b86cc2c52/e/d6e729e2d79ec496eca2e337",
+  "tags": [
+   "bounding_box",
+   "derive_instantiate",
+   "error_messages"
+  ],
+  "files": [
+   {
+    "file": "features/spookify/spookify.fs",
+    "studio": "Spookify (Pascoe)",
+    "url": "https://cad.onshape.com/documents/1d0ce47ea5c653b0c737c885/w/44ba518ced34715b86cc2c52/e/963a1215819475bd4f2ebd33",
+    "lines": 52,
+    "tags": {
+     "derive_instantiate": [40,43],
+     "bounding_box": [32],
+     "error_messages": [27]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "ace70d865985b49ea2ef6ab4",
+      "tab": "To Instantiate",
+      "feature": "spookify"
+     },
+     {
+      "path": "bc3be7038855857edf85ea4b",
+      "tab": "Spookify.svg",
+      "feature": "spookify"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "string-serializer",
+  "name": "String Serializer (Pascoe)",
+  "description": "Serialize and deserialize strings for passing data through non string parameters",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/2783369595af1f3a8cb1cdb0/w/9999aaa8b0f253133c20d3fb/e/0f8033b3790e53e00b3e19fe",
+  "tags": [
+   "error_messages",
+   "function_library",
+   "string_formatting",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/string-serializer/string-serializer.fs",
+    "studio": "String Serializer (Pascoe)",
+    "url": "https://cad.onshape.com/documents/2783369595af1f3a8cb1cdb0/w/9999aaa8b0f253133c20d3fb/e/52e765d7779c0b1570484166",
+    "lines": 79,
+    "tags": {
+     "variables": [76],
+     "string_formatting": [57],
+     "error_messages": [61,77]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "05dd9a708118f9df5ea13d58",
+      "file": "features/string-serializer/functions.fs"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "fa2ef9a0c2470542db119701",
+      "tab": "Icon",
+      "feature": "string-serializer"
+     }
+    ]
+   },
+   {
+    "file": "features/string-serializer/functions.fs",
+    "studio": "Functions",
+    "url": "https://cad.onshape.com/documents/2783369595af1f3a8cb1cdb0/w/9999aaa8b0f253133c20d3fb/e/05dd9a708118f9df5ea13d58",
+    "lines": 148,
+    "tags": {
+     "string_formatting": [26,63,116],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": []
+   }
+  ]
+ },
+ {
+  "slug": "surface-mate-connector",
+  "name": "Surface Mate Connector (Pascoe)",
+  "description": "Creates a fake mate connector that can be referenced",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/c17cc15051561f01e2fc6d0d/w/0bb0f81634f416efec682e91/e/943d5ccaf03ba1f5f5a56473",
+  "tags": [
+   "composite_parts",
+   "editing_logic",
+   "mate_connectors",
+   "part_properties",
+   "sketches",
+   "surfaces"
+  ],
+  "files": [
+   {
+    "file": "features/surface-mate-connector/surface-mate-connector.fs",
+    "studio": "Surface mate connector (Pascoe)",
+    "url": "https://cad.onshape.com/documents/c17cc15051561f01e2fc6d0d/w/0bb0f81634f416efec682e91/e/943d5ccaf03ba1f5f5a56473",
+    "lines": 174,
+    "tags": {
+     "editing_logic": [22],
+     "part_properties": [110,117,124,132],
+     "sketches": [57,76],
+     "surfaces": [83],
+     "composite_parts": [101],
+     "mate_connectors": [53,87]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/8a40b26f418abfe28b0aafbc/0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "53be35fd8c722c9bcdcbb5b9",
+      "tab": "Icon",
+      "feature": "surface-mate-connector"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "sweep-blend",
+  "name": "Sweep blend (Pascoe)",
+  "description": "Blends two faces along an edge",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/47f7c8201bf477d8d5776bb2/w/3d4854634ce4f19017ccec17/e/d9285148407af04dde40a1a4",
+  "tags": [
+   "array_parameters",
+   "booleans",
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "extrude",
+   "face_editing",
+   "function_library",
+   "loft",
+   "manipulators",
+   "measuring",
+   "part_properties",
+   "robust_queries",
+   "sketches",
+   "splitting",
+   "surfaces",
+   "sweep"
+  ],
+  "files": [
+   {
+    "file": "features/sweep-blend/sweep-blend.fs",
+    "studio": "Sweep blend (Pascoe)",
+    "url": "https://cad.onshape.com/documents/47f7c8201bf477d8d5776bb2/w/3d4854634ce4f19017ccec17/e/ee96a9c2b7e5d1ee060f400c",
+    "lines": 554,
+    "tags": {
+     "manipulators": [49,220,242,248,319],
+     "editing_logic": [53],
+     "array_parameters": [127],
+     "part_properties": [381,430],
+     "sketches": [171,180],
+     "extrude": [261,281],
+     "sweep": [186],
+     "loft": [363],
+     "booleans": [301,445,457,494],
+     "splitting": [328],
+     "face_editing": [273,293,352],
+     "surfaces": [398,409,420,474,481],
+     "curvature_tangency": [163,207,214,232,237,307,312],
+     "robust_queries": [336,337,343],
+     "error_messages": [193,389,438,502]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "19e7a186cb8a33aa7d8a3a8e",
+      "file": "features/sweep-blend/approximate-spline.fs"
+     },
+     {
+      "path": "720c87808b3aa30908f34ffd",
+      "tab": "Sweep blend.svg",
+      "feature": "sweep-blend"
+     },
+     {
+      "path": "9e31caafcbfbdbdd10c6dba9",
+      "tab": "Sweep blend desc image (1).png",
+      "feature": "sweep-blend"
+     }
+    ]
+   },
+   {
+    "file": "features/sweep-blend/approximate-spline.fs",
+    "studio": "Approximate spline",
+    "url": "https://cad.onshape.com/documents/47f7c8201bf477d8d5776bb2/w/3d4854634ce4f19017ccec17/e/19e7a186cb8a33aa7d8a3a8e",
+    "lines": 169,
+    "tags": {
+     "curves_splines": [157],
+     "measuring": [66,71,84,88],
+     "curvature_tangency": [141],
+     "debug_preview": [139,152],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": []
+   }
+  ]
+ },
+ {
+  "slug": "sweep-separate",
+  "name": "Sweep Separate (Pascoe)",
+  "description": "Sweeps adjacent sketch faces as separate bodies",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/85185b4d4f5b3e85f3094895/w/771f77c2109cca907aca7278/e/ac7d57dd0c3ae3285f23c1ab",
+  "tags": [
+   "editing_logic",
+   "part_properties",
+   "sweep"
+  ],
+  "files": [
+   {
+    "file": "features/sweep-separate/sweep-separate.fs",
+    "studio": "Sweep Separate (Pascoe)",
+    "url": "https://cad.onshape.com/documents/85185b4d4f5b3e85f3094895/w/771f77c2109cca907aca7278/e/022ba3acd4e8110f81a0f2a3",
+    "lines": 129,
+    "tags": {
+     "editing_logic": [23],
+     "part_properties": [101,111],
+     "sweep": [88]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "28f44b89f3433cd37fc308e1",
+      "tab": "Icon",
+      "feature": "sweep-separate"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/98df4e0add2de4723287b7ae/dac5baeb73168dedecff52b9",
+      "file": "features/functions-library/suppress-by-logic.fs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "text",
+  "name": "Text (Pascoe)",
+  "description": "Inserts text on a part",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/b2fd066143872bf1cd73ced7",
+  "tags": [
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "editing_logic",
+   "function_library",
+   "mate_connectors",
+   "measuring",
+   "part_properties",
+   "sketches",
+   "splitting",
+   "surfaces",
+   "text",
+   "transforms"
+  ],
+  "files": [
+   {
+    "file": "features/text/text.fs",
+    "studio": "Text (Pascoe)",
+    "url": "https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/9ff6d6392c1eb87817012576",
+    "lines": 54,
+    "tags": {
+     "editing_logic": [27]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/f89b4047602171084b43cd13/af743c73c677355164494e79",
+      "file": "features/functions-library/functions.fs"
+     },
+     {
+      "path": "12312312345abcabcabcdeff/8e6d551b2d41cf932b1681f6/ec739638f0a117a475a744af",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "b2fd066143872bf1cd73ced7",
+      "file": "features/text/text-functions.fs"
+     },
+     {
+      "path": "8842c738c4b2ed64b2c83a97",
+      "tab": "Text.svg",
+      "feature": "text"
+     }
+    ]
+   },
+   {
+    "file": "features/text/text-functions.fs",
+    "studio": "Text Functions (Pascoe)",
+    "url": "https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/b2fd066143872bf1cd73ced7",
+    "lines": 505,
+    "tags": {
+     "part_properties": [372,426],
+     "sketches": [280,293],
+     "text": [284],
+     "transforms": [327],
+     "splitting": [352],
+     "surfaces": [314,410],
+     "curves_splines": [387],
+     "mate_connectors": [275],
+     "measuring": [300],
+     "curvature_tangency": [268],
+     "debug_preview": [340,418],
+     "function_library": [1]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/f89b4047602171084b43cd13/af743c73c677355164494e79",
+      "file": "features/functions-library/functions.fs"
+     },
+     {
+      "path": "12312312345abcabcabcdeff/8e6d551b2d41cf932b1681f6/ec739638f0a117a475a744af",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "8842c738c4b2ed64b2c83a97",
+      "tab": "Text.svg",
+      "feature": "text"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "thickness-analysis",
+  "name": "Thickness Analysis (Pascoe)",
+  "description": "An analysis tool for measuring the thickness of two faces",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/55e98155dca4ba4e8049a18d/w/dbf02fb86aafef13f08be126/e/8f2217dab1f3f45c5e1d5ee8",
+  "tags": [
+   "curvature_tangency",
+   "curves_splines",
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "manipulators",
+   "measuring",
+   "part_properties",
+   "robust_queries",
+   "splitting",
+   "string_formatting",
+   "surfaces",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/thickness-analysis/thickness-analysis.fs",
+    "studio": "Thickness analysis (Pascoe)",
+    "url": "https://cad.onshape.com/documents/55e98155dca4ba4e8049a18d/w/dbf02fb86aafef13f08be126/e/c1fcec00ad4e3a44bd7f5a8c",
+    "lines": 647,
+    "tags": {
+     "manipulators": [93,391,396],
+     "editing_logic": [94],
+     "variables": [199],
+     "part_properties": [269,454],
+     "string_formatting": [347],
+     "splitting": [564],
+     "surfaces": [263],
+     "curves_splines": [505],
+     "measuring": [293],
+     "curvature_tangency": [302],
+     "robust_queries": [485],
+     "error_messages": [405,409],
+     "debug_preview": [421,426]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "12312312345abcabcabcdeff/83a2fdeb51f4c56bc122ab48/ec739638f0a117a475a744af",
+      "external": "Onshape Standard Library document"
+     },
+     {
+      "path": "e66b0a1615744cd1af8c0b36",
+      "tab": "Icon",
+      "feature": "thickness-analysis"
+     },
+     {
+      "path": "4f701fa14613db1206d2c091",
+      "tab": "Description image.png",
+      "feature": "thickness-analysis"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "topographinator",
+  "name": "Topographinator (Pascoe)",
+  "description": "Offsets and extrudes a given shape forming a neat shape",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/af87f92a8aacda9b29d58899/w/895817513a38f6bc735f701b/e/c85bdda99cd08298fc76cddf",
+  "tags": [
+   "booleans",
+   "curvature_tangency",
+   "editing_logic",
+   "extrude",
+   "face_editing",
+   "loft",
+   "manipulators",
+   "sketches",
+   "splitting"
+  ],
+  "files": [
+   {
+    "file": "features/topographinator/tographinator.fs",
+    "studio": "Tographinator (Pascoe)",
+    "url": "https://cad.onshape.com/documents/af87f92a8aacda9b29d58899/w/895817513a38f6bc735f701b/e/c85bdda99cd08298fc76cddf",
+    "lines": 412,
+    "tags": {
+     "manipulators": [20],
+     "editing_logic": [23],
+     "sketches": [186,189],
+     "extrude": [106,236,250,281,294,301],
+     "loft": [193],
+     "booleans": [116,258,332,352],
+     "splitting": [142,213,364],
+     "face_editing": [346],
+     "curvature_tangency": [67]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "df90f5aeb3090a82986a8715",
+      "tab": "Icon",
+      "feature": "topographinator"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "validator",
+  "name": "Validator (Pascoe)",
+  "description": "For checking if conditions are met",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/3a54d2dbf81d4794ca91cf96/w/46bdb1e274ee65b86ae95d25/e/4fda2165f2b60dec1288639a",
+  "tags": [
+   "computed_parameters",
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "feature_name_template",
+   "measuring",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/validator/validator.fs",
+    "studio": "Validator (Pascoe)",
+    "url": "https://cad.onshape.com/documents/3a54d2dbf81d4794ca91cf96/w/46bdb1e274ee65b86ae95d25/e/4fda2165f2b60dec1288639a",
+    "lines": 212,
+    "tags": {
+     "editing_logic": [52],
+     "feature_name_template": [51],
+     "computed_parameters": [111],
+     "variables": [109],
+     "measuring": [150,151,156,157],
+     "error_messages": [106],
+     "debug_preview": [101]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "8f497b8002155949a8edb31c",
+      "tab": "icon.svg",
+      "feature": "validator"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "variable-plus",
+  "name": "Variable+ (Pascoe)",
+  "description": "Like the variable feature, but with rounding",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/6625f962756433f4e73a9a57/w/121f7a316fc3632256efd688/e/22ec1ea0263fa47b0cbbd21b",
+  "tags": [
+   "computed_parameters",
+   "debug_preview",
+   "editing_logic",
+   "feature_name_template",
+   "string_formatting",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/variable-plus/variable-plus.fs",
+    "studio": "Variable+ (Pascoe)",
+    "url": "https://cad.onshape.com/documents/6625f962756433f4e73a9a57/w/121f7a316fc3632256efd688/e/22ec1ea0263fa47b0cbbd21b",
+    "lines": 229,
+    "tags": {
+     "editing_logic": [69],
+     "feature_name_template": [64],
+     "computed_parameters": [225],
+     "variables": [206,224],
+     "string_formatting": [184,188,192,196],
+     "debug_preview": [217]
+    },
+    "std": [
+     "onshape/std/geometry.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "246a5be2bee832bd3b347b27",
+      "tab": "Icon",
+      "feature": "variable-plus"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "volume-optimizer",
+  "name": "Volume optimizer (Pascoe)",
+  "description": "Optimizes a part to match a specific volume or area",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/30239670b5cd31ef25f40d2c/w/9d4d78ca8d9f52bb9d968b92/e/6a55182e48afb3d6d1445b96",
+  "tags": [
+   "curvature_tangency",
+   "debug_preview",
+   "editing_logic",
+   "error_messages",
+   "feature_list_parameters",
+   "mate_connectors",
+   "measuring",
+   "part_properties",
+   "patterns",
+   "transforms",
+   "variables"
+  ],
+  "files": [
+   {
+    "file": "features/volume-optimizer/volume-optimizer.fs",
+    "studio": "Volume optimizer (Pascoe)",
+    "url": "https://cad.onshape.com/documents/30239670b5cd31ef25f40d2c/w/9d4d78ca8d9f52bb9d968b92/e/198e28949188fe3470e26aa5",
+    "lines": 371,
+    "tags": {
+     "editing_logic": [122],
+     "feature_list_parameters": [161],
+     "variables": [237,314],
+     "part_properties": [341],
+     "patterns": [255,331],
+     "transforms": [230],
+     "mate_connectors": [211],
+     "measuring": [195,202,273,300],
+     "curvature_tangency": [288],
+     "error_messages": [324],
+     "debug_preview": [350]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "69de3f47dbb700af24ef45d1",
+      "tab": "Icon",
+      "feature": "volume-optimizer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "zone-delete",
+  "name": "Zone Delete (Pascoe)",
+  "description": "Deletes parts based on selected zones or regions",
+  "developer": "Michael Pascoe",
+  "starred": false,
+  "deprecated": false,
+  "url": "https://cad.onshape.com/documents/802c0d94bd4e6bf79ca6b048/w/a9f83cc333365ef7cd109c88/e/281db4e0d32c86824cf1929b",
+  "tags": [
+   "composite_parts",
+   "debug_preview",
+   "editing_logic",
+   "raycast_collision"
+  ],
+  "files": [
+   {
+    "file": "features/zone-delete/zone-delete.fs",
+    "studio": "Zone Delete (Pascoe)",
+    "url": "https://cad.onshape.com/documents/802c0d94bd4e6bf79ca6b048/w/a9f83cc333365ef7cd109c88/e/281db4e0d32c86824cf1929b",
+    "lines": 234,
+    "tags": {
+     "editing_logic": [32],
+     "composite_parts": [135],
+     "raycast_collision": [97],
+     "debug_preview": [143,151]
+    },
+    "std": [
+     "onshape/std/common.fs"
+    ],
+    "imports": [
+     {
+      "path": "50e5e72eea0523039c4fa443",
+      "tab": "Zone Delete.svg",
+      "feature": "zone-delete"
+     },
+     {
+      "path": "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f",
+      "external": "a document that is not public"
+     },
+     {
+      "path": "c7c08274a0d273b9a5f5b47d/428044aea156e30f43a38edf/0abb9be049d15f1839c40841",
+      "file": "features/functions-library/query-finder.fs"
+     }
+    ]
+   }
+  ]
+ }
+]

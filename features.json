@@ -1,0 +1,4453 @@
+[
+  {
+    "slug": "cut-list-plus",
+    "name": "Cut List+",
+    "description": "Frames cutlist but with part property and rounding options",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "3ef342976bcbf59ab1fab2a0",
+    "url": "https://cad.onshape.com/documents/3ef342976bcbf59ab1fab2a0/w/5f79cf18283f48b7f07279f9/e/7707d784b4c580d8122f592c",
+    "studios": [
+      {
+        "name": "Cut List+",
+        "elementId": "bd74cf74dc6f1cd99ffe7037",
+        "microversion": "c20b6db05586d1af4ce82b98",
+        "url": "https://cad.onshape.com/documents/3ef342976bcbf59ab1fab2a0/w/5f79cf18283f48b7f07279f9/e/bd74cf74dc6f1cd99ffe7037",
+        "file": "features/cut-list-plus/cut-list-plus.fs"
+      },
+      {
+        "name": "cutlistMath.fs",
+        "elementId": "ab1d8cc4e09503bbdec46636",
+        "microversion": "f3f021b25ab8fedbe129b98d",
+        "url": "https://cad.onshape.com/documents/3ef342976bcbf59ab1fab2a0/w/5f79cf18283f48b7f07279f9/e/ab1d8cc4e09503bbdec46636",
+        "file": "features/cut-list-plus/cutlist-math.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "7707d784b4c580d8122f592c",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Drawing Example",
+        "elementId": "90740f848f49460b3ff42a3c",
+        "type": "onshape-app/drawing"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "34ebc5ebbd5d13acd889e82f",
+        "type": "image/png"
+      },
+      {
+        "name": "Instructions",
+        "elementId": "a1dc6d2123ed92a8427395ef",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "b186a13804634fd48b71cc10",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "deform",
+    "name": "Deform (Pascoe)",
+    "description": "Deform a part or surface along a path (twist, curve, scale)",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "303775db976a02780499bec3",
+    "url": "https://cad.onshape.com/documents/303775db976a02780499bec3/w/80a914faf16b9cdbd2f23c0e/e/130ef1e2d19780a80fa5e049",
+    "studios": [
+      {
+        "name": "Deform (Pascoe)",
+        "elementId": "acd2735ee3260d95b8101b3a",
+        "microversion": "77a2c537f5f287dfd660c4cc",
+        "url": "https://cad.onshape.com/documents/303775db976a02780499bec3/w/80a914faf16b9cdbd2f23c0e/e/acd2735ee3260d95b8101b3a",
+        "file": "features/deform/deform.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Test 2",
+        "elementId": "35b032e2c6c8cb3a022e58e7",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Acanthus Leaf.x_t",
+        "elementId": "ff8219be3b080f5ee9c804ff",
+        "type": "application/x_t"
+      },
+      {
+        "name": "Acanthus Leaf Test 1",
+        "elementId": "9507625e4d3bd0973a734e91",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2",
+        "elementId": "7758f88b3858811a08c0d96d",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 1",
+        "elementId": "130ef1e2d19780a80fa5e049",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Demo",
+        "elementId": "48d28b8c1c944b34951d85ef",
+        "type": "video/mp4"
+      },
+      {
+        "name": "Example 3",
+        "elementId": "0f0912aaf75969c354b11cfb",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 4",
+        "elementId": "df8d9c438e5f6b88ab962cbb",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "76194d23c46efe5bdd3aff56",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "a3178b5dd4240d791848d3a0",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "logic-driven-feature",
+    "name": "Logic driven feature (Pascoe)",
+    "description": "Multi feature tool that can be suppressed by logic",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "82bc8404c8f8741e0fdff6a6",
+    "url": "https://cad.onshape.com/documents/82bc8404c8f8741e0fdff6a6/w/350f6b9785ebcd5f6afa958f/e/b3195d8351ad8934f9bc90af",
+    "studios": [
+      {
+        "name": "Logic driven feature (Pascoe)",
+        "elementId": "5647754896615068c76d79e6",
+        "microversion": "0e5a389e4189c9daee273edb",
+        "url": "https://cad.onshape.com/documents/82bc8404c8f8741e0fdff6a6/w/350f6b9785ebcd5f6afa958f/e/5647754896615068c76d79e6",
+        "file": "features/logic-driven-feature/logic-driven-feature.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example 4 - All FALSE (Binary)",
+        "elementId": "530618bfbb1ecd2203d7a6fb",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 3 - All TRUE",
+        "elementId": "b3195d8351ad8934f9bc90af",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 1",
+        "elementId": "876b5c7f599013b764a99d0b",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 5 - If/then query",
+        "elementId": "f041f4f2aeb1cffc0a3dac01",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Test",
+        "elementId": "06f1f8aea6fadc26ac6bb64e",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "ee33b702325bbccdbe68ef91",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Example 2 - Feature driven",
+        "elementId": "0b9b4255a1646bd76e867f0a",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "DescImage.png",
+        "elementId": "f121e53b14129197a5d712e1",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "292c29c52b63c6c72bd8e886",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "boolean.svg",
+        "elementId": "23b0dfdb4f10bbb3ae8100b5",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "chamfer.svg",
+        "elementId": "d3b6c34c838fcab8abd10133",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "circularPattern.svg",
+        "elementId": "6c7724563083a650e3ff27b1",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "deleteFace.svg",
+        "elementId": "d6e926add55b258198346ca1",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "deletePart.svg",
+        "elementId": "27df531eef1bf63fa6955a21",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "extrude.svg",
+        "elementId": "2c83b75b331d541175b157a4",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "fillet.svg",
+        "elementId": "1cbc8ecd1fdf6441aa8d3c22",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "hole.svg",
+        "elementId": "163d659a8d015bae29b275f2",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "importDerive.svg",
+        "elementId": "20a3d22034f5764d0e2d9088",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "loft.svg",
+        "elementId": "245e5c4ce373fbbd100d9592",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "mirror.svg",
+        "elementId": "28e9c51aeeab68db089d43cd",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "moveFace.svg",
+        "elementId": "5601283b1a47e601759ad525",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "revolve.svg",
+        "elementId": "160b0a664125eac198cc2e24",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "shell.svg",
+        "elementId": "4e21373262ebd09ecabac29e",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "sweep.svg",
+        "elementId": "bfe597e5b25483c5a6e2251a",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "transform.svg",
+        "elementId": "b55d16730a13d2d2b52079fa",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "subtracat2.svg",
+        "elementId": "5e97077ec1f3b58d97779892",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "mateConnector.svg",
+        "elementId": "b79aa74d8343cc44643ace31",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "property-attribute",
+    "name": "Property/Attribute (Pascoe)",
+    "description": "Set or get properties, attributes, identity, and transientID",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "861d68af1cee67efb9e4843d",
+    "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/b4484bef4a402febf00474e9",
+    "studios": [
+      {
+        "name": "Json Utilities",
+        "elementId": "d1fca40def5aed812c059adf",
+        "microversion": "971ee170bbb930f0c095d1a3",
+        "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/d1fca40def5aed812c059adf",
+        "file": "features/property-attribute/json-utilities.fs"
+      },
+      {
+        "name": "Map to Json",
+        "elementId": "90506588409eef8e06e9d862",
+        "microversion": "a4f4476bef3aa29de18fdc61",
+        "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/90506588409eef8e06e9d862",
+        "file": "features/property-attribute/map-to-json.fs"
+      },
+      {
+        "name": "Set Property (Pascoe)",
+        "elementId": "30f1b225bf4ab0be37fc09b2",
+        "microversion": "f9abcda12b50e71ebae119f8",
+        "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/30f1b225bf4ab0be37fc09b2",
+        "file": "features/property-attribute/set-property.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example studio",
+        "elementId": "65b0c9acba56e6a4786405ec",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example configuration",
+        "elementId": "013f63d5666518fcb527caa5",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Mixed Model Example.stl",
+        "elementId": "7428d46ac58cc3eed1143bde",
+        "type": "application/stl"
+      },
+      {
+        "name": "Mixed Model Example",
+        "elementId": "b4484bef4a402febf00474e9",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Variable Studio 1",
+        "elementId": "6141c43bc8e4e4b70f8ab043",
+        "type": "onshape/variablestudio"
+      },
+      {
+        "name": "Import Example",
+        "elementId": "27795e1d8b6ea0a17b0c74a0",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "14349ef5e10190dab73add20",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Part 1 Drawing 1",
+        "elementId": "98e349f5d4c6e9dd0cbab040",
+        "type": "onshape-app/drawing"
+      },
+      {
+        "name": "Frame Example",
+        "elementId": "819ad14b2b716ac4facebf00",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Assembly 1",
+        "elementId": "1e86ed92afeaef6733c65fd9",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "Part Studio 1",
+        "elementId": "920d155b59477ba226c2ffc7",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon",
+        "elementId": "2d40f24a0d8d273369d7a89f",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "209df4d99ef9a05d5b08205b",
+        "type": "image/png"
+      },
+      {
+        "name": "Import Example.x_t",
+        "elementId": "045de85fc364a5992ece6a94",
+        "type": "application/x_t"
+      },
+      {
+        "name": "BOM : Assembly 1",
+        "elementId": "05bf9971047038cd7ce642e1",
+        "type": "onshape/billofmaterials"
+      }
+    ]
+  },
+  {
+    "slug": "query-finder-set-query-attribute",
+    "name": "Query Finder - Set Query Attribute (Pascoe)",
+    "description": "Quickly tag entities to be found by the query finder",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "6c320907d96fc10d8a2791e5",
+    "url": "https://cad.onshape.com/documents/6c320907d96fc10d8a2791e5/w/3e39e152bfe89f607cffbd6e/e/6f5eb2d6124b0349532e4d38",
+    "studios": [
+      {
+        "name": "Set Query Attribute (Pascoe)",
+        "elementId": "6aedc87f902ba08f57cbdc61",
+        "microversion": "6602d56daa98cb0037b95dc6",
+        "url": "https://cad.onshape.com/documents/6c320907d96fc10d8a2791e5/w/3e39e152bfe89f607cffbd6e/e/6aedc87f902ba08f57cbdc61",
+        "file": "features/query-finder-set-query-attribute/set-query-attribute.fs"
+      },
+      {
+        "name": "Feature Studio 1",
+        "elementId": "7cda275925ce4b8bdf4a1aa0",
+        "microversion": "0047156daf0d97494f04b35a",
+        "url": "https://cad.onshape.com/documents/6c320907d96fc10d8a2791e5/w/3e39e152bfe89f607cffbd6e/e/7cda275925ce4b8bdf4a1aa0",
+        "file": null
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example 2A",
+        "elementId": "ed934419519d8a97e03c2340",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2A (Derive).x_t",
+        "elementId": "470e43402522458a587ca490",
+        "type": "application/x_t"
+      },
+      {
+        "name": "Example 2C (Import)",
+        "elementId": "78cb916bae20b539cf030193",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2B (Derive)",
+        "elementId": "f104e475b58b25b90e48fe2e",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "67aeb604061bbabb6acfc0a2",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "8b742bc8b3f914a72f5e5169",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Example 1",
+        "elementId": "6f5eb2d6124b0349532e4d38",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Broken",
+        "elementId": "e969af9727b76b6d421ab652",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Working",
+        "elementId": "ff6d0c5f53aa75d43fc81cc8",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 4 (Pattern)",
+        "elementId": "44d42ba4e636deb005790ff0",
+        "type": "onshape/partstudio"
+      }
+    ]
+  },
+  {
+    "slug": "routing-curve-plus-pipe-routing-plus-assembly-imposters",
+    "name": "Routing Curve + Pipe Routing + Assembly Imposters",
+    "description": "Route up to entities while maintaining references",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "d5e20cc1f2c6827b8def7012",
+    "url": "https://cad.onshape.com/documents/d5e20cc1f2c6827b8def7012/w/818f50ab4ec097c71f9ee13d/e/761cc857fe99630e536768d7",
+    "studios": [
+      {
+        "name": "Routing Curve+ (Pascoe)",
+        "elementId": "415f5cc04f32594f08347396",
+        "microversion": "8dfb0e08df45c18ff34d10ff",
+        "url": "https://cad.onshape.com/documents/d5e20cc1f2c6827b8def7012/w/818f50ab4ec097c71f9ee13d/e/415f5cc04f32594f08347396",
+        "file": "features/routing-curve-plus-pipe-routing-plus-assembly-imposters/routing-curve-plus.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "761cc857fe99630e536768d7",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon",
+        "elementId": "39f7c090df9a8c8df0a7a220",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "562824c184182e6c1f802576",
+        "type": "image/png"
+      },
+      {
+        "name": "Assembly 1",
+        "elementId": "32ea87b61885774fc3c0123d",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "BOM : Assembly 1",
+        "elementId": "076580613b7fea11728942ce",
+        "type": "onshape/billofmaterials"
+      }
+    ]
+  },
+  {
+    "slug": "table",
+    "name": "Table (Pascoe)",
+    "description": "Creates a custom table or frame cutlist table",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "01485b6de17aef414a25e778",
+    "url": "https://cad.onshape.com/documents/01485b6de17aef414a25e778/w/926dfaef6b63d239b8d9d739/e/fb5da00aa581ddc9c53c4379",
+    "studios": [
+      {
+        "name": "Table (Pascoe)",
+        "elementId": "26d7a2790a21c453be99828d",
+        "microversion": "aa765d1e399af8e7d77808e4",
+        "url": "https://cad.onshape.com/documents/01485b6de17aef414a25e778/w/926dfaef6b63d239b8d9d739/e/26d7a2790a21c453be99828d",
+        "file": "features/table/table.fs"
+      },
+      {
+        "name": "Feature Studio 1",
+        "elementId": "b522480b08ae12c5d244c3b0",
+        "microversion": "e853a4b627b369aa94cc6c93",
+        "url": "https://cad.onshape.com/documents/01485b6de17aef414a25e778/w/926dfaef6b63d239b8d9d739/e/b522480b08ae12c5d244c3b0",
+        "file": null
+      },
+      {
+        "name": "Custom table functions",
+        "elementId": "4ea9bff59924d93da0beb03e",
+        "microversion": "888bf1ff647090965ac6acf0",
+        "url": "https://cad.onshape.com/documents/01485b6de17aef414a25e778/w/926dfaef6b63d239b8d9d739/e/4ea9bff59924d93da0beb03e",
+        "file": "features/table/custom-table-functions.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "fb5da00aa581ddc9c53c4379",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2a",
+        "elementId": "ff5a15353c02b33502906c17",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2b",
+        "elementId": "5d80aac01e251260da461512",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "GoogleSheetVariables.csv",
+        "elementId": "95c605753bc72631ea4a2474",
+        "type": "text/csv"
+      },
+      {
+        "name": "Drawing 1",
+        "elementId": "e7a0ebdb902d714c8808fb78",
+        "type": "onshape-app/drawing"
+      },
+      {
+        "name": "Desc image.png",
+        "elementId": "3af3ed78a4ee4edb77e44430",
+        "type": "image/png"
+      },
+      {
+        "name": "Drawing example",
+        "elementId": "d6694a313e3a7a1f583c937d",
+        "type": "onshape-app/drawing"
+      },
+      {
+        "name": "Sample.csv",
+        "elementId": "1384acd568a8fd9745a267b4",
+        "type": "text/csv"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "b454117501d0f86bf6abe9b1",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "bb65178d61f231e40fa5b7c1",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "68bde96cc01f62a26dcc7c30",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "texture",
+    "name": "Texture (Pascoe)",
+    "description": "Adds texture to the selected face",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "46897a2d60ade8dbb04077f3",
+    "url": "https://cad.onshape.com/documents/46897a2d60ade8dbb04077f3/w/fccbf6b94f25f785112ce57e/e/68452f8ffdcc0b0f041ffe43",
+    "studios": [
+      {
+        "name": "Texture (Pascoe)",
+        "elementId": "68452f8ffdcc0b0f041ffe43",
+        "microversion": "50043ba43185d213f343d6be",
+        "url": "https://cad.onshape.com/documents/46897a2d60ade8dbb04077f3/w/fccbf6b94f25f785112ce57e/e/68452f8ffdcc0b0f041ffe43",
+        "file": "features/texture/texture.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example - Custom Texture",
+        "elementId": "ab5ac812aeb20a11c5dbfcd6",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Custom Texture - Tread",
+        "elementId": "fddd86608695ffa397f8a8f6",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Custom Texture - Sheetrock",
+        "elementId": "3b69b7e484b4d1c7ec514c88",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example - Ring",
+        "elementId": "2c4fc51441fe06867565a50b",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example - Wall",
+        "elementId": "56e5d6543ccb1f14cf1c4a46",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "cff0a7e740c6f99034abc9d3",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Diamond plate",
+        "elementId": "ea95ed192b98d11e24e76916",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Onshape logo",
+        "elementId": "09861f7f8f2ae257a0d231fb",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Grass",
+        "elementId": "4917159009b6561e5b33fe25",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Stone",
+        "elementId": "7e9c5dbfd0191cc54e48cfe2",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Circle",
+        "elementId": "d2fb4670a270bf6f5c7be502",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Diamond",
+        "elementId": "2a45a78998b22ec49a4801d7",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Hexagon",
+        "elementId": "77930bcf60bd10cc9773b684",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Sphere",
+        "elementId": "cf28bb3cd3812586beedb19f",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Beaded board",
+        "elementId": "8afbe4e85a6a69d645b3d50d",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Bar grating",
+        "elementId": "b6d9fec658d98a5d08c315a5",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Brick",
+        "elementId": "f6d509eef72a6dd9b771aa53",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Greek key",
+        "elementId": "047aa5926e601baa91d5745a",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Pyramid",
+        "elementId": "f25e5f1b2bf2a31e0410fe4f",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Expanded metal",
+        "elementId": "7839058185388b1efd3408d2",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Test studio 1",
+        "elementId": "f45b357be3e65e6f1b6e9921",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Leather011_1K-PNG_Displacement_64x64.csv",
+        "elementId": "3ceebe70e89682f7efcff57a",
+        "type": "text/csv"
+      },
+      {
+        "name": "Leather011_Render",
+        "elementId": "e3aa28effde34a9e04ba158c",
+        "type": "image/png"
+      },
+      {
+        "name": "Square",
+        "elementId": "84784e5fa04cb6a8a5808ecb",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Wood plank (1)",
+        "elementId": "da4cf4daa4a1a9fabdb318ab",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Wood plank (2)",
+        "elementId": "f32d543c3fb90ce02d2c0fe8",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Wood plank (3)",
+        "elementId": "ea0d1a243d9b91cf5a56b599",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Tile",
+        "elementId": "8c548d4c9f9c51b346a3d408",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Tongue & groove",
+        "elementId": "c81f13f0893d6b041bd243ee",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Weave",
+        "elementId": "2a55c27bcf5ec45848e643f7",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Wire mesh",
+        "elementId": "4fb825cf7323dc12b25bcb71",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Panel (Raised)",
+        "elementId": "5b2c082cb1afcc1b37f3fccc",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Panel (Flat)",
+        "elementId": "ebdfd6b9eeffbb384317c85d",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Egg & dart",
+        "elementId": "682e733007cc717039191f4d",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "icon",
+        "elementId": "d4fd0753c992246c99fbaf3a",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "paint.svg",
+        "elementId": "47ef2ef24df1f9cad9f8295c",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "settings.svg",
+        "elementId": "22a4099e80e992da01e4e62d",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "BAR_GRATING.svg",
+        "elementId": "a29efc5cc2b835b6b2eaa44e",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "BEADED_BOARD.svg",
+        "elementId": "6b08828b13c3ac8fb40f9862",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "BRICK.svg",
+        "elementId": "714cf0359c229c0b51cd9cbb",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "HERRINGBONE.svg",
+        "elementId": "47419528846b1e4be50c7f15",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "ALL.svg",
+        "elementId": "c870fe1be86a447a4988b483",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "CHEVRON.svg",
+        "elementId": "8cac26614079c9e71e0b42e1",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "CIRCLE.svg",
+        "elementId": "4ac2f166d32efd2afaf8c392",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "CIRCULAR.svg",
+        "elementId": "cf72738c2e3d009425406319",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "DIAMOND.svg",
+        "elementId": "55780fae000e31c839e39312",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "DIAMOND_PLATE.svg",
+        "elementId": "be592fd05cce34a10474cb60",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "EGG_AND_DART.svg",
+        "elementId": "c17fe689067e4a13115fb994",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "EVEN_COLUMNS.svg",
+        "elementId": "a2741939b0040c314cd92ba0",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "EVEN_ROWS.svg",
+        "elementId": "f886d2974dce96e60f4896b8",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "EXPANDED_METAL.svg",
+        "elementId": "290aee87515b7180a5a210ce",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "GRASS.svg",
+        "elementId": "36dbb40a6c6189f5554558e0",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "GREEK_KEYS.svg",
+        "elementId": "65788d71f12f238b44baaf78",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "GRID_RECTANGULAR.svg",
+        "elementId": "505835dbebec48424b4ff421",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "HEXAGON.svg",
+        "elementId": "6ce65528febc1c4906232d04",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "ODD_COLUMNS.svg",
+        "elementId": "562860d09cd6584c4a378ad7",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "ODD_ROWS.svg",
+        "elementId": "f3278dfb2943090763bf61a2",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "ONSHAPE_LOGO.svg",
+        "elementId": "75a081307d7b96ea59752f00",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "PANEL__RAISED.svg",
+        "elementId": "9075434a4c6dfc1db7e8b546",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "PANEL_FLAT.svg",
+        "elementId": "bf73dbb03cef01152af2fcde",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "PYRAMID.svg",
+        "elementId": "b746ae9f3576075e20c79369",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "SELECTIVE.svg",
+        "elementId": "73968862a10228d443de7b28",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "SPHERE.svg",
+        "elementId": "5e99dc48fdc1fe78d3592ade",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "SQUARE.svg",
+        "elementId": "17c042cd3a61b00dfe893119",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "STAGGERED_V.svg",
+        "elementId": "685555b732ac0470ff72cb66",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "STONE.svg",
+        "elementId": "c4de6404a0b0fe8682309f1f",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "SUNFLOWER.svg",
+        "elementId": "500de54bb3805ef86dd8db60",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "TILE.svg",
+        "elementId": "40db6c48652d146312a41f3e",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "TONGUE_AND_GROOVE.svg",
+        "elementId": "3aa541a519b00f53b1e154ef",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "WIRE_MESH.svg",
+        "elementId": "bfec3586d8622d564d65e782",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "WOOD_PLANK_ONE.svg",
+        "elementId": "466ddf11819d4bc268129169",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "WOOD_PLANK_THREE.svg",
+        "elementId": "a300a7d3e8d90e20b35f6b9a",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "WOOD_PLANK_TWO.svg",
+        "elementId": "d0159fd54d5ed9321c895261",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "mirror.svg",
+        "elementId": "9d207c25c9ec46cb68385286",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "move.svg",
+        "elementId": "9381d0985558715686abd7e3",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "other.svg",
+        "elementId": "9aca3fcf36995f043ebdeadc",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "scale.svg",
+        "elementId": "242cf5b4ba37a43c8976a9d2",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "STAGGERED_U.svg",
+        "elementId": "9b96ba30772bd783d8f4909e",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "variable-to-string",
+    "name": "Variable to String (Pascoe)",
+    "description": "Converts a value with units to a readable string",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "19dacc01596e7c326bbfb137",
+    "url": "https://cad.onshape.com/documents/19dacc01596e7c326bbfb137/w/0567dd7ffac5327836c9bb93/e/cd2c8c665d8a4b00ab3a0947",
+    "studios": [
+      {
+        "name": "Variable to String (Pascoe)",
+        "elementId": "16035d1ed4a973a81c4d8bc0",
+        "microversion": "cd808af130cb3fe26fac6377",
+        "url": "https://cad.onshape.com/documents/19dacc01596e7c326bbfb137/w/0567dd7ffac5327836c9bb93/e/16035d1ed4a973a81c4d8bc0",
+        "file": "features/variable-to-string/variable-to-string.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "cd2c8c665d8a4b00ab3a0947",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "4b23065a141bfc987b2d7475",
+        "type": "image/png"
+      },
+      {
+        "name": "Instructions.pdf",
+        "elementId": "1d9e415c1f51de45fbdf8346",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "1b7978ec3c19690900ea486e",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "aligned-bounding-box",
+    "name": "Aligned bounding box (Pascoe)",
+    "description": "Creates a bounding box aligned with the part selection",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "1191ad078261c48e44f33209",
+    "url": "https://cad.onshape.com/documents/1191ad078261c48e44f33209/w/ad03ae3a73f90ab2c688f99e/e/905d9c769056ba52d974e529",
+    "studios": [
+      {
+        "name": "Aligned bounding box (Pascoe)",
+        "elementId": "4c39ed16c0185c62272d5c95",
+        "microversion": "b7302f3c72d427a819f6ed1d",
+        "url": "https://cad.onshape.com/documents/1191ad078261c48e44f33209/w/ad03ae3a73f90ab2c688f99e/e/4c39ed16c0185c62272d5c95",
+        "file": "features/aligned-bounding-box/aligned-bounding-box.fs"
+      },
+      {
+        "name": "Aligned bounding box functions",
+        "elementId": "905d9c769056ba52d974e529",
+        "microversion": "56f64372f8bad64f9a65cf25",
+        "url": "https://cad.onshape.com/documents/1191ad078261c48e44f33209/w/ad03ae3a73f90ab2c688f99e/e/905d9c769056ba52d974e529",
+        "file": "features/aligned-bounding-box/aligned-bounding-box-functions.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "FeatureScript Library",
+        "elementId": "1dd47c0362b7497afed284d6",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "8df84641116a406e7415a397",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "8ee17e9145bc3e7fb195de80",
+        "type": "image/png"
+      },
+      {
+        "name": "Example",
+        "elementId": "eeac750fc093deef35dbe780",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Desc image.png",
+        "elementId": "a78e15fc45b09cf35c3d11ac",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "laser-measure",
+    "name": "Laser Measure",
+    "description": "Measures up to an entity, optionally keep the laser spline",
+    "developer": "Michael Pascoe",
+    "starred": true,
+    "deprecated": false,
+    "documentId": "11b3c35c86c54ad322793270",
+    "url": "https://cad.onshape.com/documents/11b3c35c86c54ad322793270/w/912fd62e61faa3b3e8c9412e/e/cb0fc0ce4e283cac82fa8488",
+    "studios": [
+      {
+        "name": "Laser measure (Pascoe)",
+        "elementId": "478fcc936494934559e95402",
+        "microversion": "3653b2ecafd1d59efc67f032",
+        "url": "https://cad.onshape.com/documents/11b3c35c86c54ad322793270/w/912fd62e61faa3b3e8c9412e/e/478fcc936494934559e95402",
+        "file": "features/laser-measure/laser-measure.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "cb0fc0ce4e283cac82fa8488",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Test",
+        "elementId": "2dd4feefb0c6a8b6d2f24edc",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "ab9c9ef184ecf14732cff5e0",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Tutorial",
+        "elementId": "f8eae7e2a7cd04671d04518a",
+        "type": "video/mp4"
+      },
+      {
+        "name": "Laser measure.png",
+        "elementId": "0a7521d03c9a1717deb175fa",
+        "type": "image/png"
+      },
+      {
+        "name": "Laser measure.svg",
+        "elementId": "572cba8269da3b3933716a7a",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "PropertyManager",
+        "elementId": "ee64255dae9adb1d829f63bc",
+        "type": "onshape/variablestudio"
+      },
+      {
+        "name": "Gutter.x_t",
+        "elementId": "23cbc14b44630091d0593d5f",
+        "type": "application/x_t"
+      }
+    ]
+  },
+  {
+    "slug": "analyze-fillet",
+    "name": "Analyze fillet (Pascoe)",
+    "description": "Analyzes fillets by showing the falure regions",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "3e3ca2f3b42e4b446e9cd259",
+    "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/14c94cfce8179a64cbb0dfcb",
+    "studios": [
+      {
+        "name": "Analyze fillet (Pascoe)",
+        "elementId": "5464715a14822e8a2ce13bef",
+        "microversion": "898a1e5d987f725fefd5240d",
+        "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/5464715a14822e8a2ce13bef",
+        "file": "features/analyze-fillet/analyze-fillet.fs"
+      },
+      {
+        "name": "Split sweep",
+        "elementId": "5b3dec37b7b9e9fdcfce0cf5",
+        "microversion": "32d4eaf8a852f8e3fe227363",
+        "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/5b3dec37b7b9e9fdcfce0cf5",
+        "file": "features/analyze-fillet/split-sweep.fs"
+      },
+      {
+        "name": "Sampled spline",
+        "elementId": "c9843a93b580017fb7548abd",
+        "microversion": "ed828e6635619cc83ea58bec",
+        "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/c9843a93b580017fb7548abd",
+        "file": "features/analyze-fillet/sampled-spline.fs"
+      },
+      {
+        "name": "Get Edge Chains (Jacob Corder)",
+        "elementId": "a174d651729f4f96292abdca",
+        "microversion": "8a12a99aa7d35e7253bae41c",
+        "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/a174d651729f4f96292abdca",
+        "file": "features/analyze-fillet/get-edge-chains-jacob-corder.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "694acdde87a25bf5bca1455e",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "0911d25f63f586adc7c37b19",
+        "type": "application/pdf"
+      },
+      {
+        "name": "AnalyzeFillet.svg",
+        "elementId": "14c94cfce8179a64cbb0dfcb",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Description image.jpg",
+        "elementId": "11d17ecb740cd287c18a2ca4",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "slug": "approximate-face",
+    "name": "Approximate Face (Pascoe)",
+    "description": "Creates an approximated surface from multiple face inputs",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "dae90104023793fdfdd6177d",
+    "url": "https://cad.onshape.com/documents/dae90104023793fdfdd6177d/w/1a124ff7bfc6a5567e29dbcc/e/ee8dcaf04b4d7845de58e278",
+    "studios": [
+      {
+        "name": "Approximate Face (Pascoe)",
+        "elementId": "ee8dcaf04b4d7845de58e278",
+        "microversion": "b8d64e42e153df062a5d8c08",
+        "url": "https://cad.onshape.com/documents/dae90104023793fdfdd6177d/w/1a124ff7bfc6a5567e29dbcc/e/ee8dcaf04b4d7845de58e278",
+        "file": "features/approximate-face/approximate-face.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "6cb63792ab0d6e96ea77c4b3",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2",
+        "elementId": "7af14d3c409037c13bb62fc8",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Testing",
+        "elementId": "f1ebd064bb46e301bac19e4d",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "a1148bfcefaa5fa4f2713677",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "1b4b79baae7fb0ab5ec723e4",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "boolean-composites",
+    "name": "Boolean Composites (Pascoe)",
+    "description": "A boolean tool for composite parts",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "0078df234d4a19c825207d7b",
+    "url": "https://cad.onshape.com/documents/0078df234d4a19c825207d7b/w/c5fea2682f4985f5b8407e04/e/1875d9f368836ab7d30aef62",
+    "studios": [
+      {
+        "name": "Boolean Composites (Pascoe)",
+        "elementId": "1875d9f368836ab7d30aef62",
+        "microversion": "ca7a66d2cdcfc3908dd707dc",
+        "url": "https://cad.onshape.com/documents/0078df234d4a19c825207d7b/w/c5fea2682f4985f5b8407e04/e/1875d9f368836ab7d30aef62",
+        "file": "features/boolean-composites/boolean-composites.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "fcf8a4d07291388e963c5e22",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "BooleanComposites.svg",
+        "elementId": "128336cb1dd5ff2b8d05714d",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "7d1cb192eccd018b1cfbd094",
+        "type": "application/pdf"
+      }
+    ]
+  },
+  {
+    "slug": "boolean-groups",
+    "name": "Boolean Groups (Pascoe)",
+    "description": "Boolean multiple groups of parts in one feature",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "8a8e419809a7dc3de36ff04d",
+    "url": "https://cad.onshape.com/documents/8a8e419809a7dc3de36ff04d/w/0ed9e9d7984dea4c03a88617/e/cea8f2b22cc5318e286adaf6",
+    "studios": [
+      {
+        "name": "Boolean Groups (Pascoe)",
+        "elementId": "3b07658a43284e036816907f",
+        "microversion": "26a4f563e3d9f4dbd13f2eb7",
+        "url": "https://cad.onshape.com/documents/8a8e419809a7dc3de36ff04d/w/0ed9e9d7984dea4c03a88617/e/3b07658a43284e036816907f",
+        "file": "features/boolean-groups/boolean-groups.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "cea8f2b22cc5318e286adaf6",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "caa385440f60c8454954302c",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "e11527b3f92a66166d64221c",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon.svg",
+        "elementId": "0f7d915f0f44e8d20f1d5c8a",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "capture-faces",
+    "name": "Capture Faces (Pascoe)",
+    "description": "Capture faces + flood spread, for exporting then re-import performance boost",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "ed4065370d2d92eeb465ee1b",
+    "url": "https://cad.onshape.com/documents/ed4065370d2d92eeb465ee1b/w/9f9bcdcb85276afccf178d18/e/f70e409bf1693fb46b064ce4",
+    "studios": [
+      {
+        "name": "Capture Faces (Pascoe)",
+        "elementId": "096d5a390e33978d9aec3f2b",
+        "microversion": "07c58e3ea1d1d5adf91e76e9",
+        "url": "https://cad.onshape.com/documents/ed4065370d2d92eeb465ee1b/w/9f9bcdcb85276afccf178d18/e/096d5a390e33978d9aec3f2b",
+        "file": "features/capture-faces/capture-faces.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example (Part A)",
+        "elementId": "284770fa44951062bf4de888",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example (CAPTURED).x_t",
+        "elementId": "6ec226fb21e957a140450150",
+        "type": "application/x_t"
+      },
+      {
+        "name": "Example (Part B)",
+        "elementId": "f70e409bf1693fb46b064ce4",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "242e7d6fa701b346f4527519",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "73914d313766a0019052d713",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "l70w6cf1t8aabc_asm.stp",
+        "elementId": "4d8e602f51b02eee7742120d",
+        "type": "application/step"
+      }
+    ]
+  },
+  {
+    "slug": "chisel",
+    "name": "Chisel (Pascoe)",
+    "description": "A freehand chisel tool for removing material",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "31c7201984aef5de7e0810c3",
+    "url": "https://cad.onshape.com/documents/31c7201984aef5de7e0810c3/w/5512673869095638fe935365/e/63c692b8abd2c46e36bc7588",
+    "studios": [
+      {
+        "name": "Chisel (Pascoe)",
+        "elementId": "63c692b8abd2c46e36bc7588",
+        "microversion": "fdf1fb506b09640422a31feb",
+        "url": "https://cad.onshape.com/documents/31c7201984aef5de7e0810c3/w/5512673869095638fe935365/e/63c692b8abd2c46e36bc7588",
+        "file": "features/chisel/chisel.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example 1",
+        "elementId": "b80e190a4f0d7f712d84f8f8",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Render Studio",
+        "elementId": "7ecca3ad78ba1a5d7a353861",
+        "type": "onshape-app/onshape/renderstudio_odm"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "0fe2dba71dd120ed79ff231b",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "c0539ad227fa7550051e7656",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "1d189d45508c830f189d23c4",
+        "type": "image/png"
+      },
+      {
+        "name": "Render",
+        "elementId": "eb4f31edf25acbe4999cdf35",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "compare",
+    "name": "Compare (Pascoe)",
+    "description": "Compare parts and view the compare data",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "8bcc926ebabd1dcafd35bd54",
+    "url": "https://cad.onshape.com/documents/8bcc926ebabd1dcafd35bd54/w/3850beeea25b91c0f0e0c699/e/84d3f289d3b8236342e444ad",
+    "studios": [
+      {
+        "name": "Compare (Pascoe)",
+        "elementId": "2d7aeef5dfe85af729a0bda8",
+        "microversion": "41838f041f3a26c94f4de0ed",
+        "url": "https://cad.onshape.com/documents/8bcc926ebabd1dcafd35bd54/w/3850beeea25b91c0f0e0c699/e/2d7aeef5dfe85af729a0bda8",
+        "file": "features/compare/compare.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "84d3f289d3b8236342e444ad",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "230641e70dd6e951c98f8126",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "314b25969cf1751f7190e3d5",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "30cff2150d7252ea272c2563",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "composite-plus",
+    "name": "Composite+ (Pascoe)",
+    "description": "Create composites using dynamic selections",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "e26bd9429f2d13979fc8967a",
+    "url": "https://cad.onshape.com/documents/e26bd9429f2d13979fc8967a/w/47ef4cae26305ee880eb5584/e/9d4187222f8f0dbe4ee0b8fd",
+    "studios": [
+      {
+        "name": "Composite+ (Pascoe)",
+        "elementId": "9d4187222f8f0dbe4ee0b8fd",
+        "microversion": "bb47960c67acad4671f8fe9b",
+        "url": "https://cad.onshape.com/documents/e26bd9429f2d13979fc8967a/w/47ef4cae26305ee880eb5584/e/9d4187222f8f0dbe4ee0b8fd",
+        "file": "features/composite-plus/composite-plus.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "FeatureScript Library",
+        "elementId": "424ae56b21d5377def62d85c",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Example",
+        "elementId": "9e5662a93010d8c87f811add",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "ca9250b4139888fd654b3d3e",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "5b503aec08777d72b3991b9d",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "constrained-surface-plus",
+    "name": "Constrained Surface+ (Pascoe)",
+    "description": "Creates a constrained surface from a query variable.",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "03e17583f729788b354e8208",
+    "url": "https://cad.onshape.com/documents/03e17583f729788b354e8208/w/63d440976e0d45024c9d2b88/e/7f53295e95996fd3211fa4f5",
+    "studios": [
+      {
+        "name": "Constrained Surface+ (Pascoe)",
+        "elementId": "54a02dab21e5809a0b79acca",
+        "microversion": "199f898c5d02c4e5ace56f33",
+        "url": "https://cad.onshape.com/documents/03e17583f729788b354e8208/w/63d440976e0d45024c9d2b88/e/54a02dab21e5809a0b79acca",
+        "file": "features/constrained-surface-plus/constrained-surface-plus.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "7f53295e95996fd3211fa4f5",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "1e46bb5955961d8aaa54408c",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "9c122df895378e84dd3fb78b",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "custom-import",
+    "name": "Custom Import (Pascoe)",
+    "description": "A custom import tool in case you need to re-import",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "cded6e2e70f9fc9af79c88bf",
+    "url": "https://cad.onshape.com/documents/cded6e2e70f9fc9af79c88bf/w/f7b9dae8903a80f266541e4d/e/cceb1f6f15cd62ca254c855c",
+    "studios": [
+      {
+        "name": "Custom Import (Pascoe)",
+        "elementId": "ac3d7950882985b3f5099dc2",
+        "microversion": "68c7a5d4786b43362319c046",
+        "url": "https://cad.onshape.com/documents/cded6e2e70f9fc9af79c88bf/w/f7b9dae8903a80f266541e4d/e/ac3d7950882985b3f5099dc2",
+        "file": "features/custom-import/custom-import.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "cceb1f6f15cd62ca254c855c",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "3625-0100-0104",
+        "elementId": "15a5ed4774015c2406b7d859",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon",
+        "elementId": "7ed009833e4e80c947cb2c3b",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "d14012fd5cd540819538aac2",
+        "type": "image/png"
+      },
+      {
+        "name": "test.step",
+        "elementId": "4695d12e6317c4d1ceb8b081",
+        "type": "application/step"
+      },
+      {
+        "name": "3625-0001-0104.step",
+        "elementId": "6600dd9b37b675d365a974b0",
+        "type": "application/step"
+      },
+      {
+        "name": "3625-0001-0104 v5",
+        "elementId": "b5dbacc5791099349a07e30a",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLERS",
+        "elementId": "d014f8aca665a6e2c38ba62b",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER (10)",
+        "elementId": "c7d3691e5c1094791f89c8c4",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER (9)",
+        "elementId": "ae91486fc521785be7d6f89a",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER (8)",
+        "elementId": "0cba9a9bf9b4826827df01cb",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER (7)",
+        "elementId": "a755cc296c7697aa6dbd6ee0",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER (6)",
+        "elementId": "31361d0f8b578f691186dff0",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER (5)",
+        "elementId": "b0be0f014f0f64fd5bbac5dd",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER (4)",
+        "elementId": "7437da38cb76e9bc869755eb",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER (3)",
+        "elementId": "ea3058fd63523ac3a33f7130",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER (2)",
+        "elementId": "a947ca970839f4892edaada5",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER (1)",
+        "elementId": "d1e69ca2b95426109f51da65",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "ROLLER",
+        "elementId": "5d77d67a382028ce810c46c7",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (21)",
+        "elementId": "5098c240157bd7a495608122",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (20)",
+        "elementId": "1fcdf4a4ef98eb23b3feee41",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (19)",
+        "elementId": "3897d2a636e21f1b352e3250",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (18)",
+        "elementId": "eb74b5660e6d52196c99fd89",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (17)",
+        "elementId": "245a5235fdf8345005db11d9",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (16)",
+        "elementId": "75d7ba1bf941a62561bc286f",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (15)",
+        "elementId": "2edfb2e968f7c971afc07510",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (14)",
+        "elementId": "50457ed02bd341c539d3db2a",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (13)",
+        "elementId": "2428aae61045756c6c1d7aaa",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (12)",
+        "elementId": "a651abe9fb255487250cf438",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (11)",
+        "elementId": "0e8136258d6cf0de2a8be6f4",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (10)",
+        "elementId": "531cb61c5ac5a601083ed5de",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (9)",
+        "elementId": "62b593283fc33cccd9edada8",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (8)",
+        "elementId": "ab6788727d839f83203c842f",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (7)",
+        "elementId": "1d7daed9620a3ea9a1890b7c",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (6)",
+        "elementId": "01021fb3a16c07094b43bc70",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (5)",
+        "elementId": "fb8d7ab04221f008eaa0ed03",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (4)",
+        "elementId": "24a075c6e2a2ea500791bdfa",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (3)",
+        "elementId": "abe9af830ce963ecd2a26487",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (2)",
+        "elementId": "1342d30cc825e68b99e16f23",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5 (1)",
+        "elementId": "d1f7bad9da0bfe6b9e98619a",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "1600-0307-0003 v5",
+        "elementId": "2b258e863dcebcd4f9e123e0",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "HARDWARE",
+        "elementId": "8d0766d246515b520eb21f6c",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "PLATE (1)",
+        "elementId": "717237e9b436d69747da4a43",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "PLATE",
+        "elementId": "c1e2ff94ef9f2cd7154060b0",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "3625-0001-0104 parts",
+        "elementId": "132fcffdd75b0d63ca275f29",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "3625-0100-0104.step",
+        "elementId": "4851c2f851fa8b8c641a5a47",
+        "type": "application/step"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (2)",
+        "elementId": "d79cc82692912ba01e8bf42e",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER (9)",
+        "elementId": "493f76518f269768d30e66d0",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : PLATE",
+        "elementId": "dfef06f04f22367301fcbee7",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (11)",
+        "elementId": "f4397e0cee1fe0ebb15fbc20",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (13)",
+        "elementId": "21c0b77e8ed5d064c2fb8fae",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5",
+        "elementId": "27d98c9b4af8cfbca2fde86d",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER (2)",
+        "elementId": "9d3f86471688537cff0043c2",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER (6)",
+        "elementId": "deda3fc9f14165538a8b6f9d",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (10)",
+        "elementId": "b9add5ddc0a9faefbe74db53",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (14)",
+        "elementId": "c34eb7efa97d26c09818acf8",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (19)",
+        "elementId": "e6d84a80a38da82ab0d7f99b",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER (3)",
+        "elementId": "11078bf8e0d3ceb89abbb435",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (16)",
+        "elementId": "941b66086a228c5da25032a9",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (17)",
+        "elementId": "96ed3db4735b75d16ee75dfd",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER",
+        "elementId": "7df32d92964961fd5a617552",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (20)",
+        "elementId": "179d49112870c6dbe77ee134",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (7)",
+        "elementId": "1654b1e9de012f5bc0b0e52f",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (1)",
+        "elementId": "99eb20c0318842c43f45cb80",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLERS",
+        "elementId": "47f89be4425ed0c59ed197c5",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (5)",
+        "elementId": "2a2edc37be0bac88f3d20699",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (21)",
+        "elementId": "ac6b7af56aac362a74ab046e",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (8)",
+        "elementId": "6dcc379f7fc3b4a70fbf2cdc",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (4)",
+        "elementId": "23e72fe80f673b82e5e167ee",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER (1)",
+        "elementId": "1fc6c9fd9fca36b9ad888044",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER (10)",
+        "elementId": "b51ec2ac6a64f44335c00e7f",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 3625-0001-0104 v5",
+        "elementId": "526d78ae42c93a42f9cdd349",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (9)",
+        "elementId": "63482f1b2d3e8acc00734810",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (15)",
+        "elementId": "86e9b2ecc1a2970a2f1d123d",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER (7)",
+        "elementId": "e65c71eab67f7e11324588ba",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (3)",
+        "elementId": "845153b584c1e5b71a403b81",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : PLATE (1)",
+        "elementId": "92e1297deed7658191c0cf2e",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (6)",
+        "elementId": "76afd34805c97ce27481e51e",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER (8)",
+        "elementId": "41540aae7034ac8e71b70ebc",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (12)",
+        "elementId": "702dd7bf4aa0b2e8df48e1db",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : HARDWARE",
+        "elementId": "bc9cd425c3f6247aca51a1cd",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER (5)",
+        "elementId": "2d16c524d261a9de086eb10d",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : ROLLER (4)",
+        "elementId": "4d1df19251db8ce3ab949a64",
+        "type": "onshape/billofmaterials"
+      },
+      {
+        "name": "BOM : 1600-0307-0003 v5 (18)",
+        "elementId": "df10302096e7cc4f7059b694",
+        "type": "onshape/billofmaterials"
+      }
+    ]
+  },
+  {
+    "slug": "decimal-to-fraction",
+    "name": "Decimal to fraction (Pascoe)",
+    "description": "Convert decimals to fractions",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "0ac50e48c2cd6af90faa62a8",
+    "url": "https://cad.onshape.com/documents/0ac50e48c2cd6af90faa62a8/w/256a5d01d7e4265ac46fedad/e/d122903d241aa59cade1cd09",
+    "studios": [
+      {
+        "name": "Decimal to fraction (Pascoe)",
+        "elementId": "8ca961a643d61fe25f484317",
+        "microversion": "6331eedc1f8512c5f92eb2ae",
+        "url": "https://cad.onshape.com/documents/0ac50e48c2cd6af90faa62a8/w/256a5d01d7e4265ac46fedad/e/8ca961a643d61fe25f484317",
+        "file": "features/decimal-to-fraction/decimal-to-fraction.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "d122903d241aa59cade1cd09",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon",
+        "elementId": "7fff4d05dd2e2b0727b3ccd4",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Assembly 1",
+        "elementId": "e8dad3677ec77a5b27977e36",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "BOM : Assembly 1",
+        "elementId": "10d484dd113205120ef98e07",
+        "type": "onshape/billofmaterials"
+      }
+    ]
+  },
+  {
+    "slug": "digits",
+    "name": "Digits (Pascoe)",
+    "description": "Creates a sequence of numbers in a pattern or the order you select",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "d798747a529d24838fb52786",
+    "url": "https://cad.onshape.com/documents/d798747a529d24838fb52786/w/4456cdfe52aefc22b5842768/e/693e5aefd71e2810caf7d899",
+    "studios": [
+      {
+        "name": "Digits (Pascoe)",
+        "elementId": "f8199afc4f65f0baf40264f1",
+        "microversion": "bdd094dd0fa434287407cb74",
+        "url": "https://cad.onshape.com/documents/d798747a529d24838fb52786/w/4456cdfe52aefc22b5842768/e/f8199afc4f65f0baf40264f1",
+        "file": "features/digits/digits.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "693e5aefd71e2810caf7d899",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon",
+        "elementId": "b8bd624a23da581c0c2a4c25",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "70c9fdfc30b2ef3bf7705eff",
+        "type": "application/pdf"
+      }
+    ]
+  },
+  {
+    "slug": "door",
+    "name": "Door (Pascoe)",
+    "description": "Creates a portal to another dimension",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "ae8148ea4eb1ffcef6d7a2e6",
+    "url": "https://cad.onshape.com/documents/ae8148ea4eb1ffcef6d7a2e6/w/7d2e3cfe07ad047d5003a4a4/e/15e6fbd417bd77a86f6c2d5d",
+    "studios": [
+      {
+        "name": "Door (Pascoe)",
+        "elementId": "d71aa3e3ae77df5ea2e6bd76",
+        "microversion": "0c2c0bbcfb65a9b02820f985",
+        "url": "https://cad.onshape.com/documents/ae8148ea4eb1ffcef6d7a2e6/w/7d2e3cfe07ad047d5003a4a4/e/d71aa3e3ae77df5ea2e6bd76",
+        "file": "features/door/door.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Door",
+        "elementId": "68881fd32bbdeed0456a30f4",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon.svg",
+        "elementId": "107e1c27bee91836ca6f6548",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail.png",
+        "elementId": "6d4cd4343f239f8d900f76fa",
+        "type": "image/png"
+      },
+      {
+        "name": "Example",
+        "elementId": "31ffa8f2bcbb6eb17495a59f",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "fd8200a4340b9482f2fde778",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Sample profiles",
+        "elementId": "15e6fbd417bd77a86f6c2d5d",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Rail",
+        "elementId": "0ea64ba56f8202d8a01a1718",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Stile",
+        "elementId": "32dd50d212b64a238b1708e3",
+        "type": "onshape/partstudio"
+      }
+    ]
+  },
+  {
+    "slug": "draw",
+    "name": "Draw (Pascoe)",
+    "description": "A freehand drawing tool",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "bad94104a5ecdd5d422a7b40",
+    "url": "https://cad.onshape.com/documents/bad94104a5ecdd5d422a7b40/w/ce1f9d49a79762d0e2431752/e/ca9ccc3d64c8b8dda5d86414",
+    "studios": [
+      {
+        "name": "Draw (Pascoe)",
+        "elementId": "ca9ccc3d64c8b8dda5d86414",
+        "microversion": "e4766a97204532f57db6a464",
+        "url": "https://cad.onshape.com/documents/bad94104a5ecdd5d422a7b40/w/ce1f9d49a79762d0e2431752/e/ca9ccc3d64c8b8dda5d86414",
+        "file": "features/draw/draw.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "4fea5d9770def4e66ed79f03",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2",
+        "elementId": "2004fec3fdf1e09760090553",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "b6f0bc0ba10d4b011f1227a9",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon.svg",
+        "elementId": "06239fd3b497cd26c89d1569",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail.png",
+        "elementId": "e06a5ac8cf4adf6f0e21e246",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "drawer-slides",
+    "name": "Drawer Slides (Pascoe)",
+    "description": "Adds drawer slides to drawers",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "8246228b7912212e51e86f01",
+    "url": "https://cad.onshape.com/documents/8246228b7912212e51e86f01/w/479318df4a783b9f5f23d3f5/e/d4fd26129be668cf563b9e99",
+    "studios": [
+      {
+        "name": "Drawer Slides (Pascoe)",
+        "elementId": "a5c3069e34dcef94cb8d28df",
+        "microversion": "8b814c1935992e30ea689782",
+        "url": "https://cad.onshape.com/documents/8246228b7912212e51e86f01/w/479318df4a783b9f5f23d3f5/e/a5c3069e34dcef94cb8d28df",
+        "file": "features/drawer-slides/drawer-slides.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Icon.svg",
+        "elementId": "2b5dace4796ab224d32d528e",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "iconlink2.svg",
+        "elementId": "f411903cd26b998e927296aa",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail.png",
+        "elementId": "696818668f08aac64b7a7f3c",
+        "type": "image/png"
+      },
+      {
+        "name": "Example",
+        "elementId": "d4fd26129be668cf563b9e99",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "432b93ece792c8ed07137965",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Sample slide",
+        "elementId": "3f35f42269ec588af8b09576",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Hafele 329_17_552.x_t",
+        "elementId": "89414a9bcf981022f4febfda",
+        "type": "application/x_t"
+      },
+      {
+        "name": "22- Hafele 420_86_967 - 420.86.967.x_t",
+        "elementId": "b8bad9f0066249c592cdb75b",
+        "type": "application/x_t"
+      },
+      {
+        "name": "Dynapro - Dynapro Slide L.x_t",
+        "elementId": "7a8e74ef12ea15fe87837e25",
+        "type": "application/x_t"
+      }
+    ]
+  },
+  {
+    "slug": "fill-voids",
+    "name": "Fill voids (Pascoe)",
+    "description": "Fills difficult to reach voids within a part",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "079c67931205a23459a80e9d",
+    "url": "https://cad.onshape.com/documents/079c67931205a23459a80e9d/w/d20645bdf21e8b980d811600/e/edad7314a9da7bf8d05cc998",
+    "studios": [
+      {
+        "name": "Fill voids (Pascoe)",
+        "elementId": "edad7314a9da7bf8d05cc998",
+        "microversion": "df43e4d926eb3fbb406e9c34",
+        "url": "https://cad.onshape.com/documents/079c67931205a23459a80e9d/w/d20645bdf21e8b980d811600/e/edad7314a9da7bf8d05cc998",
+        "file": "features/fill-voids/fill-voids.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "b987bf92bf371d1cc2f6bbc1",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "98c794f1a2e08fef84d557c7",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "c66968ee44c1ec41bf12d88e",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "03b7788313f4babcab4777a7",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "frame-plus",
+    "name": "(DEPRICATED) Frame+ (Pascoe)",
+    "description": "A frame tool but with alignment options (DEPRICATED)",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": true,
+    "documentId": "449b7031c3bc9f4b36909d1b",
+    "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/c7170fc8d94dc7c474192536",
+    "studios": [
+      {
+        "name": "Frame+ (Pascoe)",
+        "elementId": "6e81b411076f0e3c61bb477f",
+        "microversion": "38537d1c565643be8877ae10",
+        "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/6e81b411076f0e3c61bb477f",
+        "file": "features/frame-plus/frame-plus.fs"
+      },
+      {
+        "name": "Frame trim+ (Pascoe)",
+        "elementId": "6c85694ce57bef174e355e3c",
+        "microversion": "effa93ffaab847720fa0a97b",
+        "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/6c85694ce57bef174e355e3c",
+        "file": "features/frame-plus/frame-trim-plus.fs"
+      },
+      {
+        "name": "Collision test",
+        "elementId": "6b095969e26c8a2c721c89b3",
+        "microversion": "740a61ac9d997d31605705e6",
+        "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/6b095969e26c8a2c721c89b3",
+        "file": "features/frame-plus/collision-test.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Part Studio 1",
+        "elementId": "c7170fc8d94dc7c474192536",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Frame.svg",
+        "elementId": "83d85820322cedc1f4e5ffad",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Frame trim plus.svg",
+        "elementId": "965d3cfe9a2f779cccfc788b",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "functions-feature",
+    "name": "Functions feature (Pascoe)",
+    "description": "Output a variable based on selection function. Loaded with tons of functions.",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "b84032493255d66ef7e8bb0e",
+    "url": "https://cad.onshape.com/documents/b84032493255d66ef7e8bb0e/w/c1403e68d93793d6815b8d37/e/5d62ef846c6af0623fc8f343",
+    "studios": [
+      {
+        "name": "Functions (Pascoe)",
+        "elementId": "c046c9b8844896c9f59834b1",
+        "microversion": "ec1c1a6eef9ac82555a7bc4e",
+        "url": "https://cad.onshape.com/documents/b84032493255d66ef7e8bb0e/w/c1403e68d93793d6815b8d37/e/c046c9b8844896c9f59834b1",
+        "file": "features/functions-feature/functions.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "5d62ef846c6af0623fc8f343",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "96466598750c332246721003",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "bfd7dfdb7dbeb169bae962cc",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "functions-library",
+    "name": "Functions Library (Pascoe)",
+    "description": "A collection of useful FeatureScript functions for devs",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "c7c08274a0d273b9a5f5b47d",
+    "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/f5c0f1a094e248af44b52910",
+    "studios": [
+      {
+        "name": "Measuring Function (Pascoe)",
+        "elementId": "f0868abba1da15c8f6e98137",
+        "microversion": "f8c4144ba783d32765d1f0c7",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/f0868abba1da15c8f6e98137",
+        "file": "features/functions-library/measuring-function.fs"
+      },
+      {
+        "name": "Unit Conversion Functions",
+        "elementId": "a750e31a32644262b972d9ff",
+        "microversion": "f8365d09f816b9ccb2f296de",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/a750e31a32644262b972d9ff",
+        "file": "features/functions-library/unit-conversion-functions.fs"
+      },
+      {
+        "name": "Serialization Base 64",
+        "elementId": "fc880278c6449b5519550c68",
+        "microversion": "6a0a5fcdc6677284a92c6f11",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/fc880278c6449b5519550c68",
+        "file": "features/functions-library/serialization-base-64.fs"
+      },
+      {
+        "name": "DecimalToFractions",
+        "elementId": "0f412781b1b19b04fbb0b9aa",
+        "microversion": "fdb8c450034239844d28efcb",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/0f412781b1b19b04fbb0b9aa",
+        "file": "features/functions-library/decimal-to-fractions.fs"
+      },
+      {
+        "name": "qMatchingBodies",
+        "elementId": "be9004406b5841b3a7443f48",
+        "microversion": "4156173b16331158ef3c616b",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/be9004406b5841b3a7443f48",
+        "file": "features/functions-library/q-matching-bodies.fs"
+      },
+      {
+        "name": "hexToRGB",
+        "elementId": "f5c0f1a094e248af44b52910",
+        "microversion": "ab729b91a5fb8c70726bb038",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/f5c0f1a094e248af44b52910",
+        "file": "features/functions-library/hex-to-rgb.fs"
+      },
+      {
+        "name": "Suppress by Logic (Pascoe)",
+        "elementId": "dac5baeb73168dedecff52b9",
+        "microversion": "ac75e99e59e866cac52caf49",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/dac5baeb73168dedecff52b9",
+        "file": "features/functions-library/suppress-by-logic.fs"
+      },
+      {
+        "name": "Profile Function (Pascoe)",
+        "elementId": "0a6ca3372b885f4c55a46bf3",
+        "microversion": "913c3bde8d4973ab2dcff2d8",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/0a6ca3372b885f4c55a46bf3",
+        "file": "features/functions-library/profile-function.fs"
+      },
+      {
+        "name": "ExtrudeBetweenVertices (Pascoe)",
+        "elementId": "3d885a6ea3f52fff5c1a8c37",
+        "microversion": "11d00d98f28043629368a6ea",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/3d885a6ea3f52fff5c1a8c37",
+        "file": "features/functions-library/extrude-between-vertices.fs"
+      },
+      {
+        "name": "Derive Part Function (Pascoe)",
+        "elementId": "d52fc39f16fccc0799e50f5c",
+        "microversion": "9519e520e210f332af497a04",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/d52fc39f16fccc0799e50f5c",
+        "file": "features/functions-library/derive-part-function.fs"
+      },
+      {
+        "name": "Node Transform Function (Pascoe)",
+        "elementId": "321b23ccfb1d1597a4af5c72",
+        "microversion": "cfdb34fe61f477cde773dd0b",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/321b23ccfb1d1597a4af5c72",
+        "file": "features/functions-library/node-transform-function.fs"
+      },
+      {
+        "name": "Query Finder",
+        "elementId": "0abb9be049d15f1839c40841",
+        "microversion": "83ff8b30eefa22b6d8f5932b",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/0abb9be049d15f1839c40841",
+        "file": "features/functions-library/query-finder.fs"
+      },
+      {
+        "name": "Debug Shapes",
+        "elementId": "ce3ad315f2b33ef893f89f4d",
+        "microversion": "97c58b02465005797ca1becd",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/ce3ad315f2b33ef893f89f4d",
+        "file": "features/functions-library/debug-shapes.fs"
+      },
+      {
+        "name": "qFinderTester",
+        "elementId": "95f7817ff5864d9d171be609",
+        "microversion": "a8edf137539757df11244eee",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/95f7817ff5864d9d171be609",
+        "file": "features/functions-library/q-finder-tester.fs"
+      },
+      {
+        "name": "Edge Chain Functions",
+        "elementId": "11dc63bcac44aec2587b5832",
+        "microversion": "1be32a48984d610635546c37",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/11dc63bcac44aec2587b5832",
+        "file": "features/functions-library/edge-chain-functions.fs"
+      },
+      {
+        "name": "Mid Plane Function (Pascoe)",
+        "elementId": "06b69d23b5090db826fdbeca",
+        "microversion": "901ffad18cf09aa535c9153e",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/06b69d23b5090db826fdbeca",
+        "file": "features/functions-library/mid-plane-function.fs"
+      },
+      {
+        "name": "Closest Edge Function (Pascoe)",
+        "elementId": "08b626759c744ef85c7726a6",
+        "microversion": "3ee4b53f68694a60da8c227b",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/08b626759c744ef85c7726a6",
+        "file": "features/functions-library/closest-edge-function.fs"
+      },
+      {
+        "name": "Up To Distance (Pascoe)",
+        "elementId": "c90d75585e1f85ed6188845f",
+        "microversion": "ba872aada9676859a6167f80",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/c90d75585e1f85ed6188845f",
+        "file": "features/functions-library/up-to-distance.fs"
+      },
+      {
+        "name": "Enums",
+        "elementId": "5859f548d83656e6f7c0d427",
+        "microversion": "5474fc5269dcc948135c4857",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/5859f548d83656e6f7c0d427",
+        "file": "features/functions-library/enums.fs"
+      },
+      {
+        "name": "Predicates",
+        "elementId": "6b9d1a8ad65ac54fe2125581",
+        "microversion": "b1c9eb4800a01f8a29c6c12a",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/6b9d1a8ad65ac54fe2125581",
+        "file": "features/functions-library/predicates.fs"
+      },
+      {
+        "name": "Functions",
+        "elementId": "af743c73c677355164494e79",
+        "microversion": "f3aab8693a8ab71a3602a2a0",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/af743c73c677355164494e79",
+        "file": "features/functions-library/functions.fs"
+      },
+      {
+        "name": "Pretty Print (Billy & Anton)",
+        "elementId": "9064c2e0210d7464ff67c66d",
+        "microversion": "d09cc7609a63197abf768549",
+        "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/9064c2e0210d7464ff67c66d",
+        "file": "features/functions-library/pretty-print-billy-and-anton.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Test studio",
+        "elementId": "a6bfe908053c0940287dc3b0",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Test studio.x_t",
+        "elementId": "25cea04c47e4f9cb81c1d20d",
+        "type": "application/x_t"
+      },
+      {
+        "name": "Test studio (Import)",
+        "elementId": "e61535d900d35b4f8e34e7f8",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Part Studio 1",
+        "elementId": "716bf5a700fcc8bfd022983b",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Test II",
+        "elementId": "b912a85689fa9ea5f31d6f71",
+        "type": "onshape/partstudio"
+      }
+    ]
+  },
+  {
+    "slug": "grid",
+    "name": "Grid (Pascoe)",
+    "description": "Creates a grid (x,y, or z) in your part studio, for snapping",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "5bf2ccb648f1c1187850c313",
+    "url": "https://cad.onshape.com/documents/5bf2ccb648f1c1187850c313/w/8c1b54b3df923ece0f5d30d2/e/85b514e82da121d60cc800e6",
+    "studios": [
+      {
+        "name": "Grid (Pascoe)",
+        "elementId": "19720bc750e025e7daa9b3b1",
+        "microversion": "425b7157db7a3bdd0ec58c83",
+        "url": "https://cad.onshape.com/documents/5bf2ccb648f1c1187850c313/w/8c1b54b3df923ece0f5d30d2/e/19720bc750e025e7daa9b3b1",
+        "file": "features/grid/grid.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "85b514e82da121d60cc800e6",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "1dd7c0404ab004bbc7fdfbc3",
+        "type": "application/pdf"
+      },
+      {
+        "name": "grid.svg",
+        "elementId": "fda26ee8353993161cdbc6c7",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "hinge",
+    "name": "Hinge (Pascoe)",
+    "description": "Adds hinges to doors",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "03470f19b529ac9e890a8900",
+    "url": "https://cad.onshape.com/documents/03470f19b529ac9e890a8900/w/f7e8c4b43fecdda07128fd9b/e/b66aed79be06b98f22a0d4e8",
+    "studios": [
+      {
+        "name": "Hinges (Pascoe)",
+        "elementId": "121f29b83f989f063a26143b",
+        "microversion": "2b42267c11be9df883a87d38",
+        "url": "https://cad.onshape.com/documents/03470f19b529ac9e890a8900/w/f7e8c4b43fecdda07128fd9b/e/121f29b83f989f063a26143b",
+        "file": "features/hinge/hinges.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Icon.svg",
+        "elementId": "ecf580c1ec73f41d8671a74f",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail.png",
+        "elementId": "ef1518a865b62627d78071d6",
+        "type": "image/png"
+      },
+      {
+        "name": "Example",
+        "elementId": "b66aed79be06b98f22a0d4e8",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Tutorial",
+        "elementId": "d6cd2f77cc32685b3fed2ba1",
+        "type": "image/gif"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "457abf7c524e3122689f8776",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Hinge (Standard)",
+        "elementId": "3fd407a6642e442e2ee75aaf",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Hinge (Cabinet)",
+        "elementId": "7f2c49f28bfb940182c6aab1",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Hafele 329_17_552.x_t",
+        "elementId": "c621fe6baca488a0ba2a18b9",
+        "type": "application/x_t"
+      }
+    ]
+  },
+  {
+    "slug": "image",
+    "name": "Image (Pascoe)",
+    "description": "Overlays images onto your part without manual sketches",
+    "developer": "Michael Pascoe, Billy",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "f7a45d78c374497d37c1d2cb",
+    "url": "https://cad.onshape.com/documents/f7a45d78c374497d37c1d2cb/w/04c6c220e40120d79db4c05e/e/557019cd8b843cc475681faf",
+    "studios": [
+      {
+        "name": "Image (Pascoe)",
+        "elementId": "557019cd8b843cc475681faf",
+        "microversion": "e909c0cd96487d3519a08490",
+        "url": "https://cad.onshape.com/documents/f7a45d78c374497d37c1d2cb/w/04c6c220e40120d79db4c05e/e/557019cd8b843cc475681faf",
+        "file": "features/image/image.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "161ce64bb947e34f19588b33",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Tutorial",
+        "elementId": "af89d519b2985176cfd7eb55",
+        "type": "video/mp4"
+      },
+      {
+        "name": "bmw iso front.jpeg",
+        "elementId": "2c0f79c2a0825fb7b098a037",
+        "type": "image/jpeg"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "5c73ec0e9be2501002836277",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "80ee78dc0c18250fb228247a",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Pumpkin Rendering 2.png",
+        "elementId": "d83dace235800e90eaf04520",
+        "type": "image/png"
+      },
+      {
+        "name": "Onshape logo.png",
+        "elementId": "0937460c4549ebc318b24fb0",
+        "type": "image/png"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "1f9bf54dcbfce7cef7774062",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "imprint",
+    "name": "Imprint (Pascoe)",
+    "description": "Imprints a shape from your library into the part",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "6033e1d7925a70f711e20b98",
+    "url": "https://cad.onshape.com/documents/6033e1d7925a70f711e20b98/w/071afe3132f98e5ae311d927/e/ab5bb4a6a766bf52ed11b774",
+    "studios": [
+      {
+        "name": "Imprint (Pascoe)",
+        "elementId": "ab5bb4a6a766bf52ed11b774",
+        "microversion": "e66f47f1f2a62730bc51f6f7",
+        "url": "https://cad.onshape.com/documents/6033e1d7925a70f711e20b98/w/071afe3132f98e5ae311d927/e/ab5bb4a6a766bf52ed11b774",
+        "file": "features/imprint/imprint.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example 2",
+        "elementId": "4e02a4068c14650c13aa66cb",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 1",
+        "elementId": "6a8c0e757d922df11dafc2a2",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon.svg",
+        "elementId": "2674c1d0e69800714c7c6573",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail.png",
+        "elementId": "f7e94d74ae434e08f5121651",
+        "type": "image/png"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "0312e957b9bcb58f4322692f",
+        "type": "application/pdf"
+      }
+    ]
+  },
+  {
+    "slug": "inputs",
+    "name": "Inputs (Pascoe)",
+    "description": "A place for users to input data, really useful for mobile",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "3099df8089a5e4f97f82eba3",
+    "url": "https://cad.onshape.com/documents/3099df8089a5e4f97f82eba3/w/6c2272b1d24ccecb95e939e3/e/98e7ea843e8fdda5f175806b",
+    "studios": [
+      {
+        "name": "Inputs (Pascoe)",
+        "elementId": "18c1b1847ead30a6435c5c86",
+        "microversion": "9a9541bc3783c79221c069e0",
+        "url": "https://cad.onshape.com/documents/3099df8089a5e4f97f82eba3/w/6c2272b1d24ccecb95e939e3/e/18c1b1847ead30a6435c5c86",
+        "file": "features/inputs/inputs.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "98e7ea843e8fdda5f175806b",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example.x_t",
+        "elementId": "8c7c7ac499625c2801be348d",
+        "type": "application/x_t"
+      },
+      {
+        "name": "Example 3 (Imported)",
+        "elementId": "bf885ff20655422080cd7762",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2",
+        "elementId": "d6c40dcbba3d104786c58940",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "4301d5bacc77b6ceca93637e",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "483a7c244949d89fbd705b67",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "intersect-views",
+    "name": "Intersect views (Pascoe)",
+    "description": "Turn traditional 2d views into a 3d part",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "6c4ae7073bbb41d485299a31",
+    "url": "https://cad.onshape.com/documents/6c4ae7073bbb41d485299a31/w/a75a42c352a4a591769b844c/e/62d6fd41e2de780af28efcfe",
+    "studios": [
+      {
+        "name": "Intersect Views (Pascoe)",
+        "elementId": "4c0259e9b97c1ea93d85a723",
+        "microversion": "b3ca547518e1c963bf01fc4d",
+        "url": "https://cad.onshape.com/documents/6c4ae7073bbb41d485299a31/w/a75a42c352a4a591769b844c/e/4c0259e9b97c1ea93d85a723",
+        "file": "features/intersect-views/intersect-views.fs"
+      },
+      {
+        "name": "Intersect Views Functions (Pascoe)",
+        "elementId": "62d6fd41e2de780af28efcfe",
+        "microversion": "e9cb1483a765a65af6eaf98d",
+        "url": "https://cad.onshape.com/documents/6c4ae7073bbb41d485299a31/w/a75a42c352a4a591769b844c/e/62d6fd41e2de780af28efcfe",
+        "file": "features/intersect-views/intersect-views-functions.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Rubix",
+        "elementId": "0985e81117678abd46717335",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Tutorial video",
+        "elementId": "e6bedbc063c479100dc77757",
+        "type": "video/mp4"
+      },
+      {
+        "name": "Cyber Truck",
+        "elementId": "edb4c34a7de39c6681c0dee3",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Render Studio",
+        "elementId": "45fdcd609bd61e6c1bb3860d",
+        "type": "onshape-app/onshape/renderstudio"
+      },
+      {
+        "name": "Lockset",
+        "elementId": "3fa7aee126526b3c0974a8d5",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Lockset drawing.jpg",
+        "elementId": "65a234384b917a51773f7eca",
+        "type": "image/jpeg"
+      },
+      {
+        "name": "Tesla truck side view.jfif",
+        "elementId": "8dd9d023c2a1349222a72446",
+        "type": "image/jpeg"
+      },
+      {
+        "name": "Tesla truck front view.jfif",
+        "elementId": "d0a7bba0892cb6a27b1203b3",
+        "type": "image/jpeg"
+      },
+      {
+        "name": "Icon.svg",
+        "elementId": "38d6d04bd614c65542893a78",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail.png",
+        "elementId": "ff4a91da01a95cc26c245e20",
+        "type": "image/png"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "ed27607f72ffe049e00394e3",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Instructions.PNG",
+        "elementId": "4347891e5a8f3931dc231b12",
+        "type": "image/png"
+      },
+      {
+        "name": "Cyber Truck Rendering.png",
+        "elementId": "899fe10ec30f42ec27f5fab7",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "island-extrude",
+    "name": "Island Extrude (Pascoe)",
+    "description": "Extrude with an offset around the extruded face",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "114db515c4c0555c858c84a3",
+    "url": "https://cad.onshape.com/documents/114db515c4c0555c858c84a3/w/d1dcd2c1c42702c1f49b1f02/e/7281a60aa4122f193c5a1aab",
+    "studios": [
+      {
+        "name": "Offset Extrude (Pascoe)",
+        "elementId": "a60b6c9250fa401c4c37bc4e",
+        "microversion": "993859eba7571b1104f9b49b",
+        "url": "https://cad.onshape.com/documents/114db515c4c0555c858c84a3/w/d1dcd2c1c42702c1f49b1f02/e/a60b6c9250fa401c4c37bc4e",
+        "file": "features/island-extrude/offset-extrude.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "073daba46b54994cb29b6b16",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "8922025ca88b9e216dda4baa",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "7281a60aa4122f193c5a1aab",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon.svg",
+        "elementId": "ee897d51881fbe2005fcb7d9",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "measure",
+    "name": "Measure (Pascoe)",
+    "description": "Yet another measuring tool, I don't really use this one",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "e0c13dc3836c7dcba155622a",
+    "url": "https://cad.onshape.com/documents/e0c13dc3836c7dcba155622a/w/c3a138bc21a0284d4afbea62/e/a2290d1b855aec5d8f5af6f3",
+    "studios": [
+      {
+        "name": "Measure (Pascoe)",
+        "elementId": "a2290d1b855aec5d8f5af6f3",
+        "microversion": "fe5c1dcb195c9a0a5871405b",
+        "url": "https://cad.onshape.com/documents/e0c13dc3836c7dcba155622a/w/c3a138bc21a0284d4afbea62/e/a2290d1b855aec5d8f5af6f3",
+        "file": "features/measure/measure.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "548edfc609713c10ef44b14e",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Measure Instructions.pdf",
+        "elementId": "586539378d8d256930a5bce1",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon.svg",
+        "elementId": "6bd3f12c5960af60fdf0d0eb",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail.png",
+        "elementId": "3249996f096594b381bce60d",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "measure-cut-list",
+    "name": "Measure cut list (Pascoe)",
+    "description": "Automatically measures selected parts and makes a cutlist",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "395304920b30c3b382fd312d",
+    "url": "https://cad.onshape.com/documents/395304920b30c3b382fd312d/w/86481637ad1e9da01b0e5d60/e/296c17e767add081ff718e6a",
+    "studios": [
+      {
+        "name": "Measure Cut List (Pascoe)",
+        "elementId": "296c17e767add081ff718e6a",
+        "microversion": "6bea508a982612012a40e535",
+        "url": "https://cad.onshape.com/documents/395304920b30c3b382fd312d/w/86481637ad1e9da01b0e5d60/e/296c17e767add081ff718e6a",
+        "file": "features/measure-cut-list/measure-cut-list.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "e19230df69a29e1fc2259b9d",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Test",
+        "elementId": "1a9bba7c4ad984fcbaa56014",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Drawing - Test",
+        "elementId": "41a3874355dc30b03f2f0010",
+        "type": "onshape-app/drawing"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "4a5c2896f47a4ef808e135b5",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "b2cc0d522c6fa22ed4a4447f",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "324f02771f9eb52256c0df7c",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "measure-mate",
+    "name": "Measure mate (Pascoe)",
+    "description": "Sign aware measureing from a mate coordinate system",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "f7408ded9153310ea3c288ca",
+    "url": "https://cad.onshape.com/documents/f7408ded9153310ea3c288ca/w/0dfb2efb0cb5143f9407bbcd/e/cb5eda94643722ef36b25eba",
+    "studios": [
+      {
+        "name": "Measure mate (Pascoe)",
+        "elementId": "72bc95e441601def73d6276e",
+        "microversion": "6dd6ce34250acdb1c4ea36c3",
+        "url": "https://cad.onshape.com/documents/f7408ded9153310ea3c288ca/w/0dfb2efb0cb5143f9407bbcd/e/72bc95e441601def73d6276e",
+        "file": "features/measure-mate/measure-mate.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "cb5eda94643722ef36b25eba",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "808030fa2cf176c2593a54fb",
+        "type": "image/png"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "effd392d51a655e5fcbd39e5",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "da45549353d87dc4ec3c3d5e",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "modify-composite",
+    "name": "Modify composite (Pascoe)",
+    "description": "Add or remove parts from an existing composite part",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "9b787335e127af400658d0fe",
+    "url": "https://cad.onshape.com/documents/9b787335e127af400658d0fe/w/f5e2831d57d897a851f37eaa/e/771c1cdda12ad928d6370688",
+    "studios": [
+      {
+        "name": "Modify composite (Pascoe)",
+        "elementId": "771c1cdda12ad928d6370688",
+        "microversion": "30e87a5878a7fa8ebfb9fedb",
+        "url": "https://cad.onshape.com/documents/9b787335e127af400658d0fe/w/f5e2831d57d897a851f37eaa/e/771c1cdda12ad928d6370688",
+        "file": "features/modify-composite/modify-composite.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "FeatureScript Library",
+        "elementId": "66c9623b96bdd9183ebe0f3a",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Example",
+        "elementId": "474312aaf9a9cc2bf26b2120",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "c9ec6274d49394397579d860",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "efd2435658feb2dac05308f9",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "multi-fillet",
+    "name": "Multi fillet (Pascoe)",
+    "description": "Automated fillets with solving iterations",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "51ae5cd294f994bd5e497c10",
+    "url": "https://cad.onshape.com/documents/51ae5cd294f994bd5e497c10/w/e27a64b8660ccf2ce707d1c9/e/c58b83790095bd6d349174b9",
+    "studios": [
+      {
+        "name": "Multi fillet",
+        "elementId": "1cb1c8f12dffd3007560a743",
+        "microversion": "ca387bf539867644f8130c90",
+        "url": "https://cad.onshape.com/documents/51ae5cd294f994bd5e497c10/w/e27a64b8660ccf2ce707d1c9/e/1cb1c8f12dffd3007560a743",
+        "file": "features/multi-fillet/multi-fillet.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "c58b83790095bd6d349174b9",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Multi fillet.svg",
+        "elementId": "87a52fbbeb14b16930eb25df",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "offset-adjacent-faces",
+    "name": "Offset Adjacent Faces (Pascoe)",
+    "description": "Moves all of the adjacent faces inward or outward",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "725911b3d26eaad0ab951314",
+    "url": "https://cad.onshape.com/documents/725911b3d26eaad0ab951314/w/1915daf3a2ddbe886b6609db/e/f3f22f33144550c1ad9b5e4b",
+    "studios": [
+      {
+        "name": "Offset Adjacent Faces (Pascoe)",
+        "elementId": "6dee0c37cda944e0b01e5cb0",
+        "microversion": "0434ed4433a5cc413a989537",
+        "url": "https://cad.onshape.com/documents/725911b3d26eaad0ab951314/w/1915daf3a2ddbe886b6609db/e/6dee0c37cda944e0b01e5cb0",
+        "file": "features/offset-adjacent-faces/offset-adjacent-faces.fs"
+      },
+      {
+        "name": "Feature Studio 1",
+        "elementId": "fca05e4e2a379f45d67bcc24",
+        "microversion": "564fe45da55b7b6a3c3bcc95",
+        "url": "https://cad.onshape.com/documents/725911b3d26eaad0ab951314/w/1915daf3a2ddbe886b6609db/e/fca05e4e2a379f45d67bcc24",
+        "file": null
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Examples",
+        "elementId": "d5adef36cba1beab5ebf21a4",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "f3f22f33144550c1ad9b5e4b",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "f18aa5411e1c58c9f53d73f7",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "4004a1f7980bc0268da6f3e3",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "pattern-and-sweep",
+    "name": "Pattern & Sweep (Pascoe)",
+    "description": "Sweep one profile along multiple different paths at once",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "76442daf92ce43df74883ec6",
+    "url": "https://cad.onshape.com/documents/76442daf92ce43df74883ec6/w/2f4ea4d52c5fb26051e11c55/e/cdac35e0ee54c70d46280df1",
+    "studios": [
+      {
+        "name": "Pattern & Sweep (Pascoe)",
+        "elementId": "cdac35e0ee54c70d46280df1",
+        "microversion": "89bdcff91c1cf9e7b227847f",
+        "url": "https://cad.onshape.com/documents/76442daf92ce43df74883ec6/w/2f4ea4d52c5fb26051e11c55/e/cdac35e0ee54c70d46280df1",
+        "file": "features/pattern-and-sweep/pattern-and-sweep.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example 1",
+        "elementId": "d072106a68c04fc5d0a6862c",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2",
+        "elementId": "44d9cf078890fee10b08a578",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 3",
+        "elementId": "4d0540dc070ac20d87af522c",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "1306dffca5c9a653e451ba5d",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "e99d4ff6bc37dba049095aa5",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "6de03bc9429c76785ba93c48",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Profiles",
+        "elementId": "04431cdb6248b40faf4c1021",
+        "type": "onshape/partstudio"
+      }
+    ]
+  },
+  {
+    "slug": "polyline",
+    "name": "Polyline (Pascoe)",
+    "description": "A simple polyline tool for creating segmented polylines in 3D",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "e3d3fa2e9b9315d90a022fd6",
+    "url": "https://cad.onshape.com/documents/e3d3fa2e9b9315d90a022fd6/w/87d41ab722e131044c7f6343/e/2683e9af7df0ffeb50402382",
+    "studios": [
+      {
+        "name": "Polyline (Pascoe)",
+        "elementId": "0626bfd85f3dad5eac2b66ec",
+        "microversion": "4d16f0dab5dc5793b777a4e6",
+        "url": "https://cad.onshape.com/documents/e3d3fa2e9b9315d90a022fd6/w/87d41ab722e131044c7f6343/e/0626bfd85f3dad5eac2b66ec",
+        "file": "features/polyline/polyline.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "2683e9af7df0ffeb50402382",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "625c090ca82a9820bad8d3e2",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "29233fe42b832a4ce6b6ffdd",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "poly-loft",
+    "name": "Poly Loft (Pascoe)",
+    "description": "Creates a series of zero tancency lofted surfaces between edges",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "8fe7a6620aad6c2461779c19",
+    "url": "https://cad.onshape.com/documents/8fe7a6620aad6c2461779c19/w/1ba3f9949c41673e959e96a6/e/a11b038800c90c8b3c89ee1d",
+    "studios": [
+      {
+        "name": "Poly Loft (Pascoe)",
+        "elementId": "7a801a3c9ac40ffd8e08a406",
+        "microversion": "9d8fc7a924e5fe2af84f5a77",
+        "url": "https://cad.onshape.com/documents/8fe7a6620aad6c2461779c19/w/1ba3f9949c41673e959e96a6/e/7a801a3c9ac40ffd8e08a406",
+        "file": "features/poly-loft/poly-loft.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "a11b038800c90c8b3c89ee1d",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "261e0c9c1b787564e92c2648",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "06e6adccfd78c3abb127644d",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "proximity-pattern",
+    "name": "Proximity pattern (Pascoe)",
+    "description": "Creates a query feature pattern applied by proximity to target",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "fce46e09d7b9f849340b23ea",
+    "url": "https://cad.onshape.com/documents/fce46e09d7b9f849340b23ea/w/c65d3d1713d0641f5fcd7bc1/e/d1b89da977b533c837ee6994",
+    "studios": [
+      {
+        "name": "Constrained Surface+ (Pascoe)",
+        "elementId": "d9911a4034791798ee880adc",
+        "microversion": "625ebca7799cd3197772eb49",
+        "url": "https://cad.onshape.com/documents/fce46e09d7b9f849340b23ea/w/c65d3d1713d0641f5fcd7bc1/e/d9911a4034791798ee880adc",
+        "file": "features/proximity-pattern/constrained-surface-plus.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "d1b89da977b533c837ee6994",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "75538f542eeb7d952cb1ebf4",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "a76a995de447903cdc557313",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "q-this-side",
+    "name": "qThisSide (Pascoe)",
+    "description": "Finds parts on one side of a mate connector (For developers)",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "3b7cb6cdfff8caa4fde98d8e",
+    "url": "https://cad.onshape.com/documents/3b7cb6cdfff8caa4fde98d8e/w/e656ed116b6492f6e01625fd/e/36ee53f33bea2a368d4066a5",
+    "studios": [
+      {
+        "name": "qThisSide (Pascoe)",
+        "elementId": "36ee53f33bea2a368d4066a5",
+        "microversion": "14ac16f98496f80b6e417895",
+        "url": "https://cad.onshape.com/documents/3b7cb6cdfff8caa4fde98d8e/w/e656ed116b6492f6e01625fd/e/36ee53f33bea2a368d4066a5",
+        "file": "features/q-this-side/q-this-side.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "eadcf365f911e7410b5d0e23",
+        "type": "onshape/partstudio"
+      }
+    ]
+  },
+  {
+    "slug": "reflected-ceiling-plan",
+    "name": "Reflected Ceiling Plan (Pascoe)",
+    "description": "Creates a reflected ceiling plan by slicing and mirroring",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "ab920ce0dab5080d5baa11df",
+    "url": "https://cad.onshape.com/documents/ab920ce0dab5080d5baa11df/w/377c5a8041983e2921ffe98c/e/265d0431b84b892adb33745b",
+    "studios": [
+      {
+        "name": "Reflected Ceiling Plan (Pascoe)",
+        "elementId": "aea7ca00dc68ff92c1ca3028",
+        "microversion": "f15ed3d3397e7c7e64bf47cb",
+        "url": "https://cad.onshape.com/documents/ab920ce0dab5080d5baa11df/w/377c5a8041983e2921ffe98c/e/aea7ca00dc68ff92c1ca3028",
+        "file": "features/reflected-ceiling-plan/reflected-ceiling-plan.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "265d0431b84b892adb33745b",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "64dd9d9a6bf09763689c5a68",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "b005c6df2aeb5eb3236459bb",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "4c425a31d5c76b85579d079d",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "regen-sim",
+    "name": "Regen sim",
+    "description": "Simulates part creation, for testing Onshape's regen time",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "c85616a5dd4d6e947ab3f2e1",
+    "url": "https://cad.onshape.com/documents/c85616a5dd4d6e947ab3f2e1/w/49804645a7af11e6153a876d/e/65fe4af74e7e18ab6a5c6805",
+    "studios": [
+      {
+        "name": "Regen sim",
+        "elementId": "9dd75a77c4672a9d97ba18d3",
+        "microversion": "772fb016d72dccbe1194c32c",
+        "url": "https://cad.onshape.com/documents/c85616a5dd4d6e947ab3f2e1/w/49804645a7af11e6153a876d/e/9dd75a77c4672a9d97ba18d3",
+        "file": "features/regen-sim/regen-sim.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Clock.svg",
+        "elementId": "8fc73943b11207220e466c25",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Example - 1",
+        "elementId": "d28f05f39723e1392e21853d",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example - 2",
+        "elementId": "65fe4af74e7e18ab6a5c6805",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Instructions.pdf",
+        "elementId": "3aec4bdb2185c695ae46c14c",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Regen sim chart.png",
+        "elementId": "c2943fc5f089b1d162550e53",
+        "type": "image/png"
+      },
+      {
+        "name": "Onshape Regen Sim - Results.pdf",
+        "elementId": "5018c8570c1041aa7688ba18",
+        "type": "application/pdf"
+      }
+    ]
+  },
+  {
+    "slug": "revolve-separate",
+    "name": "Revolve Separate (Pascoe)",
+    "description": "Revolves adjacent sketch faces as seperate bodies",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "5c1a3df120488d41badd96ab",
+    "url": "https://cad.onshape.com/documents/5c1a3df120488d41badd96ab/w/5f6780c698b05b958f3e08b8/e/6cce5a7593034b053b0db5bd",
+    "studios": [
+      {
+        "name": "Revolve Separate (Pascoe)",
+        "elementId": "01232e8420360c384f6a94c0",
+        "microversion": "273655e420789e9aa57fdb44",
+        "url": "https://cad.onshape.com/documents/5c1a3df120488d41badd96ab/w/5f6780c698b05b958f3e08b8/e/01232e8420360c384f6a94c0",
+        "file": "features/revolve-separate/revolve-separate.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "6cce5a7593034b053b0db5bd",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "98ad04b9370bde9eb72870e3",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon.svg",
+        "elementId": "48ceb2269116527897b97ff7",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail.png",
+        "elementId": "1142319971261d33dc8f3048",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "section",
+    "name": "Section (Pascoe)",
+    "description": "Split the selected parts, like a section view",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "bdffe7bf48f3b4155e85d073",
+    "url": "https://cad.onshape.com/documents/bdffe7bf48f3b4155e85d073/w/4aa864c3858500b61d8570f5/e/433e168b78be95d2d6e248ec",
+    "studios": [
+      {
+        "name": "Section (Pascoe)",
+        "elementId": "433e168b78be95d2d6e248ec",
+        "microversion": "8abd5cf72c4b2883ce638372",
+        "url": "https://cad.onshape.com/documents/bdffe7bf48f3b4155e85d073/w/4aa864c3858500b61d8570f5/e/433e168b78be95d2d6e248ec",
+        "file": "features/section/section.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "310ce09906d1409f3c49a5f2",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example II",
+        "elementId": "c05408d7f5b69bfedfcabb5e",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "55e1e821f8374840e4b50ac9",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "32653366b1560b3242dd56ac",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "7066c17022ede4184b6daa77",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "shape",
+    "name": "Shape (Pascoe)",
+    "description": "Quickly insert primative shapes",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "dccb6d6af4428b3de8f548f1",
+    "url": "https://cad.onshape.com/documents/dccb6d6af4428b3de8f548f1/w/81059adfaccac737aaa37333/e/26463860dfecd5bc9c368b12",
+    "studios": [
+      {
+        "name": "Shape (Pascoe)",
+        "elementId": "e91279e6a86f7856901eeb83",
+        "microversion": "44281f989da83abf851e0261",
+        "url": "https://cad.onshape.com/documents/dccb6d6af4428b3de8f548f1/w/81059adfaccac737aaa37333/e/e91279e6a86f7856901eeb83",
+        "file": "features/shape/shape.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "26463860dfecd5bc9c368b12",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon.svg",
+        "elementId": "0ee61af6de5335dcdd6f7a92",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "0add532514b26d66b2072b14",
+        "type": "application/pdf"
+      }
+    ]
+  },
+  {
+    "slug": "shelves",
+    "name": "Shelves (Pascoe)",
+    "description": "Adds shelves and holes between two parts",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "0fd0d47d9fced5bd2f4e9a65",
+    "url": "https://cad.onshape.com/documents/0fd0d47d9fced5bd2f4e9a65/w/bc8c5451b55eed1b1f21d5c8/e/570ef44fc03ea112a17ce75f",
+    "studios": [
+      {
+        "name": "Shelves (Pascoe)",
+        "elementId": "fa063cc724c97cce5e5faac2",
+        "microversion": "933c17159fd7a33eb51b53a9",
+        "url": "https://cad.onshape.com/documents/0fd0d47d9fced5bd2f4e9a65/w/bc8c5451b55eed1b1f21d5c8/e/fa063cc724c97cce5e5faac2",
+        "file": "features/shelves/shelves.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "570ef44fc03ea112a17ce75f",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "59c2e51606af063d535bcac4",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "31996548204149923fc11bc5",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "21abc3b4b8f40d72983d8e63",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "single-edge-fillet",
+    "name": "Single Edge Fillet (Pascoe)",
+    "description": "Creates bulk single edge variable fillets.",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "8a2fcb9976107597036fb0bc",
+    "url": "https://cad.onshape.com/documents/8a2fcb9976107597036fb0bc/w/d2dd0e1deb92ecd54cf2ea8d/e/c5c12b739b4121f6d07275ae",
+    "studios": [
+      {
+        "name": "Single Edge Fillet (Pascoe)",
+        "elementId": "a70670c85675ee16f7cba4bc",
+        "microversion": "9daa030fd3eefa03197e94d4",
+        "url": "https://cad.onshape.com/documents/8a2fcb9976107597036fb0bc/w/d2dd0e1deb92ecd54cf2ea8d/e/a70670c85675ee16f7cba4bc",
+        "file": "features/single-edge-fillet/single-edge-fillet.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "c5c12b739b4121f6d07275ae",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "2226d28dce345b207b88a8cc",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "ca97d4dc71afe943d7681118",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "spiral",
+    "name": "Spiral (Pascoe)",
+    "description": "Creates a spiral part",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "abb998532f54a132a42bea8b",
+    "url": "https://cad.onshape.com/documents/abb998532f54a132a42bea8b/w/b0d311a0342c2b1e722bdaf1/e/fd1c85d2bd07ba022788d886",
+    "studios": [
+      {
+        "name": "Spiral (Pascoe)",
+        "elementId": "fd1c85d2bd07ba022788d886",
+        "microversion": "62622ced11c00318e3396216",
+        "url": "https://cad.onshape.com/documents/abb998532f54a132a42bea8b/w/b0d311a0342c2b1e722bdaf1/e/fd1c85d2bd07ba022788d886",
+        "file": "features/spiral/spiral.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "FeatureScript Library",
+        "elementId": "6b888f2d882f3d9cadb8d0db",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Example 1 - Spiral",
+        "elementId": "79973a0f955c53b07d20e46e",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon",
+        "elementId": "64634530bfe7fcc9d95e307f",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Example 3 - Vortex",
+        "elementId": "061d3a0f61df99c97b93008d",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2 - Corbel",
+        "elementId": "bf996a2cce22d175e0af0977",
+        "type": "onshape/partstudio"
+      }
+    ]
+  },
+  {
+    "slug": "split-joints",
+    "name": "Split Joints (Pascoe)",
+    "description": "Splits square empty \"frame\" like parts (DEPRICATED)",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": true,
+    "documentId": "55a675ab42d69e59cec13422",
+    "url": "https://cad.onshape.com/documents/55a675ab42d69e59cec13422/w/6c9a7e0449c7b3d48e26243b/e/dbf3faab678fa94cc754709b",
+    "studios": [
+      {
+        "name": "Split Joints (Pascoe)",
+        "elementId": "dbf3faab678fa94cc754709b",
+        "microversion": "1e89837b4228270687388e79",
+        "url": "https://cad.onshape.com/documents/55a675ab42d69e59cec13422/w/6c9a7e0449c7b3d48e26243b/e/dbf3faab678fa94cc754709b",
+        "file": "features/split-joints/split-joints.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "fc4f13dd438b78b27b74efb0",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "11c982f595b9657a61ac427b",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "0a90f250e585a5d9e96d9f3b",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "split-pattern",
+    "name": "Split Pattern (Pascoe)",
+    "description": "Patterns a split along a part",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "9846e66282d17a77d8f6cd98",
+    "url": "https://cad.onshape.com/documents/9846e66282d17a77d8f6cd98/w/ac0267666f82d3a23e68eb6e/e/a0c19721c7ca872dc7998df3",
+    "studios": [
+      {
+        "name": "Split Pattern (BETA) (Pascoe)",
+        "elementId": "7019d5fbd170ce48304242f3",
+        "microversion": "986abbba7768d4381164dc09",
+        "url": "https://cad.onshape.com/documents/9846e66282d17a77d8f6cd98/w/ac0267666f82d3a23e68eb6e/e/7019d5fbd170ce48304242f3",
+        "file": "features/split-pattern/split-pattern-beta.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example 1",
+        "elementId": "a0c19721c7ca872dc7998df3",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "(Onshape) Split pattern.png (1)",
+        "elementId": "7966100d4111bcf7ce693183",
+        "type": "image/png"
+      },
+      {
+        "name": "(Onshape) Split pattern.svg (1)",
+        "elementId": "8a3bcd40d4e3b2607cf99ec9",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "spookify",
+    "name": "Spookify (Pascoe)",
+    "description": "Creates a spookie environment (For iPhone AR View)",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "1d0ce47ea5c653b0c737c885",
+    "url": "https://cad.onshape.com/documents/1d0ce47ea5c653b0c737c885/w/44ba518ced34715b86cc2c52/e/d6e729e2d79ec496eca2e337",
+    "studios": [
+      {
+        "name": "Spookify (Pascoe)",
+        "elementId": "963a1215819475bd4f2ebd33",
+        "microversion": "1213981c8037cf65c3e25110",
+        "url": "https://cad.onshape.com/documents/1d0ce47ea5c653b0c737c885/w/44ba518ced34715b86cc2c52/e/963a1215819475bd4f2ebd33",
+        "file": "features/spookify/spookify.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "To Instantiate.x_t",
+        "elementId": "d1f10236efc8cc4d7ce66577",
+        "type": "application/x_t"
+      },
+      {
+        "name": "To Instantiate",
+        "elementId": "ace70d865985b49ea2ef6ab4",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "46cc87585f50694b0945ad51",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Example",
+        "elementId": "d6e729e2d79ec496eca2e337",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Spookify AR.gif",
+        "elementId": "073af5667f4824171b2acb67",
+        "type": "image/gif"
+      },
+      {
+        "name": "Pumpkin",
+        "elementId": "bd5c12d36d7377395446564b",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Pumpkin Rendering 2.png",
+        "elementId": "02c5475ba06e41cccf041743",
+        "type": "image/png"
+      },
+      {
+        "name": "Pumpkin Rendering 1.png",
+        "elementId": "f7bd085d9b5c6fa5280dbb46",
+        "type": "image/png"
+      },
+      {
+        "name": "Thumbnail.png",
+        "elementId": "71e68d9ad127e4528f26cf32",
+        "type": "image/png"
+      },
+      {
+        "name": "Spookify.svg",
+        "elementId": "bc3be7038855857edf85ea4b",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Ghost",
+        "elementId": "a0d77f39821de6ffe564b44c",
+        "type": "onshape/partstudio"
+      }
+    ]
+  },
+  {
+    "slug": "string-serializer",
+    "name": "String Serializer (Pascoe)",
+    "description": "Serialize and deserialize strings for passing data through non string parameters",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "2783369595af1f3a8cb1cdb0",
+    "url": "https://cad.onshape.com/documents/2783369595af1f3a8cb1cdb0/w/9999aaa8b0f253133c20d3fb/e/0f8033b3790e53e00b3e19fe",
+    "studios": [
+      {
+        "name": "String Serializer (Pascoe)",
+        "elementId": "52e765d7779c0b1570484166",
+        "microversion": "4cb5c56bf51a0d17a75b8314",
+        "url": "https://cad.onshape.com/documents/2783369595af1f3a8cb1cdb0/w/9999aaa8b0f253133c20d3fb/e/52e765d7779c0b1570484166",
+        "file": "features/string-serializer/string-serializer.fs"
+      },
+      {
+        "name": "Functions",
+        "elementId": "05dd9a708118f9df5ea13d58",
+        "microversion": "cdf290d43b3ac09ac2d2d295",
+        "url": "https://cad.onshape.com/documents/2783369595af1f3a8cb1cdb0/w/9999aaa8b0f253133c20d3fb/e/05dd9a708118f9df5ea13d58",
+        "file": "features/string-serializer/functions.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "0f8033b3790e53e00b3e19fe",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library.pdf",
+        "elementId": "924c7a4b4c79a90a5b4a6af5",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Assembly 1",
+        "elementId": "faf013538e306b72a547211e",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "Icon",
+        "elementId": "fa2ef9a0c2470542db119701",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "BOM : Assembly 1",
+        "elementId": "38197cfa0828e438e82e24f2",
+        "type": "onshape/billofmaterials"
+      }
+    ]
+  },
+  {
+    "slug": "surface-mate-connector",
+    "name": "Surface Mate Connector (Pascoe)",
+    "description": "Creates a fake mate connector that can be referenced",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "c17cc15051561f01e2fc6d0d",
+    "url": "https://cad.onshape.com/documents/c17cc15051561f01e2fc6d0d/w/0bb0f81634f416efec682e91/e/943d5ccaf03ba1f5f5a56473",
+    "studios": [
+      {
+        "name": "Surface mate connector (Pascoe)",
+        "elementId": "943d5ccaf03ba1f5f5a56473",
+        "microversion": "913766ecc29310703d13a314",
+        "url": "https://cad.onshape.com/documents/c17cc15051561f01e2fc6d0d/w/0bb0f81634f416efec682e91/e/943d5ccaf03ba1f5f5a56473",
+        "file": "features/surface-mate-connector/surface-mate-connector.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "81e13b859e7facbfb47d1355",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "acf5163a641e12ed51778c6c",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Icon",
+        "elementId": "53be35fd8c722c9bcdcbb5b9",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "d7f67a0e2a11f7a026527875",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "sweep-blend",
+    "name": "Sweep blend (Pascoe)",
+    "description": "Blends two faces along an edge",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "47f7c8201bf477d8d5776bb2",
+    "url": "https://cad.onshape.com/documents/47f7c8201bf477d8d5776bb2/w/3d4854634ce4f19017ccec17/e/d9285148407af04dde40a1a4",
+    "studios": [
+      {
+        "name": "Sweep blend (Pascoe)",
+        "elementId": "ee96a9c2b7e5d1ee060f400c",
+        "microversion": "380ff6791479cc14f79b69be",
+        "url": "https://cad.onshape.com/documents/47f7c8201bf477d8d5776bb2/w/3d4854634ce4f19017ccec17/e/ee96a9c2b7e5d1ee060f400c",
+        "file": "features/sweep-blend/sweep-blend.fs"
+      },
+      {
+        "name": "Approximate spline",
+        "elementId": "19e7a186cb8a33aa7d8a3a8e",
+        "microversion": "c0fe4a9af9220cf970b077a4",
+        "url": "https://cad.onshape.com/documents/47f7c8201bf477d8d5776bb2/w/3d4854634ce4f19017ccec17/e/19e7a186cb8a33aa7d8a3a8e",
+        "file": "features/sweep-blend/approximate-spline.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "d9285148407af04dde40a1a4",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "6f2767eda4042a2ac0dfc54c",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Sweep blend.svg",
+        "elementId": "720c87808b3aa30908f34ffd",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "3e50832fa3bfc020b06aea29",
+        "type": "image/png"
+      },
+      {
+        "name": "Sweep blend desc image (1).png",
+        "elementId": "9e31caafcbfbdbdd10c6dba9",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "sweep-separate",
+    "name": "Sweep Separate (Pascoe)",
+    "description": "Sweeps adjacent sketch faces as separate bodies",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "85185b4d4f5b3e85f3094895",
+    "url": "https://cad.onshape.com/documents/85185b4d4f5b3e85f3094895/w/771f77c2109cca907aca7278/e/ac7d57dd0c3ae3285f23c1ab",
+    "studios": [
+      {
+        "name": "Sweep Separate (Pascoe)",
+        "elementId": "022ba3acd4e8110f81a0f2a3",
+        "microversion": "42ee29ba1dc9efe4013cf1e8",
+        "url": "https://cad.onshape.com/documents/85185b4d4f5b3e85f3094895/w/771f77c2109cca907aca7278/e/022ba3acd4e8110f81a0f2a3",
+        "file": "features/sweep-separate/sweep-separate.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "ac7d57dd0c3ae3285f23c1ab",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon",
+        "elementId": "28f44b89f3433cd37fc308e1",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "a94e9b18dc2d924c55174741",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "f994f42cdd654c56a881f92e",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "text",
+    "name": "Text (Pascoe)",
+    "description": "Inserts text on a part",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "b1d09c5e0246be7b23c22292",
+    "url": "https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/b2fd066143872bf1cd73ced7",
+    "studios": [
+      {
+        "name": "Text (Pascoe)",
+        "elementId": "9ff6d6392c1eb87817012576",
+        "microversion": "72a4c77ba8801f1b6139f76f",
+        "url": "https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/9ff6d6392c1eb87817012576",
+        "file": "features/text/text.fs"
+      },
+      {
+        "name": "Text Functions (Pascoe)",
+        "elementId": "b2fd066143872bf1cd73ced7",
+        "microversion": "21c1652f0a3e50a5aa263d9f",
+        "url": "https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/b2fd066143872bf1cd73ced7",
+        "file": "features/text/text-functions.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "5325bb774e16c44d8255a0df",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "33273b41b904c4e89e48e0a6",
+        "type": "application/pdf"
+      },
+      {
+        "name": "[IN PROGRESS] Custom font example",
+        "elementId": "fd2a6dc7618ed0221bfa9167",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Custom font - Great Vibes.dxf",
+        "elementId": "c288c3e5f56b1be00da4e0fc",
+        "type": "application/dxf"
+      },
+      {
+        "name": "Text.svg",
+        "elementId": "8842c738c4b2ed64b2c83a97",
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  {
+    "slug": "thickness-analysis",
+    "name": "Thickness Analysis (Pascoe)",
+    "description": "An analysis tool for measuring the thickness of two faces",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "55e98155dca4ba4e8049a18d",
+    "url": "https://cad.onshape.com/documents/55e98155dca4ba4e8049a18d/w/dbf02fb86aafef13f08be126/e/8f2217dab1f3f45c5e1d5ee8",
+    "studios": [
+      {
+        "name": "Thickness analysis (Pascoe)",
+        "elementId": "c1fcec00ad4e3a44bd7f5a8c",
+        "microversion": "2b5aaf6acea4ecff1f79aff1",
+        "url": "https://cad.onshape.com/documents/55e98155dca4ba4e8049a18d/w/dbf02fb86aafef13f08be126/e/c1fcec00ad4e3a44bd7f5a8c",
+        "file": "features/thickness-analysis/thickness-analysis.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example 1",
+        "elementId": "67100c66e805cdf37822750a",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Animation",
+        "elementId": "52d7f9c450cfdc0bfd43263f",
+        "type": "onshape/assembly"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "3d08a2991c7bcfa71568bcde",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "e66b0a1615744cd1af8c0b36",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Example 2",
+        "elementId": "d808585cb112886cc421e0f4",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 3",
+        "elementId": "c627eb79a6d2f255da68ec8c",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "8f2217dab1f3f45c5e1d5ee8",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Front.png",
+        "elementId": "2b58bb75de790ae577f4ae71",
+        "type": "image/png"
+      },
+      {
+        "name": "Side.png",
+        "elementId": "e5a0cf138e9d11f26d408f5f",
+        "type": "image/png"
+      },
+      {
+        "name": "Description image.png",
+        "elementId": "4f701fa14613db1206d2c091",
+        "type": "image/png"
+      },
+      {
+        "name": "BOM : Animation",
+        "elementId": "c71da4cb781380caca94cae8",
+        "type": "onshape/billofmaterials"
+      }
+    ]
+  },
+  {
+    "slug": "topographinator",
+    "name": "Topographinator (Pascoe)",
+    "description": "Offsets and extrudes a given shape forming a neat shape",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "af87f92a8aacda9b29d58899",
+    "url": "https://cad.onshape.com/documents/af87f92a8aacda9b29d58899/w/895817513a38f6bc735f701b/e/c85bdda99cd08298fc76cddf",
+    "studios": [
+      {
+        "name": "Tographinator (Pascoe)",
+        "elementId": "c85bdda99cd08298fc76cddf",
+        "microversion": "1d733ee3746d098f21496055",
+        "url": "https://cad.onshape.com/documents/af87f92a8aacda9b29d58899/w/895817513a38f6bc735f701b/e/c85bdda99cd08298fc76cddf",
+        "file": "features/topographinator/tographinator.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example 1",
+        "elementId": "e071ae40ca9ca8c06fa274ce",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Topographinator Instructions",
+        "elementId": "48e260db360d36d2afa9b401",
+        "type": "application/pdf"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "3ce435b13a3c08a7703ae966",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Example 3",
+        "elementId": "6dda9522e058b218da5febee",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2 - River Table",
+        "elementId": "660ecef08fd7c9554dd6cad9",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon",
+        "elementId": "df90f5aeb3090a82986a8715",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail.png",
+        "elementId": "18633fe28b95d0023d33bddf",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "validator",
+    "name": "Validator (Pascoe)",
+    "description": "For checking if conditions are met",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "3a54d2dbf81d4794ca91cf96",
+    "url": "https://cad.onshape.com/documents/3a54d2dbf81d4794ca91cf96/w/46bdb1e274ee65b86ae95d25/e/4fda2165f2b60dec1288639a",
+    "studios": [
+      {
+        "name": "Validator (Pascoe)",
+        "elementId": "4fda2165f2b60dec1288639a",
+        "microversion": "6a2f10e5d965c340ca79e570",
+        "url": "https://cad.onshape.com/documents/3a54d2dbf81d4794ca91cf96/w/46bdb1e274ee65b86ae95d25/e/4fda2165f2b60dec1288639a",
+        "file": "features/validator/validator.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "096c16205618c417b54fb247",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "icon.svg",
+        "elementId": "8f497b8002155949a8edb31c",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "e7d26d2dd1bbfd3d5349ee7d",
+        "type": "application/pdf"
+      }
+    ]
+  },
+  {
+    "slug": "variable-plus",
+    "name": "Variable+ (Pascoe)",
+    "description": "Like the variable feature, but with rounding",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "6625f962756433f4e73a9a57",
+    "url": "https://cad.onshape.com/documents/6625f962756433f4e73a9a57/w/121f7a316fc3632256efd688/e/22ec1ea0263fa47b0cbbd21b",
+    "studios": [
+      {
+        "name": "Variable+ (Pascoe)",
+        "elementId": "22ec1ea0263fa47b0cbbd21b",
+        "microversion": "71047ee753db71cc1a395cde",
+        "url": "https://cad.onshape.com/documents/6625f962756433f4e73a9a57/w/121f7a316fc3632256efd688/e/22ec1ea0263fa47b0cbbd21b",
+        "file": "features/variable-plus/variable-plus.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example 1",
+        "elementId": "d20c312fd0c170f1d902f163",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "362145bfdfd342d8cf4cdfef",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Example 2",
+        "elementId": "389da4839b8d7d4537fa7281",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Icon",
+        "elementId": "246a5be2bee832bd3b347b27",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "fc4c36388f786afb6b60d2db",
+        "type": "image/png"
+      }
+    ]
+  },
+  {
+    "slug": "volume-optimizer",
+    "name": "Volume optimizer (Pascoe)",
+    "description": "Optimizes a part to match a specific volume or area",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "30239670b5cd31ef25f40d2c",
+    "url": "https://cad.onshape.com/documents/30239670b5cd31ef25f40d2c/w/9d4d78ca8d9f52bb9d968b92/e/6a55182e48afb3d6d1445b96",
+    "studios": [
+      {
+        "name": "Volume optimizer (Pascoe)",
+        "elementId": "198e28949188fe3470e26aa5",
+        "microversion": "1fea5fe39a8723e95c1017fe",
+        "url": "https://cad.onshape.com/documents/30239670b5cd31ef25f40d2c/w/9d4d78ca8d9f52bb9d968b92/e/198e28949188fe3470e26aa5",
+        "file": "features/volume-optimizer/volume-optimizer.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example 1",
+        "elementId": "6a55182e48afb3d6d1445b96",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 3",
+        "elementId": "8ebd2e35ddc3e19bc190d1c7",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Example 2",
+        "elementId": "93941f71038b7160b28e70b4",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "Thumbnail",
+        "elementId": "8f939e28300a01b2081e41df",
+        "type": "image/png"
+      },
+      {
+        "name": "Icon",
+        "elementId": "69de3f47dbb700af24ef45d1",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "46d43d4c6e88b82188bbff08",
+        "type": "application/pdf"
+      }
+    ]
+  },
+  {
+    "slug": "zone-delete",
+    "name": "Zone Delete (Pascoe)",
+    "description": "Deletes parts based on selected zones or regions",
+    "developer": "Michael Pascoe",
+    "starred": false,
+    "deprecated": false,
+    "documentId": "802c0d94bd4e6bf79ca6b048",
+    "url": "https://cad.onshape.com/documents/802c0d94bd4e6bf79ca6b048/w/a9f83cc333365ef7cd109c88/e/281db4e0d32c86824cf1929b",
+    "studios": [
+      {
+        "name": "Zone Delete (Pascoe)",
+        "elementId": "281db4e0d32c86824cf1929b",
+        "microversion": "928c8fcedfef4a39cefca235",
+        "url": "https://cad.onshape.com/documents/802c0d94bd4e6bf79ca6b048/w/a9f83cc333365ef7cd109c88/e/281db4e0d32c86824cf1929b",
+        "file": "features/zone-delete/zone-delete.fs"
+      }
+    ],
+    "otherTabs": [
+      {
+        "name": "Example",
+        "elementId": "3d650c22f3202a7d2e67c766",
+        "type": "onshape/partstudio"
+      },
+      {
+        "name": "FeatureScript Library",
+        "elementId": "b42d67d86aae252d6761ed7c",
+        "type": "application/pdf"
+      },
+      {
+        "name": "Zone Delete.svg",
+        "elementId": "50e5e72eea0523039c4fa443",
+        "type": "image/svg+xml"
+      },
+      {
+        "name": "Zone Delete.png",
+        "elementId": "5128d21e9d02b496de4dce18",
+        "type": "image/png"
+      }
+    ]
+  }
+]
