@@ -140,14 +140,14 @@ export const variableToString = defineFeature(function(context is Context, id is
             {
                 // --- FIXED: apply rounding direction manually for precision mode (FeatureScript-safe) ---
                 var convUnit = CONVERSION_DATA[definition.conversionUnits][ConversionDataKeys.UNIT_CONSTANT];
-                var baseValue = definition.variable / convUnit; // unitless number in target units
+                var baseValue = definition.variable / convUnit; // Unitless number in target units.
 
                 // compute 10^round manually (since pow() doesn't exist)
                 var factor = 1;
                 for (var i = 0; i < definition.round; i += 1)
                     factor *= 10;
 
-                // Apply rounding direction manually
+                // Apply rounding direction manually.
                 if (definition.roundDirection == RoundingDirection.Up)
                     baseValue = ceil(baseValue * factor) / factor;
                 else if (definition.roundDirection == RoundingDirection.Down)
@@ -155,14 +155,14 @@ export const variableToString = defineFeature(function(context is Context, id is
                 else
                     baseValue = round(baseValue * factor) / factor;
 
-                // Convert back to ValueWithUnits
+                // Convert back to ValueWithUnits.
                 var roundedVal = baseValue * convUnit;
 
                 v = valueWithUnitsToStringDecimal(roundedVal, definition.conversionUnits,
                     definition.round, definition.enforceTrailingZeros,
                     definition.trailingZeros, !definition.removeEmptySpace);
             }
-            else // Decimal + Incremental
+            else // Decimal + Incremental.
             {
                 // Round to step, then format as decimal (uses safe default precision = 3, no forced zeros)
                 var inc = _pickIncrement(definition);
@@ -185,7 +185,7 @@ export const variableToString = defineFeature(function(context is Context, id is
                     definition.roundDirection,
                     !definition.removeEmptySpace);
             }
-            else // Fraction + Precision
+            else // Fraction + Precision.
             {
                 // No step provided in Precision branch; use sensible default per unit for fractional rounding
                 var fallbackInc = _defaultFractionIncrement(definition.conversionUnits);
@@ -392,5 +392,5 @@ function _defaultFractionIncrement(u is ConversionUnits) returns ValueWithUnits
     if (u == ConversionUnits.DEGREE || u == ConversionUnits.DEGREE_SHORT)
         return 1 * degree;
     // For non-fraction-friendly units, fall back to a small length step
-    return millimeter; // safe default, won’t change inputs/UI
+    return millimeter; // safe default, won’t change inputs/UI.
 }

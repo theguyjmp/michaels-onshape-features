@@ -198,8 +198,8 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
         var startCap = qCapEntity(id + "sweep1", CapType.START, EntityType.FACE);
         var endCap = qCapEntity(id + "sweep1", CapType.END, EntityType.FACE);
         const sweptFaces = qCreatedBy(id + "sweep1", EntityType.FACE);
-        const ownerBody = qOwnerBody(originalEdges); //definition.createFillet ? targetBody : qOwnerBody(originalEdges);
-        const ownerFaces = qOwnedByBody(ownerBody, EntityType.FACE); //qAdjacent(ownerBody, AdjacencyType.VERTEX, EntityType.FACE);
+        const ownerBody = qOwnerBody(originalEdges); // definition.createFillet ? targetBody : qOwnerBody(originalEdges);
+        const ownerFaces = qOwnedByBody(ownerBody, EntityType.FACE); // qAdjacent(ownerBody, AdjacencyType.VERTEX, EntityType.FACE);
         targets = definition.splitAll ? ownerFaces : definition.targets;
         var manipulatorDef = {};
 
@@ -339,7 +339,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
         const tangentEdges = qSubtraction(loopedEdges, qUnion([startEdges, endEdges]));
         const noEnds = qSubtraction(splitEdges, allEndEdges);
 
-        //var edgeChains = getEdgeChains(context, tangentEdges, 30 * degree);
+        // var edgeChains = getEdgeChains(context, tangentEdges, 30 * degree);
         var connectedEdgesA = makeRobustQuery(context, connectedComponents(context, noEnds, AdjacencyType.VERTEX)[0]->qUnion());
         connectedEdgesA = qSubtraction(noEnds, connectedEdgesA);
         var connectedEdgesB = qSubtraction(noEnds, connectedEdgesA);
@@ -439,7 +439,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
             }
         }
 
-        // Remove island faces
+        // Remove island faces.
         try silent
         {
             opBoolean(context, id + "booleanRemoveIslandFaces", {
@@ -449,7 +449,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
                     });
         }
 
-        // Merge with all
+        // Merge with all.
         if (definition.createFillet || definition.fill)
         {
             if (definition.mergeFill && definition.fill || definition.createFillet && definition.mergeLoft)
@@ -460,7 +460,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
                             "makeSolid" : isSolid ? true : false,
                         });
 
-                // Cap ends
+                // Cap ends.
                 if (definition.loftEndConditions == LoftEndConditions.CAP && definition.createFillet)
                 {
                     try
@@ -488,7 +488,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
                         const capFace1 = qCreatedBy(id + "end1", EntityType.BODY);
                         const capFace2 = qCreatedBy(id + "end2", EntityType.BODY);
 
-                        //debug(context, end1, DebugColor.RED);
+                        // debug(context, end1, DebugColor.RED);
                         part = qUnion([part, capFace1, capFace2]);
 
                         opBoolean(context, id + "capEndsBoolean", {
@@ -505,7 +505,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
             }
         }
 
-        // Delete tools
+        // Delete tools.
         opDeleteBodies(context, id + "deleteBodies1", {
                     "entities" : toDelete
                 });
@@ -535,7 +535,7 @@ export function manipulatorChange1(context is Context, definition is map, newMan
     return definition;
 }
 
-// Depricated. Use "connectedComponents" instead
+// Depricated. Use "connectedComponents" instead.
 
 // export function qConnectedEdges(context, startingEdge, queryToSearch)
 // {

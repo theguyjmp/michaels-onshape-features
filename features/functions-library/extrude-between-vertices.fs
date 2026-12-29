@@ -21,12 +21,12 @@ export function extrudeBetweenVertices(context is Context, id is Id, opId, profi
         const vertex = depths[k];
 
         // Takes the z value of the vertex based on the toPlane
-        // This captures the positive and negative value as well
+        // This captures the positive and negative value as well.
         const depth = worldToPlane3D(profilePlane, vertex)[2];
 
         arrangeDepths = append(arrangeDepths, depth);
 
-        // re-order depth entities so that it acts the way the user expects the first time
+        // Re-order depth entities so that it acts the way the user expects the first time.
         if (k == 1 && depth < arrangeDepths[0])
         {
             arrangeDepths = [depth, arrangeDepths[0]];

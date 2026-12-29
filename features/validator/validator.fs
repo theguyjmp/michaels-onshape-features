@@ -128,7 +128,7 @@ function compare(valueA is ValueWithUnits, valueB is ValueWithUnits, symbol is C
         return valueA >= valueB;
     if (symbol == CompareSymbol.GREATER_THAN)
         return valueA > valueB;
-    return false; // Default case
+    return false; // Default case.
 }
 
 function checkValidity(context is Context, id is Id, definition is map) returns boolean
@@ -139,7 +139,7 @@ function checkValidity(context is Context, id is Id, definition is map) returns 
         return definition.boolExpression;
     }
 
-    // Ensure entities are selected before attempting to evaluate
+    // Ensure entities are selected before attempting to evaluate.
     if (isQueryEmpty(context, definition.entityA) || isQueryEmpty(context, definition.entityB))
         return false;
 

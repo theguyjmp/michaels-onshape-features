@@ -277,7 +277,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                 }
                 else if (definition.optimizingType == OptimizingType.SURFACE_AREA)
                 {
-                    //entitiesToCheck = qAdjacent(copyParts, AdjacencyType.VERTEX, EntityType.FACE);
+                    // entitiesToCheck = qAdjacent(copyParts, AdjacencyType.VERTEX, EntityType.FACE);
                     const thisCopyFaces = qCreatedBy(id + i + "FeaturePattern", EntityType.FACE);
 
                     const evalFaces = evaluateQuery(context, surfaceFaceQuery);
@@ -307,7 +307,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
 
                 if (abs(targetDifference) > abs(lastTargetDifference))
                 {
-                    percentMultiplyer *= -0.5; // Decrease the percentage multiplier
+                    percentMultiplyer *= -0.5; // Decrease the percentage multiplier.
                 }
 
                 optimizedVariable = optimizedVariable * (1 + percentMultiplyer);
@@ -323,7 +323,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
 
             reportFeatureInfo(context, id, count ~ " iterations to solve.");
 
-            // With the target variable calculated, perform the pattern once so that downstream features aren't broken when the values change pattern quantities
+            // With the target variable calculated, perform the pattern once so that downstream features aren't broken when the values change pattern quantities.
             const remainingTransform = getRemainderPatternTransform(context, {
                         "references" : qCreatedBy(definition.featuresToModify)
                     });

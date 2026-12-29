@@ -1,4 +1,4 @@
-//Copied and modified from Onshape standard source
+// Copied and modified from Onshape standard source.
 
 
 //_______________________________________________________________________________________________________________________________________________
@@ -21,7 +21,7 @@ export import(path : "onshape/std/geometry.fs", version : "1777.0");
 icon::import(path : "14c94cfce8179a64cbb0dfcb", version : "d56f66357d23f89056d83732");
 descriptionImage::import(path : "11d17ecb740cd287c18a2ca4", version : "eef4f5222d9b56fce99b8d4e");
 
-// Imports used in interface
+// Imports used in interface.
 export import(path : "onshape/std/query.fs", version : "1777.0");
 
 // Features using manipulators must export manipulator.fs.
@@ -29,7 +29,7 @@ export import(path : "onshape/std/blendcontroltype.gen.fs", version : "1777.0");
 export import(path : "onshape/std/filletcrosssection.gen.fs", version : "1777.0");
 export import(path : "onshape/std/manipulator.fs", version : "1777.0");
 
-// Imports used internally
+// Imports used internally.
 import(path : "onshape/std/containers.fs", version : "1777.0");
 import(path : "onshape/std/edgeconvexitytype.gen.fs", version : "1777.0");
 import(path : "onshape/std/evaluate.fs", version : "1777.0");
@@ -49,7 +49,7 @@ const FILLET_RHO_BOUNDS =
 
 const VR_BLEND_BOUNDS =
 {
-            (meter) : [0, 0.005, 500], //allows zero
+            (meter) : [0, 0.005, 500], // Allows zero.
             (centimeter) : 0.5,
             (millimeter) : 5.0,
             (inch) : 0.2,
@@ -171,7 +171,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
                 isReal(definition.magnitude, FILLET_RHO_BOUNDS);
             }
 
-            //to show an info only when certain parameters are changed
+            // To show an info only when certain parameters are changed.
             annotation { "Name" : "Defaults changed", "UIHint" : UIHint.ALWAYS_HIDDEN }
             definition.defaultsChanged is boolean;
 
@@ -221,7 +221,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
                                         "MaxNumberOfPicks" : 1 }
                             setting.edge is Query;
 
-                            // Edge parameter (number) defined in accordance with FS_VARIABLE_RADIUS_ARC_LENGTH_PARAMETERIZATION
+                            // Edge parameter (number) defined in accordance with FS_VARIABLE_RADIUS_ARC_LENGTH_PARAMETERIZATION.
                             annotation { "Name" : "Location" }
                             isReal(setting.edgeParameter, EDGE_INTERIOR_PARAMETER_BOUNDS_SPEC);
 
@@ -315,12 +315,12 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
 
         const z2 = z;
 
-        // Adjust z by manipulator 2 offset
+        // Adjust z by manipulator 2 offset.
         z = z - definition.offset2 - definition.offset1;
 
         const step = z / definition.sectionCount;
 
-        // Reverse direction if needed
+        // Reverse direction if needed.
         if ((worldToPlane3D(localPlane) * bbox.maxCorner)[2] < 0)
         {
             localPlane = plane(localPlane.origin, -localPlane.normal, localPlane.x);
@@ -328,10 +328,10 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
 
         const manipPlane = localPlane;
 
-        // Adjust local plane with the manip offset
+        // Adjust local plane with the manip offset.
         localPlane = plane(planeToWorld3D(localPlane) * vector(0 * inch, 0 * inch, definition.offset1), localPlane.normal, localPlane.x);
 
-        // Manip plane 2
+        // Manip plane 2.
         const manipPlane2 = plane(planeToWorld3D(manipPlane) * vector(0 * inch, 0 * inch, z2), -localPlane.normal, localPlane.x);
 
         var manipDef = {};
@@ -477,12 +477,12 @@ function performEdgeFillet(context is Context, topLevelId is Id, definition is m
             opFillet(context, topLevelId, definition);
         }
 
-        if (!definition.defaultsChanged) //defaults did not change, suppress info if needed
+        if (!definition.defaultsChanged) // Defaults did not change, suppress info if needed.
         {
             var result = getFeatureStatus(context, topLevelId);
             if (result != undefined && result.statusEnum == ErrorStringEnum.VRFILLET_NO_EFFECT)
             {
-                clearFeatureStatus(context, topLevelId, { "withDisplayData" : false }); //keep supplemental graphics
+                clearFeatureStatus(context, topLevelId, { "withDisplayData" : false }); // Keep supplemental graphics.
             }
         }
     }
@@ -579,11 +579,11 @@ function getManipulatorId(definition is map) returns string
  */
 function addFilletManipulator(context is Context, id is Id, definition is map)
 {
-    // get last last edge (or arbitrary edge of the last face) from the qlv
+    // Get last last edge (or arbitrary edge of the last face) from the qlv.
     const operativeEntity = try(findManipulationEntity(context, definition));
     if (operativeEntity != undefined)
     {
-        // convert given radius and edge topology into origin, direction, and offset
+        // Convert given radius and edge topology into origin, direction, and offset.
         const origin = evEdgeTangentLine(context, { "edge" : operativeEntity, "parameter" : 0.5 }).origin;
         const normals = try(findSurfaceNormalsAtEdge(context, operativeEntity, origin));
         if (normals != undefined && !parallelVectors(normals[0], normals[1]))

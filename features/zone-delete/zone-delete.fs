@@ -145,14 +145,14 @@ export const zoneDelete = defineFeature(function(context is Context, id is Id, d
 
         try silent
         {
-            // Debug color
+            // Debug color.
             for (var i = 0; i < 4; i += 1)
             {
                 addDebugEntities(context, debugEntites, dColor);
             }
         }
 
-        // Delete tools
+        // Delete tools.
         if (definition.deleteZoneTools)
         {
             toDelete = qUnion([toDelete, definition.zone]);

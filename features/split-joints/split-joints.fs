@@ -14,7 +14,7 @@ annotation { "Feature Type Name" : "Split Joints BETA", "Icon" : icon::BLOB_DATA
 export const myFeature = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
-        annotation { "Name" : "Body Type", "UIHint" : "HORIZONTAL_ENUM" } //Required to create a horizontal tab menu.
+        annotation { "Name" : "Body Type", "UIHint" : "HORIZONTAL_ENUM" } // Required to create a horizontal tab menu.
         definition.bodyType is Type;
 
         if (definition.bodyType == Type.CLOSED_FRAME)
@@ -48,8 +48,8 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
                         "topology" : parts[i],
                         "tight" : true,
                     });
-                //debug(context, bbox, cSys);
-                //debug(context, bbox, DebugColor.RED);
+                // debug(context, bbox, cSys);
+                // debug(context, bbox, DebugColor.RED);
 
                 var bboxX = bbox.maxCorner[0] - bbox.minCorner[0];
                 var bboxY = bbox.maxCorner[1] - bbox.minCorner[1];
@@ -192,7 +192,7 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
 
     });
 
-export enum Type //Required to create a horizontal tab menu.
+export enum Type // Required to create a horizontal tab menu.
 {
     annotation { "Name" : "Closed Rectangular" }
     CLOSED_FRAME,

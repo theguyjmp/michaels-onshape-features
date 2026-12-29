@@ -6,8 +6,8 @@
 //_______________________________________________________________________________________________________________________________________________
 
 
-//Reference: https://cad.onshape.com/documents/77baa8153589a7fc5f289829/v/b58988514272e25b1da139fb/e/181cb871f3008e6b885df46a
-//Reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/357eadcd05424ef4a2360e88
+// Reference: https://cad.onshape.com/documents/77baa8153589a7fc5f289829/v/b58988514272e25b1da139fb/e/181cb871f3008e6b885df46a
+// Reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/357eadcd05424ef4a2360e88
 
 FeatureScript 1494;
 import(path : "onshape/std/geometry.fs", version : "1494.0");
@@ -35,7 +35,7 @@ export enum Units
     UNITLESS,
 }
 
-//======================== (Rounding / Precision) ========================
+// ======================== (Rounding / Precision) ========================
 export enum RoundingPrecision
 {
     annotation { "Name" : "10000" }
@@ -58,7 +58,7 @@ export enum RoundingPrecision
     ONE_TEN_THOUSANDTH
 }
 
-//========================================================================
+// ========================================================================
 
 annotation { "Feature Type Name" : "Variable+",
         "Feature Name Template" : "###name = #d",
@@ -105,12 +105,12 @@ export const variableAdvanced = defineFeature(function(context is Context, id is
             isReal(definition.valueUnitless, { (unitless) : [-1e12, 0, 1e12] } as RealBoundSpec);
         }
 
-        //======================== (Rounding / Precision) ========================
+        // ======================== (Rounding / Precision) ========================
         annotation { "Name" : "Rounding / Precision", "UIHint" : UIHint.SHOW_LABEL, "Default" : RoundingPrecision.ONE_THOUSANDTH }
         definition.roundingPrecision is RoundingPrecision;
 
-        //Get work space units work around. Reference kevin_o_toole_1
-        //https://forum.onshape.com/discussion/comment/43969#Comment_43969
+        // Get work space units work around. Reference kevin_o_toole_1
+        // https://forum.onshape.com/discussion/comment/43969#Comment_43969
 
         annotation { "Name" : "Invisible length", "UIHint" : UIHint.ALWAYS_HIDDEN }
         isLength(definition.invisibleLength, { (inch) : [-10000, /* min (inclusive) */
@@ -121,12 +121,12 @@ export const variableAdvanced = defineFeature(function(context is Context, id is
                         (millimeter) : 1,
                         (foot) : 1,
                         (yard) : 1 } as LengthBoundSpec);
-        //========================================================================
+        // ========================================================================
 
         cadsharpUrlPredicate(definition);
     }
     {
-        //======================== (Rounding / Precision) ========================
+        // ======================== (Rounding / Precision) ========================
 
         const units = definition.invisibleLength;
 
@@ -197,7 +197,7 @@ export const variableAdvanced = defineFeature(function(context is Context, id is
         }
 
         value = value * unitMultiplyer;
-        //========================================================================
+        // ========================================================================
 
         if (definition.typeDef == Type.REPLACE)
         {

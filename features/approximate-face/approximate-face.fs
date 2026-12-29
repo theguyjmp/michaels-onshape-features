@@ -100,7 +100,7 @@ export const approximateFace = defineFeature(function(context is Context, id is 
         definition.faces is array;
         for (var face in definition.faces)
         {
-            annotation { "Name" : "Entities", "Filter" : EntityType.FACE } //, "MaxNumberOfPicks" : 1 }
+            annotation { "Name" : "Entities", "Filter" : EntityType.FACE } // , "MaxNumberOfPicks" : 1 }
             face.thisFaces is Query;
 
             annotation { "Name" : "Override settings", "UIHint" : UIHint.MATCH_LAST_ARRAY_ITEM, "Default" : false }
@@ -280,7 +280,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
             }
         }
 
-        // Add points along external edges
+        // Add points along external edges.
         if (!isQueryEmpty(context, thisDef.externalBoundaryEdges) && thisDef.sampleExternalBoundaryEdges)
         {
             const edgeDef = createConstrainedSurfacePointDefinitionAlongEdge(context, id, thisDef.edgeSamples, thisDef.edgeSamples, thisDef.edgeClearance, thisDef.externalBoundaryEdges, faces);
@@ -293,7 +293,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
             constrainedSurfaceDefinition.points = mergeArrays(constrainedSurfaceDefinition.points, edgeDef.points);
         }
 
-        // Add vertices
+        // Add vertices.
         if (thisDef.includeVertices)
         {
             const vertexDef = createConstrainedSurfacePointDefinitionAtVertices(context, id, qAdjacent(faces, AdjacencyType.VERTEX, EntityType.VERTEX));
@@ -372,7 +372,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
             toColor = qUnion([toColor, fillSurface]);
         }
     }
-    else // Constrained surface
+    else // Constrained surface.
     {
         // const tooCloseToPointTolerance = 0.00001 * inch; //definition.tolerance;
         // println(size(constrainedSurfaceDefinition.points));
@@ -408,7 +408,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
                     });
 
 
-            // Find inner face
+            // Find inner face.
             const face = qNthElement(allFaces, 0);
             const centerPlane = evFaceTangentPlane(context, {
                         "face" : face,
@@ -651,7 +651,7 @@ function createConstrainedSurfacePointDefinition(context is Context, id is Id, f
 function createConstrainedSurfacePointDefinitionAlongEdge(context is Context, id is Id, uCount is number, vCount is number, edgeClearance, edges, faces) returns map
 {
     const startParameter = edgeClearance / 100;
-    const endParameter = 1 - edgeClearance / 100; // End at 1 so that in the end, all vertices of edges will be included
+    const endParameter = 1 - edgeClearance / 100; // End at 1 so that in the end, all vertices of edges will be included.
     var edgeParameterArray = [];
 
     for (var u = 0; u < uCount; u += 1)

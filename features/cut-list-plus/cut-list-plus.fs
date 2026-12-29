@@ -82,7 +82,7 @@ export const cutlist = defineFeature(function(context is Context, id is Id, defi
 
         if (!definition.selectAllFrames)
         {
-            // BEL-172690: add filter for frames
+            // BEL-172690: add filter for frames.
             annotation {
                         "Name" : "Frames",
                         "Filter" : (EntityType.BODY && BodyType.SOLID) || BodyType.COMPOSITE
@@ -471,10 +471,10 @@ function addToString(s, toAdd, delimiter is string, activate is boolean)
 // ========== Adjust inputs ==========
 function modifyFramesSelection(context is Context, definition is map) returns map
 {
-    // Expand and decompose base frames selection
+    // Expand and decompose base frames selection.
     if (definition.selectAllFrames)
     {
-        // filter carefully to get only the composite body of closed composite frame segments
+        // Filter carefully to get only the composite body of closed composite frame segments.
         const frameClosedCompositeSegments = qFrameAllClosedCompositeSegments();
         const frameBodiesInClosedComposites = qContainedInCompositeParts(frameClosedCompositeSegments);
         const allFrameBodies = qFrameAllBodies();
@@ -529,7 +529,7 @@ function getClosedCompositeFrameLengthAndAngles(context is Context, topLevelId i
 
 predicate columnOverrideIsSameFramesAsPrevious(overrideIndex is number, override is map)
 {
-    overrideIndex != 0; // First selection cannot be same as previous
+    overrideIndex != 0; // First selection cannot be same as previous.
     override.sameFramesAsPrevious == true;
 }
 
@@ -545,7 +545,7 @@ function adjustFramesAndOverrides(context is Context, definition is map)
     {
         if (!columnOverrideIsSameFramesAsPrevious(i, override) && !override.overrideAllFrames)
         {
-            // Decompose in the same way we decompose base frame selection
+            // Decompose in the same way we decompose base frame selection.
             const selection = decomposeNonCutlistCompositesOrderIndependent(definition.columnOverrides[i].overrideFrames);
             definition.columnOverrides[i].overrideFrames = selection;
             explicitFrameSelections = append(explicitFrameSelections, selection);
@@ -579,7 +579,7 @@ function decomposeNonCutlistCompositesOrderDependent(context is Context, frames 
     {
         if (isFrameCompositeSegment(context, frame))
         {
-            // closed composite frame segments should not be decomposed
+            // Closed composite frame segments should not be decomposed.
             framesToUse = append(framesToUse, frame);
             continue;
         }
@@ -599,7 +599,7 @@ function decomposeNonCutlistCompositesOrderDependent(context is Context, frames 
     return qUnion(framesToUse);
 }
 
-// Same as the above function, but can be accomplished without a for loop if we do not care about the evaluation order
+// Same as the above function, but can be accomplished without a for loop if we do not care about the evaluation order.
 function decomposeNonCutlistCompositesOrderIndependent(frames is Query) returns Query
 {
     const composites = qBodyType(frames, BodyType.COMPOSITE);
@@ -634,7 +634,7 @@ function buildUngroupedRows(context is Context, definition is map) returns map
         const frameProfileAttribute = try silent(getFrameProfileAttribute(context, frame));
         if (frameProfileAttribute != undefined)
         {
-            const data = frameProfileAttribute as map; // Strip FrameProfileAttribute type tag for proper mapping
+            const data = frameProfileAttribute as map; // Strip FrameProfileAttribute type tag for proper mapping.
             frameToRowInfo[frame] = makeRowInfo(index, true, data);
             continue;
         }
@@ -646,7 +646,7 @@ function buildUngroupedRows(context is Context, definition is map) returns map
             continue;
         }
 
-        // non-frame, non-cutlist
+        // Non-frame, non-cutlist.
         frameToRowInfo[frame] = makeRowInfo(index, true, {});
     }
 
@@ -674,7 +674,7 @@ function buildUngroupedRows(context is Context, definition is map) returns map
 function groupRows(context is Context, topLevelId is Id, definition is map, frameToRowInfo is map, bodiesToDelete is box) returns array
 {
     // == Create candidate groups ==
-    // reverse the map to pre-group by similar row data
+    // reverse the map to pre-group by similar row data.
     var ungroupables = [];
     var groupableRowDataToFrames = {};
     for (var frame, rowInfo in frameToRowInfo)
@@ -704,17 +704,17 @@ function groupRows(context is Context, topLevelId is Id, definition is map, fram
     {
         const thisFrame = orderedGroups[index][0];
 
-        var rowData = frameToRowInfo[group[0]].data; // Safe to use 0 because we partitioned groups by matching row data
+        var rowData = frameToRowInfo[group[0]].data; // Safe to use 0 because we partitioned groups by matching row data.
 
         // = Add additional row data
         const rowIndex = index + 1;
 
         rowData[CUTLIST_ITEM] = (index + 1);
         rowData[CUTLIST_QTY] = size(group);
-        // Length and angle data
+        // Length and angle data.
         for (var frame in group)
         {
-            // Pull length and angle data from the first beam that we find in the group, skip if there are no frames
+            // Pull length and angle data from the first beam that we find in the group, skip if there are no frames.
             var lengthAndAngle = undefined;
             if (isFrameCompositeSegment(context, frame))
             {
@@ -746,13 +746,13 @@ function finalizeGroupMembership(context is Context, topLevelId is Id, ungroupab
 {
     var groups = [];
 
-    // each ungroupable gets its own group
+    // Each ungroupable gets its own group.
     for (var ungroupable in ungroupables)
     {
         groups = append(groups, [ungroupable]);
     }
 
-    // take the candidate groups and group by geometry
+    // Take the candidate groups and group by geometry.
     const booleanIdGenerator = getDisambiguatedIncrementingId(context, topLevelId + "tempBooleanBody");
     for (var frames in candidateGroups)
     {
@@ -782,8 +782,8 @@ function replaceCompositeSegmentsWithBooleanBodies(context is Context, createId 
 
 function createClosedCompositeFrameTemporaryBody(context is Context, tempId is Id, frame is Query, bodiesToDelete is box)
 {
-    // create a copy
-    // this creates a copy of the composite body and the constituent bodies
+    // Create a copy
+    // this creates a copy of the composite body and the constituent bodies.
     const patternId = tempId + "pattern";
     opPattern(context, patternId, {
                 "entities" : frame,
@@ -800,7 +800,7 @@ function createClosedCompositeFrameTemporaryBody(context is Context, tempId is I
                 "compositePartOption" : CompositePartDeleteOptions.DISSOLVE
             });
 
-    // boolean the tracked bodies
+    // Boolean the tracked bodies.
     const booleanId = tempId + "boolean";
     opBoolean(context, booleanId, {
                 "tools" : segmentCopy,
@@ -854,7 +854,7 @@ function sortGroups(frameToRowInfo is map, unorderedGroups is array) returns arr
             return groupA.smallestIndex - groupB.smallestIndex;
         });
 
-    // Strip index info and return just the group itself
+    // Strip index info and return just the group itself.
     return mapArray(orderedGroupsWithIndexInfo, function(groupWithIndexInfo)
         {
             return groupWithIndexInfo.group;
@@ -909,10 +909,10 @@ function getColumns(context is Context, definition is map, rows is array) return
         }
     }
 
-    // Take only the seen columns and apply the proper ordering
+    // Take only the seen columns and apply the proper ordering.
     const getSeenColumnNamesInOrder = function(columnMap is map)
         {
-            // Take only seen columns
+            // Take only seen columns.
             var unorderedColumns = [];
             for (var columnKeyValuePair in columnMap)
             {
@@ -921,12 +921,12 @@ function getColumns(context is Context, definition is map, rows is array) return
                     unorderedColumns = append(unorderedColumns, columnKeyValuePair);
                 }
             }
-            // Order appropriately
+            // Order appropriately.
             const orderedColumns = sort(unorderedColumns, function(columnKeyValuePairA, columnKeyValuePairB)
                 {
                     return columnKeyValuePairA.value.index - columnKeyValuePairB.value.index;
                 });
-            // Strip down to the name
+            // Strip down to the name.
             return mapArray(orderedColumns, function(columnKeyValuePair)
                 {
                     return columnKeyValuePair.key;
@@ -950,7 +950,7 @@ function getColumns(context is Context, definition is map, rows is array) return
 // ========== Finalize ===========
 function createOpenComposite(context is Context, compositePartId is Id, frames is Query, tableData is map, closed is boolean) returns Query
 {
-    // create open composite containing the frames
+    // Create open composite containing the frames.
     opCreateCompositePart(context, compositePartId, { "bodies" : frames, "closed" : closed });
     const compositePartQuery = qCreatedBy(compositePartId, EntityType.BODY)->qCompositePartTypeFilter(CompositePartType.OPEN);
 

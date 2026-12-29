@@ -11,13 +11,13 @@ import(path : "onshape/std/geometry.fs", version : "1549.0");
 
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
-//Reference: measure value by Konstantin Shiriazdanov, Thanks Konstantin!
-//https://cad.onshape.com/documents/77baa8153589a7fc5f289829/v/33ba34fba75bf5f4ba08ed63/e/181cb871f3008e6b885df46a
+// Reference: measure value by Konstantin Shiriazdanov, Thanks Konstantin!
+// https://cad.onshape.com/documents/77baa8153589a7fc5f289829/v/33ba34fba75bf5f4ba08ed63/e/181cb871f3008e6b885df46a
 
-//Reference: measure multiple by Jason G, Thanks Jason!
-//https://cad.onshape.com/documents/ae5a7898d688af24f3831820/v/944bb5d5b4dcf1591689be91/e/d41b87348a35784df8a45f08
+// Reference: measure multiple by Jason G, Thanks Jason!
+// https://cad.onshape.com/documents/ae5a7898d688af24f3831820/v/944bb5d5b4dcf1591689be91/e/d41b87348a35784df8a45f08
 
-//custom library function by Alex Kempen
+// Custom library function by Alex Kempen.
 import(path : "4c21d0c3c89c0a81aadfdac6/636ff98c3710f0d81fcecbf8/3732a1478a38cc5723a9801f", version : "17c016200f841487aca7f892");
 
 icon::import(path : "6bd3f12c5960af60fdf0d0eb", version : "18208f20c7ececed5fa3bd94");
@@ -65,7 +65,7 @@ export const measure = defineFeature(function(context is Context, id is Id, defi
         definition.groups is array;
         for (var group in definition.groups)
         {
-            annotation { "Name" : "Item group name", "Default" : "Loading...", "UIHint" : UIHint.ALWAYS_HIDDEN } //hidden name to combign itemName and prefix.
+            annotation { "Name" : "Item group name", "Default" : "Loading...", "UIHint" : UIHint.ALWAYS_HIDDEN } // Hidden name to combign itemName and prefix.
             group.name is string;
 
             annotation { "Name" : "Name", "Default" : "Measurement" }
@@ -87,7 +87,7 @@ export const measure = defineFeature(function(context is Context, id is Id, defi
         {
             g = g + 1;
 
-            //placed in a function in order to return distances to array names
+            // Placed in a function in order to return distances to array names.
             measureEntity(id, context,
                 g,
                 definition.groups[g].lengthEntities,
@@ -124,7 +124,7 @@ itemName)
         const entitiesThisLoop = entities;
 
 
-        //single edge
+        // Single edge.
         if (size(evaluateQuery(context, entities)) == 1)
         {
             measure = evLength(context, {
@@ -148,7 +148,7 @@ itemName)
             const entity1FaceLogic = size(evaluateQuery(context, qEntityFilter(entity1, EntityType.FACE))) == 1;
             var entity1Origin;
 
-            //parallel to face distance
+            // Parallel to face distance.
             if (entity0FaceLogic == true)
             {
                 const plane0 = evFaceTangentPlane(context, {
@@ -182,9 +182,9 @@ itemName)
             toDelete = append(toDelete, spline);
         }
 
-        debug(context, colorEntity, DebugColor.GREEN); // Show a visual of results
+        debug(context, colorEntity, DebugColor.GREEN); // Show a visual of results.
 
-        //offsets
+        // offsets
         distance = distance + initialLengthOffset;
 
     }
@@ -193,7 +193,7 @@ itemName)
         distance = 0 * inch;
     }
 
-    //get document units
+    // Get document units.
     var resultUnit = switch (lengthUnit) {
             (inch) : inch,
             (meter) : meter,
@@ -210,7 +210,7 @@ itemName)
         distance = round(unitlessResult, roundingPrecision) * resultUnit;
     }
 
-    //distance array name work around
+    // Distance array name work around.
     var arrayNameUnit;
 
     if (resultUnit == 0.025400000000000002 * meter)
@@ -240,7 +240,7 @@ itemName)
 
     var arrayDistanceName = roundToPrecision(unitlessResult, 2);
 
-    //Export variables
+    // Export variables
 
     if (prefixName != "")
     {
@@ -261,7 +261,7 @@ itemName)
                 });
     }
 
-    //distance array name work around
+    // Distance array name work around.
     var measureEntityMap = {};
     measureEntityMap.distanceName = toString(arrayDistanceName) ~ " " ~ arrayNameUnit;
     return measureEntityMap;
@@ -276,7 +276,7 @@ export function measureLogic(context is Context, id is Id, oldDefinition is map,
         for (var g = 0; g < size(definition.groups); g += 1)
         {
             // if partQuery changes, and partQuery is a solid body which does not evaluate to nothing (i.e. a solid part is selected):
-            // this condition is used because we don't need to update the material unless the user changes which parts they've selected
+            // this condition is used because we don't need to update the material unless the user changes which parts they've selected.
             if (oldDefinition.groups[g].lengthInputMethod != definition.groups[g].lengthInputMethod)
             {
                 definition.groups[g].lengthInputReturned = definition.groups[g].lengthInputMethod;

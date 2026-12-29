@@ -145,7 +145,7 @@ export const image = defineFeature(function(context is Context, id is Id, defini
                         "mateConnector" : definition.location
                     }));
 
-        // Rotate image
+        // Rotate image.
         definition.evalPlane = rotationAround(line(definition.evalPlane.origin, definition.evalPlane.normal), -definition.rotate) * definition.evalPlane;
 
         if (definition.sizeMethod == SizeMethod.UP_TO_ENTITY)
@@ -160,7 +160,7 @@ export const image = defineFeature(function(context is Context, id is Id, defini
             const measured = evDistance(context, {
                             "side0" : measurePlane,
                             "side1" : definition.upToEntity
-                        }).distance; //.sides[1].point;
+                        }).distance; // .sides[1].point;
 
             definition.imageWidth = (measured - definition.upToOffset) * 2;
             definition.imageHeight = (measured - definition.upToOffset) * 2;
@@ -245,7 +245,7 @@ export const image = defineFeature(function(context is Context, id is Id, defini
 
             if (definition.needsRefresh)
             {
-                // //Added 3 debug entities so that the debug color is brighter
+                // //Added 3 debug entities so that the debug color is brighter.
                 addDebugLine(context, ref1, ref2, DebugColor.YELLOW);
                 addDebugLine(context, ref1, ref2, DebugColor.YELLOW);
                 addDebugLine(context, ref1, ref2, DebugColor.YELLOW);
@@ -258,7 +258,7 @@ export const image = defineFeature(function(context is Context, id is Id, defini
             }
         }
 
-        //OS doesn't support transparent, stack up 10 transparent images to make opaque
+        // OS doesn't support transparent, stack up 10 transparent images to make opaque.
         for (var i = 0; i < definition.alpha; i += 1)
         {
             createImage(context, id + i, definition);

@@ -60,7 +60,7 @@ export function stringToBase64Numbers(inputString is string) returns string
         if (i + 1 >= len) { enc3 = 64; enc4 = 64; }
         else if (i + 2 >= len) { enc4 = 64; }
 
-        // Force 2-digit fixed width string formatting
+        // Force 2-digit fixed width string formatting.
         var s1 = (enc1 < 10) ? ("0" ~ enc1) : (enc1 ~ "");
         var s2 = (enc2 < 10) ? ("0" ~ enc2) : (enc2 ~ "");
         var s3 = (enc3 < 10) ? ("0" ~ enc3) : (enc3 ~ "");
@@ -79,14 +79,14 @@ export function stringToBase64Numbers(inputString is string) returns string
 export function base64NumbersToString(inputString is string) returns string
 {
     var outputString = "";
-    // Split the input number string into characters to access by index safely
+    // Split the input number string into characters to access by index safely.
     var chars = splitIntoCharacters(inputString);
     var len = size(chars);
     
     // Iterate 8 characters at a time (4 numbers * 2 digits each)
     for (var i = 0; i < len; i += 8)
     {
-        // Reconstruct 2-digit strings using array indexing and concatenation
+        // Reconstruct 2-digit strings using array indexing and concatenation.
         var s1 = (i + 1 < len) ? (chars[i] ~ chars[i+1]) : "64";
         var s2 = (i + 3 < len) ? (chars[i+2] ~ chars[i+3]) : "64";
         var s3 = (i + 5 < len) ? (chars[i+4] ~ chars[i+5]) : "64";

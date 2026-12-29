@@ -37,7 +37,7 @@ function numberToStrictString(val is number) returns string
     var tempVal = abs(val);
     var outStr = "";
     
-    // Extract integers from the end
+    // Extract integers from the end.
     while (tempVal >= 1)
     {
         var digit = floor(tempVal % 10);
@@ -97,7 +97,7 @@ export function stringToBase64Numbers(inputString is string) returns string
  */
 export function base64NumbersToString(inputNumber is number) returns string
 {
-    // 1. Convert number to string without scientific notation
+    // 1. Convert number to string without scientific notation.
     var inputString = numberToStrictString(inputNumber);
     
     // 2. Restore leading zeros (because the 'number' type deletes them)
@@ -111,7 +111,7 @@ export function base64NumbersToString(inputNumber is number) returns string
         }
     }
 
-    // 3. Decode
+    // 3. Decode.
     var outputString = "";
     var chars = splitIntoCharacters(inputString);
     var len = size(chars);

@@ -18,7 +18,7 @@ icon::import(path : "2b5dace4796ab224d32d528e", version : "296e72da315ade26112b6
 export import(path : "c7c08274a0d273b9a5f5b47d/4004933772e36896e90f39bc/f0868abba1da15c8f6e98137", version : "f8c4144ba783d32765d1f0c7");
 export import(path : "c7c08274a0d273b9a5f5b47d/9cc283975b51cc46c93878d1/dac5baeb73168dedecff52b9", version : "44ded57474bda15f5b3c3fbd");
 
-//Do not update this function
+// Do not update this function.
 export import(path : "c7c08274a0d273b9a5f5b47d/98eb6173a5b1884ad999fb26/d52fc39f16fccc0799e50f5c", version : "9cb62f743bcf09b2a3020f32");
 
 annotation {
@@ -127,18 +127,18 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
                 0 * inch, // definition.otherStudioOffsetX,
                 0 * inch, // definition.otherStudioOffsetY,
                 0 * inch, // definition.otherStudioOffsetZ,
-                false, //definition.oppositeDirectionMateAxis,
-                AxisType.PLUS_X, //definition.secondaryAxisType,
+                false, // definition.oppositeDirectionMateAxis,
+                AxisType.PLUS_X, // definition.secondaryAxisType,
                 transformPlanesArray,
                 1);
 
             var parts = qBodyType(derivedParts, BodyType.SOLID);
             toDelete = qSubtraction(derivedParts, parts);
 
-            //Mirror
+            // Mirror
             var mirroredParts = qNothing();
 
-            //Copy parts
+            // Copy parts.
             opPattern(context, id + "patternCopy", {
                         "entities" : parts,
                         "transforms" : [transform(XY_PLANE, XY_PLANE)],
@@ -158,7 +158,7 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
 
             opBoolean(context, id + "boolean1", {
                         "tools" : parts,
-                        "targets" : qSubtraction(qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), parts), //qOwnerBody(face),
+                        "targets" : qSubtraction(qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), parts), // qOwnerBody(face),
                         "operationType" : BooleanOperationType.SUBTRACTION,
                         "keepTools" : true
                     });

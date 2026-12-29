@@ -24,9 +24,9 @@ export const booleanGroups = defineFeature(function(context is Context, id is Id
 
     precondition
     {
-        //Sources for precondition arrays:
-        //Wood Grain by Tim Rice https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/e15f879c66222ea59c108b8a/e/4626b80fb148952bd0b75c92
-        //Mahir https://forum.onshape.com/discussion/comment/68636#Comment_68636
+        // Sources for precondition arrays:
+        // Wood Grain by Tim Rice https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/e15f879c66222ea59c108b8a/e/4626b80fb148952bd0b75c92
+        // Mahir https://forum.onshape.com/discussion/comment/68636#Comment_68636
 
         annotation { "Name" : "Groups", "Item name" : "Group", "Item label template" : "Group" }
         definition.groups is array;
@@ -44,7 +44,7 @@ export const booleanGroups = defineFeature(function(context is Context, id is Id
             try silent
             {
                 opBoolean(context, id + i + "boolean1", {
-                            "tools" : definition.groups[i].parts, //group[i],
+                            "tools" : definition.groups[i].parts, // group[i],
                             "operationType" : BooleanOperationType.UNION
                         });
             }

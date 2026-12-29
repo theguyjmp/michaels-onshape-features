@@ -135,7 +135,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         definition.seeds is array;
         for (var seed in definition.seeds)
         {
-            annotation { "Name" : "Name", "Default" : "Selection ##" } //hidden name to combign itemName and prefix.
+            annotation { "Name" : "Name", "Default" : "Selection ##" } // Hidden name to combign itemName and prefix.
             seed.name is string;
 
             annotation { "Name" : "Boolean type", "UIHint" : "HORIZONTAL_ENUM", "UIHint" : "SHOW_LABEL" }
@@ -161,14 +161,14 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 }
 
 
-                //TODO add tolerance
+                // TODO add tolerance
                 // if (seed.edgeSelection == edgeSelection.MATCHING)
                 // {
                 //     annotation { "Name" : "Tolerance +/-", "UIHint" : "MATCH_LAST_ARRAY_ITEM", "UIHint" : "DISPLAY_SHORT" }
                 //     isLength(seed.lengthTol, { (millimeter) : [0, 0, 500000] } as LengthBoundSpec);
                 // }
 
-                //TODO add tolerance
+                // TODO add tolerance
                 // if (seed.edgeSelection == edgeSelection.PARALLEL)
                 // {
                 //     annotation { "Name" : "Tolerance +/-", "UIHint" : "MATCH_LAST_ARRAY_ITEM", "UIHint" : "DISPLAY_SHORT" }
@@ -196,7 +196,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                     seed.faces is Query;
                 }
 
-                //TODO add tolerance
+                // TODO add tolerance
                 // if (seed.faceSelection == faceSelection.PARALLEL)
                 // {
                 //     annotation { "Name" : "Tolerance +/-", "UIHint" : "MATCH_LAST_ARRAY_ITEM", "UIHint" : "DISPLAY_SHORT" }
@@ -231,7 +231,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 else if (seed.bodySelection == bodySelection.LENGTH)
                 {
 
-                    // May want to move min/max length to a "final cleanup" section outside of the array
+                    // May want to move min/max length to a "final cleanup" section outside of the array.
                     annotation { "Name" : "Minimum length", "UIHint" : "DISPLAY_SHORT" }
                     seed.minLengthBool is boolean;
                     annotation { "Name" : "Minimum length", "UIHint" : "DISPLAY_SHORT" }
@@ -268,7 +268,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
 
         // TODO add "Clean up selection" param group////
         // MIN LENGTH and MIN GAP (but not touching)
-        //(maybe make the gap a function of definition.radius)
+        // (maybe make the gap a function of definition.radius)
         // maybe have a simple "similarity index" which wraps a lot of comparrisons into one thing, like length, curve type, and curvature at a few points.
         // if (definition.featureType == featureType.Fillet)
         // {
@@ -383,7 +383,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         var convexEdges;
         var featureEdges;
 
-        // pre loop vars
+        // Pre loop vars.
         var ownerBody;
         var ownerEdges;
         var ownerFaces;
@@ -412,10 +412,10 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         var selectionQuery = [];
         var mainCount = size(definition.seeds);
 
-        // Start for loop for main array parameter
+        // Start for loop for main array parameter.
         for (var i = 0; i < mainCount; i += 1)
         {
-            // reset all query variables
+            // Reset all query variables.
             edges = qNothing();
             faces = qNothing();
             tangentConEdges = qNothing();
@@ -444,7 +444,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
             concaveEdges = qNothing();
             featureEdges = qNothing();
 
-            // process user selections
+            // Process user selections.
             seeds = definition.seeds[i]; /* finds one "Add Selection" instance with all UI selections therein (map). Now "seeds.[anything]" already has "i" included*/
             bodies = seeds.bodies;
             bodiesArray = evaluateQuery(context, bodies);
@@ -459,7 +459,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
             boundedFace = seeds.bounded;
             bounding = seeds.bounding;
 
-            // Edge selection operations
+            // Edge selection operations.
             if (seeds.selType == selectionType.EDGE)
             {
                 edges = seeds.edges; /* filter the query for all edges selected in one selection box (query) */
@@ -484,7 +484,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                     matchingEdges = qMatching(edges);
                 }
             }
-            // Face selection operations
+            // Face selection operations.
             if (seeds.selType == selectionType.FACE)
                 faces = seeds.faces; /* filter the query for all faces selected in one selection box (query) */
             selectedFaces = faces;
@@ -507,7 +507,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 else if (faceSel == faceSelection.PARALLEL)
                 {
                     parallelFaces = [];
-                    // check each face selection against every ownerBody face
+                    // Check each face selection against every ownerBody face.
                     for (var face in evaluateQuery(context, faces))
                     {
                         ownerBody = qOwnerBody(face);
@@ -536,7 +536,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                     hole = qHoleFaces(faces);
                 }
                 faceQuery = qUnion([parallelFaces, matchingFaces, tangentFaces, selectedFaces, pocket, protrusion, hole, bounded]);
-                // find the loop edges for each selected face
+                // Find the loop edges for each selected face.
                 faceEdges = [];
                 for (var face in evaluateQuery(context, faceQuery))
                 {
@@ -544,14 +544,14 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 }
                 faceEdges = qUnion([qUnion(faceEdges), faceBoundary]);
             }
-            // Body selection operations
+            // Body selection operations.
             if (seeds.selType == selectionType.BODY)
             {
                 ownerBody = seeds.bodies;
                 bodyEdges = qOwnedByBody(ownerBody, EntityType.EDGE);
                 bodyEdgesArray = evaluateQuery(context, bodyEdges);
 
-                // find concave and convex edges
+                // Find concave and convex edges.
                 if (bodySel == bodySelection.CONVEXITY)
                 {
                     if (seeds.convex)
@@ -646,23 +646,23 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                     bodyEdges = qSubtraction(bodyEdges, qUnion([underMin, overMax]));
                 }
             }
-            // Feature seletion operations
+            // Feature seletion operations.
             if (seeds.selType == selectionType.FEATURE)
             {
                 featureEdges = qCreatedBy(features, EntityType.EDGE);
             }
 
-            // add to or subtract from running query
+            // Add to or subtract from running query.
             selectionQuery = qUnion([edges, tangentConEdges, matchingEdges, parallelEdges, loopEdges, faceEdges, bodyEdges, featureEdges]);
 
 
 
-            // info for this query
+            // Info for this query.
             var thisInfoMap = elementMap;
             thisInfoMap.query = selectionQuery;
             thisInfoMap.filletRemaining = seeds.filletRemaining;
 
-            // keep selection static
+            // Keep selection static.
             if (seeds.keepStatic)
             {
                 // finalArray = append(finalArray, selectionQuery);
@@ -672,7 +672,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
 
             infoArray = append(infoArray, thisInfoMap);
 
-            // dynamic selection
+            // Dynamic selection.
             if (select == inclusionType.ADD)
             {
                 runningQuery = qUnion([runningQuery, selectionQuery]);
@@ -686,9 +686,9 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 runningQuery = qIntersection([runningQuery, selectionQuery]);
             }
 
-        } // end loop
+        } // End loop.
 
-        // find tangent edges on selected edges
+        // Find tangent edges on selected edges.
         var runningQueryArray = evaluateQuery(context, runningQuery);
         var tangentEdges = [];
         for (var tangentEdge in runningQueryArray)
@@ -767,10 +767,10 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
 
                     var qOverflow = qNothing();
 
-                    // Creates a seperate fillet operation for each tangent connected edge
+                    // Creates a seperate fillet operation for each tangent connected edge.
                     for (var i = 0; size(evaluateQuery(context, finalQuery)) > 0; i += 1)
                     {
-                        // Infinite loop fail safe
+                        // Infinite loop fail safe.
                         if (i > 200)
                         {
                             reportFeatureInfo(context, id, "Fillet count exceeded limit of 200.");
@@ -836,7 +836,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                     // if (!isQueryEmpty(context, debugFacesQuery))
                     // addDebugEntities(context, debugFacesQuery, DebugColor.GREEN);
 
-                    // Warning if edges from query remain
+                    // Warning if edges from query remain.
                     if (evaluateQuery(context, initialQuery)->size() > 0 && failedCount > 0)
                     {
                         debug(context, initialQuery, DebugColor.RED);
@@ -866,7 +866,7 @@ function getQueryInfo(context, infoArray, elementMap, edge)
             {
                 toReturn.keepStatic = true;
 
-                // Fail safe to prevent infinite loop
+                // Fail safe to prevent infinite loop.
                 toReturn.filletRemaining = false;
             }
 

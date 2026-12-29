@@ -441,7 +441,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
                                 "mateConnector" : !definition["queryFinder" ~ suffixTransformB] ? definition.transformFrom : QFinderFunction(context, definition, suffixTransformB)
                             })->plane();
 
-                // Create transforms
+                // Create transforms.
                 var transforms = [];
                 var names = [];
                 var count = 0;
@@ -556,7 +556,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
                             });
                 }
 
-                // Measure up to entity
+                // Measure up to entity.
                 if (!isQueryEmpty(context, definition.moveFaceUpToMate))
                 {
                     const mateCSys = evMateConnector(context, {
@@ -665,7 +665,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
                     {
                         secondary = extractDirection(context, secondary);
 
-                        // Force xDir to be perpendicular to mateNormal
+                        // Force xDir to be perpendicular to mateNormal.
                         secondary = normalize(cross(primary,
                                 cross(secondary, primary)));
                     }
@@ -679,7 +679,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
                         primary = -primary;
                     }
 
-                    // Manually rotate the direction vector
+                    // Manually rotate the direction vector.
                     secondary = rotateAroundAxis(secondary, primary, definition.mCRotation);
 
                     opMateConnector(context, id + "mateConnectorMC" + i, {
@@ -916,19 +916,19 @@ export function logicCheck(context is Context, id is Id, definition) returns boo
             toReturn = definition.logicStatement == 1;
         }
     }
-    else if (definition.driveType == DriveType.SELECT_FEATURES) // returns false if any features did not return a query
+    else if (definition.driveType == DriveType.SELECT_FEATURES) // Returns false if any features did not return a query.
     {
 
         // const fList = featureList(definition.featureList);
         // const fValues = valuesSortedById(context, fList);
 
-        // all parts created by features
+        // All parts created by features
         // debug(context, qCreatedBy(fList), DebugColor.RED);
 
-        // array of sub feature function id's
-        //debug(context, fValues, DebugColor.RED);
+        // Array of sub feature function id's
+        // debug(context, fValues, DebugColor.RED);
 
-        // Find if queries return full for any of the features in the list
+        // Find if queries return full for any of the features in the list.
         var countEmpty = 0;
         var countFull = 0;
         const listSize = definition.featureList->size();
@@ -1071,7 +1071,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixRevolve);
 
-    // Sweep Profile
+    // Sweep Profile.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1099,7 +1099,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixSweepProfile);
 
-    // Sweep Path
+    // Sweep Path.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1155,7 +1155,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : true
             }, suffixMirror);
 
-    // Transform A
+    // Transform A.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1183,7 +1183,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixTransformA);
 
-    // Transform B
+    // Transform B.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1211,7 +1211,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : true
             }, suffixTransformB);
 
-    // Transform C
+    // Transform C.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1239,7 +1239,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : true
             }, suffixTransformC);
 
-    // Boolean A
+    // Boolean A.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1267,7 +1267,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixBooleanA);
 
-    // Boolean B
+    // Boolean B.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1323,7 +1323,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixFillet);
 
-    // Delete Part
+    // Delete Part.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1351,7 +1351,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixDeletePart);
 
-    // Delete Face
+    // Delete Face.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1379,7 +1379,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixDeleteFace);
 
-    // Move Face
+    // Move Face.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1407,7 +1407,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixMoveFace);
 
-    // MC Locations
+    // MC Locations.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1435,7 +1435,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : true
             }, suffixMCLocations);
 
-    // MC Owner body
+    // MC Owner body.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1463,7 +1463,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : true
             }, suffixMCOwnerBody);
 
-    // MC Primary direction
+    // MC Primary direction.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : true,
@@ -1491,7 +1491,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : true
             }, suffixMCPrimaryAxis);
 
-    // MC Secondary direction
+    // MC Secondary direction.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : true,
@@ -1557,7 +1557,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
 
     if (oldDefinition.featureType != definition.featureType)
     {
-        definition = setQFinderDefaults(context, definition, oldDefinition); // Heavy operation, should only run if feature type is changed
+        definition = setQFinderDefaults(context, definition, oldDefinition); // Heavy operation, should only run if feature type is changed.
         definition.name = FEATURE_NAMES_MAP[definition.featureType];
     }
 

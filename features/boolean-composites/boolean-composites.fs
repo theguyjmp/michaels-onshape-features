@@ -59,7 +59,7 @@ export const booleanComposites = defineFeature(function(context is Context, id i
     {
         const suppressed = suppressByLogicFunctionPascoe(id, context, definition).bool;
 
-        //Composite part reference: https://cad.onshape.com/documents/f2ea26b1b495cdf788cf4a7d/v/30412eadc6245d3e9059ca55/e/fef978324a54d5ac224c99dc?configuration=default
+        // Composite part reference: https://cad.onshape.com/documents/f2ea26b1b495cdf788cf4a7d/v/30412eadc6245d3e9059ca55/e/fef978324a54d5ac224c99dc?configuration=default
         if (!suppressed)
         {
             const compositeCheckTools = size(evaluateQuery(context, qBodyType(definition.tools, BodyType.COMPOSITE))) == 1;

@@ -21,7 +21,7 @@ annotation {
 export const patternSweep = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
-        //Required to create a horizontal tab menu.
+        // Required to create a horizontal tab menu.
         annotation { "Name" : "Creation method", "UIHint" : "HORIZONTAL_ENUM" }
         definition.creationMethod is creationMethod;
 
@@ -35,7 +35,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Profile to sweep", "Filter" : EntityType.FACE }
             definition.profile is Query;
 
-            //When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to make a create a connector. See below:
+            // When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to make a create a connector. See below:
             annotation { "Name" : "Profile origin mate", "Filter" : BodyType.MATE_CONNECTOR || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
             definition.profileOrigin is Query;
         }
@@ -61,13 +61,13 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
 
         }
 
-        //Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
-        //to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
+        // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+        // to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
 
         annotation { "Name" : "Flip primary axis", "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
         definition.oppositeDirectionMateAxis is boolean;
 
-        annotation { "Name" : "Reorient secondary axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.PLUS_X } //The default enum selection is PLUS_X
+        annotation { "Name" : "Reorient secondary axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.PLUS_X } // The default enum selection is PLUS_X.
         definition.secondaryAxisType is AxisType;
 
         if (definition.mode == Mode.AROUND_FACES)
@@ -178,7 +178,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                     y = profileBox.minCorner[1];
                 }
 
-                //Reference Tim: https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
+                // Reference Tim: https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
 
                 var profileOrigin = toWorld(localCsys, vector(x, y, 0 * inch));
                 const profileOriginPlane = plane(profileOrigin, evalPlane.normal, evalPlane.x);
@@ -199,7 +199,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
         //                                                  Flip & rotate buttons
         //___________________________________________________________________________________________________________
 
-        //Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+        // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 
         const c2 = definition.sameStudio == true ? evMateConnector(context, { "mateConnector" : definition.profileOrigin }) : otherStudioProfileOrigin;
         var xAxis = c2.xAxis;
@@ -227,7 +227,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
 
         var pathFaces = evaluateQuery(context, definition.face);
 
-        //Required for opPattern.
+        // Required for opPattern.
         var queryPaths = [];
         var transforms = [];
         var instanceNames = [];
@@ -241,7 +241,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
 
                 var loopedEdges;
                 var sketchEntityLogic = evaluateQuery(context, qSketchFilter(pathFaces[count], SketchObject.YES));
-                //debug(context, size(sketchEntityLogic), DebugColor.RED);
+                // debug(context, size(sketchEntityLogic), DebugColor.RED);
 
                 if (size(sketchEntityLogic) == 1)
                 {
@@ -277,7 +277,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                 var xDirection = -cross(edgeTangent.direction, tangentPlane.normal);
                 var normalTangentPlane = plane(tangentPlane.origin, edgeTangent.direction, xDirection);
 
-                //Required for opPattern.
+                // Required for opPattern.
                 queryPaths = append(queryPaths, loopedEdges);
                 transforms = append(transforms, transform(originPlane, normalTangentPlane));
                 instanceNames = append(instanceNames, "face" ~ count);
@@ -295,7 +295,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                     const toPlane = plane(mate);
                     const curves = definition.groups[i].curves;
 
-                    //Required for opPattern.
+                    // Required for opPattern.
                     queryPaths = append(queryPaths, curves);
                     transforms = append(transforms, transform(originPlane, toPlane));
                     instanceNames = append(instanceNames, "face" ~ i);
@@ -352,7 +352,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
         {
             count2 = count2 + 1;
 
-            //Finds each patterned instance. instanceNames is an array.
+            // Finds each patterned instance. instanceNames is an array.
             var profileFace = qPatternInstances(id + "pattern1", instanceNames[count2], EntityType.FACE);
 
             try
@@ -456,7 +456,7 @@ export enum otherOriginPlacement
     BOTTOM_RIGHT,
 }
 
-//Required to create a horizontal tab menu.
+// Required to create a horizontal tab menu.
 export enum creationMethod
 {
     annotation { "Name" : "New" }
@@ -481,7 +481,7 @@ export enum Mode
     ALONG_EDGE
 }
 
-//Required for flip & rotate buttons
+// Required for flip & rotate buttons
 export enum AxisType
 {
     annotation { "Name" : "+X" }

@@ -17,11 +17,11 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
 
     precondition
     {
-        //Required to create a horizontal tab menu.
+        // Required to create a horizontal tab menu.
         annotation { "Name" : "Spiral Type", "UIHint" : "HORIZONTAL_ENUM" }
         definition.splitType is splitType;
 
-        //Required to create a drop down menu.
+        // Required to create a drop down menu.
         annotation { "Name" : "Split Method", "UIHint" : "HORIZONTAL_ENUM" }
         definition.splitMethod is splitMethod;
 
@@ -43,7 +43,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
                 annotation { "Name" : "Faces to Split", "Filter" : EntityType.FACE }
                 group.faceToSplit is Query;
 
-                //Required to create a drop down menu.
+                // Required to create a drop down menu.
                 annotation { "Name" : "Split Direction" }
                 group.splitDirection is splitDirection;
 
@@ -79,7 +79,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
     }
     {
 
-        try //silent
+        try // silent
         {
 
             var bodiesToDelete;
@@ -277,7 +277,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
 
             }
 
-            //Reference: Split by multiple https://cad.onshape.com/documents/662e386c200259a46881f90a/w/24bc83d66828ea278b4ee0f3/e/247da13faa338afd10758055
+            // Reference: Split by multiple https://cad.onshape.com/documents/662e386c200259a46881f90a/w/24bc83d66828ea278b4ee0f3/e/247da13faa338afd10758055
 
             var targets = definition.mergeScope;
             var tools = pointPlanes;
@@ -320,7 +320,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
 
     });
 
-//Required to create a horizontal tab menu.
+// Required to create a horizontal tab menu.
 export enum splitType
 {
     annotation { "Name" : "Standard" }
@@ -333,7 +333,7 @@ export enum splitType
     PLANE_POINTS
 }
 
-//Required to create a drop down menu.
+// Required to create a drop down menu.
 export enum splitMethod
 {
     annotation { "Name" : "Part" }
@@ -343,7 +343,7 @@ export enum splitMethod
     FACE
 }
 
-//Required to create a drop down menu.
+// Required to create a drop down menu.
 export enum splitDirection
 {
     annotation { "Name" : "Vertical" }

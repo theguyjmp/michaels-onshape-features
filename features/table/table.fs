@@ -7,7 +7,7 @@
 
 
 
-//Side panel table code piggy backed off of Neil Cooke's beam features. Thank you Neil!
+// Side panel table code piggy backed off of Neil Cooke's beam features. Thank you Neil!
 // https://cad.onshape.com/documents/e15c2c668d138f01242d0c80/w/0664d65a957c7bfba7cfbddd/e/2d5660fc1012df9598f00251
 //__________________________________________________________________________________________________________________________
 
@@ -29,7 +29,7 @@ export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01d
 
 descImage::import(path : "3af3ed78a4ee4edb77e44430", version : "9a9c2da67284d992da4de1df");
 
-// Custom table
+// Custom table.
 export import(path : "4ea9bff59924d93da0beb03e", version : "888bf1ff647090965ac6acf0");
 
 export enum CreationType
@@ -164,7 +164,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name1 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden1 is boolean;
 
                     if (!row.isExpressionHidden1)
@@ -191,7 +191,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name2 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden2 is boolean;
 
                     if (!row.isExpressionHidden2)
@@ -218,7 +218,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name3 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden3 is boolean;
 
                     if (!row.isExpressionHidden3)
@@ -245,7 +245,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name4 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden4 is boolean;
 
                     if (!row.isExpressionHidden4)
@@ -272,7 +272,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name5 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden5 is boolean;
 
                     if (!row.isExpressionHidden5)
@@ -299,7 +299,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name6 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden6 is boolean;
 
                     if (!row.isExpressionHidden6)
@@ -326,7 +326,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name7 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden7 is boolean;
 
                     if (!row.isExpressionHidden7)
@@ -353,7 +353,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name8 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden8 is boolean;
 
                     if (!row.isExpressionHidden8)
@@ -380,7 +380,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name9 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden9 is boolean;
 
                     if (!row.isExpressionHidden9)
@@ -407,7 +407,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name10 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden10 is boolean;
 
                     if (!row.isExpressionHidden10)
@@ -434,7 +434,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     annotation { "Name" : "Element name", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "Loading..." }
                     row.name11 is string;
 
-                    annotation { "Name" : "Use variable" } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+                    annotation { "Name" : "Use variable" } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
                     row.isExpressionHidden11 is boolean;
 
                     if (!row.isExpressionHidden11)
@@ -459,13 +459,13 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
     {
         var tableData = [];
 
-        if (definition.creationType == CreationType.FROM_CSV) //CSV entry
+        if (definition.creationType == CreationType.FROM_CSV) // CSV entry.
         {
             reportFeatureInfo(context, id, "If importing from excel, follow these steps for proper CSV exporting: https://www.ablebits.com/office-addins-blog/change-excel-csv-delimiter/#default");
             tableData = definition.myCsvFile["csvData"];
 
         }
-        else //Manual entry
+        else // Manual entry.
         {
             tableData = createTableDataArray(definition);
 
@@ -546,7 +546,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     }
                 }
 
-                //debug(context, columns, DebugColor.RED);
+                // debug(context, columns, DebugColor.RED);
 
             }
         }
@@ -569,7 +569,7 @@ function stringToValue(s)
         return s;
     }
 
-    // Remove multi spaces
+    // Remove multi spaces.
     try silent
     {
         s = replace(s, "  ", " ");
@@ -688,7 +688,7 @@ function createTableDataArray(definition)
             else
                 value = column[k]["expression" ~ i]->toString();
 
-            // Element position is adjusted by -1 becasue we are counting from 1 not 0 in the precondition
+            // Element position is adjusted by -1 becasue we are counting from 1 not 0 in the precondition.
             tableData[k][i - 1] = value;
         }
     }
@@ -706,7 +706,7 @@ function createTableDataArray(definition)
 //     var lines = replace(definition.excelString, "Description ", "Description\t");
 //         lines = splitByRegexp(lines, "\t");
 
-//     // Variable tables have 4 columns
+//     // Variable tables have 4 columns.
 
 //     const columnQty = furthestColumnRight + 1;
 //     tableData = makeArray(maxColumnLength, makeArray(columnQty - 1, ""));
@@ -816,7 +816,7 @@ function getTableName(context, definition)
 // ========== Finalize ===========
 function createClosedComposite(context is Context, definition, compositePartId is Id, frames is Query, tableData is map)
 {
-    // create open composite containing the frames
+    // Create open composite containing the frames.
     opCreateCompositePart(context, compositePartId, { "bodies" : frames, "closed" : true });
     const compositePartQuery = qCreatedBy(compositePartId, EntityType.BODY)->qCompositePartTypeFilter(CompositePartType.CLOSED);
     const bodyQuery = qCreatedBy(compositePartId, EntityType.BODY);
@@ -886,7 +886,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
     }
 
     // !!!
-    // Edit logic appears to be breaking expressions
+    // Edit logic appears to be breaking expressions.
 
     // Manual table entry
     // for (var k = 1; k < 12; k += 1)

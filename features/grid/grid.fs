@@ -101,7 +101,7 @@ export const grid = defineFeature(function(context is Context, id is Id, definit
         const p2 = plane(originCsys);
         const p1 = plane(originCsys.origin, originCsys.zAxis);
 
-        // Rotate plane if needed
+        // Rotate plane if needed.
         opTransform(context, id + "transform1", {
                     "bodies" : gridPlane,
                     "transform" : transform(p1, p2)
@@ -162,11 +162,11 @@ function makeGridLines(id is Id, context is Context, origin is CoordSystem, spac
     var transforms = [];
     var names = [];
 
-    // Split edge
+    // Split edge.
     var parameters = [];
     for (var i = 0; i < edgeCount; i += 1)
     {
-        if (i == 0 || i == edgeCount - 1) // Skip the first and the last for down stream stability
+        if (i == 0 || i == edgeCount - 1) // Skip the first and the last for down stream stability.
             continue;
 
         parameters = append(parameters, spacing / totalLength * i);
@@ -179,7 +179,7 @@ function makeGridLines(id is Id, context is Context, origin is CoordSystem, spac
 
     for (var i = 0; i < edgeCount; i += 1)
     {
-        if (i == 0 || i == edgeCount - 1) // Skip the first and the last for down stream stability
+        if (i == 0 || i == edgeCount - 1) // Skip the first and the last for down stream stability.
             continue;
 
         transforms = append(transforms, transform(direction * i * spacing));

@@ -3,12 +3,12 @@ import(path : "12312312345abcabcabcdeff/786adae2f214595c70568f4a/0bb1ccbe071d83a
 
 //__________________________________________________________________________________________________________________________
 
-//Table code coppied from Neil Cooke's beam feature. Thank you Neil!
+// Table code coppied from Neil Cooke's beam feature. Thank you Neil!
 // https://cad.onshape.com/documents/e15c2c668d138f01242d0c80/w/0664d65a957c7bfba7cfbddd/e/2d5660fc1012df9598f00251
 //__________________________________________________________________________________________________________________________
 
 
-//Icon
+// Icon
 export icon::import(path : "bb65178d61f231e40fa5b7c1", version : "9406bd257beccf6d0aa5ee30");
 
 export const tableVariablePrefix = "customTableData";

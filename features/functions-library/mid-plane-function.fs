@@ -3,7 +3,7 @@ import(path : "onshape/std/geometry.fs", version : "1634.0");
 
 export function midPlaneFunctionPascoe(id is Id, context is Context, leftInput, rightInput, normalPlane)
 {
-    //Sketch a line that connects the two bottom points
+    // Sketch a line that connects the two bottom points.
     const leftPlane = evFaceTangentPlane(context, {
             "face" : leftInput,
             "parameter" : vector(0.5, 0.5)

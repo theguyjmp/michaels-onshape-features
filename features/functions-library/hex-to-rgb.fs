@@ -17,17 +17,17 @@ export function hexToRGB(hex)
     // Remove the '#' symbol if present
     // var hex = hexColor.replace("#", "");
 
-    // Split the hex color string into an array of characters
+    // Split the hex color string into an array of characters.
     var hexArray = splitIntoCharacters(hex);
 
     // Ensure that the array has 6 characters (RRGGBB)
     if (size(hexArray) != 6)
     {
-        // Handle invalid input here
-        return; // Default to black or another appropriate value
+        // Handle invalid input here.
+        return; // Default to black or another appropriate value.
     }
 
-    // Define a map to convert hex characters to decimal values
+    // Define a map to convert hex characters to decimal values.
     var hexMap = {
         '0' : 0, '1' : 1, '2' : 2, '3' : 3, '4' : 4, '5' : 5, '6' : 6, '7' : 7,
         '8' : 8, '9' : 9, 'A' : 10, 'B' : 11, 'C' : 12, 'D' : 13, 'E' : 14, 'F' : 15,
@@ -36,7 +36,7 @@ export function hexToRGB(hex)
 
     var toReturn = {};
 
-    // Convert each character to its corresponding decimal value
+    // Convert each character to its corresponding decimal value.
     toReturn.red = 16 * hexMap[hexArray] + hexMap[hexArray];
     toReturn.green = 16 * hexMap[hexArray] + hexMap[hexArray];
     toReturn.blue = 16 * hexMap[hexArray] + hexMap[hexArray];

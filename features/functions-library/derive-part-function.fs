@@ -80,7 +80,7 @@ export function deriveFunctionPascoe(id is Id, context is Context,
     //                                           Flip & rotate buttons
     //___________________________________________________________________________________________________________
 
-    //Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+    // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 
     const c2 = sameStudioBoolean ? evMateConnector(context, { "mateConnector" : sameStudioProfileOriginMate }) : otherStudioOriginMate;
     var zAxis = oppositeDirectionMateAxis ? -c2.zAxis : c2.zAxis;
@@ -148,7 +148,7 @@ export function deriveFunctionPascoe(id is Id, context is Context,
 
 
 
-//Required for flip & rotate buttons
+// Required for flip & rotate buttons
 enum AxisType
 {
     annotation { "Name" : "+X" }

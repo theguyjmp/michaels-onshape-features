@@ -78,7 +78,7 @@ export const singleEdgeFillet = defineFeature(function(context is Context, id is
                 }
             }
 
-            // Expecting exactly two end vertices
+            // Expecting exactly two end vertices.
             if (size(verts) != 2)
                 continue;
 
@@ -87,7 +87,7 @@ export const singleEdgeFillet = defineFeature(function(context is Context, id is
 
             if (definition.reverseDirection)
             {
-                // Swap which end gets which radius
+                // Swap which end gets which radius.
                 const tmp = startR;
                 startR = endR;
                 endR = tmp;
@@ -112,7 +112,7 @@ export const singleEdgeFillet = defineFeature(function(context is Context, id is
                     "radius" : definition.startRadius,
                     "isVariable" : true,
                     "vertexSettings" : vertexSettings,
-                    // optional but usually nice
+                    // Optional but usually nice.
                     "smoothTransition" : true
                 });
     });

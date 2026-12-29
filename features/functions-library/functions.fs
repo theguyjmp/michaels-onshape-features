@@ -25,7 +25,7 @@ export function BooleanFunctionPascoe(context is Context, id is Id, booleanScope
 
             if (booleanScope == "SUBTRACT")
             {
-                //debug(context, tools, DebugColor.YELLOW); //Show what is being removed
+                // debug(context, tools, DebugColor.YELLOW); //Show what is being removed
 
                 boolType = BooleanOperationType.SUBTRACTION;
                 boolDef = {
@@ -62,8 +62,8 @@ export function BooleanFunctionPascoe(context is Context, id is Id, booleanScope
             }
             else if (booleanScope == "INTERSECT")
             {
-                //Reference Onshape library source
-                //https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/4eea9f271b60454e84089e38
+                // Reference Onshape library source
+                // https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/4eea9f271b60454e84089e38
 
                 opPattern(context, id + "bodyCopy", {
                             "entities" : mergeScope,
@@ -95,8 +95,8 @@ export function BooleanFunctionPascoe(context is Context, id is Id, booleanScope
     {
         const faceTools = qOwnedByBody(tools, EntityType.FACE);
 
-        //Reference: Wood Grain by Tim Rice, Thanks Tim!
-        //https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
+        // Reference: Wood Grain by Tim Rice, Thanks Tim!
+        // https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
 
         opSplitFace(context, id + "splitFace1", {
                     "faceTargets" : qEntityFilter(mergeScope, EntityType.FACE),
@@ -179,7 +179,7 @@ export function qClosestVector(vectors is array, target is Vector)
     for (var v in vectors)
     {
         var d = v - target;
-        var dist2 = dot(d, d); // squared distance
+        var dist2 = dot(d, d); // Squared distance.
 
         if (closest == undefined || dist2 < closestDist)
         {

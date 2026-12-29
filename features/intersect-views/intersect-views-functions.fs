@@ -260,7 +260,7 @@ export function dashedLine(context is Context, id is Id, opId, sketchPlane, star
     const splitFaces = qAdjacent(surface, AdjacencyType.EDGE, EntityType.FACE);
     const evalSplitFaces = evaluateQuery(context, splitFaces);
 
-    // Re-orders faces
+    // Re-orders faces.
     var orderedFaces = qNothing();
 
     for (var i = 0; i < size(evalSplitFaces); i += 1)
@@ -364,7 +364,7 @@ export function maxBoundary(context is Context, topology)
     // Compares the x and y values. Returns the largest value.
     var depth = x > y ? x : y;
 
-    // Returns the abs of depth
+    // Returns the abs of depth.
     return abs(depth);
 }
 
@@ -381,7 +381,7 @@ export function sortGroups3rdAngle(context is Context, groups, qAll)
     // Creates an evaluation plane.
     const evalPlane = centerFacesPlane(context, qAll);
 
-    // Ensures that the coord system is far enough to the bottom left of all of the selected entities
+    // Ensures that the coord system is far enough to the bottom left of all of the selected entities.
     const maxBoundary = maxBoundary(context, qAll);
 
     // Verteces to measure to in order to determine the orientation of the current group within the following loop.
@@ -400,7 +400,7 @@ export function sortGroups3rdAngle(context is Context, groups, qAll)
                     "entities" : groups[key]
                 });
 
-        var closestVertexDistance = 1e200 * meter; //A really large number
+        var closestVertexDistance = 1e200 * meter; // A really large number.
         var closestVertex;
 
         for (var key, vertex in measureVerteces)
@@ -636,7 +636,7 @@ export function partsToIntersect(context is Context, id is Id, viewMap, refOrigi
                 // Front plane placed here for easier access.
                 const frontPlane = toReturn.front.fromPlane;
 
-                toReturn.front.toPlane = frontPlane; // Needed for extrude direction
+                toReturn.front.toPlane = frontPlane; // Needed for extrude direction.
                 toReturn.side.toPlane = plane(frontPlane.origin, frontPlane.x, -frontPlane.normal);
                 toReturn.top.toPlane = plane(frontPlane.origin, yAxis(frontPlane), frontPlane.x);
 
@@ -653,7 +653,7 @@ export function partsToIntersect(context is Context, id is Id, viewMap, refOrigi
                 toReturn.toDelete = qUnion([toReturn.toDelete, surface]);
             }
 
-            //Extrudes surface.
+            // Extrudes surface.
             const extrudeId = id + viewMap[key].id + "extrudeView";
             opExtrude(context, extrudeId, {
                         "entities" : surface,
@@ -729,13 +729,13 @@ export function subFeature(context is Context, id is Id, viewMap, subFeaturesArr
 
         try
         {
-            // Determine fromPlane for this sub feature
+            // Determine fromPlane for this sub feature.
             const centerVertetx = centerFacesPlane(context, subFeaturesArray[i].face).origin;
             const closestGroup = qClosestTo(qUnion([viewMap.front.face, viewMap.side.face, viewMap.top.face]), centerVertetx);
             const sideIntersect = qIntersection([viewMap.side.face, closestGroup]);
             const topIntersect = qIntersection([viewMap.top.face, closestGroup]);
 
-            // Start assuming the selected face is in the front view
+            // Start assuming the selected face is in the front view.
             var fromPlane = qNothing();
             var toPlane = viewMap.front.toPlane;
             var measurePlane;
@@ -758,7 +758,7 @@ export function subFeature(context is Context, id is Id, viewMap, subFeaturesArr
                 toPlane = viewMap.top.toPlane;
                 measurePlane = plane(toPlane.origin, toPlane.normal, toPlane.x);
             }
-            else // Face must belong to front view
+            else // Face must belong to front view.
             {
                 if (subFeaturesArray[i].featureType == FeatureType.EXTRUDE)
                 {
@@ -802,12 +802,12 @@ export function subFeature(context is Context, id is Id, viewMap, subFeaturesArr
                             });
 
                     // Takes the z value of the vertex based on the toPlane
-                    // This captures the positive and negative value as well
+                    // This captures the positive and negative value as well.
                     const depth = worldToPlane3D(measurePlane, vertex)[2];
 
                     arrangeDepths = append(arrangeDepths, depth);
 
-                    // re-order depth entities so that it acts the way the user expects the first time
+                    // Re-order depth entities so that it acts the way the user expects the first time.
                     if (k == 1 && depth < arrangeDepths[0])
                     {
                         arrangeDepths = [depth, arrangeDepths[0]];
@@ -841,7 +841,7 @@ export function subFeature(context is Context, id is Id, viewMap, subFeaturesArr
 
 
                     // Takes the z value of the vertex based on the toPlane
-                    // This captures the positive and negative value as well
+                    // This captures the positive and negative value as well.
                     depth = worldToPlane3D(measurePlane, vertex)[2];
                 }
 

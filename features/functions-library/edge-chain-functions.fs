@@ -31,13 +31,13 @@ function findEdgeIndex(context is Context,
     return -1;
 }
 
-// Signed distance from point to plane
+// Signed distance from point to plane.
 function signedDistance(pt is Vector, pl is Plane) returns ValueWithUnits
 {
     return dot(pl.normal, pt - pl.origin);
 }
 
-// Choose the vertex on an edge furthest from some origin
+// Choose the vertex on an edge furthest from some origin.
 function furthestVertex(context is Context,
                         edge is Query,
                         origin is Vector) returns Query
@@ -54,7 +54,7 @@ function furthestVertex(context is Context,
         return vB;
 }
 
-// Adjacent edges by vertex, constrained to a set
+// Adjacent edges by vertex, constrained to a set.
 function adjacentEdges(context is Context,
                        allowedEdges is Query,
                        edge is Query) returns Query
@@ -72,7 +72,7 @@ function adjacentEdges(context is Context,
     return adj;
 }
 
-// Pick closest adjacent edge to other side
+// Pick closest adjacent edge to other side.
 function pickClosest(context is Context,
                      candidates is Query,
                      target is Query) returns Query
@@ -113,7 +113,7 @@ export function getEdgeChainBetween(context is Context,
     if (isQueryEmpty(context, startEdge) || isQueryEmpty(context, endEdge))
         return qNothing();
 
-    // Same edge
+    // Same edge.
     if (!isQueryEmpty(context, qIntersection(startEdge, endEdge)))
         return startEdge;
 
@@ -175,11 +175,11 @@ export function getEdgeChainBetween(context is Context,
 
         var ok = true;
 
-        // Must be further from startPlane than startFirst
+        // Must be further from startPlane than startFirst.
         if (ds * startSign < abs(dStartBase))
             ok = false;
 
-        // Must be further from endPlane than endFirst
+        // Must be further from endPlane than endFirst.
         if (de * endSign < abs(dEndBase))
             ok = false;
 

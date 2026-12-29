@@ -109,7 +109,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     annotation { "Name" : "Profile to sweep", "Filter" : EntityType.FACE }
                     definition.sameStudioProfile is Query;
 
-                    //When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to make create a connector. See below:
+                    // When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to make create a connector. See below:
                     annotation { "Name" : "Profile origin mate", "Filter" : BodyType.MATE_CONNECTOR || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
                     definition.sameStudioProfileOriginMate is Query;
                 }
@@ -134,13 +134,13 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     isLength(definition.otherStudioOffsetY, { (inch) : [-1e5, 0, 1e5] } as LengthBoundSpec);
                 }
 
-                //Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
-                //to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
+                // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+                // to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
 
                 annotation { "Name" : "Flip primary axis", "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW], "Default" : true }
                 definition.oppositeDirectionMateAxis is boolean;
 
-                annotation { "Name" : "Reorient secondary axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.MINUS_Y } //The default enum selection is PLUS_X
+                annotation { "Name" : "Reorient secondary axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.MINUS_Y } // The default enum selection is PLUS_X.
                 definition.secondaryAxisType is AxisType;
             }
         }
@@ -159,7 +159,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     annotation { "Name" : "Profile to sweep", "Filter" : EntityType.FACE }
                     definition.sameStudioProfile2 is Query;
 
-                    //When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to make create a connector. See below:
+                    // When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to make create a connector. See below:
                     annotation { "Name" : "Profile origin mate", "Filter" : BodyType.MATE_CONNECTOR || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
                     definition.sameStudioProfileOriginMate2 is Query;
                 }
@@ -184,13 +184,13 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     isLength(definition.otherStudioOffsetY2, { (inch) : [-1e5, 0, 1e5] } as LengthBoundSpec);
                 }
 
-                //Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
-                //to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
+                // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+                // to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
 
                 annotation { "Name" : "Flip primary axis", "Default" : false, "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
                 definition.oppositeDirectionMateAxis2 is boolean;
 
-                annotation { "Name" : "Reorient secondary axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.PLUS_Y } //The default enum selection is PLUS_X
+                annotation { "Name" : "Reorient secondary axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.PLUS_Y } // The default enum selection is PLUS_X.
                 definition.secondaryAxisType2 is AxisType;
             }
         }
@@ -287,7 +287,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
 
                     const edges = qAdjacent(faces[k], AdjacencyType.EDGE, EntityType.EDGE);
                     const closestDownward = qClosestTo(edges, vector(0, 0, -1000) * inch);
-                    //debug(context, qIntersection([edges, closestDownward]), DebugColor.RED);
+                    // debug(context, qIntersection([edges, closestDownward]), DebugColor.RED);
                     const closestUpward = qClosestTo(edges, vector(0, 0, 1000) * inch);
                     const bottomEdge = qClosestTo(closestDownward, evalPlane.origin);
                     const topEdge = qParallelEdges(closestUpward, bottomEdge);
@@ -333,7 +333,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                                 "panel5Height" : fromRailBelow[4],
                                 "panel6Height" : fromRailBelow[5],
                                 "panel7Height" : fromRailBelow[6],
-                                "List_VRUGRzcbN4XQ93" : size(definition.groups) == 0 ? "_" ~ "0" : "_" ~ toString(size(definition.groups)), //Middle rail qty 0 - 7
+                                "List_VRUGRzcbN4XQ93" : size(definition.groups) == 0 ? "_" ~ "0" : "_" ~ toString(size(definition.groups)), // Middle rail qty 0 - 7.
                                 "stile1Qty" : stile.qty[0],
                                 "stile2Qty" : stile.qty[1],
                                 "stile3Qty" : stile.qty[2],
@@ -350,7 +350,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                                 "stileWidthAt6" : stile.width[5],
                                 "stileWidthAt7" : stile.width[6],
                                 "stileWidthAt8" : stile.width[7],
-                            //"closedComposite" : definition.closedComposite
+                            // "closedComposite" : definition.closedComposite
                             },
                             "transform" : transform(XY_PLANE, newPosition)
                         });
@@ -393,7 +393,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                 {
                     const pathFaces = evaluateQuery(context, smallerSurfaces);
 
-                    //Required for opPattern.
+                    // Required for opPattern.
                     var queryPaths = [];
                     var transforms = [];
                     var instanceNames = [];
@@ -443,7 +443,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                         const xDirection = -cross(edgeTangent.direction, tangentPlane.normal);
                         const normalTangentPlane = plane(tangentPlane.origin, edgeTangent.direction, xDirection);
 
-                        //Required for opPattern.
+                        // Required for opPattern.
                         queryPaths = append(queryPaths, loopedEdges);
                         instanceNames = append(instanceNames, "face" ~ count);
                         transformPlanes = append(transformPlanes, normalTangentPlane);
@@ -487,7 +487,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     {
                         count2 = count2 + 1;
 
-                        //Finds each patterned instance. instanceNames is an array.
+                        // Finds each patterned instance. instanceNames is an array.
                         var profileFace = profileFunction.profiles["profile" ~ count2];
                         toDelete = toDelete == 0 ? profileFace : qUnion([toDelete, profileFace]);
                         var sweptParts = qNothing();
@@ -504,12 +504,12 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                             toColor = toColor == 0 ? sweptParts : qUnion([toColor, sweptParts]);
                         }
 
-                        //Check is count is even
+                        // Check is count is even.
                         if (count2 % 2 == 0)
                         {
                             pairs = sweptParts;
                         }
-                        else //If count is odd
+                        else // If count is odd
                         {
                             count3 = count3 + 1;
                             pairs = qUnion([pairs, sweptParts]);
@@ -523,7 +523,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                         // surfacesToDelete = qUnion([surfacesToDelete, patternedSurfaces]);
                     }
 
-                    const patternId = id + "pattern"; //Thanks Alex!
+                    const patternId = id + "pattern"; // Thanks Alex!
 
                     for (var i = 0; i < size(faces); i += 1)
                     {
@@ -541,7 +541,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                 {
                     const pathFaces = evaluateQuery(context, largestSurfaces);
 
-                    //Required for opPattern.
+                    // Required for opPattern.
                     var queryPaths = [];
                     var transforms = [];
                     var instanceNames = [];
@@ -576,7 +576,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
 
                             const bottomEdge = qClosestTo(e, evalPlane.origin);
 
-                            // Remove bottom edge
+                            // Remove bottom edge.
                             loopedEdges = qSubtraction(e, bottomEdge);
 
                             // loopedEdges = qAdjacent(pathFaces[count], AdjacencyType.VERTEX, EntityType.EDGE);
@@ -598,7 +598,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                         var normalTangentPlane = plane(tangentPlane.origin, edgeTangent.direction, xDirection);
                         normalTangentPlane = plane(planeToWorld(normalTangentPlane, vector(-definition.clearanceDoor, 0 * inch)), normalTangentPlane.normal, normalTangentPlane.x);
 
-                        //Required for opPattern.
+                        // Required for opPattern.
                         queryPaths = append(queryPaths, loopedEdges);
                         instanceNames = append(instanceNames, "face" ~ count);
                         transformPlanes = append(transformPlanes, normalTangentPlane);
@@ -637,7 +637,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     {
                         count2 = count2 + 1;
 
-                        //Finds each patterned instance. instanceNames is an array.
+                        // Finds each patterned instance. instanceNames is an array.
                         var profileFace = profileFunction.profiles["profile" ~ count2];
                         toDelete = toDelete == 0 ? profileFace : qUnion([toDelete, profileFace]);
 

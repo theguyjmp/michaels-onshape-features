@@ -40,7 +40,7 @@ export const FRAME_NINE_POINT_COUNT =
 /** @internal */
 export const FRAME_NINE_POINT_CENTER_INDEX = 4;
 
-// in `extendFrames` we pad our frame extrusion length to help avoid non-manifold cases in boolean operations
+// In `extendFrames` we pad our frame extrusion length to help avoid non-manifold cases in boolean operations.
 const EXTEND_FRAMES_PAD_LENGTH = .1 * millimeter;
 
 /**
@@ -240,7 +240,7 @@ export function setFrameTerminusAttributes(context is Context, startFace is Quer
 
 function handleNewCornerOverride(context is Context, oldDefinition is map, definition is map) returns map
 {
-    // on joint override creation, set the starting value to the global default
+    // On joint override creation, set the starting value to the global default.
     const newOverrideSize = size(definition.cornerOverrides);
     const oldOverrideSize = size(oldDefinition.cornerOverrides);
     if (newOverrideSize == oldOverrideSize + 1)
@@ -282,7 +282,7 @@ function createComposites(context is Context, id is Id, mergeSegments is boolean
     const createCompositeId = getIncrementingId(id + "compositePart");
     for (var group in compositeGroups)
     {
-        //skip groups of size 1
+        // Skip groups of size 1.
         if (size(group.segments) < 2)
         {
             continue;
@@ -294,19 +294,19 @@ function createComposites(context is Context, id is Id, mergeSegments is boolean
                     "closed" : true
                 });
 
-        //update composite frame segment terminus attributes
+        // Update composite frame segment terminus attributes.
         const startFaceQuery = qFrameStartFace(group.startTerminus);
         var startFaceAttributes = getFrameTopologyAttribute(context, startFaceQuery);
         startFaceAttributes.isCompositeTerminus = true;
         setFrameTopologyAttribute(context, startFaceQuery, startFaceAttributes);
 
-        //update end attributes
+        // Update end attributes.
         const endFaceQuery = qFrameEndFace(group.endTerminus);
         var endFaceAttributes = getFrameTopologyAttribute(context, endFaceQuery);
         endFaceAttributes.isCompositeTerminus = true;
         setFrameTopologyAttribute(context, endFaceQuery, endFaceAttributes);
 
-        //set composite body attribute
+        // Set composite body attribute.
         const closedCompositeBodyQuery = qCreatedBy(compositeId, EntityType.BODY)->qCompositePartTypeFilter(CompositePartType.CLOSED);
         setFrameProfileAttribute(context, closedCompositeBodyQuery, profileData.profileAttribute);
     }
@@ -365,7 +365,7 @@ function doStablePaths(context is Context, topLevelId is Id, definition is map, 
         const path = paths[pathIndex];
         const stableEdge = stableEdges[pathIndex];
         const pathData = doStablePath(context, topLevelId, createPathId(), definition, profileData, cornerOverrides, path, stableEdge, bodiesToDelete);
-        // aggregate data
+        // Aggregate data.
         allTrimEnds = concatenateArrays([allTrimEnds, pathData.trimEnds]);
         allSweepBodies = concatenateArrays([allSweepBodies, pathData.sweepBodies]);
         allManipulators = mergeMaps(allManipulators, pathData.manipulators);
@@ -388,8 +388,8 @@ function doStablePath(context is Context, topLevelId is Id, pathId is Id, defini
     // This is needed to prevent BEL-179102 (downstream trim fails after editing upstream frames).
     // To achieve this, each frame is "stabilized" around the first selected edge.
 
-    // case 1: path is closed
-    // rotate path till stable edge becomes 1st element of the path then sweep as normal
+    // Case 1: path is closed
+    // rotate path till stable edge becomes 1st element of the path then sweep as normal.
     if (path.closed)
     {
         const currentIndex = stableEdge.pathIndex;
@@ -399,14 +399,14 @@ function doStablePath(context is Context, topLevelId is Id, pathId is Id, defini
         return doOneStablePath(context, topLevelId, definition, pathId, profileData, cornerOverrides, path, bodiesToDelete);
     }
 
-    // case 2: stableEdge is first segment of path
-    // sweep as normal
+    // Case 2: stableEdge is first segment of path
+    // sweep as normal.
     if (path.edges[0] == stableEdge.edge)
     {
         return doOneStablePath(context, topLevelId, definition, pathId, profileData, cornerOverrides, path, bodiesToDelete);
     }
 
-    // case 3: stableEdge is intermediate segment along an open path
+    // Case 3: stableEdge is intermediate segment along an open path.
     return doSplitPath(context, topLevelId, pathId, definition, profileData, cornerOverrides, path, stableEdge, bodiesToDelete);
 }
 
@@ -433,8 +433,8 @@ function groupTangentSegments(context, sweepData is array, cornerData is array) 
     const numSegments = size(sweepData);
     const isClosed = (numCorners == numSegments);
 
-    //create lookup for checking if a beam is ungrouped.
-    //the value doesnt matter - only key existence is used.
+    // Create lookup for checking if a beam is ungrouped.
+    // the value doesnt matter - only key existence is used.
     var ungroupedSegment = {};
     for (var index = 0; index < numSegments; index += 1)
     {
@@ -446,13 +446,13 @@ function groupTangentSegments(context, sweepData is array, cornerData is array) 
     {
         // this algorithm starts at and index and explores segments "before" (lower index) and "after" (higher index)
         // to find the extents of the composite segment group.
-        //it also tracks the starting and ending indexes of the composite beam for later attribution.
+        // it also tracks the starting and ending indexes of the composite beam for later attribution.
         const startBeamIndex = getFirstKey(ungroupedSegment);
         var compositeSegments = [];
         var startTerminus;
         var endTerminus;
 
-        //search lower index to limit
+        // Search lower index to limit.
         var beamIndex = startBeamIndex;
         while (true)
         {
@@ -462,7 +462,7 @@ function groupTangentSegments(context, sweepData is array, cornerData is array) 
             var cornerIndex = beamIndex - 1;
             if (cornerIndex < 0)
             {
-                //handles wrap case for closed beams
+                // Handles wrap case for closed beams.
                 if (isClosed)
                 {
                     cornerIndex = numCorners - 1;
@@ -485,12 +485,12 @@ function groupTangentSegments(context, sweepData is array, cornerData is array) 
         }
         startTerminus = beamIndex;
 
-        //search upper indexes
+        // Search upper indexes.
         beamIndex = startBeamIndex;
         while (true)
         {
             var cornerIndex = beamIndex;
-            // the closed path wraparound is handled in the lower index loop so if now encountered just exit
+            // The closed path wraparound is handled in the lower index loop so if now encountered just exit.
             if (cornerIndex == numCorners)
             {
                 break;
@@ -498,21 +498,21 @@ function groupTangentSegments(context, sweepData is array, cornerData is array) 
 
             if (cornerData[cornerIndex].cornerType != FrameCornerType.TANGENT)
             {
-                //not a tangent corner - end of composite segment
+                // Not a tangent corner - end of composite segment.
                 break;
             }
 
             beamIndex = (beamIndex + 1) % numSegments;
             if (ungroupedSegment[beamIndex] != undefined)
             {
-                //add to current composite group
+                // Add to current composite group.
                 compositeSegments = append(compositeSegments, beamIndex);
                 ungroupedSegment[beamIndex] = undefined;
                 continue;
             }
             else
             {
-                //already a part of this composite segment (in event of closed path)
+                // already a part of this composite segment (in event of closed path)
                 break;
             }
         }
@@ -565,12 +565,12 @@ function doSplitPath(context is Context, topLevelId is Id, pathId is Id, definit
     // The backpath is swept from some intermediate segment "backward" to its end.
     // This then requires some manual reorganization of the attribution to make the beam appear to be swept in one continuous sequence.
     const backPath = splitPaths.backPath;
-    // the backPath needs a starting face and direction
+    // The backPath needs a starting face and direction.
     const previousFace = frontPathData.sweepData[0].startFace;
     var previousEdgeEnd = evaluatePathEdge(context, stableEdge.edge, false, 0);
     previousEdgeEnd.direction = -previousEdgeEnd.direction;
     var backPathSweepData = sweepContinuingPath(context, definition, createSweepId, backPath.edges, backPath.flipped, previousEdgeEnd, previousFace, cornerOverrides, profileData, bodiesToDelete);
-    // because the backPath was swept backward, swap the attribution on the ends.
+    // Because the backPath was swept backward, swap the attribution on the ends.
     for (var sweepData in backPathSweepData.sweepData)
     {
         var frameData = getFrameData(context, sweepData.id, sweepData);
@@ -580,22 +580,22 @@ function doSplitPath(context is Context, topLevelId is Id, pathId is Id, definit
         setFrameAttributes(context, qCreatedBy(sweepData.id, EntityType.BODY), profileData, frameData);
     }
 
-    // the last face of the last element of the backpath is the 'start' of the frame
+    // The last face of the last element of the backpath is the 'start' of the frame.
     setFrameTerminusAttributes(context, last(backPathSweepData.sweepData).endFace, last(frontPathData.sweepData).endFace);
 
-    // the createCorners function requires the 'previous face' so insert it at the front of the array here
+    // The createCorners function requires the 'previous face' so insert it at the front of the array here.
     const tempBackSweepData = concatenateArrays([
                 [{ "endFace" : frontPathData.sweepData[0].startFace }],
                 backPathSweepData.sweepData]);
     const createCornerId = getIncrementingId(pathId + "corner");
     createCorners(context, topLevelId, createCornerId, frontPathData.sweepData, frontPathData.cornerData, bodiesToDelete);
     createCorners(context, topLevelId, createCornerId, tempBackSweepData, backPathSweepData.cornerData, bodiesToDelete);
-    // to create composite groups, the cornerData and sweepPath data need to be ordered correctly
+    // To create composite groups, the cornerData and sweepPath data need to be ordered correctly.
     const totalPathSweepData = concatenateArrays([reverse(backPathSweepData.sweepData), frontPathData.sweepData]);
     const totalPathCornerData = concatenateArrays([reverse(backPathSweepData.cornerData), frontPathData.cornerData]);
     const compositeGroups = groupTangentSegments(context, totalPathSweepData, totalPathCornerData);
 
-    // Versioned bugfix: Selecting wrong trim ends during frame trims
+    // Versioned bugfix: Selecting wrong trim ends during frame trims.
     const trimEnds = isAtVersionOrLater(context, FeatureScriptVersionNumber.V1770_TRIM_END_FIX)
         ? [last(backPathSweepData.sweepData).endFace, last(frontPathData.sweepData).endFace]
         : [previousFace, last(frontPathData.sweepData).endFace];
@@ -610,14 +610,14 @@ function doSplitPath(context is Context, topLevelId is Id, pathId is Id, definit
 
 function sweepOnePath(context is Context, topLevelId is Id, createSweepId is function, definition is map, profileData is map, cornerOverrides is array, path is Path, bodiesToDelete is box) returns map
 {
-    // sweep start edge
+    // Sweep start edge.
     var sweepData = [];
     const startEdgeSweepData = sweepStartingEdge(context, definition, createSweepId(path.edges[0]), path, profileData, bodiesToDelete);
     sweepData = append(sweepData, startEdgeSweepData);
     const previousEdgeEnd = evaluatePathEdge(context, path.edges[0], path.flipped[0], 1);
     const previousFace = startEdgeSweepData.endFace;
 
-    // sweep continuing edges
+    // Sweep continuing edges.
     const continuingEdges = subArray(path.edges, 1, size(path.edges));
     const continuingFlips = subArray(path.flipped, 1, size(path.flipped));
     const continuingData = sweepContinuingPath(context, definition, createSweepId, continuingEdges, continuingFlips, previousEdgeEnd, previousFace, cornerOverrides, profileData, bodiesToDelete);
@@ -675,7 +675,7 @@ function sweepContinuingPath(context is Context, definition is map, createSweepI
 
 function sweepStartingEdge(context is Context, definition is map, edgeId is Id, edgePath is Path, profileData is map, bodiesToDelete is box) returns map
 {
-    const edge = edgePath.edges[0]; // by definition the starting edge has index 0
+    const edge = edgePath.edges[0]; // By definition the starting edge has index 0.
     const edgeLine = evaluatePathEdge(context, edge, edgePath.flipped[0], 0);
 
     var planeAtEdgeStart = getPlaneAtLineStart(edgeLine);
@@ -734,7 +734,7 @@ function sweepContinuingEdge(context, definition, edgeId, edge is Query, edgeSta
 
 function splitPathAtEdge(path is Path, stableEdge is map) returns map
 {
-    // split the path path in to two paths.
+    // Split the path path in to two paths.
     // This creates two paths that both start at the start point of the path edge.
     // backPath: path.edges[0, splitIndex)
     // frontPath: path.edges[splitIndex, N)
@@ -830,7 +830,7 @@ function getMirrorAndAngleTransform(mirrorProfile is boolean, edgeLine is Line, 
 {
     if (mirrorProfile)
     {
-        // the desired behavior is to mirror the profile sketch across its Y-axis.
+        // The desired behavior is to mirror the profile sketch across its Y-axis.
         // But to keep the "twist" direction correct, we also negate the angle.
         const mirrorPlane = plane(edgeLine.origin, planeAtEdgeStart.x);
         return rotationAround(edgeLine, -angle) * mirrorAcross(mirrorPlane);
@@ -913,13 +913,13 @@ function updateCornerData(cornerData is array, currentCornerData is map) returns
     }
 }
 
-// Bodies added to the `bodiesToDelete` box will be deleted at the very end of the frame feature
+// Bodies added to the `bodiesToDelete` box will be deleted at the very end of the frame feature.
 function cleanUpAtEndOfFeature(bodiesToDelete is box, bodies is Query)
 {
     bodiesToDelete[] = append(bodiesToDelete[], bodies);
 }
 
-// Called at end of feature to clean up the collected helper bodies
+// Called at end of feature to clean up the collected helper bodies.
 function cleanUpBodies(context is Context, topLevelId is Id, bodiesToDelete is box)
 {
     if (bodiesToDelete[] != [])
@@ -960,7 +960,7 @@ function preprocessForTrim(context is Context, id is Id, definition is map, trim
         const capFaces = getTrimmableCapFaces(context, target, trimEnds);
         const toolsPerSide = groupToolsPerSide(context, capFaces, tools);
 
-        // process plane selections
+        // Process plane selections.
         for (var side in ["start", "end"])
         {
             if (isQueryEmpty(context, toolsPerSide[side]))
@@ -979,7 +979,7 @@ function preprocessForTrim(context is Context, id is Id, definition is map, trim
             {
                 setErrorEntities(context, id, { "entities" : qOwnerBody(target) });
                 reportFeatureWarning(context, id, ErrorStringEnum.FRAME_MULTIPLE_TRIM_PLANES);
-                capFaceToToolBodies[capFaces[side]] = undefined; // skip extending
+                capFaceToToolBodies[capFaces[side]] = undefined; // Skip extending.
             }
             else
             {
@@ -1018,7 +1018,7 @@ function groupCollisionResults(context is Context, collisions is array) returns 
             capFaceToToolBodies = insertIntoMapOfArrays(capFaceToToolBodies, collision.target, collision.toolBody);
         }
 
-        // Collect only collisions with overlapping volume and ignore adjacency or containment collisions
+        // Collect only collisions with overlapping volume and ignore adjacency or containment collisions.
         if (collision["type"] == ClashType.INTERFERE)
         {
             // Many of these collision records are between frame segment swept faces and tool bodies (and faces)
@@ -1050,7 +1050,7 @@ function trimFramesByPlanes(context is Context, topLevelId is Id, capFaceToTrimP
         const trimPlane = evPlane(context, { "face" : entry.value });
         const capFacePlane = evPlane(context, { "face" : entry.key });
 
-        // Using replace face instead of split keeps startFace/endFace attributes intact which are needed for cutlist
+        // Using replace face instead of split keeps startFace/endFace attributes intact which are needed for cutlist.
         try silent
         {
             opReplaceFace(context, trimId(), {
@@ -1084,12 +1084,12 @@ function trimFramesByBodies(context is Context, topLevelId is Id, frameToTrimDat
     const trimId = getUnstableIncrementingId(topLevelId + "trimFrame");
     for (var entry in frameToTrimData)
     {
-        // BEL-172580: Ended trims fail for circular tools
+        // BEL-172580: Ended trims fail for circular tools.
         const trimData = entry.value;
         var target = entry.key;
-        // trim the "start" of the beam
+        // Trim the "start" of the beam.
         target = doOneEndTrim(context, topLevelId, trimId(), target, trimData.startFrames, true, bodiesToDelete);
-        // trim the "end" of the beam
+        // Trim the "end" of the beam.
         doOneEndTrim(context, topLevelId, trimId(), target, trimData.endFrames, false, bodiesToDelete);
     }
 }
@@ -1104,7 +1104,7 @@ function doOneEndTrim(context is Context, topLevelId is Id, trimId is Id, target
 
     if (isQueryEmpty(context, tools) || isQueryEmpty(context, target))
     {
-        // nothing to trim - return original body
+        // Nothing to trim - return original body.
         return target;
     }
 
@@ -1124,7 +1124,7 @@ function doOneEndTrim(context is Context, topLevelId is Id, trimId is Id, target
         keptFaceQuery = qFrameStartFace(target);
     }
 
-    // body will not survive trim operation so we evaluate the keptFaceQuery now
+    // Body will not survive trim operation so we evaluate the keptFaceQuery now.
     const attributesToReapply = getFrameTopologyAttribute(context, cutFaceQuery);
     const keptFace = evaluateQuery(context, keptFaceQuery);
 
@@ -1153,7 +1153,7 @@ function doTrim(context is Context, topLevelId is Id, trimId is Id, target is Qu
 
 function reapplyAttributes(context is Context, bodyToPreserve is Query, attributesToReapply is FrameTopologyAttribute)
 {
-    // only reapply attributes to newly created faces if the trim operation removed ALL the original start or end faces
+    // Only reapply attributes to newly created faces if the trim operation removed ALL the original start or end faces.
     const oldStartFaces = qFrameStartFace(bodyToPreserve);
     const oldEndFaces = qFrameEndFace(bodyToPreserve);
     if (isQueryEmpty(context, oldStartFaces) || isQueryEmpty(context, oldEndFaces))
@@ -1185,7 +1185,7 @@ function computeCollisionsAgainstTools(context is Context, trimPlanes is Query, 
 function getTopologyCollisions(context is Context, tools is Query, targets is Query) returns array
 {
     var collisions = [];
-    // tools or targets might be empty
+    // Tools or targets might be empty.
     try silent
     {
         collisions = evCollision(context, {
@@ -1302,7 +1302,7 @@ function getTrimmableCapFaces(context is Context, frame is Query, trimEnds is ar
             "end" : end == [] ? undefined : end[0] };
 }
 
-// extend frames for better booleans/trims
+// Extend frames for better booleans/trims.
 function extendFrames(context is Context, id is Id, capFaceToToolBodies is map)
 {
     const offsetId = getUnstableIncrementingId(id + "extendFrame");
@@ -1335,7 +1335,7 @@ function foundMultiplePlanes(context is Context, toolPlanes is array) returns bo
     const inputPlane = evPlane(context, { "face" : toolPlanes[0] });
     if (size(toolPlanes) > 1)
     {
-        // it's okay if they're all coplanar, if not, skip processing this frame and give warning
+        // It's okay if they're all coplanar, if not, skip processing this frame and give warning.
         for (var i = 1; i < size(toolPlanes); i += 1)
         {
             const otherPlane = evPlane(context, { "face" : toolPlanes[i] });
@@ -1351,7 +1351,7 @@ function foundMultiplePlanes(context is Context, toolPlanes is array) returns bo
 function gatherCornerOverrides(context is Context, definitionOverrides is array) returns array
 {
     var cornerOverrides = [];
-    // gather positions for vertex overrides
+    // Gather positions for vertex overrides.
     for (var i = 0; i < size(definitionOverrides); i += 1)
     {
         const corner = definitionOverrides[i];
@@ -1403,15 +1403,15 @@ function getButtPlaneOffsets(faceBox is Box3d, previousFaceBox is Box3d, isCoped
     }
     else if (isFlipped)
     {
-        // by convention, a corner flip means "extend the next beam to the min extent of the previous face"
-        // In a butt joint, the "previous" beam end face will butt up against the side of the "next" beam
+        // By convention, a corner flip means "extend the next beam to the min extent of the previous face"
+        // In a butt joint, the "previous" beam end face will butt up against the side of the "next" beam.
         offset.distance = faceBox.minCorner[0];
         offset.prevDistance = previousFaceBox.maxCorner[0];
     }
     else
     {
-        // by convention, no corner flip means "extend the previous beam to the max extent of the next face"
-        // In a butt joint, the "next" beam start face will butt up against the side of the "previous" beam
+        // By convention, no corner flip means "extend the previous beam to the max extent of the next face"
+        // In a butt joint, the "next" beam start face will butt up against the side of the "previous" beam.
         offset.distance = faceBox.maxCorner[0];
         offset.prevDistance = previousFaceBox.minCorner[0];
     }
@@ -1481,7 +1481,7 @@ function createEdgesFromSelectedVertices(context is Context, topLevelId is Id, s
     {
         const idOneSpline = idSpline + unstableIdComponent(i);
         const edgeVertexQueries = [allVertexQueries[i], allVertexQueries[i + 1]];
-        // BEL-168513: tracking scheme with splines
+        // BEL-168513: tracking scheme with splines.
         setExternalDisambiguation(context, idOneSpline, qUnion(edgeVertexQueries));
         const edgeVertexes = mapArray(edgeVertexQueries, function(v)
             {
@@ -1506,7 +1506,7 @@ function createPathsFromSelections(context is Context, id is Id, selections is Q
                 edgesFromFacesQ,
                 // bodies
                 qOwnedByBody(qBodyType(qEntityFilter(selections, EntityType.BODY), BodyType.WIRE), EntityType.EDGE),
-                // constructed edges from vertexes
+                // Constructed edges from vertexes.
                 edgesFromVertexesQ
             ]);
 
@@ -1550,7 +1550,7 @@ function getProfile(context is Context, id is Id, definition is map, bodiesToDel
     const facesCreated = evaluateQuery(context, qCreatedBy(profileId, EntityType.FACE));
     verify(facesCreated != [], ErrorStringEnum.FRAME_PROFILE_REGION);
 
-    // Use the faces adjacent to the exterior loop
+    // Use the faces adjacent to the exterior loop.
     const allEdges = qAdjacent(qUnion(facesCreated), AdjacencyType.EDGE, EntityType.EDGE);
     const laminarEdges = allEdges->qEdgeTopologyFilter(EdgeTopology.ONE_SIDED);
     // Use both EDGE and VERTEX adjacency.  EDGE is necessary for pipe-like edges that have no vertices, and VERTEX is
@@ -1605,10 +1605,10 @@ function getPointsManipulatorData(context, faceData is map, customPoints is arra
             });
     const center2d = 0.5 * (bb.maxCorner + bb.minCorner);
     const halfExtents = 0.5 * (bb.maxCorner - bb.minCorner);
-    //compute standard offsets with layout:
-    //8 7 6
-    //5 4 3
-    //2 1 0
+    // Compute standard offsets with layout:
+    // 8 7 6
+    // 5 4 3
+    // 2 1 0.
     var standardOffsets = makeArray(9);
     standardOffsets[8] = vector(-halfExtents[0], halfExtents[1], 0 * meter);
     standardOffsets[7] = vector(0 * meter, halfExtents[1], 0 * meter);
@@ -1761,7 +1761,7 @@ function groupToolsPerSide(context is Context, capFaces is map, tools is array) 
         "end" : qNothing()
     };
 
-    if (capFaces.start != undefined && capFaces.end != undefined) // trimming from both ends, group tools per side
+    if (capFaces.start != undefined && capFaces.end != undefined) // Trimming from both ends, group tools per side.
     {
         toolsPerSide = groupEntitiesBySide(context, capFaces, toolBodiesQuery);
     }
@@ -1779,7 +1779,7 @@ function groupToolsPerSide(context is Context, capFaces is map, tools is array) 
 
 function getTrimCandidates(context is Context, trimPlanes is Query, trimBodies is Query, trimEnds is array, sweepBodies is array) returns array
 {
-    // first get end piece collisions
+    // First get end piece collisions.
     const trimEndBodies = qOwnerBody(qUnion(trimEnds));
     const collisions = computeCollisionsAgainstTools(context, trimPlanes, trimBodies, trimEndBodies);
 
@@ -1792,7 +1792,7 @@ function getTrimCandidates(context is Context, trimPlanes is Query, trimBodies i
     }
 
     // for size >= 3, we must also check that our trims aren't also trimming inner beams
-    // check inner collisions and error if found
+    // check inner collisions and error if found.
     const innerBeams = qSubtraction(qUnion(sweepBodies), trimEndBodies);
     const innerBeamCollisions = computeCollisionsAgainstTools(context, trimPlanes, trimBodies, innerBeams);
 
@@ -1841,7 +1841,7 @@ function createOneCorner(context is Context, cornerId is Id, prevFace is Query, 
     const idPlane = cornerId + "plane2";
     opPlane(context, idPrevPlane, { "plane" : firstPlane, "width" : 1 * meter, "height" : 1 * meter });
     opPlane(context, idPlane, { "plane" : secondPlane, "width" : 1 * meter, "height" : 1 * meter });
-    // By using replaceFace we are preserving attributes
+    // By using replaceFace we are preserving attributes.
     opReplaceFace(context, cornerId + "replaceFace1", {
                 "replaceFaces" : prevFace,
                 "templateFace" : qCreatedBy(idPrevPlane, EntityType.FACE)
@@ -1988,7 +1988,7 @@ function sweepFrames_PRE_V1742(context is Context, topLevelId is Id, definition 
             const sweepData = sweepOneEdge(context, sweepId, edgeResult.faceToSweep, edgeResult.edge);
             sweepBodies = append(sweepBodies, sweepData.body);
             pathSweepData = append(pathSweepData, sweepData);
-            // make additional corner for closed loop
+            // Make additional corner for closed loop.
             const closedLoopCornerData = handleCornerForClosedLoop(context, definition, cornerOverrides, pathSweepData, edgePath, edgeIndex);
             manipulators = updateManipulators(manipulators, closedLoopCornerData.manipulator);
             pathCornerData = updateCornerData(pathCornerData, closedLoopCornerData);
@@ -2027,7 +2027,7 @@ function handleStartingEdge(context is Context, definition is map, edgeId is Id,
     edgePath is Path, profileData is map) returns map
 {
     const profileId = edgeId + "profile";
-    // by definition the starting edge has index 0
+    // By definition the starting edge has index 0.
     const edge = edgePath.edges[0];
     const edgeLine = evaluatePathEdge(context, edge, edgePath.flipped[0], 0);
     const planeAtEdgeStart = getPlaneAtLineStart(edgeLine);
@@ -2093,7 +2093,7 @@ function groupCollisionResults_PRE_2057(context is Context, collisions is array)
             capFaceToToolBodies = insertIntoMapOfArrays(capFaceToToolBodies, collision.target, collision.toolBody);
         }
 
-        // Collect only collisions with overlapping volume and ignore adjacency or containment collisions
+        // Collect only collisions with overlapping volume and ignore adjacency or containment collisions.
         if (collision["type"] == ClashType.INTERFERE)
         {
             framesToBodies = insertIntoMapOfArrays(framesToBodies, collision.targetBody, collision.toolBody);

@@ -15,7 +15,7 @@ import(path : "onshape/std/common.fs", version : "2599.0");
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
-//custom library function by Alex Kempen
+// Custom library function by Alex Kempen.
 import(path : "4c21d0c3c89c0a81aadfdac6/636ff98c3710f0d81fcecbf8/3732a1478a38cc5723a9801f", version : "17c016200f841487aca7f892");
 
 // //Table
@@ -23,13 +23,13 @@ import(path : "4c21d0c3c89c0a81aadfdac6/636ff98c3710f0d81fcecbf8/3732a1478a38cc5
 
 icon::import(path : "b2cc0d522c6fa22ed4a4447f", version : "f3212841fad8ee55899307ba");
 
-//aligned bounding box
+// Aligned bounding box.
 export import(path : "1191ad078261c48e44f33209/71772266066c4d67841687c9/905d9c769056ba52d974e529", version : "3e8fc0245b42f51be880e156");
 
 // qMatchingBodies
 import(path : "c7c08274a0d273b9a5f5b47d/d2eda0957a9bebd31afb9143/be9004406b5841b3a7443f48", version : "4156173b16331158ef3c616b");
 
-// decimal to fraction
+// Decimal to fraction.
 import(path : "c7c08274a0d273b9a5f5b47d/44d8b2e8b7276dd13435be44/0f412781b1b19b04fbb0b9aa", version : "46678579b063767d508a96a7");
 
 const tableDataVariableName = "MeasureCutListData";
@@ -200,7 +200,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             annotation { "Name" : "Method", "UIHint" : "HORIZONTAL_ENUM" }
             group.method is Method;
 
-            annotation { "Name" : "Item group name", "Default" : "Loading...", "UIHint" : UIHint.ALWAYS_HIDDEN } //hidden name to combign itemName and prefix.
+            annotation { "Name" : "Item group name", "Default" : "Loading...", "UIHint" : UIHint.ALWAYS_HIDDEN } // Hidden name to combign itemName and prefix.
             group.name is string;
 
             annotation { "Name" : "Item material", "Default" : "----", "UIHint" : UIHint.ALWAYS_HIDDEN }
@@ -360,20 +360,20 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
         {
             g = g + 1;
             const db = definition.groups[g].debug;
-            definition.groups[g].matchingEntities = qNothing(); // Initialize the matching entities
+            definition.groups[g].matchingEntities = qNothing(); // Initialize the matching entities.
 
             if (definition.groups[g].method == Method.AUTO)
             {
 
                 if (!definition.measureDuplicateParts)
                 {
-                    // Handle matching bodies for quantity
+                    // Handle matching bodies for quantity.
                     if (isQueryEmpty(context, qIntersection(qUnion(matchingBodies), definition.groups[g].entities->qOwnerBody())))
                     {
                         // Matching bodies have already been measured and handled.
                         continue;
                     }
-                    else // Matching bodies need to be measured for the first time
+                    else // Matching bodies need to be measured for the first time.
                     {
                         var matchFound = false;
 
@@ -389,7 +389,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                                 matchFound = true;
                                 definition.groups[g].quantity = size(evaluateQuery(context, matchingBodies[i]));
 
-                                // Add matching bodies to a new definition so we can add them to the table later
+                                // Add matching bodies to a new definition so we can add them to the table later.
                                 definition.groups[g].matchingEntities = matchingBodies[i];
 
                                 if (definition.groups[g].quantity > 1)
@@ -430,12 +430,12 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
 
 
             var valueArray = [];
-            //valueArray[0]  length
-            //valueArray[1]  width
-            //valueArray[2]  thickness
-            //valueArray[3]  quantity
-            //valueArray[4]  query
-            //valueArray[5]  material
+            // valueArray[0]  length
+            // valueArray[1]  width
+            // valueArray[2]  thickness
+            // valueArray[3]  quantity
+            // valueArray[4]  query
+            // valueArray[5]  material
 
             var measure;
             var distance;
@@ -461,7 +461,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                                 definition.groups[g].widthInputMethod == false && i == 1 ||
                                 definition.groups[g].thicknessInputMethod == false && i == 2))
                     {
-                        //single edge
+                        // Single edge.
                         if (size(evaluateQuery(context, entities[i])) == 1)
                         {
                             measure = evLength(context, {
@@ -485,7 +485,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                             const entity1FaceLogic = size(evaluateQuery(context, qEntityFilter(entity1, EntityType.FACE))) == 1;
                             var entity1Origin;
 
-                            //parallel to face distance
+                            // Parallel to face distance.
                             if (entity0FaceLogic == true)
                             {
                                 const plane0 = evFaceTangentPlane(context, {
@@ -505,8 +505,8 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
 
                             //__________________________________________________________________________________________________________________________
 
-                            //Reference measure multiple by Jason G, Thanks Jason!
-                            //https://cad.onshape.com/documents/ae5a7898d688af24f3831820/v/944bb5d5b4dcf1591689be91/e/d41b87348a35784df8a45f08
+                            // Reference measure multiple by Jason G, Thanks Jason!
+                            // https://cad.onshape.com/documents/ae5a7898d688af24f3831820/v/944bb5d5b4dcf1591689be91/e/d41b87348a35784df8a45f08
                             //__________________________________________________________________________________________________________________________
                             measure = evDistance(context, {
                                         "side0" : entity0,
@@ -523,11 +523,11 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
 
                             toDelete = qUnion([toDelete, spline]);
                         }
-                        //valueArray[1] equals width
-                        //valueArray[2] equals thickness
-                        //valueArray[3] equals quantity
-                        //valueArray[4] equals query
-                        //valueArray[5] equals material
+                        // valueArray[1] equals width
+                        // valueArray[2] equals thickness
+                        // valueArray[3] equals quantity
+                        // valueArray[4] equals query
+                        // valueArray[5] equals material
 
                         if (i == 0)
                         {
@@ -581,7 +581,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                     }
 
 
-                    //offsets
+                    // offsets
                     if (definition.groups[g].offsets == false)
                     {
                         if (definition.initialLengthOffset != 0 && i == 0)
@@ -646,12 +646,12 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                         });
             }
 
-            // Check for duplicate sizes
+            // Check for duplicate sizes.
             var matchKey;
 
             for (var m, value in groups)
             {
-                // Also checks if x and y are swapped
+                // Also checks if x and y are swapped.
                 const matchX = tolerantEquals(valueArray[0], groups[m][0]) || (tolerantEquals(valueArray[0], groups[m][1]) && tolerantEquals(valueArray[1], groups[m][0]));
                 const matchY = tolerantEquals(valueArray[1], groups[m][1]) || (tolerantEquals(valueArray[0], groups[m][1]) && tolerantEquals(valueArray[1], groups[m][0]));
                 const matchZ = tolerantEquals(valueArray[2], groups[m][2]);
@@ -661,12 +661,12 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                     groups[m][3] += 1;
                     matchFound = true;
 
-                    // Add entities to existing group
+                    // Add entities to existing group.
                     groups[m][4] = qUnion([groups[m][4], definition.groups[g].entities]);
                 }
             }
 
-            // 3) Quantity
+            // 3) Quantity.
             if (definition.groups[g].quantity == 0)
             {
                 valueArray = append(valueArray, 0);
@@ -686,15 +686,15 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
 
             const rowIdName = "(" ~ g + 1 ~ ")" ~ " " ~ definition.prefixName ~ " " ~ group.itemName;
 
-            // 4) Add the query to the array
+            // 4) Add the query to the array.
             var tableQuery = qUnion([definition.groups[g].entities, definition.groups[g].matchingEntities])->qOwnerBody();
             valueArray = append(valueArray, tableQuery);
 
-            // 5) Material
+            // 5) Material.
             const rowMaterial = group.itemMaterial;
             valueArray = append(valueArray, rowMaterial);
 
-            // 6) Item name, so the row's parts are named after the group that created the row
+            // 6) Item name, so the row's parts are named after the group that created the row.
             valueArray = append(valueArray, group.itemName);
 
             if (!matchFound)
@@ -709,14 +709,14 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             count += 1;
             var thisArray = group.value;
 
-            // Sort measure columns based on users' preferences
+            // Sort measure columns based on users' preferences.
             var xyz = sort([thisArray[0], thisArray[1], thisArray[2]], function(a, b)
             {
                 return b - a;
             });
 
-            // Determine the order of indices for mapLongest and mapShortest
-            var order = [0, 1, 2]; // Default order
+            // Determine the order of indices for mapLongest and mapShortest.
+            var order = [0, 1, 2]; // Default order.
             if (definition.mapLongest == MapLengths.COLUMN3)
             {
                 order = [0, 1, 2];
@@ -742,7 +742,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                 }
             }
 
-            // Apply the order to thisArray
+            // Apply the order to thisArray.
             thisArray[0] = xyz[order[0]];
             thisArray[1] = xyz[order[1]];
             thisArray[2] = xyz[order[2]];
@@ -752,7 +752,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                 reportFeatureWarning(context, id, "WARNING: Can not map shortest and longest to the same column.");
             }
 
-            //Export variables
+            // Export variables
             if (definition.exportVariables == true)
             {
                 var groupName = "CutListItem";
@@ -764,12 +764,12 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
 
             // ---------------------------------------------------------------------------------------------------------
 
-            // Round to precision
+            // Round to precision.
             groups[group.key][0] = round(thisArray[0], definition.roundPrecision);
             groups[group.key][1] = round(thisArray[1], definition.roundPrecision);
             groups[group.key][2] = round(thisArray[2], definition.roundPrecision);
 
-            // Table fractions
+            // Table fractions.
             const sizeFormat = SIZE_UNIT_FORMAT[definition.sizeUnits];
             if (sizeFormat.fractions && definition.useFractionalInches == true)
             {
@@ -811,7 +811,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             }
         }
 
-        //column ID's
+        // Column ID's.
         var valueArray2 = [];
         valueArray2 = append(valueArray2, definition.tableName);
         valueArray2 = append(valueArray2, definition.column1);
@@ -823,12 +823,12 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
         const columnDataArray = getVariable(context, tableDataColumnVariableName, []);
         setVariable(context, tableDataColumnVariableName, append(columnDataArray, valueArray2));
 
-        //Creates variable list
+        // Creates variable list.
         const dataArray = getVariable(context, tableDataVariableName, []);
         setVariable(context, tableDataVariableName, append(dataArray, groups));
     });
 
-export enum Method //Required to create a horizontal tab menu.
+export enum Method // Required to create a horizontal tab menu.
 {
     annotation { "Name" : "Auto" }
     AUTO,
@@ -836,7 +836,7 @@ export enum Method //Required to create a horizontal tab menu.
     MEASURE,
 }
 
-export enum Method2 //Required to create a horizontal tab menu.
+export enum Method2 // Required to create a horizontal tab menu.
 {
     annotation { "Name" : "Measure" }
     MEASURE,
@@ -847,7 +847,7 @@ export enum Method2 //Required to create a horizontal tab menu.
 
 //__________________________________________________________________________________________________________________________
 
-//Table code coppied from Neil Cooke's beam feature. Thank you Neil!
+// Table code coppied from Neil Cooke's beam feature. Thank you Neil!
 // https://cad.onshape.com/documents/e15c2c668d138f01242d0c80/w/0664d65a957c7bfba7cfbddd/e/2d5660fc1012df9598f00251
 //__________________________________________________________________________________________________________________________
 
@@ -892,7 +892,7 @@ export const cutListTable = defineTable(function(context is Context, definition 
         for (var i = 0; i < size(dataArray); i += 1)
         {
             //_________________________________________________________________
-            //Gets the measured variables from the feature
+            // Gets the measured variables from the feature.
             var variableList = dataArray[i];
             var columnId = columnDataArray[i];
 
@@ -904,7 +904,7 @@ export const cutListTable = defineTable(function(context is Context, definition 
             var varValColumn5 = columnId[5];
             var varValColumn6 = "Material";
 
-            //Creates an array of columns
+            // Creates an array of columns.
             var columns = [
                 tableColumnDefinition("id", varValColumn1),
                 tableColumnDefinition("quantity", varValColumn2),
@@ -916,17 +916,17 @@ export const cutListTable = defineTable(function(context is Context, definition 
                 // tableColumnDefinition("varVal", "Qty"),
             ];
 
-            //Creates an array of rows
+            // Creates an array of rows.
             var rows = [];
 
             for (var i = 0; i < size(variableList); i += 1)
             {
-                //valueArray[0] equals length
-                //valueArray[1] equals width
-                //valueArray[2] equals thickness
-                //valueArray[3] equals quantity
-                //valueArray[4] equals query
-                //valueArray[5] equals material
+                // valueArray[0] equals length
+                // valueArray[1] equals width
+                // valueArray[2] equals thickness
+                // valueArray[3] equals quantity
+                // valueArray[4] equals query
+                // valueArray[5] equals material
 
                 var groupName = keys(variableList)[i];
                 var varValLength = variableList[keys(variableList)[i]][0];
@@ -947,7 +947,7 @@ export const cutListTable = defineTable(function(context is Context, definition 
                             }, varValQuery));
             }
 
-            //Returns the table
+            // Returns the table
             // return table("Measurements", columns, rows);
             //_________________________________________________________________
 
@@ -1067,7 +1067,7 @@ export function measure(context is Context, id is Id, oldDefinition is map, defi
         for (var g = 0; g < size(definition.groups); g += 1)
         {
             // if partQuery changes, and partQuery is a solid body which does not evaluate to nothing (i.e. a solid part is selected):
-            // this condition is used because we don't need to update the material unless the user changes which parts they've selected
+            // this condition is used because we don't need to update the material unless the user changes which parts they've selected.
             if (oldDefinition.groups[g].lengthInputMethod != definition.groups[g].lengthInputMethod)
             {
                 definition.groups[g].lengthInputReturned = definition.groups[g].lengthInputMethod;

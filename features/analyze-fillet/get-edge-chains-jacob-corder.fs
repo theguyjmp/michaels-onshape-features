@@ -168,12 +168,12 @@ export function GetAngleBetweenEdges(context is Context, sourceEdge is Query, to
                 if (testDist.sides[1].parameter - .1 < 0)
                 {
                     sLineIndex = 1;
-                    //println("Start line parameter using is 1 since 0 resolved");
+                    // println("Start line parameter using is 1 since 0 resolved");
                 }
                 else if (testDist.sides[1].parameter + .1 > 1)
                 {
                     sLineIndex = 0;
-                    //println("Start line parameter using is 0 since 1 resolved");
+                    // println("Start line parameter using is 0 since 1 resolved");
                 }
             }
         }
@@ -193,7 +193,7 @@ export function GetAngleBetweenEdges(context is Context, sourceEdge is Query, to
             {
                 if (testDist.sides[1].parameter - .1 < 0)
                 {
-                    //println("To line parameter using is 1 since 0 resolved");
+                    // println("To line parameter using is 1 since 0 resolved");
                     toLineIndex = 1;
 
                 }
@@ -267,15 +267,15 @@ export function GetAngleBetweenEdges(context is Context, sourceEdge is Query, to
     }
     //    "arcLengthParameterization":false for speed purposes
 
-    if (toLineIndex == 0 && sLineIndex == 0) //both start at connection. reverse one of them
+    if (toLineIndex == 0 && sLineIndex == 0) // Both start at connection. reverse one of them.
     {
         return angleBetween(toLines[toLineIndex].direction, sLines[sLineIndex].direction * -1);
     }
-    if (toLineIndex == 0 && sLineIndex == 1) //lined up correctly
+    if (toLineIndex == 0 && sLineIndex == 1) // Lined up correctly.
     {
         return angleBetween(toLines[toLineIndex].direction, sLines[sLineIndex].direction);
     }
-    if (toLineIndex == 1 && sLineIndex == 0) //to line end touches source line start reverse start and end
+    if (toLineIndex == 1 && sLineIndex == 0) // To line end touches source line start reverse start and end.
     {
         return angleBetween(sLines[sLineIndex].direction, toLines[toLineIndex].direction);
     }

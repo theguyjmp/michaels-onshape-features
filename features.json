@@ -14,14 +14,16 @@
         "elementId": "bd74cf74dc6f1cd99ffe7037",
         "microversion": "c20b6db05586d1af4ce82b98",
         "url": "https://cad.onshape.com/documents/3ef342976bcbf59ab1fab2a0/w/5f79cf18283f48b7f07279f9/e/bd74cf74dc6f1cd99ffe7037",
-        "file": "features/cut-list-plus/cut-list-plus.fs"
+        "file": "features/cut-list-plus/cut-list-plus.fs",
+        "codeHash": "620431db5c81878c"
       },
       {
         "name": "cutlistMath.fs",
         "elementId": "ab1d8cc4e09503bbdec46636",
         "microversion": "f3f021b25ab8fedbe129b98d",
         "url": "https://cad.onshape.com/documents/3ef342976bcbf59ab1fab2a0/w/5f79cf18283f48b7f07279f9/e/ab1d8cc4e09503bbdec46636",
-        "file": "features/cut-list-plus/cutlist-math.fs"
+        "file": "features/cut-list-plus/cutlist-math.fs",
+        "codeHash": "d379d14899d915bc"
       }
     ],
     "otherTabs": [
@@ -67,7 +69,8 @@
         "elementId": "acd2735ee3260d95b8101b3a",
         "microversion": "77a2c537f5f287dfd660c4cc",
         "url": "https://cad.onshape.com/documents/303775db976a02780499bec3/w/80a914faf16b9cdbd2f23c0e/e/acd2735ee3260d95b8101b3a",
-        "file": "features/deform/deform.fs"
+        "file": "features/deform/deform.fs",
+        "codeHash": "b5e0174e96d37eac"
       }
     ],
     "otherTabs": [
@@ -138,7 +141,8 @@
         "elementId": "5647754896615068c76d79e6",
         "microversion": "0e5a389e4189c9daee273edb",
         "url": "https://cad.onshape.com/documents/82bc8404c8f8741e0fdff6a6/w/350f6b9785ebcd5f6afa958f/e/5647754896615068c76d79e6",
-        "file": "features/logic-driven-feature/logic-driven-feature.fs"
+        "file": "features/logic-driven-feature/logic-driven-feature.fs",
+        "codeHash": "b2bfead8828b97f1"
       }
     ],
     "otherTabs": [
@@ -294,21 +298,24 @@
         "elementId": "d1fca40def5aed812c059adf",
         "microversion": "971ee170bbb930f0c095d1a3",
         "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/d1fca40def5aed812c059adf",
-        "file": "features/property-attribute/json-utilities.fs"
+        "file": "features/property-attribute/json-utilities.fs",
+        "codeHash": "e8486aaa1b5609e2"
       },
       {
         "name": "Map to Json",
         "elementId": "90506588409eef8e06e9d862",
         "microversion": "a4f4476bef3aa29de18fdc61",
         "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/90506588409eef8e06e9d862",
-        "file": "features/property-attribute/map-to-json.fs"
+        "file": "features/property-attribute/map-to-json.fs",
+        "codeHash": "e74c892ec87087b2"
       },
       {
         "name": "Set Property (Pascoe)",
         "elementId": "30f1b225bf4ab0be37fc09b2",
         "microversion": "f9abcda12b50e71ebae119f8",
         "url": "https://cad.onshape.com/documents/861d68af1cee67efb9e4843d/w/53981180c0515118622d7818/e/30f1b225bf4ab0be37fc09b2",
-        "file": "features/property-attribute/set-property.fs"
+        "file": "features/property-attribute/set-property.fs",
+        "codeHash": "edabaabaa1099681"
       }
     ],
     "otherTabs": [
@@ -404,7 +411,8 @@
         "elementId": "6aedc87f902ba08f57cbdc61",
         "microversion": "6602d56daa98cb0037b95dc6",
         "url": "https://cad.onshape.com/documents/6c320907d96fc10d8a2791e5/w/3e39e152bfe89f607cffbd6e/e/6aedc87f902ba08f57cbdc61",
-        "file": "features/query-finder-set-query-attribute/set-query-attribute.fs"
+        "file": "features/query-finder-set-query-attribute/set-query-attribute.fs",
+        "codeHash": "ad2f91838a697a2f"
       },
       {
         "name": "Feature Studio 1",
@@ -482,7 +490,8 @@
         "elementId": "415f5cc04f32594f08347396",
         "microversion": "8dfb0e08df45c18ff34d10ff",
         "url": "https://cad.onshape.com/documents/d5e20cc1f2c6827b8def7012/w/818f50ab4ec097c71f9ee13d/e/415f5cc04f32594f08347396",
-        "file": "features/routing-curve-plus-pipe-routing-plus-assembly-imposters/routing-curve-plus.fs"
+        "file": "features/routing-curve-plus-pipe-routing-plus-assembly-imposters/routing-curve-plus.fs",
+        "codeHash": "f1e4938e4cd4e090"
       }
     ],
     "otherTabs": [
@@ -528,7 +537,8 @@
         "elementId": "26d7a2790a21c453be99828d",
         "microversion": "aa765d1e399af8e7d77808e4",
         "url": "https://cad.onshape.com/documents/01485b6de17aef414a25e778/w/926dfaef6b63d239b8d9d739/e/26d7a2790a21c453be99828d",
-        "file": "features/table/table.fs"
+        "file": "features/table/table.fs",
+        "codeHash": "89139c1e5554a0c9"
       },
       {
         "name": "Feature Studio 1",
@@ -542,7 +552,8 @@
         "elementId": "4ea9bff59924d93da0beb03e",
         "microversion": "888bf1ff647090965ac6acf0",
         "url": "https://cad.onshape.com/documents/01485b6de17aef414a25e778/w/926dfaef6b63d239b8d9d739/e/4ea9bff59924d93da0beb03e",
-        "file": "features/table/custom-table-functions.fs"
+        "file": "features/table/custom-table-functions.fs",
+        "codeHash": "066ce7777544171e"
       }
     ],
     "otherTabs": [
@@ -618,7 +629,8 @@
         "elementId": "68452f8ffdcc0b0f041ffe43",
         "microversion": "50043ba43185d213f343d6be",
         "url": "https://cad.onshape.com/documents/46897a2d60ade8dbb04077f3/w/fccbf6b94f25f785112ce57e/e/68452f8ffdcc0b0f041ffe43",
-        "file": "features/texture/texture.fs"
+        "file": "features/texture/texture.fs",
+        "codeHash": "8706c33282d2f2f6"
       }
     ],
     "otherTabs": [
@@ -1029,7 +1041,8 @@
         "elementId": "16035d1ed4a973a81c4d8bc0",
         "microversion": "cd808af130cb3fe26fac6377",
         "url": "https://cad.onshape.com/documents/19dacc01596e7c326bbfb137/w/0567dd7ffac5327836c9bb93/e/16035d1ed4a973a81c4d8bc0",
-        "file": "features/variable-to-string/variable-to-string.fs"
+        "file": "features/variable-to-string/variable-to-string.fs",
+        "codeHash": "a8ea3e85fc683099"
       }
     ],
     "otherTabs": [
@@ -1070,14 +1083,16 @@
         "elementId": "4c39ed16c0185c62272d5c95",
         "microversion": "b7302f3c72d427a819f6ed1d",
         "url": "https://cad.onshape.com/documents/1191ad078261c48e44f33209/w/ad03ae3a73f90ab2c688f99e/e/4c39ed16c0185c62272d5c95",
-        "file": "features/aligned-bounding-box/aligned-bounding-box.fs"
+        "file": "features/aligned-bounding-box/aligned-bounding-box.fs",
+        "codeHash": "cd879446bd4dcba8"
       },
       {
         "name": "Aligned bounding box functions",
         "elementId": "905d9c769056ba52d974e529",
         "microversion": "56f64372f8bad64f9a65cf25",
         "url": "https://cad.onshape.com/documents/1191ad078261c48e44f33209/w/ad03ae3a73f90ab2c688f99e/e/905d9c769056ba52d974e529",
-        "file": "features/aligned-bounding-box/aligned-bounding-box-functions.fs"
+        "file": "features/aligned-bounding-box/aligned-bounding-box-functions.fs",
+        "codeHash": "1fe6f11a78953c2b"
       }
     ],
     "otherTabs": [
@@ -1123,7 +1138,8 @@
         "elementId": "478fcc936494934559e95402",
         "microversion": "3653b2ecafd1d59efc67f032",
         "url": "https://cad.onshape.com/documents/11b3c35c86c54ad322793270/w/912fd62e61faa3b3e8c9412e/e/478fcc936494934559e95402",
-        "file": "features/laser-measure/laser-measure.fs"
+        "file": "features/laser-measure/laser-measure.fs",
+        "codeHash": "1c2ecd914735778e"
       }
     ],
     "otherTabs": [
@@ -1184,28 +1200,32 @@
         "elementId": "5464715a14822e8a2ce13bef",
         "microversion": "898a1e5d987f725fefd5240d",
         "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/5464715a14822e8a2ce13bef",
-        "file": "features/analyze-fillet/analyze-fillet.fs"
+        "file": "features/analyze-fillet/analyze-fillet.fs",
+        "codeHash": "deea20ce3d89df80"
       },
       {
         "name": "Split sweep",
         "elementId": "5b3dec37b7b9e9fdcfce0cf5",
         "microversion": "32d4eaf8a852f8e3fe227363",
         "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/5b3dec37b7b9e9fdcfce0cf5",
-        "file": "features/analyze-fillet/split-sweep.fs"
+        "file": "features/analyze-fillet/split-sweep.fs",
+        "codeHash": "e46db8494856ae9b"
       },
       {
         "name": "Sampled spline",
         "elementId": "c9843a93b580017fb7548abd",
         "microversion": "ed828e6635619cc83ea58bec",
         "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/c9843a93b580017fb7548abd",
-        "file": "features/analyze-fillet/sampled-spline.fs"
+        "file": "features/analyze-fillet/sampled-spline.fs",
+        "codeHash": "e3af29aa8380f7d7"
       },
       {
         "name": "Get Edge Chains (Jacob Corder)",
         "elementId": "a174d651729f4f96292abdca",
         "microversion": "8a12a99aa7d35e7253bae41c",
         "url": "https://cad.onshape.com/documents/3e3ca2f3b42e4b446e9cd259/w/1b899a3996970053e5635da2/e/a174d651729f4f96292abdca",
-        "file": "features/analyze-fillet/get-edge-chains-jacob-corder.fs"
+        "file": "features/analyze-fillet/get-edge-chains-jacob-corder.fs",
+        "codeHash": "6b1011395c05e75d"
       }
     ],
     "otherTabs": [
@@ -1246,7 +1266,8 @@
         "elementId": "ee8dcaf04b4d7845de58e278",
         "microversion": "b8d64e42e153df062a5d8c08",
         "url": "https://cad.onshape.com/documents/dae90104023793fdfdd6177d/w/1a124ff7bfc6a5567e29dbcc/e/ee8dcaf04b4d7845de58e278",
-        "file": "features/approximate-face/approximate-face.fs"
+        "file": "features/approximate-face/approximate-face.fs",
+        "codeHash": "9516b40bd307077e"
       }
     ],
     "otherTabs": [
@@ -1292,7 +1313,8 @@
         "elementId": "1875d9f368836ab7d30aef62",
         "microversion": "ca7a66d2cdcfc3908dd707dc",
         "url": "https://cad.onshape.com/documents/0078df234d4a19c825207d7b/w/c5fea2682f4985f5b8407e04/e/1875d9f368836ab7d30aef62",
-        "file": "features/boolean-composites/boolean-composites.fs"
+        "file": "features/boolean-composites/boolean-composites.fs",
+        "codeHash": "6dd26853ddd345f6"
       }
     ],
     "otherTabs": [
@@ -1328,7 +1350,8 @@
         "elementId": "3b07658a43284e036816907f",
         "microversion": "26a4f563e3d9f4dbd13f2eb7",
         "url": "https://cad.onshape.com/documents/8a8e419809a7dc3de36ff04d/w/0ed9e9d7984dea4c03a88617/e/3b07658a43284e036816907f",
-        "file": "features/boolean-groups/boolean-groups.fs"
+        "file": "features/boolean-groups/boolean-groups.fs",
+        "codeHash": "c7a6526e5296a675"
       }
     ],
     "otherTabs": [
@@ -1369,7 +1392,8 @@
         "elementId": "096d5a390e33978d9aec3f2b",
         "microversion": "07c58e3ea1d1d5adf91e76e9",
         "url": "https://cad.onshape.com/documents/ed4065370d2d92eeb465ee1b/w/9f9bcdcb85276afccf178d18/e/096d5a390e33978d9aec3f2b",
-        "file": "features/capture-faces/capture-faces.fs"
+        "file": "features/capture-faces/capture-faces.fs",
+        "codeHash": "c6cb691f8311796c"
       }
     ],
     "otherTabs": [
@@ -1420,7 +1444,8 @@
         "elementId": "63c692b8abd2c46e36bc7588",
         "microversion": "fdf1fb506b09640422a31feb",
         "url": "https://cad.onshape.com/documents/31c7201984aef5de7e0810c3/w/5512673869095638fe935365/e/63c692b8abd2c46e36bc7588",
-        "file": "features/chisel/chisel.fs"
+        "file": "features/chisel/chisel.fs",
+        "codeHash": "5062f452d5308698"
       }
     ],
     "otherTabs": [
@@ -1471,7 +1496,8 @@
         "elementId": "2d7aeef5dfe85af729a0bda8",
         "microversion": "41838f041f3a26c94f4de0ed",
         "url": "https://cad.onshape.com/documents/8bcc926ebabd1dcafd35bd54/w/3850beeea25b91c0f0e0c699/e/2d7aeef5dfe85af729a0bda8",
-        "file": "features/compare/compare.fs"
+        "file": "features/compare/compare.fs",
+        "codeHash": "b10bfe3a030125bd"
       }
     ],
     "otherTabs": [
@@ -1512,7 +1538,8 @@
         "elementId": "9d4187222f8f0dbe4ee0b8fd",
         "microversion": "bb47960c67acad4671f8fe9b",
         "url": "https://cad.onshape.com/documents/e26bd9429f2d13979fc8967a/w/47ef4cae26305ee880eb5584/e/9d4187222f8f0dbe4ee0b8fd",
-        "file": "features/composite-plus/composite-plus.fs"
+        "file": "features/composite-plus/composite-plus.fs",
+        "codeHash": "ead952ece7d85700"
       }
     ],
     "otherTabs": [
@@ -1553,7 +1580,8 @@
         "elementId": "54a02dab21e5809a0b79acca",
         "microversion": "199f898c5d02c4e5ace56f33",
         "url": "https://cad.onshape.com/documents/03e17583f729788b354e8208/w/63d440976e0d45024c9d2b88/e/54a02dab21e5809a0b79acca",
-        "file": "features/constrained-surface-plus/constrained-surface-plus.fs"
+        "file": "features/constrained-surface-plus/constrained-surface-plus.fs",
+        "codeHash": "3474e4dfb02aa5fa"
       }
     ],
     "otherTabs": [
@@ -1589,7 +1617,8 @@
         "elementId": "ac3d7950882985b3f5099dc2",
         "microversion": "68c7a5d4786b43362319c046",
         "url": "https://cad.onshape.com/documents/cded6e2e70f9fc9af79c88bf/w/f7b9dae8903a80f266541e4d/e/ac3d7950882985b3f5099dc2",
-        "file": "features/custom-import/custom-import.fs"
+        "file": "features/custom-import/custom-import.fs",
+        "codeHash": "eb4a2533cd990a44"
       }
     ],
     "otherTabs": [
@@ -2030,7 +2059,8 @@
         "elementId": "8ca961a643d61fe25f484317",
         "microversion": "6331eedc1f8512c5f92eb2ae",
         "url": "https://cad.onshape.com/documents/0ac50e48c2cd6af90faa62a8/w/256a5d01d7e4265ac46fedad/e/8ca961a643d61fe25f484317",
-        "file": "features/decimal-to-fraction/decimal-to-fraction.fs"
+        "file": "features/decimal-to-fraction/decimal-to-fraction.fs",
+        "codeHash": "9c22acb69631f78f"
       }
     ],
     "otherTabs": [
@@ -2071,7 +2101,8 @@
         "elementId": "f8199afc4f65f0baf40264f1",
         "microversion": "bdd094dd0fa434287407cb74",
         "url": "https://cad.onshape.com/documents/d798747a529d24838fb52786/w/4456cdfe52aefc22b5842768/e/f8199afc4f65f0baf40264f1",
-        "file": "features/digits/digits.fs"
+        "file": "features/digits/digits.fs",
+        "codeHash": "f9b627a0181c73ce"
       }
     ],
     "otherTabs": [
@@ -2107,7 +2138,8 @@
         "elementId": "d71aa3e3ae77df5ea2e6bd76",
         "microversion": "0c2c0bbcfb65a9b02820f985",
         "url": "https://cad.onshape.com/documents/ae8148ea4eb1ffcef6d7a2e6/w/7d2e3cfe07ad047d5003a4a4/e/d71aa3e3ae77df5ea2e6bd76",
-        "file": "features/door/door.fs"
+        "file": "features/door/door.fs",
+        "codeHash": "bfd1eebdc564e330"
       }
     ],
     "otherTabs": [
@@ -2168,7 +2200,8 @@
         "elementId": "ca9ccc3d64c8b8dda5d86414",
         "microversion": "e4766a97204532f57db6a464",
         "url": "https://cad.onshape.com/documents/bad94104a5ecdd5d422a7b40/w/ce1f9d49a79762d0e2431752/e/ca9ccc3d64c8b8dda5d86414",
-        "file": "features/draw/draw.fs"
+        "file": "features/draw/draw.fs",
+        "codeHash": "ff5b6952aa20762f"
       }
     ],
     "otherTabs": [
@@ -2214,7 +2247,8 @@
         "elementId": "a5c3069e34dcef94cb8d28df",
         "microversion": "8b814c1935992e30ea689782",
         "url": "https://cad.onshape.com/documents/8246228b7912212e51e86f01/w/479318df4a783b9f5f23d3f5/e/a5c3069e34dcef94cb8d28df",
-        "file": "features/drawer-slides/drawer-slides.fs"
+        "file": "features/drawer-slides/drawer-slides.fs",
+        "codeHash": "6930d83cf6436a73"
       }
     ],
     "otherTabs": [
@@ -2280,7 +2314,8 @@
         "elementId": "edad7314a9da7bf8d05cc998",
         "microversion": "df43e4d926eb3fbb406e9c34",
         "url": "https://cad.onshape.com/documents/079c67931205a23459a80e9d/w/d20645bdf21e8b980d811600/e/edad7314a9da7bf8d05cc998",
-        "file": "features/fill-voids/fill-voids.fs"
+        "file": "features/fill-voids/fill-voids.fs",
+        "codeHash": "39626d6cc02268b4"
       }
     ],
     "otherTabs": [
@@ -2321,21 +2356,24 @@
         "elementId": "6e81b411076f0e3c61bb477f",
         "microversion": "38537d1c565643be8877ae10",
         "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/6e81b411076f0e3c61bb477f",
-        "file": "features/frame-plus/frame-plus.fs"
+        "file": "features/frame-plus/frame-plus.fs",
+        "codeHash": "5a117eddc8ce744b"
       },
       {
         "name": "Frame trim+ (Pascoe)",
         "elementId": "6c85694ce57bef174e355e3c",
         "microversion": "effa93ffaab847720fa0a97b",
         "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/6c85694ce57bef174e355e3c",
-        "file": "features/frame-plus/frame-trim-plus.fs"
+        "file": "features/frame-plus/frame-trim-plus.fs",
+        "codeHash": "97151ca33c3a00b0"
       },
       {
         "name": "Collision test",
         "elementId": "6b095969e26c8a2c721c89b3",
         "microversion": "740a61ac9d997d31605705e6",
         "url": "https://cad.onshape.com/documents/449b7031c3bc9f4b36909d1b/w/9e516082cdb1eea21b17197f/e/6b095969e26c8a2c721c89b3",
-        "file": "features/frame-plus/collision-test.fs"
+        "file": "features/frame-plus/collision-test.fs",
+        "codeHash": "fff1c8a1e29c2915"
       }
     ],
     "otherTabs": [
@@ -2371,7 +2409,8 @@
         "elementId": "c046c9b8844896c9f59834b1",
         "microversion": "ec1c1a6eef9ac82555a7bc4e",
         "url": "https://cad.onshape.com/documents/b84032493255d66ef7e8bb0e/w/c1403e68d93793d6815b8d37/e/c046c9b8844896c9f59834b1",
-        "file": "features/functions-feature/functions.fs"
+        "file": "features/functions-feature/functions.fs",
+        "codeHash": "a375e01b30be8537"
       }
     ],
     "otherTabs": [
@@ -2407,154 +2446,176 @@
         "elementId": "f0868abba1da15c8f6e98137",
         "microversion": "f8c4144ba783d32765d1f0c7",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/f0868abba1da15c8f6e98137",
-        "file": "features/functions-library/measuring-function.fs"
+        "file": "features/functions-library/measuring-function.fs",
+        "codeHash": "64f9c33a46d58a72"
       },
       {
         "name": "Unit Conversion Functions",
         "elementId": "a750e31a32644262b972d9ff",
         "microversion": "f8365d09f816b9ccb2f296de",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/a750e31a32644262b972d9ff",
-        "file": "features/functions-library/unit-conversion-functions.fs"
+        "file": "features/functions-library/unit-conversion-functions.fs",
+        "codeHash": "bb12c34558d53b04"
       },
       {
         "name": "Serialization Base 64",
         "elementId": "fc880278c6449b5519550c68",
         "microversion": "6a0a5fcdc6677284a92c6f11",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/fc880278c6449b5519550c68",
-        "file": "features/functions-library/serialization-base-64.fs"
+        "file": "features/functions-library/serialization-base-64.fs",
+        "codeHash": "c50b9d1aafc52aa0"
       },
       {
         "name": "DecimalToFractions",
         "elementId": "0f412781b1b19b04fbb0b9aa",
         "microversion": "fdb8c450034239844d28efcb",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/0f412781b1b19b04fbb0b9aa",
-        "file": "features/functions-library/decimal-to-fractions.fs"
+        "file": "features/functions-library/decimal-to-fractions.fs",
+        "codeHash": "70e61bb2062f8c3c"
       },
       {
         "name": "qMatchingBodies",
         "elementId": "be9004406b5841b3a7443f48",
         "microversion": "4156173b16331158ef3c616b",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/be9004406b5841b3a7443f48",
-        "file": "features/functions-library/q-matching-bodies.fs"
+        "file": "features/functions-library/q-matching-bodies.fs",
+        "codeHash": "c60e252d4f63dde9"
       },
       {
         "name": "hexToRGB",
         "elementId": "f5c0f1a094e248af44b52910",
         "microversion": "ab729b91a5fb8c70726bb038",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/f5c0f1a094e248af44b52910",
-        "file": "features/functions-library/hex-to-rgb.fs"
+        "file": "features/functions-library/hex-to-rgb.fs",
+        "codeHash": "bf100f1b1ccca721"
       },
       {
         "name": "Suppress by Logic (Pascoe)",
         "elementId": "dac5baeb73168dedecff52b9",
         "microversion": "ac75e99e59e866cac52caf49",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/dac5baeb73168dedecff52b9",
-        "file": "features/functions-library/suppress-by-logic.fs"
+        "file": "features/functions-library/suppress-by-logic.fs",
+        "codeHash": "b27c392a4c2a31a5"
       },
       {
         "name": "Profile Function (Pascoe)",
         "elementId": "0a6ca3372b885f4c55a46bf3",
         "microversion": "913c3bde8d4973ab2dcff2d8",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/0a6ca3372b885f4c55a46bf3",
-        "file": "features/functions-library/profile-function.fs"
+        "file": "features/functions-library/profile-function.fs",
+        "codeHash": "46444bd2fd61b6cd"
       },
       {
         "name": "ExtrudeBetweenVertices (Pascoe)",
         "elementId": "3d885a6ea3f52fff5c1a8c37",
         "microversion": "11d00d98f28043629368a6ea",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/3d885a6ea3f52fff5c1a8c37",
-        "file": "features/functions-library/extrude-between-vertices.fs"
+        "file": "features/functions-library/extrude-between-vertices.fs",
+        "codeHash": "8bcb6f1b85145be1"
       },
       {
         "name": "Derive Part Function (Pascoe)",
         "elementId": "d52fc39f16fccc0799e50f5c",
         "microversion": "9519e520e210f332af497a04",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/d52fc39f16fccc0799e50f5c",
-        "file": "features/functions-library/derive-part-function.fs"
+        "file": "features/functions-library/derive-part-function.fs",
+        "codeHash": "c80222f173e0c917"
       },
       {
         "name": "Node Transform Function (Pascoe)",
         "elementId": "321b23ccfb1d1597a4af5c72",
         "microversion": "cfdb34fe61f477cde773dd0b",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/321b23ccfb1d1597a4af5c72",
-        "file": "features/functions-library/node-transform-function.fs"
+        "file": "features/functions-library/node-transform-function.fs",
+        "codeHash": "bbf61b65b80b315c"
       },
       {
         "name": "Query Finder",
         "elementId": "0abb9be049d15f1839c40841",
         "microversion": "83ff8b30eefa22b6d8f5932b",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/0abb9be049d15f1839c40841",
-        "file": "features/functions-library/query-finder.fs"
+        "file": "features/functions-library/query-finder.fs",
+        "codeHash": "7b46be76664faaf6"
       },
       {
         "name": "Debug Shapes",
         "elementId": "ce3ad315f2b33ef893f89f4d",
         "microversion": "97c58b02465005797ca1becd",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/ce3ad315f2b33ef893f89f4d",
-        "file": "features/functions-library/debug-shapes.fs"
+        "file": "features/functions-library/debug-shapes.fs",
+        "codeHash": "628e92c3eb58ed11"
       },
       {
         "name": "qFinderTester",
         "elementId": "95f7817ff5864d9d171be609",
         "microversion": "a8edf137539757df11244eee",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/95f7817ff5864d9d171be609",
-        "file": "features/functions-library/q-finder-tester.fs"
+        "file": "features/functions-library/q-finder-tester.fs",
+        "codeHash": "f48851ccfc5d272d"
       },
       {
         "name": "Edge Chain Functions",
         "elementId": "11dc63bcac44aec2587b5832",
         "microversion": "1be32a48984d610635546c37",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/11dc63bcac44aec2587b5832",
-        "file": "features/functions-library/edge-chain-functions.fs"
+        "file": "features/functions-library/edge-chain-functions.fs",
+        "codeHash": "3747f393613e290c"
       },
       {
         "name": "Mid Plane Function (Pascoe)",
         "elementId": "06b69d23b5090db826fdbeca",
         "microversion": "901ffad18cf09aa535c9153e",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/06b69d23b5090db826fdbeca",
-        "file": "features/functions-library/mid-plane-function.fs"
+        "file": "features/functions-library/mid-plane-function.fs",
+        "codeHash": "c3baeeb73f192f68"
       },
       {
         "name": "Closest Edge Function (Pascoe)",
         "elementId": "08b626759c744ef85c7726a6",
         "microversion": "3ee4b53f68694a60da8c227b",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/08b626759c744ef85c7726a6",
-        "file": "features/functions-library/closest-edge-function.fs"
+        "file": "features/functions-library/closest-edge-function.fs",
+        "codeHash": "0bc1cbbeb47b8280"
       },
       {
         "name": "Up To Distance (Pascoe)",
         "elementId": "c90d75585e1f85ed6188845f",
         "microversion": "ba872aada9676859a6167f80",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/c90d75585e1f85ed6188845f",
-        "file": "features/functions-library/up-to-distance.fs"
+        "file": "features/functions-library/up-to-distance.fs",
+        "codeHash": "11f241826720e2f6"
       },
       {
         "name": "Enums",
         "elementId": "5859f548d83656e6f7c0d427",
         "microversion": "5474fc5269dcc948135c4857",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/5859f548d83656e6f7c0d427",
-        "file": "features/functions-library/enums.fs"
+        "file": "features/functions-library/enums.fs",
+        "codeHash": "a6ff1dc1e69f9ed3"
       },
       {
         "name": "Predicates",
         "elementId": "6b9d1a8ad65ac54fe2125581",
         "microversion": "b1c9eb4800a01f8a29c6c12a",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/6b9d1a8ad65ac54fe2125581",
-        "file": "features/functions-library/predicates.fs"
+        "file": "features/functions-library/predicates.fs",
+        "codeHash": "29b4408a6cc2a023"
       },
       {
         "name": "Functions",
         "elementId": "af743c73c677355164494e79",
         "microversion": "f3aab8693a8ab71a3602a2a0",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/af743c73c677355164494e79",
-        "file": "features/functions-library/functions.fs"
+        "file": "features/functions-library/functions.fs",
+        "codeHash": "f03cfc933f145caa"
       },
       {
         "name": "Pretty Print (Billy & Anton)",
         "elementId": "9064c2e0210d7464ff67c66d",
         "microversion": "d09cc7609a63197abf768549",
         "url": "https://cad.onshape.com/documents/c7c08274a0d273b9a5f5b47d/w/f348f21ad2fa5c8771f1e1b1/e/9064c2e0210d7464ff67c66d",
-        "file": "features/functions-library/pretty-print-billy-and-anton.fs"
+        "file": "features/functions-library/pretty-print-billy-and-anton.fs",
+        "codeHash": "388262cd0f02594e"
       }
     ],
     "otherTabs": [
@@ -2600,7 +2661,8 @@
         "elementId": "19720bc750e025e7daa9b3b1",
         "microversion": "425b7157db7a3bdd0ec58c83",
         "url": "https://cad.onshape.com/documents/5bf2ccb648f1c1187850c313/w/8c1b54b3df923ece0f5d30d2/e/19720bc750e025e7daa9b3b1",
-        "file": "features/grid/grid.fs"
+        "file": "features/grid/grid.fs",
+        "codeHash": "8d86c09e364944df"
       }
     ],
     "otherTabs": [
@@ -2636,7 +2698,8 @@
         "elementId": "121f29b83f989f063a26143b",
         "microversion": "2b42267c11be9df883a87d38",
         "url": "https://cad.onshape.com/documents/03470f19b529ac9e890a8900/w/f7e8c4b43fecdda07128fd9b/e/121f29b83f989f063a26143b",
-        "file": "features/hinge/hinges.fs"
+        "file": "features/hinge/hinges.fs",
+        "codeHash": "4265a0122f7bc865"
       }
     ],
     "otherTabs": [
@@ -2697,7 +2760,8 @@
         "elementId": "557019cd8b843cc475681faf",
         "microversion": "e909c0cd96487d3519a08490",
         "url": "https://cad.onshape.com/documents/f7a45d78c374497d37c1d2cb/w/04c6c220e40120d79db4c05e/e/557019cd8b843cc475681faf",
-        "file": "features/image/image.fs"
+        "file": "features/image/image.fs",
+        "codeHash": "bfbe27c79a84d2a9"
       }
     ],
     "otherTabs": [
@@ -2758,7 +2822,8 @@
         "elementId": "ab5bb4a6a766bf52ed11b774",
         "microversion": "e66f47f1f2a62730bc51f6f7",
         "url": "https://cad.onshape.com/documents/6033e1d7925a70f711e20b98/w/071afe3132f98e5ae311d927/e/ab5bb4a6a766bf52ed11b774",
-        "file": "features/imprint/imprint.fs"
+        "file": "features/imprint/imprint.fs",
+        "codeHash": "da54f4f4deb73680"
       }
     ],
     "otherTabs": [
@@ -2804,7 +2869,8 @@
         "elementId": "18c1b1847ead30a6435c5c86",
         "microversion": "9a9541bc3783c79221c069e0",
         "url": "https://cad.onshape.com/documents/3099df8089a5e4f97f82eba3/w/6c2272b1d24ccecb95e939e3/e/18c1b1847ead30a6435c5c86",
-        "file": "features/inputs/inputs.fs"
+        "file": "features/inputs/inputs.fs",
+        "codeHash": "8a744e63de4fe7a7"
       }
     ],
     "otherTabs": [
@@ -2855,14 +2921,16 @@
         "elementId": "4c0259e9b97c1ea93d85a723",
         "microversion": "b3ca547518e1c963bf01fc4d",
         "url": "https://cad.onshape.com/documents/6c4ae7073bbb41d485299a31/w/a75a42c352a4a591769b844c/e/4c0259e9b97c1ea93d85a723",
-        "file": "features/intersect-views/intersect-views.fs"
+        "file": "features/intersect-views/intersect-views.fs",
+        "codeHash": "fec57f507e56e3a8"
       },
       {
         "name": "Intersect Views Functions (Pascoe)",
         "elementId": "62d6fd41e2de780af28efcfe",
         "microversion": "e9cb1483a765a65af6eaf98d",
         "url": "https://cad.onshape.com/documents/6c4ae7073bbb41d485299a31/w/a75a42c352a4a591769b844c/e/62d6fd41e2de780af28efcfe",
-        "file": "features/intersect-views/intersect-views-functions.fs"
+        "file": "features/intersect-views/intersect-views-functions.fs",
+        "codeHash": "3d12976061f7f7b2"
       }
     ],
     "otherTabs": [
@@ -2948,7 +3016,8 @@
         "elementId": "a60b6c9250fa401c4c37bc4e",
         "microversion": "993859eba7571b1104f9b49b",
         "url": "https://cad.onshape.com/documents/114db515c4c0555c858c84a3/w/d1dcd2c1c42702c1f49b1f02/e/a60b6c9250fa401c4c37bc4e",
-        "file": "features/island-extrude/offset-extrude.fs"
+        "file": "features/island-extrude/offset-extrude.fs",
+        "codeHash": "7e474bfa6b12773b"
       }
     ],
     "otherTabs": [
@@ -2989,7 +3058,8 @@
         "elementId": "a2290d1b855aec5d8f5af6f3",
         "microversion": "fe5c1dcb195c9a0a5871405b",
         "url": "https://cad.onshape.com/documents/e0c13dc3836c7dcba155622a/w/c3a138bc21a0284d4afbea62/e/a2290d1b855aec5d8f5af6f3",
-        "file": "features/measure/measure.fs"
+        "file": "features/measure/measure.fs",
+        "codeHash": "ce90d7088df8a067"
       }
     ],
     "otherTabs": [
@@ -3030,7 +3100,8 @@
         "elementId": "296c17e767add081ff718e6a",
         "microversion": "6bea508a982612012a40e535",
         "url": "https://cad.onshape.com/documents/395304920b30c3b382fd312d/w/86481637ad1e9da01b0e5d60/e/296c17e767add081ff718e6a",
-        "file": "features/measure-cut-list/measure-cut-list.fs"
+        "file": "features/measure-cut-list/measure-cut-list.fs",
+        "codeHash": "e0de39edddae6bee"
       }
     ],
     "otherTabs": [
@@ -3081,7 +3152,8 @@
         "elementId": "72bc95e441601def73d6276e",
         "microversion": "6dd6ce34250acdb1c4ea36c3",
         "url": "https://cad.onshape.com/documents/f7408ded9153310ea3c288ca/w/0dfb2efb0cb5143f9407bbcd/e/72bc95e441601def73d6276e",
-        "file": "features/measure-mate/measure-mate.fs"
+        "file": "features/measure-mate/measure-mate.fs",
+        "codeHash": "7cbab910c5694d38"
       }
     ],
     "otherTabs": [
@@ -3122,7 +3194,8 @@
         "elementId": "771c1cdda12ad928d6370688",
         "microversion": "30e87a5878a7fa8ebfb9fedb",
         "url": "https://cad.onshape.com/documents/9b787335e127af400658d0fe/w/f5e2831d57d897a851f37eaa/e/771c1cdda12ad928d6370688",
-        "file": "features/modify-composite/modify-composite.fs"
+        "file": "features/modify-composite/modify-composite.fs",
+        "codeHash": "1d23e3170e1ce226"
       }
     ],
     "otherTabs": [
@@ -3163,7 +3236,8 @@
         "elementId": "1cb1c8f12dffd3007560a743",
         "microversion": "ca387bf539867644f8130c90",
         "url": "https://cad.onshape.com/documents/51ae5cd294f994bd5e497c10/w/e27a64b8660ccf2ce707d1c9/e/1cb1c8f12dffd3007560a743",
-        "file": "features/multi-fillet/multi-fillet.fs"
+        "file": "features/multi-fillet/multi-fillet.fs",
+        "codeHash": "b1de48856e458b4b"
       }
     ],
     "otherTabs": [
@@ -3194,7 +3268,8 @@
         "elementId": "6dee0c37cda944e0b01e5cb0",
         "microversion": "0434ed4433a5cc413a989537",
         "url": "https://cad.onshape.com/documents/725911b3d26eaad0ab951314/w/1915daf3a2ddbe886b6609db/e/6dee0c37cda944e0b01e5cb0",
-        "file": "features/offset-adjacent-faces/offset-adjacent-faces.fs"
+        "file": "features/offset-adjacent-faces/offset-adjacent-faces.fs",
+        "codeHash": "3cde5bc5a2d94a2a"
       },
       {
         "name": "Feature Studio 1",
@@ -3242,7 +3317,8 @@
         "elementId": "cdac35e0ee54c70d46280df1",
         "microversion": "89bdcff91c1cf9e7b227847f",
         "url": "https://cad.onshape.com/documents/76442daf92ce43df74883ec6/w/2f4ea4d52c5fb26051e11c55/e/cdac35e0ee54c70d46280df1",
-        "file": "features/pattern-and-sweep/pattern-and-sweep.fs"
+        "file": "features/pattern-and-sweep/pattern-and-sweep.fs",
+        "codeHash": "08b0344cb84f1479"
       }
     ],
     "otherTabs": [
@@ -3298,7 +3374,8 @@
         "elementId": "0626bfd85f3dad5eac2b66ec",
         "microversion": "4d16f0dab5dc5793b777a4e6",
         "url": "https://cad.onshape.com/documents/e3d3fa2e9b9315d90a022fd6/w/87d41ab722e131044c7f6343/e/0626bfd85f3dad5eac2b66ec",
-        "file": "features/polyline/polyline.fs"
+        "file": "features/polyline/polyline.fs",
+        "codeHash": "f1f189c0c1a89d5e"
       }
     ],
     "otherTabs": [
@@ -3334,7 +3411,8 @@
         "elementId": "7a801a3c9ac40ffd8e08a406",
         "microversion": "9d8fc7a924e5fe2af84f5a77",
         "url": "https://cad.onshape.com/documents/8fe7a6620aad6c2461779c19/w/1ba3f9949c41673e959e96a6/e/7a801a3c9ac40ffd8e08a406",
-        "file": "features/poly-loft/poly-loft.fs"
+        "file": "features/poly-loft/poly-loft.fs",
+        "codeHash": "042efe56666a3508"
       }
     ],
     "otherTabs": [
@@ -3370,7 +3448,8 @@
         "elementId": "d9911a4034791798ee880adc",
         "microversion": "625ebca7799cd3197772eb49",
         "url": "https://cad.onshape.com/documents/fce46e09d7b9f849340b23ea/w/c65d3d1713d0641f5fcd7bc1/e/d9911a4034791798ee880adc",
-        "file": "features/proximity-pattern/constrained-surface-plus.fs"
+        "file": "features/proximity-pattern/constrained-surface-plus.fs",
+        "codeHash": "3428e99f05756086"
       }
     ],
     "otherTabs": [
@@ -3406,7 +3485,8 @@
         "elementId": "36ee53f33bea2a368d4066a5",
         "microversion": "14ac16f98496f80b6e417895",
         "url": "https://cad.onshape.com/documents/3b7cb6cdfff8caa4fde98d8e/w/e656ed116b6492f6e01625fd/e/36ee53f33bea2a368d4066a5",
-        "file": "features/q-this-side/q-this-side.fs"
+        "file": "features/q-this-side/q-this-side.fs",
+        "codeHash": "a57e65383515d327"
       }
     ],
     "otherTabs": [
@@ -3432,7 +3512,8 @@
         "elementId": "aea7ca00dc68ff92c1ca3028",
         "microversion": "f15ed3d3397e7c7e64bf47cb",
         "url": "https://cad.onshape.com/documents/ab920ce0dab5080d5baa11df/w/377c5a8041983e2921ffe98c/e/aea7ca00dc68ff92c1ca3028",
-        "file": "features/reflected-ceiling-plan/reflected-ceiling-plan.fs"
+        "file": "features/reflected-ceiling-plan/reflected-ceiling-plan.fs",
+        "codeHash": "d63c7ae0a751b546"
       }
     ],
     "otherTabs": [
@@ -3473,7 +3554,8 @@
         "elementId": "9dd75a77c4672a9d97ba18d3",
         "microversion": "772fb016d72dccbe1194c32c",
         "url": "https://cad.onshape.com/documents/c85616a5dd4d6e947ab3f2e1/w/49804645a7af11e6153a876d/e/9dd75a77c4672a9d97ba18d3",
-        "file": "features/regen-sim/regen-sim.fs"
+        "file": "features/regen-sim/regen-sim.fs",
+        "codeHash": "62f2451975e85c8e"
       }
     ],
     "otherTabs": [
@@ -3524,7 +3606,8 @@
         "elementId": "01232e8420360c384f6a94c0",
         "microversion": "273655e420789e9aa57fdb44",
         "url": "https://cad.onshape.com/documents/5c1a3df120488d41badd96ab/w/5f6780c698b05b958f3e08b8/e/01232e8420360c384f6a94c0",
-        "file": "features/revolve-separate/revolve-separate.fs"
+        "file": "features/revolve-separate/revolve-separate.fs",
+        "codeHash": "049bf18e7172857a"
       }
     ],
     "otherTabs": [
@@ -3565,7 +3648,8 @@
         "elementId": "433e168b78be95d2d6e248ec",
         "microversion": "8abd5cf72c4b2883ce638372",
         "url": "https://cad.onshape.com/documents/bdffe7bf48f3b4155e85d073/w/4aa864c3858500b61d8570f5/e/433e168b78be95d2d6e248ec",
-        "file": "features/section/section.fs"
+        "file": "features/section/section.fs",
+        "codeHash": "b54cfe15f06183a5"
       }
     ],
     "otherTabs": [
@@ -3611,7 +3695,8 @@
         "elementId": "e91279e6a86f7856901eeb83",
         "microversion": "44281f989da83abf851e0261",
         "url": "https://cad.onshape.com/documents/dccb6d6af4428b3de8f548f1/w/81059adfaccac737aaa37333/e/e91279e6a86f7856901eeb83",
-        "file": "features/shape/shape.fs"
+        "file": "features/shape/shape.fs",
+        "codeHash": "23e882217f9075d0"
       }
     ],
     "otherTabs": [
@@ -3647,7 +3732,8 @@
         "elementId": "fa063cc724c97cce5e5faac2",
         "microversion": "933c17159fd7a33eb51b53a9",
         "url": "https://cad.onshape.com/documents/0fd0d47d9fced5bd2f4e9a65/w/bc8c5451b55eed1b1f21d5c8/e/fa063cc724c97cce5e5faac2",
-        "file": "features/shelves/shelves.fs"
+        "file": "features/shelves/shelves.fs",
+        "codeHash": "769d0117fc55e833"
       }
     ],
     "otherTabs": [
@@ -3688,7 +3774,8 @@
         "elementId": "a70670c85675ee16f7cba4bc",
         "microversion": "9daa030fd3eefa03197e94d4",
         "url": "https://cad.onshape.com/documents/8a2fcb9976107597036fb0bc/w/d2dd0e1deb92ecd54cf2ea8d/e/a70670c85675ee16f7cba4bc",
-        "file": "features/single-edge-fillet/single-edge-fillet.fs"
+        "file": "features/single-edge-fillet/single-edge-fillet.fs",
+        "codeHash": "cb4ec1d3516cc38f"
       }
     ],
     "otherTabs": [
@@ -3724,7 +3811,8 @@
         "elementId": "fd1c85d2bd07ba022788d886",
         "microversion": "62622ced11c00318e3396216",
         "url": "https://cad.onshape.com/documents/abb998532f54a132a42bea8b/w/b0d311a0342c2b1e722bdaf1/e/fd1c85d2bd07ba022788d886",
-        "file": "features/spiral/spiral.fs"
+        "file": "features/spiral/spiral.fs",
+        "codeHash": "68c9bd8d1a9d4702"
       }
     ],
     "otherTabs": [
@@ -3770,7 +3858,8 @@
         "elementId": "dbf3faab678fa94cc754709b",
         "microversion": "1e89837b4228270687388e79",
         "url": "https://cad.onshape.com/documents/55a675ab42d69e59cec13422/w/6c9a7e0449c7b3d48e26243b/e/dbf3faab678fa94cc754709b",
-        "file": "features/split-joints/split-joints.fs"
+        "file": "features/split-joints/split-joints.fs",
+        "codeHash": "4e35bb01c377650d"
       }
     ],
     "otherTabs": [
@@ -3806,7 +3895,8 @@
         "elementId": "7019d5fbd170ce48304242f3",
         "microversion": "986abbba7768d4381164dc09",
         "url": "https://cad.onshape.com/documents/9846e66282d17a77d8f6cd98/w/ac0267666f82d3a23e68eb6e/e/7019d5fbd170ce48304242f3",
-        "file": "features/split-pattern/split-pattern-beta.fs"
+        "file": "features/split-pattern/split-pattern-beta.fs",
+        "codeHash": "5fbaec0915355abb"
       }
     ],
     "otherTabs": [
@@ -3842,7 +3932,8 @@
         "elementId": "963a1215819475bd4f2ebd33",
         "microversion": "1213981c8037cf65c3e25110",
         "url": "https://cad.onshape.com/documents/1d0ce47ea5c653b0c737c885/w/44ba518ced34715b86cc2c52/e/963a1215819475bd4f2ebd33",
-        "file": "features/spookify/spookify.fs"
+        "file": "features/spookify/spookify.fs",
+        "codeHash": "88146fc794d3cb93"
       }
     ],
     "otherTabs": [
@@ -3918,14 +4009,16 @@
         "elementId": "52e765d7779c0b1570484166",
         "microversion": "4cb5c56bf51a0d17a75b8314",
         "url": "https://cad.onshape.com/documents/2783369595af1f3a8cb1cdb0/w/9999aaa8b0f253133c20d3fb/e/52e765d7779c0b1570484166",
-        "file": "features/string-serializer/string-serializer.fs"
+        "file": "features/string-serializer/string-serializer.fs",
+        "codeHash": "a9ae5c1db4f4506a"
       },
       {
         "name": "Functions",
         "elementId": "05dd9a708118f9df5ea13d58",
         "microversion": "cdf290d43b3ac09ac2d2d295",
         "url": "https://cad.onshape.com/documents/2783369595af1f3a8cb1cdb0/w/9999aaa8b0f253133c20d3fb/e/05dd9a708118f9df5ea13d58",
-        "file": "features/string-serializer/functions.fs"
+        "file": "features/string-serializer/functions.fs",
+        "codeHash": "5b6d388df84226a0"
       }
     ],
     "otherTabs": [
@@ -3971,7 +4064,8 @@
         "elementId": "943d5ccaf03ba1f5f5a56473",
         "microversion": "913766ecc29310703d13a314",
         "url": "https://cad.onshape.com/documents/c17cc15051561f01e2fc6d0d/w/0bb0f81634f416efec682e91/e/943d5ccaf03ba1f5f5a56473",
-        "file": "features/surface-mate-connector/surface-mate-connector.fs"
+        "file": "features/surface-mate-connector/surface-mate-connector.fs",
+        "codeHash": "6d88425b0bd1cf19"
       }
     ],
     "otherTabs": [
@@ -4012,14 +4106,16 @@
         "elementId": "ee96a9c2b7e5d1ee060f400c",
         "microversion": "380ff6791479cc14f79b69be",
         "url": "https://cad.onshape.com/documents/47f7c8201bf477d8d5776bb2/w/3d4854634ce4f19017ccec17/e/ee96a9c2b7e5d1ee060f400c",
-        "file": "features/sweep-blend/sweep-blend.fs"
+        "file": "features/sweep-blend/sweep-blend.fs",
+        "codeHash": "73d8b3392b87d171"
       },
       {
         "name": "Approximate spline",
         "elementId": "19e7a186cb8a33aa7d8a3a8e",
         "microversion": "c0fe4a9af9220cf970b077a4",
         "url": "https://cad.onshape.com/documents/47f7c8201bf477d8d5776bb2/w/3d4854634ce4f19017ccec17/e/19e7a186cb8a33aa7d8a3a8e",
-        "file": "features/sweep-blend/approximate-spline.fs"
+        "file": "features/sweep-blend/approximate-spline.fs",
+        "codeHash": "d58ecb20f60b59c9"
       }
     ],
     "otherTabs": [
@@ -4065,7 +4161,8 @@
         "elementId": "022ba3acd4e8110f81a0f2a3",
         "microversion": "42ee29ba1dc9efe4013cf1e8",
         "url": "https://cad.onshape.com/documents/85185b4d4f5b3e85f3094895/w/771f77c2109cca907aca7278/e/022ba3acd4e8110f81a0f2a3",
-        "file": "features/sweep-separate/sweep-separate.fs"
+        "file": "features/sweep-separate/sweep-separate.fs",
+        "codeHash": "c74c07a774acd97b"
       }
     ],
     "otherTabs": [
@@ -4106,14 +4203,16 @@
         "elementId": "9ff6d6392c1eb87817012576",
         "microversion": "72a4c77ba8801f1b6139f76f",
         "url": "https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/9ff6d6392c1eb87817012576",
-        "file": "features/text/text.fs"
+        "file": "features/text/text.fs",
+        "codeHash": "2ebf61b68bffd336"
       },
       {
         "name": "Text Functions (Pascoe)",
         "elementId": "b2fd066143872bf1cd73ced7",
         "microversion": "21c1652f0a3e50a5aa263d9f",
         "url": "https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/b2fd066143872bf1cd73ced7",
-        "file": "features/text/text-functions.fs"
+        "file": "features/text/text-functions.fs",
+        "codeHash": "ab1ecb320b2b27e4"
       }
     ],
     "otherTabs": [
@@ -4159,7 +4258,8 @@
         "elementId": "c1fcec00ad4e3a44bd7f5a8c",
         "microversion": "2b5aaf6acea4ecff1f79aff1",
         "url": "https://cad.onshape.com/documents/55e98155dca4ba4e8049a18d/w/dbf02fb86aafef13f08be126/e/c1fcec00ad4e3a44bd7f5a8c",
-        "file": "features/thickness-analysis/thickness-analysis.fs"
+        "file": "features/thickness-analysis/thickness-analysis.fs",
+        "codeHash": "3a79d5556f295960"
       }
     ],
     "otherTabs": [
@@ -4235,7 +4335,8 @@
         "elementId": "c85bdda99cd08298fc76cddf",
         "microversion": "1d733ee3746d098f21496055",
         "url": "https://cad.onshape.com/documents/af87f92a8aacda9b29d58899/w/895817513a38f6bc735f701b/e/c85bdda99cd08298fc76cddf",
-        "file": "features/topographinator/tographinator.fs"
+        "file": "features/topographinator/tographinator.fs",
+        "codeHash": "cdedfdf43aa166fd"
       }
     ],
     "otherTabs": [
@@ -4291,7 +4392,8 @@
         "elementId": "4fda2165f2b60dec1288639a",
         "microversion": "6a2f10e5d965c340ca79e570",
         "url": "https://cad.onshape.com/documents/3a54d2dbf81d4794ca91cf96/w/46bdb1e274ee65b86ae95d25/e/4fda2165f2b60dec1288639a",
-        "file": "features/validator/validator.fs"
+        "file": "features/validator/validator.fs",
+        "codeHash": "a93591f5cd8c4912"
       }
     ],
     "otherTabs": [
@@ -4327,7 +4429,8 @@
         "elementId": "22ec1ea0263fa47b0cbbd21b",
         "microversion": "71047ee753db71cc1a395cde",
         "url": "https://cad.onshape.com/documents/6625f962756433f4e73a9a57/w/121f7a316fc3632256efd688/e/22ec1ea0263fa47b0cbbd21b",
-        "file": "features/variable-plus/variable-plus.fs"
+        "file": "features/variable-plus/variable-plus.fs",
+        "codeHash": "b6977db37d10ac06"
       }
     ],
     "otherTabs": [
@@ -4373,7 +4476,8 @@
         "elementId": "198e28949188fe3470e26aa5",
         "microversion": "1fea5fe39a8723e95c1017fe",
         "url": "https://cad.onshape.com/documents/30239670b5cd31ef25f40d2c/w/9d4d78ca8d9f52bb9d968b92/e/198e28949188fe3470e26aa5",
-        "file": "features/volume-optimizer/volume-optimizer.fs"
+        "file": "features/volume-optimizer/volume-optimizer.fs",
+        "codeHash": "6be141a3fe03edc2"
       }
     ],
     "otherTabs": [
@@ -4424,7 +4528,8 @@
         "elementId": "281db4e0d32c86824cf1929b",
         "microversion": "928c8fcedfef4a39cefca235",
         "url": "https://cad.onshape.com/documents/802c0d94bd4e6bf79ca6b048/w/a9f83cc333365ef7cd109c88/e/281db4e0d32c86824cf1929b",
-        "file": "features/zone-delete/zone-delete.fs"
+        "file": "features/zone-delete/zone-delete.fs",
+        "codeHash": "8b64efebf85130e9"
       }
     ],
     "otherTabs": [

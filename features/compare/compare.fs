@@ -209,12 +209,12 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
 
             debug(context, vertexCountA, DebugColor.RED);
             debug(context, vertexCountB, DebugColor.RED);
-            // Account for 0 vertices
+            // Account for 0 vertices.
             var vertexDifferencePercent = 100;
             if (vertexCountA > 0 && vertexCountB > 0)
                 vertexDifferencePercent = abs(vertexCountA - vertexCountB) / ((vertexCountA + vertexCountB) / 2) * 100;
 
-            // Calculate match percentages using smaller-to-larger ratio logic
+            // Calculate match percentages using smaller-to-larger ratio logic.
             var volumeMatchPercent = roundToPrecision(min(volumeA, volumeB) / max(volumeA, volumeB) * 100, 1);
             var areaMatchPercent = roundToPrecision(min(areaA, areaB) / max(areaA, areaB) * 100, 1);
             var edgeMatchPercent = roundToPrecision(min(edgeLengthsA, edgeLengthsB) / max(edgeLengthsA, edgeLengthsB) * 100, 1);
@@ -284,7 +284,7 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
             var valueB = definition.valueB;
             var valueMatchPercent;
 
-            // Ensure no division by zero and calculate likeness
+            // Ensure no division by zero and calculate likeness.
             if (valueA > 0 && valueB > 0)
             {
                 const smallerValue = min(valueA, valueB);
@@ -295,7 +295,7 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
             }
             else
             {
-                valueMatchPercent = 0; // Handle cases where one or both values are zero
+                valueMatchPercent = 0; // Handle cases where one or both values are zero.
             }
 
             results = "[" ~ definition.resultName ~ ": " ~ valueMatchPercent ~ "%]";

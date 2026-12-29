@@ -176,7 +176,7 @@ export const intersectViews = defineFeature(function(context is Context, id is I
                 if (subFeatures.toNew != undefined && !isQueryEmpty(context, subFeatures.toNew))
                     toColor = qUnion([toColor, subFeatures.toNew]);
 
-                //Sets the color to white.
+                // Sets the color to white.
                 setProperty(context, {
                             "entities" : toColor,
                             "propertyType" : PropertyType.APPEARANCE,
@@ -193,7 +193,7 @@ export const intersectViews = defineFeature(function(context is Context, id is I
 
             if (!isQueryEmpty(context, viewMap.toDelete))
             {
-                // Ensures the original face selection does not get deleted
+                // Ensures the original face selection does not get deleted.
                 const originalSelection = qUnion([definition.front, definition.side, definition.top]);
                 viewMap.toDelete = qSubtraction(viewMap.toDelete, originalSelection);
 

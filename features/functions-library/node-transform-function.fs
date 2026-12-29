@@ -1,7 +1,7 @@
 FeatureScript 1589;
 import(path : "onshape/std/geometry.fs", version : "1589.0");
 
-//Reference point manipulators from Freeform spline by Evan Reese, Thanks Evan!
+// Reference point manipulators from Freeform spline by Evan Reese, Thanks Evan!
 // https://cad.onshape.com/documents/cd51f29c6937305f86a9df95/v/434140acea902a64b822f76d/e/27d79de4b4e2ddcdba150ebe
 
 const NODE_ID_ARRAY = [
@@ -39,7 +39,7 @@ annotation { "Feature Type Name" : "Node transform",
 export const nodeTransform = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
-        // Hidden parameter that stores the axis direction plane of the angular manipulators
+        // Hidden parameter that stores the axis direction plane of the angular manipulators.
         annotation { "Name" : "Manipulator axis plane", "UIHint" : UIHint.ALWAYS_HIDDEN }
         isAnything(definition.axisPlane);
 
@@ -58,7 +58,7 @@ export const nodeTransform = defineFeature(function(context is Context, id is Id
             annotation { "Name" : "Entities", "Filter" : EntityType.BODY }
             definition.sameStudioBody is Query;
 
-            //When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to create a connector. See below:
+            // When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to create a connector. See below:
             annotation { "Name" : "Profile origin mate", "Filter" : BodyType.MATE_CONNECTOR || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
             definition.sameStudioBodyOriginMate is Query;
         }
@@ -112,8 +112,8 @@ export const nodeTransform = defineFeature(function(context is Context, id is Id
             //_______________________________________________________________________________
 
         }
-        //Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
-        //to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
+        // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+        // to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
 
         // annotation { "Name" : "Flip primary axis", "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
         // definition.oppositeDirectionMateAxis is boolean;
@@ -176,7 +176,7 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
 
     }
 
-    // Initial user transform
+    // Initial user transform.
     opTransform(context, id + "transform1", {
                 "bodies" : body,
                 "transform" : transform(vector(definition.dx, definition.dy, definition.dz))
@@ -209,7 +209,7 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
     const halfZ = bboxZ / 2;
 
     // The bounding box is divided into three layers, front, middle, back
-    // Each layer has a point at each corner and mid point
+    // Each layer has a point at each corner and mid point.
 
     var node = {};
 
@@ -246,7 +246,7 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
     var nodeArray = [];
     for (var point in node)
     {
-        // adds the center to the node location for correct positioning, then updates the nodeArray with this value
+        // Adds the center to the node location for correct positioning, then updates the nodeArray with this value.
         nodeArray = append(nodeArray, bboxCenter + point.value);
     }
 
@@ -260,9 +260,9 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
             "index" : definition.pointIndex
         });
 
-    //addManipulators(context, id, { "pointManip" : pointManip });
+    // addManipulators(context, id, { "pointManip" : pointManip });
 
-    // Gets the vector of the selected node
+    // Gets the vector of the selected node.
     nodeVector = pointManip.points[pointManip.index];
     nodePlane = plane(nodeVector, axisPlaneZ, axisPlaneX);
     originPlane = plane(nodeVector, originPlane.normal, originPlane.x);
@@ -295,9 +295,9 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
     //                                               Rotate buttons
     //___________________________________________________________________________________________________________
 
-    //Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+    // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 
-    const c2 = coordSystem(nodePlane); //definition.sameStudioBoolean ? evMateConnector(context, { "mateConnector" : definition.sameStudioBodyOriginMate }) : otherStudioProfileOrigin;
+    const c2 = coordSystem(nodePlane); // definition.sameStudioBoolean ? evMateConnector(context, { "mateConnector" : definition.sameStudioBodyOriginMate }) : otherStudioProfileOrigin;
     var xAxis = c2.xAxis;
     var zAxis = c2.zAxis;
     var yAx = yAxis(c2);
@@ -412,7 +412,7 @@ function rotations(c2, rotX, rotY, rotZ)
 {
     var rotationMap = {};
 
-    // Rotate around X
+    // Rotate around X.
     if (rotX == AxisType.PLUS_X)
     {
         rotationMap.x = 0 * degree;
@@ -430,7 +430,7 @@ function rotations(c2, rotX, rotY, rotZ)
         rotationMap.x = -270 * degree;
     }
 
-    //Rotate around Y
+    // Rotate around Y.
     if (rotY == AxisType.PLUS_X)
     {
         rotationMap.y = 0 * degree;
@@ -448,7 +448,7 @@ function rotations(c2, rotX, rotY, rotZ)
         rotationMap.y = -270 * degree;
     }
 
-    // Rotate around Z
+    // Rotate around Z.
     if (rotZ == AxisType.PLUS_X)
     {
         rotationMap.z = 0 * degree;
@@ -492,7 +492,7 @@ export enum OTHER_ORIGIN_PLACEMENT
     BOTTOM_RIGHT,
 }
 
-//Required for flip & rotate buttons
+// Required for flip & rotate buttons
 export enum AxisType
 {
     annotation { "Name" : "+X" }
@@ -539,7 +539,7 @@ export function manipulatorChange(context is Context, definition is map, newMani
 
     }
 
-    //var points = createFreeSplinePointsList(context, definition);
+    // var points = createFreeSplinePointsList(context, definition);
 
     // var xArray = [];
     // var yArray = [];

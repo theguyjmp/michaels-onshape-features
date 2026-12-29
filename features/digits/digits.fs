@@ -221,7 +221,7 @@ export const digits = defineFeature(function(context is Context, id is Id, defin
                                 "entities" : thisPath
                             });
 
-                    location = plane(centroid, location.normal, location.x); // Ensure it is the centroid of the face not just the .5 .5 parameter
+                    location = plane(centroid, location.normal, location.x); // Ensure it is the centroid of the face not just the .5 .5 parameter.
 
                     const width = difference[0];
                     const height = difference[1];
@@ -268,7 +268,7 @@ export const digits = defineFeature(function(context is Context, id is Id, defin
 
             if (sizePath == 1 && definition.pattern != Pattern.SINGLE)
             {
-                // Create and pattern planes
+                // Create and pattern planes.
                 const qty = definition.end - definition.start + 1;
 
                 if (!definition.autoSize)
@@ -304,7 +304,7 @@ export const digits = defineFeature(function(context is Context, id is Id, defin
 
                         var thisPlane = firstPlane;
 
-                        // Rotate to pattern position
+                        // Rotate to pattern position.
                         if (!isCylinder)
                             thisPlane = rotationAround(line(location.origin, location.normal), angle) * thisPlane;
                         else
@@ -320,7 +320,7 @@ export const digits = defineFeature(function(context is Context, id is Id, defin
                             thisPlane = plane(thisPlane.origin, thisPlane.normal, firstPlane.x);
                         }
 
-                        // Rotate locally
+                        // Rotate locally.
                         thisPlane = rotationAround(line(thisPlane.origin, thisPlane.normal), definition.textRotation) * thisPlane;
 
 

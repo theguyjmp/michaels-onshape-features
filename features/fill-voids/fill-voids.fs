@@ -60,7 +60,7 @@ export const fillVoids = defineFeature(function(context is Context, id is Id, de
         }
         else
         {
-            facesToDelete = qConnectedFaces2(context, id, definition.faces); //qConnectedFaces(context, id, definition.faces);
+            facesToDelete = qConnectedFaces2(context, id, definition.faces); // qConnectedFaces(context, id, definition.faces);
         }
 
         debug(context, facesToDelete, DebugColor.CYAN);
@@ -170,7 +170,7 @@ function qConnectedFaces2(context, id, faces)
             faceCount = newFaceCount;
     }
 
-    // Additional queries due to some faces not being picked up
+    // Additional queries due to some faces not being picked up.
     connectedFaces = qConvexConnectedFaces(connectedFaces);
     connectedFaces = qConcaveConnectedFaces(connectedFaces);
 

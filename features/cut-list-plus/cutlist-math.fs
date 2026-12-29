@@ -34,7 +34,7 @@ export function getCutlistLengthAndAngles(context is Context, topLevelId is Id, 
     const startFaceQuery = qFrameStartFace(beam);
     const endFaceQuery = qFrameEndFace(beam);
 
-    // early exit for spline path bodies
+    // Early exit for spline path bodies
     // versioned improvement: possible to create spline surfaces from flat profile so use edge information if available
     // if unavailable, use faces
     const splinePathQuery = isAtVersionOrLater(context, FeatureScriptVersionNumber.V1772_STRAIGHT_SEGMENT_IDENTIFICATION_FIX) && !isQueryEmpty(context, sweptEdgeQuery)
@@ -54,7 +54,7 @@ export function getCutlistLengthAndAngles(context is Context, topLevelId is Id, 
         return buildBeamCutlistData(approximateLength, undefined, undefined);
     }
 
-    // can't get anywhere without end attribution
+    // Can't get anywhere without end attribution.
     if (isQueryEmpty(context, startFaceQuery) || isQueryEmpty(context, endFaceQuery))
     {
         reportFeatureWarning(context, topLevelId, ErrorStringEnum.FRAME_MISSING_CAP_FACES);
@@ -66,7 +66,7 @@ export function getCutlistLengthAndAngles(context is Context, topLevelId is Id, 
         sweptFaceQuery, bodiesToDelete) :
     getLengthAndAnglesWithEdges(context, topLevelId, beam, startFaceQuery, endFaceQuery, sweptEdgeQuery);
 
-    //Pascoe
+    // Pascoe
     if (definition.roundToPrecision)
     {
         if (result.length != undefined)
@@ -92,7 +92,7 @@ function buildBeamCutlistData(length, startAngle, endAngle) returns map
 function getApproximateLengthForSplines(context is Context, topLevelId is Id, createdCurveId is Id, sweptEdgeQuery is Query,
     sweptFaceQuery is Query, startFaceQuery is Query, endFaceQuery is Query, bodiesToDelete is box)
 {
-    // first look for any real swept edges that touch a start and end face
+    // First look for any real swept edges that touch a start and end face.
     const maxRealEdge = getMaxLengthEdge(context, sweptEdgeQuery);
     var startFaceAdjacentPair;
     var endFaceAdjacentPair;
@@ -172,7 +172,7 @@ function getStraightCylinderDirection(context is Context, sweptFaceQuery is Quer
     {
         return undefined;
     }
-    // handle tube and extrusions with multiple lumens
+    // Handle tube and extrusions with multiple lumens.
     const firstCylinder = evSurfaceDefinition(context, { "face" : cylinderFaces[0] });
     const cylinderDirectionWCS = firstCylinder.coordSystem.zAxis;
 
@@ -182,7 +182,7 @@ function getStraightCylinderDirection(context is Context, sweptFaceQuery is Quer
 
         if (!parallelVectors(cylinderDirectionWCS, otherCylinder.coordSystem.zAxis))
         {
-            return undefined; // not a straight cylinder
+            return undefined; // Not a straight cylinder.
         }
     }
     return cylinderDirectionWCS;
@@ -194,24 +194,24 @@ function getStraightCylinderDirection(context is Context, sweptFaceQuery is Quer
 function getLengthAndAnglesWithoutEdges(context is Context, topLevelId is Id, createdCurveId is Id, beam is Query,
     startFaceQuery is Query, endFaceQuery is Query, sweptFaceQuery is Query, bodiesToDelete is box) returns map
 {
-    // handle straight cylinder pipe or tube
+    // Handle straight cylinder pipe or tube.
     const cylinderDirectionWCS = getStraightCylinderDirection(context, sweptFaceQuery);
     if (cylinderDirectionWCS != undefined)
     {
         return getDimensionsForStraightBeam(context, beam, startFaceQuery, endFaceQuery, cylinderDirectionWCS);
     }
 
-    // handle circular swept pipe or tube
+    // Handle circular swept pipe or tube.
     const constructedSweptEdgeQuery = createIsoParamCurves(context, createdCurveId + "curves", sweptFaceQuery, bodiesToDelete);
     var result = {};
     if (constructedSweptEdgeQuery != undefined)
     {
-        // use the constructed edges as proxy
+        // Use the constructed edges as proxy.
         result = getCircularArcBeamDimensions(context, topLevelId, beam, startFaceQuery, endFaceQuery, constructedSweptEdgeQuery);
     }
     else
     {
-        // report failure case
+        // Report failure case.
         reportFeatureWarning(context, topLevelId, ErrorStringEnum.FRAME_MISSING_SWEPT_EDGES);
         result = buildBeamCutlistData(undefined, undefined, undefined);
     }
@@ -239,7 +239,7 @@ function getLengthAndAnglesWithEdges(context is Context, topLevelId is Id, beam 
     return result;
 }
 
-// assumes beam is straight so uses the bounding box to determine total length
+// Assumes beam is straight so uses the bounding box to determine total length
 // use cap faces to compute angles.
 function getDimensionsForStraightBeam(context is Context, beam is Query, startFaceQuery is Query,
     endFaceQuery is Query, direction is Vector) returns map
@@ -279,14 +279,14 @@ function getDimensionsForStraightBeam(context is Context, beam is Query, startFa
     return buildBeamCutlistData(length, startAngle, endAngle);
 }
 
-// our heuristic is to use the LARGEST RADIUS edge to compute our lengths.
+// Our heuristic is to use the LARGEST RADIUS edge to compute our lengths.
 // use attribute information to determine where the swept body lies in space.
 // use cap faces to compute angles.
 function getCircularArcBeamDimensions(context is Context, topLevelId is Id, beam is Query, startFaceQuery is Query,
     endFaceQuery is Query, sweptEdgeQuery is Query) returns map
 {
-    // get our max radius edge
-    // modify it to have a transform-invariant coordinate system
+    // Get our max radius edge
+    // modify it to have a transform-invariant coordinate system.
     var maxEdge = getMaxRadiusEdge(context, sweptEdgeQuery);
     if (maxEdge == undefined)
     {
@@ -333,7 +333,7 @@ function getCircularArcBeamFaceAngleAtClosestBoundingBoxCorner(context is Contex
     // edgeAlignedCoordinateSystem: edge This coordinate system has its z-axis as the beam tangent, centered on the
     // face bounding box.
     const arcCoordinateSystem = maxEdge.coordSystem;
-    // only report angles for cut faces where the cutface normal is in the plane of the arc (ie clean cut along arc
+    // Only report angles for cut faces where the cutface normal is in the plane of the arc (ie clean cut along arc
     // axis)
     const facePlaneWCS = getPlaneFromCapFace(context, faceQuery);
     if (facePlaneWCS == undefined || !perpendicularVectors(facePlaneWCS.normal, arcCoordinateSystem.zAxis))
@@ -341,7 +341,7 @@ function getCircularArcBeamFaceAngleAtClosestBoundingBoxCorner(context is Contex
         return undefined;
     }
 
-    // this bounding box simplifies finding points in the cut face plane closest to arc central axis.
+    // This bounding box simplifies finding points in the cut face plane closest to arc central axis.
     const edgeAlignedCoordinateSystem = coordSystem(faceCenterInPlaneWCS, arcCoordinateSystem.zAxis, facePlaneWCS.normal);
     const boundingBoxECS = evBox3d(context, {
                 "topology" : faceQuery,
@@ -354,7 +354,7 @@ function getCircularArcBeamFaceAngleAtClosestBoundingBoxCorner(context is Contex
             boundingBoxECS.minCorner,
             boundingBoxECS.maxCorner
         ];
-    // convert the points to WCS and project the corner points in to the arc plane.
+    // Convert the points to WCS and project the corner points in to the arc plane.
     // Find the shortest vector between arc center and point. This is the closer corner in the cut face plane.
     const toCornersInPlaneWCS = mapArray(candidatePointsECS, function(point)
         {
@@ -364,15 +364,15 @@ function getCircularArcBeamFaceAngleAtClosestBoundingBoxCorner(context is Contex
     const toClosestCornerInPlaneWCS = norm(toCornersInPlaneWCS[0]) < norm(toCornersInPlaneWCS[1]) ?
         toCornersInPlaneWCS[0] :
         toCornersInPlaneWCS[1];
-    // use the cross product to get the beam tangent
+    // Use the cross product to get the beam tangent.
     const tangentAtClosestCornerWCS = cross(arcCoordinateSystem.zAxis, toClosestCornerInPlaneWCS);
     const angle = getAngle(facePlaneWCS.normal, tangentAtClosestCornerWCS, facePlaneWCS.x);
     return angle;
 }
 
-// attempts to create `NUM_ISOPARAM_CURVES` on the surface of a body
+// Attempts to create `NUM_ISOPARAM_CURVES` on the surface of a body
 // these can be used as swept edge proxies for subsequent calculations
-// returns undefined if surface is too complex to create curves
+// returns undefined if surface is too complex to create curves.
 function createIsoParamCurves(context is Context, createdCurveId is Id, sweptFaceQuery is Query, bodiesToDelete is box)
 {
     var curveNames = [];
@@ -388,7 +388,7 @@ function createIsoParamCurves(context is Context, createdCurveId is Id, sweptFac
         const curveType = getCurveType(periodicity);
         if (curveType == undefined)
         {
-            // fail immediately if there is any unusable surface
+            // Fail immediately if there is any unusable surface.
             return undefined;
         }
         const curveDef = curveOnFaceDefinition(face, curveType, curveNames, NUM_ISOPARAM_CURVES);
@@ -418,7 +418,7 @@ function getCurveType(periodicity is array)
 // An uncut beam is 0 degrees. An angle "nearly" zero means the cap face is "nearly" perpendicular.
 function getAngle(capPlaneNormal is Vector, beamTangent is Vector, referenceDirection is Vector)
 {
-    // this corrects for (anti) direction or (anti) face normal
+    // This corrects for (anti) direction or (anti) face normal.
     var angle = angleBetween(capPlaneNormal, beamTangent);
     if (angle > 90 * degree)
     {
@@ -434,41 +434,41 @@ function getAngle(capPlaneNormal is Vector, beamTangent is Vector, referenceDire
 }
 
 // This calculates the sweep angle, the angle subtended by the beam.
-// From the `startWCS` point, the frame segment is in the `startBeamDirectionWCS` direction
+// From the `startWCS` point, the frame segment is in the `startBeamDirectionWCS` direction.
 function getSweptAngle(context is Context, startWCS is Vector, endWCS is Vector, startBeamDirectionWCS is Vector, maxEdge is map) returns ValueWithUnits
 {
     // If the cross products are codirectional the angle is the minor arc angle.
     const startInPlaneWCS = project(plane(maxEdge.coordSystem), startWCS);
     const endInPlaneWCS = project(plane(maxEdge.coordSystem), endWCS);
     const arcCenterWCS = maxEdge.coordSystem.origin;
-    // convert points in space to direction vectors
+    // Convert points in space to direction vectors.
     const toStartInPlaneWCS = startInPlaneWCS - arcCenterWCS;
     const toEndInPlaneWCS = endInPlaneWCS - arcCenterWCS;
-    // there are three cases: 0 degree sweep, 360 degree sweep, and 180 degree sweep
-    // the first two are impossible so we early-exit here
+    // There are three cases: 0 degree sweep, 360 degree sweep, and 180 degree sweep
+    // the first two are impossible so we early-exit here.
     if (parallelVectors(toStartInPlaneWCS, toEndInPlaneWCS))
     {
         return 180 * degree;
     }
     const startCrossEnd = cross(toStartInPlaneWCS, toEndInPlaneWCS);
     const startCrossBeamDir = cross(toStartInPlaneWCS, startBeamDirectionWCS);
-    // dot is stable directional indication IFF:
+    // Dot is stable directional indication IFF:
     // 1. cross products are non-zero (startCrossBeamDir is always non-zero)
     // 2. cross products are collinear (either parallel or antiparallel)
     const minorSweptAngle = angleBetween(toStartInPlaneWCS, toEndInPlaneWCS);
-    // assumption 1 was already handled by the 180-degree early exit case
-    // check assumption 2 and error if beams are malformed
+    // Assumption 1 was already handled by the 180-degree early exit case
+    // check assumption 2 and error if beams are malformed.
     if (isAtVersionOrLater(context, FeatureScriptVersionNumber.V1758_SWEPT_ANGLE_FIX))
     {
         verify(parallelVectors(startCrossEnd, startCrossBeamDir), "Non-collinear cross products");
     }
-    // use dot product to determine if sweptASngle is major or minor
+    // Use dot product to determine if sweptASngle is major or minor.
     const isAligned = dot(startCrossEnd, startCrossBeamDir) > 0;
     const sweptAngle = isAligned ? minorSweptAngle : (2 * PI * radian) - minorSweptAngle;
     return sweptAngle;
 }
 
-// uses bounding boxes at edges to find the "max extent bounding box point" then uses that to compute largest possible
+// Uses bounding boxes at edges to find the "max extent bounding box point" then uses that to compute largest possible
 // sweep.
 function getCircularArcBeamLength(context is Context, topLevelId is Id, startFaceQuery is Query, endFaceQuery is Query,
     sweptEdgeQuery is Query, startInPlaneWCS is Vector, endInPlaneWCS is Vector, maxEdge is map)
@@ -531,7 +531,7 @@ function getApproximateFarthestPointAlongArc(context is Context, faceCenterInPla
     return nearPointWCS;
 }
 
-// real swept edges would have adjacency information but created curves do not.
+// Real swept edges would have adjacency information but created curves do not.
 // Use proximity instead of topology and find the first pair with distance = 0.
 function getFaceEdgeAdjacentPair(context is Context, faceQuery is Query, sweptEdgeQuery is Query) returns map
 {
@@ -555,7 +555,7 @@ function getFaceEdgeAdjacentPair(context is Context, faceQuery is Query, sweptEd
             if (tolerantEquals(0 * meter, distanceResult.distance))
             {
                 const parameter = distanceResult.sides[0].parameter;
-                // verify at a line endpoint
+                // Verify at a line endpoint.
                 verify(tolerantEquals(parameter, 0) || tolerantEquals(parameter, 1), "Didn't find edge end point");
                 return { "face" : face, "edge" : edge, "parameter" : parameter };
             }
@@ -564,7 +564,7 @@ function getFaceEdgeAdjacentPair(context is Context, faceQuery is Query, sweptEd
     throw regenError("No face-edge adjacent pair at cap face");
 }
 
-// uses a face-edge adjacent pair (in terms of distance, not topology) to the direction 'towards' the beam body
+// Uses a face-edge adjacent pair (in terms of distance, not topology) to the direction 'towards' the beam body.
 function getBeamDirectionAtFace(context is Context, faceQuery is Query, sweptEdgeQuery is Query) returns Vector
 {
     const adjacentPair = getFaceEdgeAdjacentPair(context, faceQuery, sweptEdgeQuery);

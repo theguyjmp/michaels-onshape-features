@@ -135,7 +135,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
         var endCap = qCapEntity(id + "sweep1", CapType.END, EntityType.FACE);
         const sweptFaces = qCreatedBy(id + "sweep1", EntityType.FACE);
         const ownerBody = definition.createFillet ? targetBody : qOwnerBody(originalEdges);
-        const ownerFaces = qOwnedByBody(ownerBody, EntityType.FACE); //qAdjacent(ownerBody, AdjacencyType.VERTEX, EntityType.FACE);
+        const ownerFaces = qOwnedByBody(ownerBody, EntityType.FACE); // qAdjacent(ownerBody, AdjacencyType.VERTEX, EntityType.FACE);
         targets = definition.splitAll ? ownerFaces : definition.targets;
         var manipulatorDef = {};
 
@@ -278,7 +278,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
         const endEdges = closedLoop ? qNothing() : makeRobustQuery(context, qCoincidesWithPlane(loopedEdges, endPlane));
         const tangentEdges = qSubtraction(loopedEdges, qUnion([startEdges, endEdges]));
 
-        //var edgeChains = getEdgeChains(context, tangentEdges, 30 * degree);
+        // var edgeChains = getEdgeChains(context, tangentEdges, 30 * degree);
         const connectedEdgesA = makeRobustQuery(context, qConnectedEdges(context, evaluateQuery(context, tangentEdges)[0], tangentEdges));
         const connectedEdgesB = makeRobustQuery(context, qSubtraction(tangentEdges, connectedEdgesA));
 

@@ -11,20 +11,20 @@ FeatureScript 1483;
 import(path : "12312312345abcabcabcdeff/f2bb4cfe550d510254d4a301/b9a58548f6cc4fa7acef723a", version : "b083afeff192a28caed2f28c");
 APPROX::import(path : "dae90104023793fdfdd6177d/fc4390805b47d171c300612a/ee8dcaf04b4d7845de58e278", version : "b8d64e42e153df062a5d8c08");
 
-// Evan Reese
+// Evan Reese.
 DISPLACE::import(path : "9b00821c9e2a178dd430f378/999a8267cfdda763aec99c44/6308ccfbb5228d00e87bac96", version : "7e9f1a1f24832173df2d12c7");
 
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f", version : "dc78e9b85c9f16ea9e131d3f");
 
-//Quick pattern function
+// Quick pattern function.
 import(path : "d7428eb41863d0f768ef41bf/84239564506bc4fb4b02367e/eace04e321a04b5f2894990f", version : "47b65324d6644ce5335b305f");
 
-//custom library function by Alex Kempen, Thanks Alex!
+// Custom library function by Alex Kempen, Thanks Alex!
 import(path : "4c21d0c3c89c0a81aadfdac6/636ff98c3710f0d81fcecbf8/3732a1478a38cc5723a9801f", version : "17c016200f841487aca7f892");
 
-//Import texture studios to be used
-//Architectural
+// Import texture studios to be used
+// Architectural
 bargrating::import(path : "b6d9fec658d98a5d08c315a5", version : "695607f006b9ed9a530d8e01");
 beadedboard::import(path : "8afbe4e85a6a69d645b3d50d", version : "cd2ca0175ac2c01ef5e2e03d");
 brick::import(path : "f6d509eef72a6dd9b771aa53", version : "fc2d2baee76565572ae7d084");
@@ -42,11 +42,11 @@ woodplankone::import(path : "da4cf4daa4a1a9fabdb318ab", version : "280fdf9f50c7d
 woodplanktwo::import(path : "f32d543c3fb90ce02d2c0fe8", version : "023f4b0b800ceafedb2eddfd");
 woodplankthree::import(path : "ea0d1a243d9b91cf5a56b599", version : "a60dfcbc1f19728b63545ea7");
 
-//Natural
+// Natural
 grass::import(path : "4917159009b6561e5b33fe25", version : "0b0963a9269309036e3f0e98");
 stone::import(path : "7e9c5dbfd0191cc54e48cfe2", version : "990511563615ab9ffb340135");
 
-//Shapes
+// Shapes
 circle::import(path : "d2fb4670a270bf6f5c7be502", version : "0afa9ba607f2cfec70a201ec");
 diamond::import(path : "2a45a78998b22ec49a4801d7", version : "6b398c4cfbba0ac9ccf82bdb");
 hexagon::import(path : "77930bcf60bd10cc9773b684", version : "a9271a2029f412c709c6f68c");
@@ -55,7 +55,7 @@ pyramid::import(path : "f25e5f1b2bf2a31e0410fe4f", version : "fa1b9f55cf3da3820d
 sphere::import(path : "cf28bb3cd3812586beedb19f", version : "550a6e75b8a34f327417eead");
 square::import(path : "84784e5fa04cb6a8a5808ecb", version : "3e9e38df4865564ba69fa402");
 
-//Icons
+// Icons
 icon::import(path : "d4fd0753c992246c99fbaf3a", version : "f89aa7f07fd78a14a01d4671");
 settings::import(path : "22a4099e80e992da01e4e62d", version : "dbf5c45816cecaf09634d8b6");
 editor::import(path : "47ef2ef24df1f9cad9f8295c", version : "4973f8c45108bce3f29d5774");
@@ -155,7 +155,7 @@ export enum Texture
     TONGUE_AND_GROOVE,
     // annotation { "Name" : "Weave" }
     // WEAVE,
-    annotation { "Name" : "Wire mesh", "Icon" : wiremeshicon::BLOB_DATA } // have the wire weave
+    annotation { "Name" : "Wire mesh", "Icon" : wiremeshicon::BLOB_DATA } // have the wire weave.
     WIRE_MESH,
     annotation { "Name" : "Wood plank (1)", "Icon" : woodplankoneicon::BLOB_DATA }
     WOOD_PLANK_ONE,
@@ -260,7 +260,7 @@ export enum MoveFrom
     BOTTOM
 }
 
-//Required for Toggle button
+// Required for Toggle button.
 export enum Sort
 {
     annotation { "Name" : "One" }
@@ -340,8 +340,8 @@ export enum TextureMode
 //_______________________________________________________________________________________________________________________________________________
 
 
-//Map of textures to be used for instantiations.
-// Variables declared outside the feature scope need to be all caps
+// Map of textures to be used for instantiations.
+// Variables declared outside the feature scope need to be all caps.
 export const TEXTURE_MAP = {
         Texture.BAR_GRATING : bargrating::build,
         Texture.BEADED_BOARD : beadedboard::build,
@@ -368,7 +368,7 @@ export const TEXTURE_MAP = {
         Texture.SPHERE : sphere::build,
         Texture.SQUARE : square::build };
 
-// 0 * inch will default to auto Z
+// 0 * inch will default to auto Z.
 export const TEXTURE_SIZE_Z_MAP = {
         Texture.BAR_GRATING : 1.5 * inch,
         Texture.BEADED_BOARD : 0.625 * inch,
@@ -395,7 +395,7 @@ export const TEXTURE_SIZE_Z_MAP = {
         Texture.SPHERE : 0 * inch,
         Texture.SQUARE : 0 * inch };
 
-//Bounds for feature parameters
+// Bounds for feature parameters.
 const ANGLE_BOUNDS = {
             (degree) : [-360, 0, 360]
         } as AngleBoundSpec;
@@ -417,7 +417,7 @@ const OFFSET_BOUNDS = {
         } as LengthBoundSpec;
 
 const SCALE_BOUND = {
-            (inch) : [-10000, .999, 10000] //auto scale: if scale == .999 , then return auto scale size.
+            (inch) : [-10000, .999, 10000] // auto scale: if scale == .999 , then return auto scale size.
         } as LengthBoundSpec;
 
 const cutDepthPlaceholder = 0 * inch;
@@ -469,7 +469,7 @@ predicate textureMenu(widget is map, prefix is string)
 
         if (widget[prefix ~ "transform"])
         {
-            // Gate row/column logic
+            // Gate row/column logic.
             annotation { "Name" : "Move", "Default" : false, "UIHint" : UIHint.ALWAYS_HIDDEN }
             widget[prefix ~ "SelectiveRowColumnLogicReturn"] is boolean;
 
@@ -761,10 +761,10 @@ predicate settingsPredicate(definition is map)
         annotation { "Name" : "Texture mode", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.textureMode is TextureMode;
 
-        annotation { "Name" : "Texture", "Default" : Texture.BRICK } //, "UIHint" : UIHint.SHOW_LABEL } //, "Icon" : icon::BLOB_DATA }
+        annotation { "Name" : "Texture", "Default" : Texture.BRICK } // , "UIHint" : UIHint.SHOW_LABEL } //, "Icon" : icon::BLOB_DATA }
         definition.texture is Texture;
 
-        annotation { "Name" : "Pattern presets" } //, "UIHint" : UIHint.SHOW_LABEL }
+        annotation { "Name" : "Pattern presets" } // , "UIHint" : UIHint.SHOW_LABEL }
         definition.patternType is Pattern;
 
         if (definition.texture == Texture.CUSTOM)
@@ -964,10 +964,10 @@ export const surfacePattern = defineFeature(function(context is Context, id is I
 // IMPORTANT: This function is only triggered when the user clicks or drags a manipulator of any kind.
 export function manipulatorFunction(context is Context, definition is map, input is map) returns map
 {
-    // Switch main menu tab to edit mode
+    // Switch main menu tab to edit mode.
     definition.mainMenu = MainMenu.EDITOR;
 
-    // Capture state before manipulation for delta calculation
+    // Capture state before manipulation for delta calculation.
     var oldTriad = definition.nodeData.triadMapMatrix[definition.uNodeIndex][definition.vNodeIndex];
     var oldDx = oldTriad.dx;
     var oldDy = oldTriad.dy;
@@ -1016,7 +1016,7 @@ export function manipulatorFunction(context is Context, definition is map, input
         definition.currentNode = [{}];
     var node = definition.currentNode[0];
 
-    // Ensure Scope is set
+    // Ensure Scope is set.
     if (node[NODE_PREFIX ~ "scope"] == undefined)
     {
         node[NODE_PREFIX ~ "scope"] = ConfigScope.SELECTIVE;
@@ -1025,10 +1025,10 @@ export function manipulatorFunction(context is Context, definition is map, input
         node[NODE_PREFIX ~ "name"] = getScopeName(ConfigScope.SELECTIVE, definition.uNodeIndex, definition.vNodeIndex);
     }
 
-    // Update Scope Name if selection changed
+    // Update Scope Name if selection changed.
     if (input[POINT_MANIPULATOR] is map)
     {
-        // IMPORTANT: Save the current node to configs BEFORE switching to new node
+        // IMPORTANT: Save the current node to configs BEFORE switching to new node.
         if (size(definition.currentNode) > 0)
         {
             var oldNode = definition.currentNode[0];
@@ -1037,13 +1037,13 @@ export function manipulatorFunction(context is Context, definition is map, input
             var oldV = oldNode[NODE_PREFIX ~ "v"];
 
             // Save if node has a scope AND (is modified OR has non-default scope)
-            // This ensures scope changes alone are saved
+            // This ensures scope changes alone are saved.
             if (oldScope != undefined && (isNodeModified(oldNode) || oldScope != ConfigScope.SELECTIVE))
             {
                 var matchIndex = findMatchingConfig(definition.configs, oldScope, oldU == undefined ? 0 : oldU, oldV == undefined ? 0 : oldV);
                 if (matchIndex != -1)
                 {
-                    // Update existing config
+                    // Update existing config.
                     definition.configs[matchIndex] = syncNodeToConfig(oldNode, definition.configs[matchIndex]);
                 }
                 else
@@ -1068,7 +1068,7 @@ export function manipulatorFunction(context is Context, definition is map, input
         node[NODE_PREFIX ~ "name"] = getScopeName(foundScope, foundU, foundV);
 
         // Load values from matching SELECTIVE config (or 0 if none)
-        // This findMatchingConfig only looks for EXACT matching scope/u/v
+        // This findMatchingConfig only looks for EXACT matching scope/u/v.
         var matchIndex = findMatchingConfig(definition.configs, foundScope, foundU, foundV);
         if (matchIndex != -1)
         {
@@ -1081,14 +1081,14 @@ export function manipulatorFunction(context is Context, definition is map, input
     }
     else if (input[TRIAD_MANIPULATOR] is map)
     {
-        // Safety: Ensure node matches current config state before applying delta
+        // Safety: Ensure node matches current config state before applying delta.
         var matchIndex = findMatchingConfig(definition.configs, node[NODE_PREFIX ~ "scope"], definition.uNodeIndex, definition.vNodeIndex);
         if (matchIndex != -1)
         {
             node = syncConfigToNode(definition.configs[matchIndex], node);
         }
 
-        // Apply Delta to Config-Values in currentNode
+        // Apply Delta to Config-Values in currentNode.
         if (node[NODE_PREFIX ~ "dx"] == undefined)
             node[NODE_PREFIX ~ "dx"] = 0 * inch;
         if (node[NODE_PREFIX ~ "dy"] == undefined)
@@ -1140,7 +1140,7 @@ function triadManipulatorHandler(context is Context, definition is map, triadTra
     var triadMap = definition.nodeData.triadMapMatrix[definition.uNodeIndex][definition.vNodeIndex];
     const transposedLinear = transpose(triadTransform.linear);
 
-    // Convert World Transform to Local Transform relative to Base
+    // Convert World Transform to Local Transform relative to Base.
     var baseCS = triadMap.base;
     if (baseCS is CoordSystem)
     {
@@ -1393,7 +1393,7 @@ export function applyConfigsToNodeData(definition is map) returns map
         }
     }
 
-    // 2. Apply Configs Additively
+    // 2. Apply Configs Additively.
     for (var conf in definition.configs)
     {
         var dx = conf[CONFIG_PREFIX ~ "dx"];
@@ -1486,10 +1486,10 @@ function updateConfigFromDelta(definition is map, scope is ConfigScope, u is num
 
     if (matchIndex != -1)
     {
-        // Update Existing
+        // Update Existing.
         var conf = configs[matchIndex];
 
-        // Accumulate Translation
+        // Accumulate Translation.
         conf[CONFIG_PREFIX ~ "dx"] += delta.dx;
         conf[CONFIG_PREFIX ~ "dy"] += delta.dy;
         conf[CONFIG_PREFIX ~ "dz"] += delta.dz;
@@ -1506,7 +1506,7 @@ function updateConfigFromDelta(definition is map, scope is ConfigScope, u is num
     }
     else
     {
-        // Create New
+        // Create New.
         var newConf = {
             (CONFIG_PREFIX ~ "name") : getScopeName(scope, u, v),
             (CONFIG_PREFIX ~ "scope") : scope,
@@ -1601,13 +1601,13 @@ function computeNodeFromConfigs(definition is map, u is number, v is number) ret
 //_______________________________________________________________________________________________________________________________________________
 
 // IMPORTANT: This function is only triggered by user inputs directly into the UI
-// Returns values back to input boxes for user
+// Returns values back to input boxes for user.
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map, clickedButton is string) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
     var needsRecalc = false;
 
-    // Pattern-specific adjustments
+    // Pattern-specific adjustments.
     if (definition.patternType == Pattern.GRID_RECTANGULAR)
     {
 
@@ -1645,16 +1645,16 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         needsRecalc = true;
     }
 
-    // Ensure user can't change the node preview object unless via through manipulator node selection
+    // Ensure user can't change the node preview object unless via through manipulator node selection.
     if (oldDefinition.currentNode != undefined && size(definition.currentNode) != size(oldDefinition.currentNode) && size(definition.currentNode) != 1)
     {
         definition.currentNode = [oldDefinition.currentNode[0]];
     }
 
-    // Sync UI changes from CurrentNode to Configs
+    // Sync UI changes from CurrentNode to Configs.
     definition = syncCurrentNodeToConfigs(oldDefinition, definition);
 
-    // Rebuild NodeData from Configs
+    // Rebuild NodeData from Configs.
     definition = applyConfigsToNodeData(definition);
 
     // Sync Configs back to CurrentNode (if Configs were edited)
@@ -1687,30 +1687,30 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
     // debug(context, size(definition.currentNode), DebugColor.RED);
 
     // Handle Regeneration
-    // Handle Regeneration
+    // Handle Regeneration.
     if (oldDefinition.Face != definition.Face || oldDefinition.uWidth != definition.uWidth || oldDefinition.vWidth != definition.vWidth || oldDefinition.uCount != definition.uCount || oldDefinition.vCount != definition.vCount || oldDefinition.uInput != definition.uInput || oldDefinition.vInput != definition.vInput || oldDefinition.rotation != definition.rotation || needsRecalc)
     {
         definition = handleRegeneration(context, id, oldDefinition, definition);
     }
 
-    // Quick rotate button
+    // Quick rotate button.
     if (oldDefinition.quickRotate != definition.quickRotate)
     {
         definition = handleQuickRotate(definition);
     }
 
-    // Handle texture label defaults
+    // Handle texture label defaults.
     if (oldDefinition.texture != definition.texture)
     {
         definition = handleTextureLabels(definition);
     }
 
-    // Update UI-returned values
+    // Update UI-returned values.
     definition.sameStudioReturned = definition.sameStudio;
     definition.uInputReturned = definition.uInput;
     definition.vInputReturned = definition.vInput;
 
-    // Update config names
+    // Update config names.
     if (size(definition.configs) != 0)
     {
         definition = updateConfigNames(definition);
@@ -1725,14 +1725,14 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         if (size(oldDefinition.configs) != size(definition.configs))
         {
             shouldAutoSwitch = true;
-            targetConfigIndex = size(definition.configs) - 1; // Target the new config
+            targetConfigIndex = size(definition.configs) - 1; // Target the new config.
         }
-        // Check if a scope was edited directly in the configs array UI
+        // Check if a scope was edited directly in the configs array UI.
         else if (size(oldDefinition.configs) > 0 && size(definition.configs) > 0)
         {
             for (var g = 0; g < size(definition.configs); g += 1)
             {
-                // Scope changed in configs array
+                // Scope changed in configs array.
                 if (oldDefinition.configs[g][CONFIG_PREFIX ~ "scope"] != definition.configs[g][CONFIG_PREFIX ~ "scope"])
                 {
                     // Make sure this wasn't from handleScopeChange (currentNode sync)
@@ -1749,7 +1749,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
 
         if (shouldAutoSwitch && targetConfigIndex != -1)
         {
-            // Switch to a node that belongs to this config's scope
+            // Switch to a node that belongs to this config's scope.
             var targetConfig = definition.configs[targetConfigIndex];
             var targetScope = targetConfig[CONFIG_PREFIX ~ "scope"];
             var confU = targetConfig[CONFIG_PREFIX ~ "u"];
@@ -1759,7 +1759,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
             definition.uNodeIndex = nodeCoords[0];
             definition.vNodeIndex = nodeCoords[1];
 
-            // Update currentNode to match this scope
+            // Update currentNode to match this scope.
             if (size(definition.currentNode) > 0)
             {
                 var node = definition.currentNode[0];
@@ -1775,7 +1775,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         definition = processConfigArray(context, id, oldDefinition, definition);
     }
 
-    // Handle merge scope for boolean operations
+    // Handle merge scope for boolean operations.
     if (definition.bool != BoolOpts.NEW_BODIES)
     {
         if (size(evaluateQuery(context, oldDefinition.mergeScope)) == 0 || oldDefinition.Face != definition.Face)
@@ -1855,7 +1855,7 @@ export function configTemplateHelper(context is Context, config is map) returns 
  */
 function resetNodeToZero(node is map) returns map
 {
-    // Reset position and rotation
+    // Reset position and rotation.
     node[NODE_PREFIX ~ "dx"] = 0 * inch;
     node[NODE_PREFIX ~ "dy"] = 0 * inch;
     node[NODE_PREFIX ~ "dz"] = 0 * inch;
@@ -1863,22 +1863,22 @@ function resetNodeToZero(node is map) returns map
     node[NODE_PREFIX ~ "ry"] = 0 * degree;
     node[NODE_PREFIX ~ "rz"] = 0 * degree;
 
-    // Reset mirror
+    // Reset mirror.
     node[NODE_PREFIX ~ "mirror"] = false;
     node[NODE_PREFIX ~ "mirrorX"] = false;
     node[NODE_PREFIX ~ "mirrorY"] = false;
     node[NODE_PREFIX ~ "mirrorZ"] = false;
 
-    // Reset scale
+    // Reset scale.
     node[NODE_PREFIX ~ "scale"] = false;
 
-    // Reset border
+    // Reset border.
     node[NODE_PREFIX ~ "border"] = false;
 
-    // Reset custom parameter
+    // Reset custom parameter.
     node[NODE_PREFIX ~ "customParameter"] = false;
 
-    // Reset delete
+    // Reset delete.
     node[NODE_PREFIX ~ "delete"] = false;
 
     return node;
@@ -1904,7 +1904,7 @@ function handleResetAllButton(definition is map) returns map
     definition.nodeData = {};
     definition.configs = [];
 
-    // Also reset currentNode to zero
+    // Also reset currentNode to zero.
     if (size(definition.currentNode) > 0)
     {
         definition.currentNode = [resetNodeToZero(definition.currentNode[0])];
@@ -1918,13 +1918,13 @@ function handleResetAllButton(definition is map) returns map
  */
 function isNodeModified(node is map) returns boolean
 {
-    // Check Move
+    // Check Move.
     if (node[NODE_PREFIX ~ "dx"] != 0 * inch || node[NODE_PREFIX ~ "dy"] != 0 * inch || node[NODE_PREFIX ~ "dz"] != 0 * inch)
         return true;
     if (node[NODE_PREFIX ~ "rx"] != 0 * degree || node[NODE_PREFIX ~ "ry"] != 0 * degree || node[NODE_PREFIX ~ "rz"] != 0 * degree)
         return true;
 
-    // Check Mirror, Scale, Other
+    // Check Mirror, Scale, Other.
     if (node[NODE_PREFIX ~ "mirror"] == true)
         return true;
     if (node[NODE_PREFIX ~ "scale"] == true)
@@ -1948,42 +1948,42 @@ function handleScopeChange(definition is map, node is map, oldScope is ConfigSco
     var newScope = node[NODE_PREFIX ~ "scope"];
 
     // DON'T modify existing config - just create a new one with the new scope
-    // The old config is preserved as-is
+    // The old config is preserved as-is.
 
-    // Find appropriate node coordinates for the new scope
+    // Find appropriate node coordinates for the new scope.
     var nodeCoords = findNodeForScope(newScope, oldU, oldV, definition.uCount, definition.vCount);
     definition.uNodeIndex = nodeCoords[0];
     definition.vNodeIndex = nodeCoords[1];
 
-    // Update node to reflect new coordinates and scope
+    // Update node to reflect new coordinates and scope.
     node[NODE_PREFIX ~ "scope"] = newScope;
     node[NODE_PREFIX ~ "u"] = definition.uNodeIndex;
     node[NODE_PREFIX ~ "v"] = definition.vNodeIndex;
     node[NODE_PREFIX ~ "name"] = getScopeName(newScope, definition.uNodeIndex, definition.vNodeIndex);
 
-    // Check if there's already a config at the new scope/location
+    // Check if there's already a config at the new scope/location.
     var matchIndex = findMatchingConfig(definition.configs, newScope, definition.uNodeIndex, definition.vNodeIndex);
     if (matchIndex != -1)
     {
-        // Load values from existing config at new location
+        // Load values from existing config at new location.
         node = syncConfigToNode(definition.configs[matchIndex], node);
     }
     // else: Keep current node values (position, rotation, etc.) - just changed the scope
 
     // IMPORTANT: Immediately save the new config so visual changes apply
-    // This creates a new config with the new scope
+    // This creates a new config with the new scope.
     if (matchIndex == -1 && (isNodeModified(node) || newScope != ConfigScope.SELECTIVE))
     {
-        // Create new config with new scope
+        // Create new config with new scope.
         var newConf = syncNodeToConfig(node, {});
         definition.configs = append(definition.configs, newConf);
 
-        // Rebuild nodeData so visual changes appear immediately
+        // Rebuild nodeData so visual changes appear immediately.
         definition = applyConfigsToNodeData(definition);
     }
     else if (matchIndex != -1)
     {
-        // Update existing config and rebuild
+        // Update existing config and rebuild.
         definition.configs[matchIndex] = syncNodeToConfig(node, definition.configs[matchIndex]);
         definition = applyConfigsToNodeData(definition);
     }
@@ -2025,7 +2025,7 @@ function syncCurrentNodeToConfigs(oldDefinition is map, definition is map) retur
     var u = definition.uNodeIndex;
     var v = definition.vNodeIndex;
 
-    // Check if Scope Changed
+    // Check if Scope Changed.
     if (node[NODE_PREFIX ~ "scope"] != oldDefinition.currentNode[0][NODE_PREFIX ~ "scope"])
     {
         definition = handleScopeChange(definition, node, oldDefinition.currentNode[0][NODE_PREFIX ~ "scope"], u, v);
@@ -2075,7 +2075,7 @@ function findNodeForScope(scope is ConfigScope, confU is number, confV is number
         return [0, vCount > 1 ? 1 : 0];
     }
 
-    return [0, 0]; // Fallback to corner master
+    return [0, 0]; // Fallback to corner master.
 }
 
 /**
@@ -2168,7 +2168,7 @@ function processConfigArray(context is Context, id is Id, oldDefinition is map, 
 
     for (var g = 0; g < size(definition.configs); g += 1)
     {
-        // Set SelectiveRowColumnLogicReturn flag for UI
+        // Set SelectiveRowColumnLogicReturn flag for UI.
         if (definition.configs[g][CONFIG_PREFIX ~ "scope"] == ConfigScope.SELECTIVE ||
             definition.configs[g].u != 0 ||
             definition.configs[g].v != 0 ||
@@ -2180,19 +2180,19 @@ function processConfigArray(context is Context, id is Id, oldDefinition is map, 
 
         if (definition.configs[g][CONFIG_PREFIX ~ "scale"])
         {
-            // Auto-scale X
+            // Auto-scale X.
             if (oldDefinition.configs[g][CONFIG_PREFIX ~ "sizeX"] == .999 * inch || definition.configs[g][CONFIG_PREFIX ~ "sortX"] == Sort.PLUS_Y)
                 definition.configs[g][CONFIG_PREFIX ~ "sizeX"] = autoScale.x;
             if (oldDefinition.configs[g][CONFIG_PREFIX ~ "sortX"] != definition.configs[g][CONFIG_PREFIX ~ "sortX"])
                 definition.configs[g][CONFIG_PREFIX ~ "sortXReturned"] = definition.configs[g][CONFIG_PREFIX ~ "sortX"];
 
-            // Auto-scale Y
+            // Auto-scale Y.
             if (oldDefinition.configs[g][CONFIG_PREFIX ~ "sizeY"] == .999 * inch || definition.configs[g][CONFIG_PREFIX ~ "sortY"] == Sort.PLUS_Y)
                 definition.configs[g][CONFIG_PREFIX ~ "sizeY"] = autoScale.y;
             if (oldDefinition.configs[g][CONFIG_PREFIX ~ "sortY"] != definition.configs[g][CONFIG_PREFIX ~ "sortY"])
                 definition.configs[g][CONFIG_PREFIX ~ "sortYReturned"] = definition.configs[g][CONFIG_PREFIX ~ "sortY"];
 
-            // Auto-scale Z
+            // Auto-scale Z.
             if (oldDefinition.configs[g][CONFIG_PREFIX ~ "sizeZ"] == .999 * inch || definition.configs[g][CONFIG_PREFIX ~ "sortZ"] == Sort.PLUS_Y)
                 definition.configs[g][CONFIG_PREFIX ~ "sizeZ"] = autoScale.z;
             if (oldDefinition.configs[g][CONFIG_PREFIX ~ "sortZ"] != definition.configs[g][CONFIG_PREFIX ~ "sortZ"])
@@ -2261,7 +2261,7 @@ function calculateUVCount(context is Context, definition is map, rotation is Val
             {
                 for (var vStep = 0; vStep < samples; vStep += 1)
                 {
-                    // Pad range 0.05 to 0.95
+                    // Pad range 0.05 to 0.95.
                     const tU = 0.05 + (uStep / (samples - 1)) * 0.90;
                     const tV = 0.05 + (vStep / (samples - 1)) * 0.90;
                     const dt = 0.01;
@@ -2311,7 +2311,7 @@ function calculateUVCount(context is Context, definition is map, rotation is Val
                     }
                     catch
                     {
-                        // Skip invalid
+                        // Skip invalid.
                     }
                 }
             }
@@ -2340,7 +2340,7 @@ function handleFacesAndUVData(context, id, definition) returns map
     var flipNormal = false;
     var rotation = definition.rotation;
 
-    // Correct out of bounds uv node index
+    // Correct out of bounds uv node index.
     if (definition.uNodeIndex > definition.uCount)
         definition.uNodeIndex = definition.uCount;
 
@@ -2388,7 +2388,7 @@ function handleFacesAndUVData(context, id, definition) returns map
             faces = qCreatedBy(id + "approx", EntityType.FACE);
             toDelete = qUnion([toDelete, qCreatedBy(id + "approx", EntityType.BODY)]);
 
-            // Check direction of surface, flip normals if facing wrong way
+            // Check direction of surface, flip normals if facing wrong way.
             const checkOffset = 1 * inch;
             const checkDistance = 5 * inch;
             const checkPlane = evFaceTangentPlane(context, {
@@ -2473,7 +2473,7 @@ function handleFacesAndUVData(context, id, definition) returns map
        "delete" : config.delete };
      */
 
-    // Initialize matrix
+    // Initialize matrix.
     var parameterMatrix = zeroMatrix(definition.uCount, definition.vCount);
     var tangentPlanesMatrix = parameterMatrix;
 
@@ -2483,7 +2483,7 @@ function handleFacesAndUVData(context, id, definition) returns map
         definition.nodeData.triadMapMatrix = parameterMatrix;
     }
 
-    const targetUCount = definition.uCount + 1; // Add 1 for the border master nodes
+    const targetUCount = definition.uCount + 1; // Add 1 for the border master nodes.
     const targetVCount = definition.vCount + 1;
 
     // Resize matrix to match uv count (If matrix is too large)
@@ -2502,7 +2502,7 @@ function handleFacesAndUVData(context, id, definition) returns map
             definition.nodeData.triadMapMatrix = append(definition.nodeData.triadMapMatrix, makeArray(targetVCount, 0));
         }
 
-        // Trim excess v elements in row
+        // Trim excess v elements in row.
         while (size(definition.nodeData.originMatrix) > targetUCount)
             definition.nodeData.originMatrix = removeElementAt(definition.nodeData.originMatrix, size(definition.nodeData.originMatrix) - 1);
 
@@ -2522,7 +2522,7 @@ function handleFacesAndUVData(context, id, definition) returns map
     var configs = definition.configs;
     const qtyConfigs = size(configs);
 
-    // Create tangent planes
+    // Create tangent planes.
     for (var i = 0; i < qty; i += 1)
     {
         const thisFace = evFaces[i];
@@ -2541,21 +2541,21 @@ function handleFacesAndUVData(context, id, definition) returns map
                 const vIsEven = isEven(v);
                 const vIsOdd = !vIsEven;
 
-                // Base normalized UV
+                // Base normalized UV.
                 var uNorm = (definition.uCount > 1) ? u / (definition.uCount - 1) : 0.5;
                 var vNorm = (definition.vCount > 1) ? v / (definition.vCount - 1) : 0.5;
 
                 var centeredU = uNorm - 0.5;
                 var centeredV = vNorm - 0.5;
 
-                // Apply rotation
+                // Apply rotation.
                 var rotatedU = centeredU * cosTheta - centeredV * sinTheta + 0.5;
                 var rotatedV = centeredU * sinTheta + centeredV * cosTheta + 0.5;
 
-                // Pattern-specific adjustment
+                // Pattern-specific adjustment.
                 if (definition.patternType == Pattern.GRID_RECTANGULAR)
                 {
-                    // Standard rectangular grid — no further offset needed
+                    // Standard rectangular grid — no further offset needed.
                 }
                 else if (definition.patternType == Pattern.GRID_CIRCULAR)
                 {
@@ -2590,7 +2590,7 @@ function handleFacesAndUVData(context, id, definition) returns map
                 {
                     // Auto-detect surface type for correct mapping
                     // Polar Mapping (Seamless) for Spheres, Cylinders, Cones, Toruses, Revolved
-                    // Cartesian Mapping (Standard) for Planes, Extrusions, Freeform
+                    // Cartesian Mapping (Standard) for Planes, Extrusions, Freeform.
                     const isPolar = !isQueryEmpty(context, qGeometry(thisFace, GeometryType.SPHERE)) ||
                         !isQueryEmpty(context, qGeometry(thisFace, GeometryType.CYLINDER)) ||
                         !isQueryEmpty(context, qGeometry(thisFace, GeometryType.CONE)) ||
@@ -2616,28 +2616,28 @@ function handleFacesAndUVData(context, id, definition) returns map
                     }
                     else
                     {
-                        // Cartesian Mapping: Circle in Square
+                        // Cartesian Mapping: Circle in Square.
                         rotatedU = 0.5 + r * cos(theta) * 0.5;
                         rotatedV = 0.5 + r * sin(theta) * 0.5;
                     }
                 }
                 else if (definition.patternType == Pattern.CHEVRON)
                 {
-                    // Zigzag pattern: shift every other row up/down
+                    // Zigzag pattern: shift every other row up/down.
                     if (uIsOdd)
                         rotatedV += (1.0 / definition.vCount) * 0.5;
                     else
                         rotatedV -= (1.0 / definition.vCount) * 0.5;
                 }
 
-                // Final UV vector after pattern adjustment
+                // Final UV vector after pattern adjustment.
                 var uvVec = vector(rotatedU, rotatedV);
                 parameterMatrix[u][v] = uvVec;
 
-                // Inject override configs here
+                // Inject override configs here.
                 for (var i = 0; i < qtyConfigs; i += 1)
                 {
-                    // Custom per-point config overrides can go here
+                    // Custom per-point config overrides can go here.
                 }
             }
 
@@ -2678,7 +2678,7 @@ function handleFacesAndUVData(context, id, definition) returns map
         for (var u = 0; u < definition.uCount; u += 1)
         {
             var refPlane = undefined;
-            // Find first valid plane in this row
+            // Find first valid plane in this row.
             for (var v = 0; v < definition.vCount; v += 1)
             {
                 if (tangentPlanesMatrix[u][v] != undefined)
@@ -2698,7 +2698,7 @@ function handleFacesAndUVData(context, id, definition) returns map
             tangentPlanesMatrix[u] = insertElementAt(tangentPlanesMatrix[u], 0, newPlane);
         }
 
-        // Step 2: Add a new BOTTOM row
+        // Step 2: Add a new BOTTOM row.
         var newRow = [];
         for (var v = 0; v < definition.vCount + 1; v += 1)
         {
@@ -2727,14 +2727,14 @@ function handleFacesAndUVData(context, id, definition) returns map
         const qtyUPlanes = size(tangentPlanesMatrix);
         const qtyVPlanes = size(tangentPlanesMatrix[0]);
 
-        // Manipulate the position and rotation
+        // Manipulate the position and rotation.
         for (var u = 0; u < qtyUPlanes; u += 1)
         {
             for (var v = 0; v < qtyVPlanes; v += 1)
             {
                 const p = tangentPlanesMatrix[u][v];
 
-                // Culling: Skip instances that fell off the surface and couldn't be wrapped
+                // Culling: Skip instances that fell off the surface and couldn't be wrapped.
                 if (p == undefined)
                     continue;
 
@@ -2748,7 +2748,7 @@ function handleFacesAndUVData(context, id, definition) returns map
                         "dx" : 0 * inch,
                         "dy" : 0 * inch,
                         "dz" : 0 * inch,
-                        "base" : thisCsys, // Set base only once here
+                        "base" : thisCsys, // Set base only once here.
                         "transform" : identityTransform(),
                         "rotationMatrix" : undefined
                     };
@@ -2758,7 +2758,7 @@ function handleFacesAndUVData(context, id, definition) returns map
 
                 definition.nodeData.triadMapMatrix[u][v].base = thisCsys;
 
-                // RESET offsets to 0 so we don't stack on top of old data or persistent state
+                // RESET offsets to 0 so we don't stack on top of old data or persistent state.
                 definition.nodeData.triadMapMatrix[u][v].dx = 0 * inch;
                 definition.nodeData.triadMapMatrix[u][v].dy = 0 * inch;
                 definition.nodeData.triadMapMatrix[u][v].dz = 0 * inch;
@@ -2812,12 +2812,12 @@ function handleFacesAndUVData(context, id, definition) returns map
                  */
 
 
-                // Compute cumulative local offset
+                // Compute cumulative local offset.
                 var dx = definition.nodeData.triadMapMatrix[u][v].dx;
                 var dy = definition.nodeData.triadMapMatrix[u][v].dy;
                 var dz = definition.nodeData.triadMapMatrix[u][v].dz;
 
-                // Rotation matrix
+                // Rotation matrix.
                 const transformLinear = toWorld(thisCsys).linear;
 
                 const rotatedXAxis = definition.nodeData.triadMapMatrix[u][v].rotationMatrix == undefined ?
@@ -2887,7 +2887,7 @@ function booleanOperation(context is Context, id is Id, bool, face, parts, merge
 
             if (bool == BoolOpts.SUBTRACT)
             {
-                addDebugEntities(context, parts, DebugColor.YELLOW); //Show what is being removed
+                addDebugEntities(context, parts, DebugColor.YELLOW); // Show what is being removed.
 
                 boolType = BooleanOperationType.SUBTRACTION;
                 boolDef = {
@@ -2924,8 +2924,8 @@ function booleanOperation(context is Context, id is Id, bool, face, parts, merge
             }
             else if (bool == BoolOpts.INTERSECT)
             {
-                //Reference Onshape library source
-                //https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/4eea9f271b60454e84089e38
+                // Reference Onshape library source
+                // https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/4eea9f271b60454e84089e38
 
                 opPattern(context, id + "bodyCopy", {
                             "entities" : mergeScope,
@@ -2959,11 +2959,11 @@ function booleanOperation(context is Context, id is Id, bool, face, parts, merge
     }
     else if (bool == BoolOpts.SPLIT)
     {
-        addDebugEntities(context, parts, DebugColor.YELLOW); //show splitting parts
+        addDebugEntities(context, parts, DebugColor.YELLOW); // Show splitting parts.
         const faceTools = qOwnedByBody(parts, EntityType.FACE);
 
-        //Reference: Wood Grain by Tim Rice, Thanks Tim!
-        //https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
+        // Reference: Wood Grain by Tim Rice, Thanks Tim!
+        // https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
 
         opSplitFace(context, id + "splitFace1", {
                     "faceTargets" : face,
@@ -3038,7 +3038,7 @@ function autoScale(context is Context, id is Id, surface, uCount, vCount, patter
                 "entities" : qUnion([qCreatedBy(id + "fitSplineX", EntityType.EDGE), qCreatedBy(id + "fitSplineY", EntityType.EDGE)])
             });
 
-    //Scale Z presets
+    // Scale Z presets.
     var scaleZPreset = TEXTURE_SIZE_Z_MAP[texture];
 
     autoScale.x = boundaryX / uCount;
@@ -3057,15 +3057,15 @@ function sortButtons(context is Context, id is Id, sortXReturned, sortYReturned,
     newSizes.sizeY;
     newSizes.sizeZ;
 
-    if (sortXReturned == Sort.PLUS_X) //User input
+    if (sortXReturned == Sort.PLUS_X) // User input.
     {
         newSizes.sizeX = userScaleX;
     }
-    else if (sortXReturned == Sort.PLUS_Y) //Auto
+    else if (sortXReturned == Sort.PLUS_Y) // Auto
     {
         newSizes.sizeX = autoScale.x;
     }
-    else if (sortXReturned == Sort.MINUS_X) //Equals y
+    else if (sortXReturned == Sort.MINUS_X) // Equals y.
     {
         if (sortYReturned == Sort.PLUS_X)
         {
@@ -3162,7 +3162,7 @@ function eulerToRotationMatrix(rx is ValueWithUnits, ry is ValueWithUnits, rz is
     // Order: Rotate X, then Y, then Z (Intrinsic? or Rz * Ry * Rx?)
     // Using R = Rz * Ry * Rx (Standard for fixed frame)
 
-    // Using rotationAround().linear since rotationMatrix() is not available
+    // Using rotationAround().linear since rotationMatrix() is not available.
     const Rx = rotationAround(line(vector(0, 0, 0) * meter, vector(1, 0, 0)), rx).linear;
     const Ry = rotationAround(line(vector(0, 0, 0) * meter, vector(0, 1, 0)), ry).linear;
     const Rz = rotationAround(line(vector(0, 0, 0) * meter, vector(0, 0, 1)), rz).linear;
@@ -3188,7 +3188,7 @@ function matrixToEuler(R) returns map
     // Check for gimbal lock (sy = +/- 1)
     if (abs(R[2][0]) >= 1 - 1e-8)
     {
-        // Gimbal lock case
+        // Gimbal lock case.
         rz = 0 * radian;
         if (R[2][0] < 0) // sy = 1, ry = 90
         {
@@ -3253,7 +3253,7 @@ function getArrayNodeIndexFromUVMatrix(u, v, matrix) returns number
 
 function getUVNodeIndexesFromArrayNode(index is number, matrix) returns array
 {
-    const vCount = size(matrix[0]); // number of columns per row
+    const vCount = size(matrix[0]); // Number of columns per row.
     const u = floor(index / vCount);
     const v = index % vCount;
     return [u, v];

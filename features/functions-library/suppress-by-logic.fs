@@ -38,6 +38,6 @@ export function suppressByLogicFunctionPascoe(id is Id, context is Context, defi
     return suppressed;
 }
 
-//Place this in the edit logic of your feature:
+// Place this in the edit logic of your feature:
 
 // definition.status = suppressByLogicFunctionPascoe(id, context, definition).status;

@@ -36,7 +36,7 @@ export const proximityPattern = defineFeature(function(context is Context, id is
         {
             if (definition.resetCount)
             {
-                annotation { "Name" : "Starting count" } //, "UIHint" : UIHint.DISPLAY_SHORT }
+                annotation { "Name" : "Starting count" } // , "UIHint" : UIHint.DISPLAY_SHORT }
                 isInteger(definition.startingCount, { (unitless) : [0, 0, 10000] } as IntegerBoundSpec);
             }
         }
@@ -64,7 +64,7 @@ export const proximityPattern = defineFeature(function(context is Context, id is
                             "fullFeaturePattern" : true,
                             "transforms" : [identityTransform()],
                             "instanceNames" : ["instanceName"],
-                            "sketchPatternInfo" : "Some sketch pattern info" //hidden parameter of new feature pattern
+                            "sketchPatternInfo" : "Some sketch pattern info" // Hidden parameter of new feature pattern.
                         }, identityTransform());
             }
         }

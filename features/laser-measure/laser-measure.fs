@@ -36,7 +36,7 @@ export enum LaserColor
     PINK,
 }
 
-// How to access Onshape default icons
+// How to access Onshape default icons.
 export enum OrthogonalChecking
 {
     annotation { "Name" : "None" }
@@ -216,7 +216,7 @@ export const laserMeasure = defineFeature(function(context is Context, id is Id,
 
         // transformResultIfNecessary(context, id, remainingTransform);
 
-        // Check if name fits variable type
+        // Check if name fits variable type.
         if (!match(definition.name, '[a-zA-Z_][a-zA-Z_0-9]*').hasMatch)
             throw regenError(ErrorStringEnum.VARIABLE_NAME_INVALID);
 
@@ -232,7 +232,7 @@ export const laserMeasure = defineFeature(function(context is Context, id is Id,
         measurePoint1 = origin.origin;
         var distance;
 
-        // Override distance
+        // Override distance.
         if (definition.override)
         {
             measurePoint2 = toWorld(origin, vector(0 * inch, 0 * inch, definition.overrideDistance));
@@ -294,7 +294,7 @@ export const laserMeasure = defineFeature(function(context is Context, id is Id,
             {
                 mateNormal = normalize(measurePoint2 - origin.origin);
 
-                // Force xDir to be perpendicular to mateNormal
+                // Force xDir to be perpendicular to mateNormal.
                 var xDir = normalize(cross(mateNormal,
                     cross(origin.xAxis, mateNormal)));
 
@@ -344,14 +344,14 @@ export const laserMeasure = defineFeature(function(context is Context, id is Id,
         if (definition.addPlane && surfacePlane != undefined)
         {
             opPlane(context, id + "plane1", {
-                        "plane" : surfacePlane //plane(coordSystem(measurePoint2, origin.xAxis, origin.zAxis))
+                        "plane" : surfacePlane // plane(coordSystem(measurePoint2, origin.xAxis, origin.zAxis))
                     });
         }
 
         if (hitEntity != undefined)
         {
 
-            // Color target
+            // Color target.
             if (definition.colorHitTarget)
             {
                 // const hitBody = qOwnerBody(hitEntity);
@@ -391,7 +391,7 @@ export const laserMeasure = defineFeature(function(context is Context, id is Id,
         // Variable
         setVariable(context, definition.name, distance);
 
-        // Name the feature with the variable name
+        // Name the feature with the variable name.
         setFeatureComputedParameter(context, id, { "name" : "laser_measure", "value" : distance });
         transformResultIfNecessary(context, id, remainingTransform);
 
@@ -433,7 +433,7 @@ export function LaserMeasureFunction(context is Context, id is Id, origin is Coo
     {
       toReturn = laserData;
             
-            // Allow negative value ONLY if we are actually using the backward hit
+            // Allow negative value ONLY if we are actually using the backward hit.
       if (i == 1 && toReturn.distance != FAR_AWAY)
       {
         toReturn.distance *= -1;
@@ -560,7 +560,7 @@ function LaserMeasureInternal(context is Context, id is Id, origin is CoordSyste
                     }
                 }
 
-                // Check second direction if applicable
+                // Check second direction if applicable.
                 if (orthoCheck == OrthogonalChecking.X_PLUS_MINUS || orthoCheck == OrthogonalChecking.Y_PLUS_MINUS)
                 {
                     opFitSpline(context, id + "fitSplineOrtho2", {

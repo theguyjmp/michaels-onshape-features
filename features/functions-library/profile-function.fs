@@ -93,7 +93,7 @@ export function profileFunctionPascoe(id is Id, context is Context,
     {
         const instantiator = newInstantiator(id + opID + ("inst"~domesticId), {});
         var queries = [];
-        //debug(context, configurationsMap, DebugColor.RED);
+        // debug(context, configurationsMap, DebugColor.RED);
         var q = addInstance(instantiator, otherStudioProfileDef, { "configuration" : configurationsMap, "transform" : transform(vector(0, 0, 0) * inch) });
         queries = append(queries, q);
         q = append(queries, q);
@@ -147,7 +147,7 @@ export function profileFunctionPascoe(id is Id, context is Context,
                 });
             }
 
-            //Reference Tim: https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
+            // Reference Tim: https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
 
             var profileOrigin = toWorld(localCsys, transformVector);
             const profileOriginPlane = plane(profileOrigin, evalPlane.normal, evalPlane.x);
@@ -168,7 +168,7 @@ export function profileFunctionPascoe(id is Id, context is Context,
     //                                           Flip & rotate buttons
     //___________________________________________________________________________________________________________
 
-    //Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+    // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 
     const c2 = sameStudioBoolean ? evMateConnector(context, { "mateConnector" : sameStudioProfileOriginMate }) : otherStudioProfileOrigin;
     var xAxis = c2.xAxis;
@@ -276,7 +276,7 @@ export enum OTHER_ORIGIN_PLACEMENT
 
 
 
-//Required for flip & rotate buttons
+// Required for flip & rotate buttons
 enum AxisType
 {
     annotation { "Name" : "+X" }

@@ -441,7 +441,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
             {
                 if (!isQueryEmpty(context, qBodyType(definition.aEntity, BodyType.MATE_CONNECTOR)))
                 {
-                    // When selecting mate connectors, and a vertex is also available, it uses a mate connector vertex instead of the body
+                    // When selecting mate connectors, and a vertex is also available, it uses a mate connector vertex instead of the body.
                     definition.aEntity = definition.aEntity->qOwnerBody();
                 }
 
@@ -498,7 +498,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
             {
                 if (!isQueryEmpty(context, qBodyType(definition.fEntity, BodyType.MATE_CONNECTOR)))
                 {
-                    // When selecting mate connectors, and a vertex is also available, it uses a mate connector vertex instead of the body
+                    // When selecting mate connectors, and a vertex is also available, it uses a mate connector vertex instead of the body.
                     definition.fEntity = definition.fEntity->qOwnerBody();
                 }
 
@@ -1135,7 +1135,7 @@ const enumToCutlistColumnName =
     };
 
 
-// By lana from Onshape
+// By lana from Onshape.
 function toIdentity(id is Id) returns string
 {
     var out is string = id[0];
@@ -1178,7 +1178,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixProperty);
 
-    // attribute, identity, query
+    // Attribute, identity, query.
     const toSet = [suffixAttribute, suffixIdentity, suffixQuery];
     for (var i = 0; i < size(toSet); i += 1)
     {
@@ -1212,7 +1212,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 }, toSet[i]);
     }
 
-    // frame cutlist attribute
+    // Frame cutlist attribute.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showFilterEntities" : true,
@@ -1287,7 +1287,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         }
         else if (definition.operation == OperationEnum.FRAME_CUTLIST_ATTRIBUTE)
         {
-            // try silent
+            // Try silent
             // {
             //     definition.fRetreivedValue = getAttribute(context, {
             //                 "entity" : definition.fEntity,
@@ -1319,7 +1319,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
     {
         if (definition.operation == OperationEnum.IDENTITY)
         {
-            // Auto fill the value with an id
+            // Auto fill the value with an id.
             if (specifiedParameters.iValue != true)
                 definition.iValue = toIdentity(id);
         }

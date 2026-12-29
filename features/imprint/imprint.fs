@@ -234,9 +234,9 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
         const boxWidth = bbox.maxCorner[0] - bbox.minCorner[0];
         const boxHeight = bbox.maxCorner[1] - bbox.minCorner[1];
 
-        // Sketch starting origin
-        var TRC = bbox.maxCorner; // Top-right corner
-        var BLC = bbox.minCorner; // Bottom-left corner
+        // Sketch starting origin.
+        var TRC = bbox.maxCorner; // Top-right corner.
+        var BLC = bbox.minCorner; // Bottom-left corner.
 
         var TLC = vector(BLC[0], TRC[1], TRC[2]);
         var TCC = vector((BLC[0] + TRC[0]) / 2, TRC[1], TRC[2]);
@@ -276,7 +276,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             const boxWidthFace = bboxFace.maxCorner[0] - bboxFace.minCorner[0];
             const boxHeightFace = bboxFace.maxCorner[1] - bboxFace.minCorner[1];
 
-            // Finds the smallest ratio
+            // Finds the smallest ratio.
             definition.sizeOrientation = (boxWidthFace / boxWidth) < (boxHeightFace / boxHeight) ? SizeOrientation.WIDTH : SizeOrientation.HEIGHT;
 
             if (definition.sizeOrientation == SizeOrientation.WIDTH)
@@ -342,14 +342,14 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
         // Offsets
         toPlane = plane(planeToWorld3D(toPlane) * vector(definition.dx, definition.dy, definition.dz), toPlane.normal, toPlane.x);
 
-        // Move the toPlane away so that extrude upToFace and upToPart will work
+        // Move the toPlane away so that extrude upToFace and upToPart will work.
         const tempToPlane = plane(toWorld(coordSystem(toPlane), vector(0 * inch, 0 * inch, 50 * inch)), toPlane.normal, toPlane.x);
 
         var normalPlane = toPlane;
 
         try silent
         {
-            // Adjust toPlane to face normal
+            // Adjust toPlane to face normal.
             const ray = evRaycast(context, {
                         "entities" : qOwnedByBody(qOwnerBody(definition.face), EntityType.FACE),
                         "ray" : line(tempToPlane.origin, -tempToPlane.normal),
@@ -388,7 +388,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
         const transformScaleDebug = scaleNonuniformly(scaleFactor, scaleFactor, 1, coordSystem(toPlane));
         const transformLocationDebug = transform(fromPlane, toPlane);
 
-        // Move the toPlane away so that extrude upToFace and upToPart will work
+        // Move the toPlane away so that extrude upToFace and upToPart will work.
         toPlane = plane(toWorld(coordSystem(toPlane), vector(0 * inch, 0 * inch, 50 * inch)), toPlane.normal, toPlane.x);
         normalPlane = plane(toWorld(coordSystem(normalPlane), vector(0 * inch, 0 * inch, 50 * inch)), normalPlane.normal, normalPlane.x);
 
@@ -586,7 +586,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                         });
 
 
-                // Find matching split faces as qSplit wasn't working here
+                // Find matching split faces as qSplit wasn't working here.
                 const evalCapFaces = evaluateQuery(context, capFaces);
                 toColor = qNothing();
 
@@ -729,7 +729,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             addDebugPoint(context, normalPlaneOriginal.origin, DebugColor.CYAN);
         }
 
-        // Clean up
+        // Clean up.
         opDeleteBodies(context, id + "deleteBodies1", {
                     "entities" : toDelete
                 });
@@ -812,10 +812,10 @@ function GetSketchQuery(context is Context, id is Id, definition is map)
 
     if (!definition.includeInnerFaces)
     {
-        // Get all one-sided edges of the input faces
+        // Get all one-sided edges of the input faces.
         const oneSidedEdges = qEdgeTopologyFilter(qEdgeAdjacent(toReturn.sketchQuery, EntityType.EDGE), EdgeTopology.ONE_SIDED);
 
-        // Get all the faces touching the one sided edges
+        // Get all the faces touching the one sided edges.
         toReturn.sketchQuery = qAdjacent(oneSidedEdges, AdjacencyType.EDGE, EntityType.FACE);
     }
 
@@ -828,24 +828,24 @@ function hexToRGB(hex)
     // Remove the '#' symbol if present
     // var hex = hexColor.replace("#", "");
 
-    // Split the hex color string into an array of characters
+    // Split the hex color string into an array of characters.
     const hexArray = splitIntoCharacters(hex);
 
     // Ensure that the array has 6 characters (RRGGBB)
     if (size(hexArray) != 6)
     {
-        // Handle invalid input here
-        return [0, 0, 0]; // Default to black or another appropriate value
+        // Handle invalid input here.
+        return [0, 0, 0]; // Default to black or another appropriate value.
     }
 
-    // Define a map to convert hex characters to decimal values
+    // Define a map to convert hex characters to decimal values.
     const hexMap = {
             '0' : 0, '1' : 1, '2' : 2, '3' : 3, '4' : 4, '5' : 5, '6' : 6, '7' : 7,
             '8' : 8, '9' : 9, 'A' : 10, 'B' : 11, 'C' : 12, 'D' : 13, 'E' : 14, 'F' : 15,
             'a' : 10, 'b' : 11, 'c' : 12, 'd' : 13, 'e' : 14, 'f' : 15
         };
 
-    // Convert each character to its corresponding decimal value
+    // Convert each character to its corresponding decimal value.
     const r = 16 * hexMap[hexArray[0]] + hexMap[hexArray[1]];
     const g = 16 * hexMap[hexArray[2]] + hexMap[hexArray[3]];
     const b = 16 * hexMap[hexArray[4]] + hexMap[hexArray[5]];

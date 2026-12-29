@@ -44,7 +44,7 @@ export const setQueryFeature = defineFeature(function(context is Context, id is 
         cadsharpUrlPredicate(definition);
     }
     {
-        // Check for mate connector bodies
+        // Check for mate connector bodies.
         const mateVertices = qBodyType(definition.entities, BodyType.MATE_CONNECTOR);
         const mateBodies = qOwnerBody(mateVertices);
         definition.entities = qSubtraction(definition.entities, mateVertices);

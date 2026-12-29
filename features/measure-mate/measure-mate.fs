@@ -84,8 +84,8 @@ annotation {
 export const measureMate = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
-        //Get work space units work around. Reference kevin_o_toole_1
-        //https://forum.onshape.com/discussion/comment/43969#Comment_43969
+        // Get work space units work around. Reference kevin_o_toole_1
+        // https://forum.onshape.com/discussion/comment/43969#Comment_43969
 
         annotation { "Name" : "Invisible length", "UIHint" : UIHint.ALWAYS_HIDDEN }
         isLength(definition.invisibleLength, { (inch) : [-10000, /* min (inclusive) */
@@ -97,7 +97,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
                         (foot) : 1,
                         (yard) : 1 } as LengthBoundSpec);
 
-        annotation { "Name" : "Measure type", "UIHint" : UIHint.HORIZONTAL_ENUM } //, "UIHint" : UIHint.ALWAYS_HIDDEN }
+        annotation { "Name" : "Measure type", "UIHint" : UIHint.HORIZONTAL_ENUM } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
         definition.measureType is MeasureType;
 
         annotation { "Name" : "Name", "Default" : "measure_mate", "UIHint" : [UIHint.UNCONFIGURABLE, UIHint.VARIABLE_NAME] }
@@ -218,11 +218,11 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
         cadsharpUrlPredicate(definition);
     }
     {
-        // Check if name fits variable type
+        // Check if name fits variable type.
         if (!match(definition.name, '[a-zA-Z_][a-zA-Z_0-9]*').hasMatch)
             throw regenError(ErrorStringEnum.VARIABLE_NAME_INVALID);
 
-        // General size
+        // General size.
         const bbox = evBox3d(context, {
                     "topology" : qEverything(),
                     "tight" : true
@@ -317,7 +317,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
         var debugPlane;
         var arcPlane;
 
-        // Measure from
+        // Measure from.
         if (definition.measureFromAxis == MeasureAxis.XAXIS)
         {
             measureAxisVector = measureCsys.xAxis;
@@ -364,18 +364,18 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             measureDistanceStart = definition.measureStart == MeasureStartLocation.ORIGIN ? measureCsys.origin : debugPlane;
         }
 
-        // Handle measure types
+        // Handle measure types.
         if (definition.measureType == MeasureType.ANGLE)
         {
             arcPlane = debugPlane;
 
-            // Project to plane
+            // Project to plane.
             if (definition.planeProjection == PlaneProjection.None)
             {
                 measuredAngle = angleBetween(vectorToMeasure, measureAxisVector);
                 arcPlane = ThreePointPlane(vectorToMeasureOrigin, measureCsys.origin, debugPoint2);
 
-                // Adjust if measuring from two axis at a time
+                // Adjust if measuring from two axis at a time.
                 if (definition.measureFromAxis == MeasureAxis.XYPLANE || definition.measureFromAxis == MeasureAxis.XZPLANE || definition.measureFromAxis == MeasureAxis.YZPLANE)
                 {
                     measuredAngle = measuredAngle - 90 * degree;
@@ -400,13 +400,13 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
                 arcPlane = debugPlane;
             }
 
-            // Adjust again if measurerd entity is a face or mate connector
+            // Adjust again if measurerd entity is a face or mate connector.
             if (targetIsFace || targetIsMate)
             {
                 measuredAngle = 90 * degree - measuredAngle;
             }
 
-            // Flip angle
+            // Flip angle.
             var isFlipped = false;
 
             if (definition.autoFlip)
@@ -475,7 +475,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             // // debug(context, arcEndPoint, DebugColor.RED);
 
 
-            // Debug color
+            // Debug color.
             for (var i = 0; i < 5; i += 1)
             {
                 addDebugEntities(context, definition.entities, DebugColor.RED);
@@ -525,7 +525,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             var debugPoint0 = distance.sides[0].point;
             var debugPoint1 = distance.sides[1].point;
 
-            // Debug color
+            // Debug color.
             for (var i = 0; i < 5; i += 1)
             {
                 addDebugEntities(context, definition.entities, DebugColor.RED);
@@ -552,7 +552,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             variableValue = sign * HandleRoundingWithUnits(context, id, definition, definition.invisibleLength, distance.distance, definition.precision, true);
         }
 
-        // Debug color
+        // Debug color.
         var debugEntities;
 
         if (definition.measureFromAxis == MeasureAxis.XYPLANE || definition.measureFromAxis == MeasureAxis.XZPLANE || definition.measureFromAxis == MeasureAxis.YZPLANE)
@@ -590,7 +590,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
         // Variable
         setVariable(context, definition.name, variableValue);
 
-        // Name the feature with the variable name
+        // Name the feature with the variable name.
         setFeatureComputedParameter(context, id, { "name" : "measure_mate", "value" : variableValue });
     });
 
@@ -682,12 +682,12 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
     {
         if (definition.measureType == MeasureType.DISTANCE)
         {
-            //definition.name = "measured_distance";
+            // definition.name = "measured_distance";
             definition.measureFromAxis = MeasureAxis.XYPLANE;
         }
         else if (definition.measureType == MeasureType.ANGLE)
         {
-            //definition.name = "measured_angle";
+            // definition.name = "measured_angle";
             definition.measureFromAxis = MeasureAxis.XAXIS;
         }
     }

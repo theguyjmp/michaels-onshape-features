@@ -1,7 +1,7 @@
 FeatureScript 1549;
 import(path : "onshape/std/geometry.fs", version : "1549.0");
 
-//If you would like to get the current documents units for rounding, place this in the precondition of your feature:
+// If you would like to get the current documents units for rounding, place this in the precondition of your feature:
 
 // annotation { "Name" : "Invisible length units", "UIHint" : UIHint.ALWAYS_HIDDEN }
 //             isLength(definition.invisibleLengthUnits, {
@@ -13,11 +13,11 @@ import(path : "onshape/std/geometry.fs", version : "1549.0");
 //                             (yard) : 1 } as LengthBoundSpec);
 
 
-//Reference: measure value by Konstantin Shiriazdanov, Thanks Konstantin!
-//https://cad.onshape.com/documents/77baa8153589a7fc5f289829/v/33ba34fba75bf5f4ba08ed63/e/181cb871f3008e6b885df46a
+// Reference: measure value by Konstantin Shiriazdanov, Thanks Konstantin!
+// https://cad.onshape.com/documents/77baa8153589a7fc5f289829/v/33ba34fba75bf5f4ba08ed63/e/181cb871f3008e6b885df46a
 
-//Reference: measure multiple by Jason G, Thanks Jason!
-//https://cad.onshape.com/documents/ae5a7898d688af24f3831820/v/944bb5d5b4dcf1591689be91/e/d41b87348a35784df8a45f08
+// Reference: measure multiple by Jason G, Thanks Jason!
+// https://cad.onshape.com/documents/ae5a7898d688af24f3831820/v/944bb5d5b4dcf1591689be91/e/d41b87348a35784df8a45f08
 
 export function measuringFunctionPascoe(id is Id, context is Context,
     currentLoopCount,
@@ -38,7 +38,7 @@ export function measuringFunctionPascoe(id is Id, context is Context,
         var colorEntity;
         const entitiesThisLoop = entities;
 
-        //single edge
+        // Single edge.
         if (size(evaluateQuery(context, entities)) == 1)
         {
             measure = evLength(context, {
@@ -64,7 +64,7 @@ export function measuringFunctionPascoe(id is Id, context is Context,
             const entity1VectorLogic = isLengthVector(entity1);
             var entity1Origin;
 
-            //vector to vertex
+            // Vector to vertex.
             if (entity0VectorLogic)
             {
                 opPoint(context, id + currentLoopCount + "point0", {
@@ -82,7 +82,7 @@ export function measuringFunctionPascoe(id is Id, context is Context,
                 entity1 = qCreatedBy(id + currentLoopCount + "point1", EntityType.VERTEX);
             }
 
-            //parallel to face distance
+            // Parallel to face distance.
             if (entity0FaceLogic == true)
             {
                 const plane0 = evFaceTangentPlane(context, {
@@ -120,7 +120,7 @@ export function measuringFunctionPascoe(id is Id, context is Context,
         if (debugColorBoolean)
         {
             debug(context, colorEntity, DebugColor.GREEN);
-            // Show a visual of results
+            // Show a visual of results.
         }
 
     }

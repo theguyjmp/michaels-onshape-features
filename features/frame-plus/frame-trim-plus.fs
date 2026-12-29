@@ -18,7 +18,7 @@ import(path : "onshape/std/manipulator.fs", version : "2985.0");
 
 icon::import(path : "965d3cfe9a2f779cccfc788b", version : "914eff3ad630a20a4291337c");
 export import(path : "c7c08274a0d273b9a5f5b47d/428044aea156e30f43a38edf/0abb9be049d15f1839c40841", version : "222ae82e6f1a0410eb2aa619");
-FT::import(path : "onshape/std/frameTrim.fs", version : "2985.0"); //import(path : "12312312345abcabcabcdeff/e853166c6cf3ffcdc59d62fb/0097cdbf0e6bb877a03bb6a9", version : "0a6de7a36e7187ec3b9e58c1");
+FT::import(path : "onshape/std/frameTrim.fs", version : "2985.0"); // import(path : "12312312345abcabcabcdeff/e853166c6cf3ffcdc59d62fb/0097cdbf0e6bb877a03bb6a9", version : "0a6de7a36e7187ec3b9e58c1");
 
 /** @internal */
 export enum FrameTrimType
@@ -37,7 +37,7 @@ export enum BodyTrimType
     FACE
 }
 
-//by Konst
+// By Konst.
 export enum ToolFaceMode
 {
     annotation { "Name" : "Include" }
@@ -48,7 +48,7 @@ export enum ToolFaceMode
     EXLUDE_PLANE_PARALLEL
 }
 
-//end
+// end
 
 export const DISABLE = "disableQueryFinder";
 export const SUFFIX_TARGETS = "targets";
@@ -72,7 +72,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
         annotation { "Name" : "Trim Type", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.bodyTrimType is BodyTrimType;
 
-        // Not used with this modded version of the feature
+        // Not used with this modded version of the feature.
         annotation {
                     "Name" : "Trim Type",
                     "UIHint" : [UIHint.HORIZONTAL_ENUM, UIHint.REMEMBER_PREVIOUS_VALUE, UIHint.ALWAYS_HIDDEN],
@@ -161,7 +161,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
                 if (!definition[DISABLE])
                     QFinderPredicate(definition, SUFFIX_BODY_TOOLS, "Body tools");
 
-                //by Konst
+                // By Konst.
                 annotation { "Name" : "Offset tool faces", "UIHint" : UIHint.DISPLAY_SHORT }
                 definition.offsetToolFaces is boolean;
                 if (definition.offsetToolFaces)
@@ -191,7 +191,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
                     annotation { "Name" : "Tool faces to offset back imprinted", "Filter" : EntityType.FACE, "Description" : "Target faces imprinted from these tool faces will be offseted back" }
                     definition.toolFacesToOffsetBack is Query;
                 }
-                //end
+                // end
             }
 
             annotation { "Name" : "Keep tools", "Default" : true }
@@ -221,7 +221,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
             definition.bodyTools = qUnion([definition.bodyTools, QFinderFunction(context, definition, SUFFIX_BODY_TOOLS)]);
         }
 
-        // Handle composites
+        // Handle composites.
         const compositesTools = qBodyType(definition.bodyTools, BodyType.COMPOSITE);
         if (!isQueryEmpty(context, compositesTools))
         {
@@ -230,7 +230,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
             definition.bodyTools = qUnion([definition.bodyTools, bodiesInComposite]);
         }
 
-        //by Konst - optionally offset tool faces to avoid partial trimming
+        // By Konst - optionally offset tool faces to avoid partial trimming.
         definition.originalBodyTools = definition.bodyTools;
         if (definition.offsetToolFaces)
         {
@@ -268,7 +268,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
 
             definition.bodyTools = qSubtraction(definition.bodyTools, qOwnerBody(facesToOffset))->qUnion(qCreatedBy(id + "copyToolsToOffset", EntityType.BODY));
         }
-        //end
+        // end
 
 
         const compositeTargets = qBodyType(definition.targets, BodyType.COMPOSITE);
@@ -296,7 +296,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
             }
         }
 
-        // Re-evaluate targets only for those that passed attribute check
+        // Re-evaluate targets only for those that passed attribute check.
         definition.targets = targetsToKeep;
         // TrackingTargets is now built from the filtered list of targetsToKeep
         const trackingTargets = mapArray(evaluateQuery(context, definition.targets), function(target)
@@ -347,7 +347,7 @@ function faceTrim(context is Context, id is Id, definition is map)
     {
         // Get the list of targets and attributes from the context (filtered in main function)
         const allTargets = evaluateQuery(context, definition.targets);
-        // Recapture attributes and tracking targets from the context for use in the loop
+        // Recapture attributes and tracking targets from the context for use in the loop.
         var beamEndAttributes = [];
         var trackingTargets = [];
 
@@ -387,7 +387,7 @@ function faceTrim(context is Context, id is Id, definition is map)
 
             try
             {
-                // Reapply attributes to the resulting body/bodies created by the boolean operation
+                // Reapply attributes to the resulting body/bodies created by the boolean operation.
                 handleOneBooleanResult(context, id, trackedTarget, booleanId, attributes, definition);
             }
             catch (e)
@@ -418,7 +418,7 @@ function handleOneBooleanResult(context is Context, id is Id, trackedTarget is Q
     {
         // Find faces on this resulting body that were created by the boolean operation (trimId)
         const createdFaces = qIntersection([qOwnedByBody(body, EntityType.FACE), qCreatedBy(trimId, EntityType.FACE)]);
-        // Reapply attributes to the faces of this body
+        // Reapply attributes to the faces of this body.
         reapplyAttributes(context, id, definition, body, createdFaces, beamEndAttributes);
 
         try
@@ -431,13 +431,13 @@ function handleOneBooleanResult(context is Context, id is Id, trackedTarget is Q
             reportFeatureInfo(context, id, "INFO: A potential sliver body failed validation and is being highlighted.");
         }
 
-        // Check for and delete sliver bodies if the option is enabled
+        // Check for and delete sliver bodies if the option is enabled.
         if (definition.deleteSliverFaces)
         {
             const startFaces = qFrameStartFace(body);
             const endFaces = qFrameEndFace(body);
 
-            // A sliver exists if a start face is directly adjacent to an end face
+            // A sliver exists if a start face is directly adjacent to an end face.
             const adjacentToEndFaces = qAdjacent(endFaces, AdjacencyType.EDGE, EntityType.FACE);
             const sliverIntersection = qIntersection([startFaces, adjacentToEndFaces]);
 
@@ -480,7 +480,7 @@ function trySetFrameTopologyAttribute(context is Context, id is Id, faces is Que
  */
 function stripAllFrameAttributes(context is Context, bodies is Query)
 {
-    // Find all faces that have any frame attribute on the given bodies
+    // Find all faces that have any frame attribute on the given bodies.
     const allAttributedFaces = qIntersection([
                 qOwnedByBody(bodies, EntityType.FACE),
                 qFrameAllFaces(bodies)
@@ -503,7 +503,7 @@ function getBeamEndAttributeData(context is Context, target is Query) returns ma
 
     const startAttribute = getFrameTopologyAttribute(context, startFaces[0]);
     const endAttribute = getFrameTopologyAttribute(context, endFaces[0]);
-    //in case all end cap information is removed, first compute the bb center for later distance applyNearest heuristic
+    // In case all end cap information is removed, first compute the bb center for later distance applyNearest heuristic.
     const startBB = evBox3d(context, {
                 "topology" : qFrameStartFace(target),
                 "tight" : true
@@ -522,8 +522,8 @@ function getBeamEndAttributeData(context is Context, target is Query) returns ma
 
 function reapplyAttributes(context is Context, id is Id, definition is map, beam is Query, createdFacesQuery is Query, beamAttributes is map)
 {
-    //Only reapply attributes to created faces.
-    //Early exit when there are no new faces
+    // Only reapply attributes to created faces.
+    // Early exit when there are no new faces.
     if (isQueryEmpty(context, createdFacesQuery))
     {
         return;
@@ -534,11 +534,11 @@ function reapplyAttributes(context is Context, id is Id, definition is map, beam
     const hasStartFaces = startFaces != [];
     if (hasStartFaces)
     {
-        //For our flood process, use a single old start face.
-        //Allow flood to fill createdFaces and unattributed faces.
-        //Allow our flood to cross preexisting start faces.
+        // For our flood process, use a single old start face.
+        // Allow flood to fill createdFaces and unattributed faces.
+        // Allow our flood to cross preexisting start faces.
         const allAttributedFacesQuery = qFrameAllFaces(beam);
-        //NB: unattributed faces includes the created faces
+        // NB: unattributed faces includes the created faces.
         const allUnattributedFacesQuery = qSubtraction(qOwnedByBody(beam, EntityType.FACE), allAttributedFacesQuery);
         const candidateFaceQuery = qUnion([startFaceQuery, allUnattributedFacesQuery]);
         reapplyFlood(context, id, startFaces[0], candidateFaceQuery, beamAttributes.startAttribute, beamAttributes);
@@ -549,7 +549,7 @@ function reapplyAttributes(context is Context, id is Id, definition is map, beam
     const hasEndFaces = endFaces != [];
     if (hasEndFaces)
     {
-        //NB: create new queries because attribution may have changed model state
+        // NB: create new queries because attribution may have changed model state.
         const allAttributedFacesQuery = qFrameAllFaces(beam);
         const allUnattributedFacesQuery = qSubtraction(qOwnedByBody(beam, EntityType.FACE), allAttributedFacesQuery);
         const candidateFaceQuery = qUnion([endFaceQuery, allUnattributedFacesQuery]);
@@ -558,16 +558,16 @@ function reapplyAttributes(context is Context, id is Id, definition is map, beam
 
     if (hasStartFaces != hasEndFaces)
     {
-        //this means one and only one side exists so reapply the missing
-        //one of these reapplyMissing calls will early exit
-        //the other will apply the 'opposite' attributes to all new faces
-        //NB: create new queries because attribution may have changed model state
+        // This means one and only one side exists so reapply the missing
+        // one of these reapplyMissing calls will early exit
+        // the other will apply the 'opposite' attributes to all new faces
+        // NB: create new queries because attribution may have changed model state.
         const startFaceQuery = qFrameStartFace(beam);
         const endFaceQuery = qFrameEndFace(beam);
         const allAttributedFacesQuery = qFrameAllFaces(beam);
         var candidateFaceQuery = qSubtraction(createdFacesQuery, allAttributedFacesQuery);
 
-        // Sliver face detection
+        // Sliver face detection.
         if (!isQueryEmpty(context, beam) && isQueryEmpty(context, candidateFaceQuery))
         {
             // if (definition.mergeSliverFaces)
@@ -588,8 +588,8 @@ function reapplyAttributes(context is Context, id is Id, definition is map, beam
 
     if (!hasStartFaces && !hasEndFaces)
     {
-        //there is no preexisting cap information to work from at either end.
-        //the final heuristic is to reapply the attributes based on proximity to previously attributed faces.
+        // There is no preexisting cap information to work from at either end.
+        // the final heuristic is to reapply the attributes based on proximity to previously attributed faces.
         const allAttributedFacesQuery = qFrameAllFaces(beam);
         const allUnattributedFacesQuery = qSubtraction(qOwnedByBody(beam, EntityType.FACE), allAttributedFacesQuery);
         const createdUnattributedFacesQuery = qSubtraction(createdFacesQuery, allAttributedFacesQuery);
@@ -602,43 +602,43 @@ function reapplyFlood(context is Context, id is Id, seedFace is Query, candidate
     const clusteredFaces = qUnion(clusterByAdjacency(context, seedFace, [], candidateFaces));
     if (!isQueryEmpty(context, clusteredFaces))
     {
-        // Use the custom setter with fallback
+        // Use the custom setter with fallback.
         trySetFrameTopologyAttribute(context, id, clusteredFaces, attributesToReapply, beamAttributes);
     }
 }
 
 function reapplyMissing(context is Context, id is Id, beam is Query, attributedFaces is Query, createdFaces is Query, attributesToReapply is FrameTopologyAttribute, beamAttributes is map)
 {
-    //early exit if attributed faces exist
+    // Early exit if attributed faces exist.
     if (!isQueryEmpty(context, attributedFaces))
     {
         return;
     }
 
-    //NB: All faces created by this operation as needing re-attribution.
-    // Use the custom setter with fallback
+    // NB: All faces created by this operation as needing re-attribution.
+    // Use the custom setter with fallback.
     trySetFrameTopologyAttribute(context, id, createdFaces, attributesToReapply, beamAttributes);
 }
 
 function clusterByAdjacency(context is Context, seedFace is Query, clusterFaces is array, candidateFaces is Query) returns array
 {
-    //Gather all faces adjacent to seedFace
-    //Only consider the faces in the candidateFaces set
-    //Remove faces already in the cluster (no backtracking)
+    // Gather all faces adjacent to seedFace
+    // Only consider the faces in the candidateFaces set
+    // Remove faces already in the cluster (no backtracking)
     var childFacesQuery = qAdjacent(seedFace, AdjacencyType.EDGE, EntityType.FACE);
     childFacesQuery = qIntersection(childFacesQuery, candidateFaces);
     childFacesQuery = qSubtraction(childFacesQuery, qUnion(clusterFaces));
     const childFaces = evaluateQuery(context, childFacesQuery);
-    //add faces to cluster to prevent backtracking
+    // Add faces to cluster to prevent backtracking.
     clusterFaces = concatenateArrays([clusterFaces, childFaces]);
     var returnedFaces = childFaces;
     for (var childFace in childFaces)
     {
-        //recursive call (depth first search)
+        // recursive call (depth first search)
         const childClusterFaces = clusterByAdjacency(context, childFace, clusterFaces, candidateFaces);
-        //prevent backtracking
+        // Prevent backtracking.
         clusterFaces = concatenateArrays([clusterFaces, childClusterFaces]);
-        //aggregate all faces reached from this face
+        // Aggregate all faces reached from this face.
         returnedFaces = concatenateArrays([returnedFaces, childClusterFaces]);
     }
     return returnedFaces;
@@ -652,24 +652,24 @@ function reapplyNearest(context is Context, id is Id, createdFacesQuery is Query
     const firstCluster = append(clusterByAdjacency(context, firstFace, [firstFace], candidateFaceQuery), firstFace);
     const firstClusterQuery = qUnion(firstCluster);
 
-    // Determine remaining unclustered faces
+    // Determine remaining unclustered faces.
     const remainingFaceQuery = qSubtraction(candidateFaceQuery, firstClusterQuery);
 
-    // Handle the case where a sliver trim results in only ONE cluster of new faces
+    // Handle the case where a sliver trim results in only ONE cluster of new faces.
     if (isQueryEmpty(context, remainingFaceQuery))
     {
         reportFeatureInfo(context, id, "INFO: A single-cluster sliver body was detected and handled.");
         const attributeToApply = getCloserAttribute(context, firstClusterQuery, beamAttributes);
         setFrameTopologyAttribute(context, firstClusterQuery, attributeToApply.attribute);
     }
-    else // The standard case with two separate clusters
+    else // The standard case with two separate clusters.
     {
         const allRemainingFaces = evaluateQuery(context, remainingFaceQuery);
         const secondFace = allRemainingFaces[0];
         const secondCluster = append(clusterByAdjacency(context, secondFace, [secondFace], remainingFaceQuery), secondFace);
         const secondClusterQuery = qUnion(secondCluster);
 
-        // Use distance to old faces. Whichever face-bbcorner pair is smallest sets the attribution
+        // Use distance to old faces. Whichever face-bbcorner pair is smallest sets the attribution.
         const firstAttribute = getCloserAttribute(context, firstClusterQuery, beamAttributes);
         const secondAttribute = getCloserAttribute(context, secondClusterQuery, beamAttributes);
 
@@ -683,7 +683,7 @@ function reapplyNearest(context is Context, id is Id, createdFacesQuery is Query
         }
         else
         {
-            // Also handles undefined distance cases
+            // Also handles undefined distance cases.
             setFrameTopologyAttribute(context, firstClusterQuery, secondAttribute.other);
             setFrameTopologyAttribute(context, secondClusterQuery, secondAttribute.attribute);
         }
@@ -707,8 +707,8 @@ function getCloserAttribute(context is Context, faceQuery is Query, beamAttribut
     }
     else
     {
-        //handles undefined and minDistanceToEnd cases
-        //if the min distances are undefined, then there is insufficient information so either choice is valid
+        // Handles undefined and minDistanceToEnd cases
+        // if the min distances are undefined, then there is insufficient information so either choice is valid
         return {
                 "distance" : minDistanceToEnd,
                 "attribute" : beamAttributes.endAttribute,
@@ -738,10 +738,10 @@ function getMinDistanceToBBExtents(context is Context, faceQuery is Query, bb is
 
 function validateBeamAttributes(context is Context, createdFaces is Query, beam is Query)
 {
-    //a well-formed beam cannot have end caps adjacent to one another.
-    //a "lengthwise split" would create a face that touches both start and end cap faces.
-    //an incorrect floodfill would also do it.
-    //This forces a bad frametrim to error immediately which is easier to find and fix.
+    // A well-formed beam cannot have end caps adjacent to one another.
+    // a "lengthwise split" would create a face that touches both start and end cap faces.
+    // an incorrect floodfill would also do it.
+    // This forces a bad frametrim to error immediately which is easier to find and fix.
     try
     {
         const startFaces = qFrameStartFace(beam);

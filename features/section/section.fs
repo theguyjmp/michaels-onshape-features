@@ -34,7 +34,7 @@ export const section = defineFeature(function(context is Context, id is Id, defi
             annotation { "Name" : "Plane or face", "Filter" : GeometryType.PLANE || EntityType.VERTEX || QueryFilterCompound.ALLOWS_PLANE, "MaxNumberOfPicks" : 2 }
             definition.rootPlane is Query;
 
-            //Required to create a drop down menu.
+            // Required to create a drop down menu.
             annotation { "Name" : "Section method" }
             definition.sectionMethod is sectionMethod;
 
@@ -262,16 +262,16 @@ const A_VERY_LARGE_DISTANCE = 250 * meter;
 
 function getManipulatorParameters(rootPlane is Plane, definitionOffset is ValueWithUnits, oppositeDirection is boolean) returns map
 {
-    // Manipulator will always face this direction
+    // Manipulator will always face this direction.
     const manipulatorDirection = (oppositeDirection ? -1 : 1) * rootPlane.normal;
-    // Make sure manipulator does not flip, by placing the base point very far away
+    // Make sure manipulator does not flip, by placing the base point very far away.
     const manipulatorBase = rootPlane.origin + (-manipulatorDirection * A_VERY_LARGE_DISTANCE);
     // Flipping `oppositeDirection` should not affect where on-screen the arrow is, but since we are moving
     // the base point all the way to the other side of the world, the offset of the manipulator (in reference
     // to the base point) has to change.  The simplest way to represent this mathematically is probably:
     // const worldSpaceBasePoint = rootPlane.origin + (definitionOffset * rootPlane.normal);
     // const manipulatorOffset = norm(worldSpaceBasePoint - manipulatorBase)
-    // But that is fairly slow compared to just using the numbers directly
+    // But that is fairly slow compared to just using the numbers directly.
     const manipulatorOffset = A_VERY_LARGE_DISTANCE + ((oppositeDirection ? -1 : 1) * definitionOffset);
 
     return {
@@ -295,7 +295,7 @@ export function manipulatorChange(context is Context, definition is map, newMani
     if (newOffset < 0 * meter)
     {
         // Some trickery here.  If the user clicks on the manipulator, treat that as flipping the oppositeDirection button.
-        // this means that if the user ever drags past A_VERY_LARGE_DISTANCE, the manipulator will do something weird
+        // this means that if the user ever drags past A_VERY_LARGE_DISTANCE, the manipulator will do something weird.
         definition.oppositeDirection = !definition.oppositeDirection;
     }
     else
@@ -346,7 +346,7 @@ export function autoSection(context is Context, id is Id, oldDefinition is map, 
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
 
-    if (oldDefinition != {}) // Only do anything on preselection
+    if (oldDefinition != {}) // Only do anything on preselection.
         return definition;
 
     if (size(evaluateQuery(context, definition.rootPlane)) == 2)

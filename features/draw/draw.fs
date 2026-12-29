@@ -12,13 +12,13 @@ import(path : "onshape/std/common.fs", version : "2368.0");
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
-//Reference TransformCopy by Onshape: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
-//Reference capture manipulator values by Ilya Baran: https://forum.onshape.com/discussion/16670/manipulator-change-and-editing-logic-working-together#6
-//Reference Freeform Spline by Evan Reese: https://cad.onshape.com/documents/cd51f29c6937305f86a9df95/v/434140acea902a64b822f76d/e/27d79de4b4e2ddcdba150ebe
+// Reference TransformCopy by Onshape: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+// Reference capture manipulator values by Ilya Baran: https://forum.onshape.com/discussion/16670/manipulator-change-and-editing-logic-working-together#6
+// Reference Freeform Spline by Evan Reese: https://cad.onshape.com/documents/cd51f29c6937305f86a9df95/v/434140acea902a64b822f76d/e/27d79de4b4e2ddcdba150ebe
 
 icon::import(path : "06239fd3b497cd26c89d1569", version : "f9c5c8c5f7ffb70e1c5fdde4");
 
-//Color menu
+// Color menu.
 export enum ColorSelect
 {
     annotation { "Name" : "White" }
@@ -43,7 +43,7 @@ export enum ColorSelect
     PURPLE
 }
 
-//Colors
+// Colors
 export const COLOR =
 {
         ColorSelect.BLACK : [1, 1, 1],
@@ -59,7 +59,7 @@ export const COLOR =
     };
 
 
-//Shape menu
+// Shape menu.
 export enum Shape
 {
     annotation { "Name" : "Line" }
@@ -74,7 +74,7 @@ export enum Shape
     CUSTOM
 }
 
-//Mode menu
+// Mode menu.
 export enum Mode
 {
     annotation { "Name" : "Spline" }
@@ -83,7 +83,7 @@ export enum Mode
     POLYLINE
 }
 
-//Other studio origin system menu
+// Other studio origin system menu.
 export enum otherStudioOrigin
 {
     annotation { "Name" : "Part origin" }
@@ -92,7 +92,7 @@ export enum otherStudioOrigin
     WORLD,
 }
 
-//Other studio origin location menu
+// Other studio origin location menu.
 export enum otherOriginPlacement
 {
     annotation { "Name" : "Bottom Left" }
@@ -105,7 +105,7 @@ export enum otherOriginPlacement
     BOTTOM_RIGHT,
 }
 
-//Required enum for flip & rotate buttons
+// Required enum for flip & rotate buttons
 export enum AxisType
 {
     annotation { "Name" : "+X" }
@@ -160,7 +160,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
             definition.color is ColorSelect;
 
             //__________________________________________________________________________
-            // Derive parameters
+            // Derive parameters.
 
             if (definition.shape == Shape.CUSTOM)
             {
@@ -172,7 +172,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                     annotation { "Name" : "Profile to sweep", "Filter" : EntityType.FACE }
                     definition.profile is Query;
 
-                    //When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to make a create a connector. See below:
+                    // When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to make a create a connector. See below:
                     annotation { "Name" : "Profile origin mate", "Filter" : BodyType.MATE_CONNECTOR || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
                     definition.profileOrigin is Query;
                 }
@@ -197,13 +197,13 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                     isLength(definition.offsetDepth, { (inch) : [-1e5, 0, 1e5] } as LengthBoundSpec);
                 }
 
-                //Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
-                //to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
+                // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+                // to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
 
                 annotation { "Name" : "Flip primary axis", "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
                 definition.oppositeDirectionMateAxis is boolean;
 
-                annotation { "Name" : "Reorient secondary axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.PLUS_X } //The default enum selection is PLUS_X
+                annotation { "Name" : "Reorient secondary axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.PLUS_X } // The default enum selection is PLUS_X.
                 definition.secondaryAxisType is AxisType;
             }
 
@@ -455,7 +455,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                                 y = profileBox.minCorner[1];
                             }
 
-                            //Reference Tim: https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
+                            // Reference Tim: https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
 
                             var profileOrigin = toWorld(localCsys, vector(x, y, 0 * inch));
                             const profileOriginPlane = plane(profileOrigin, evalPlane.normal, evalPlane.x);
@@ -474,7 +474,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                     //                                           Flip & rotate buttons
                     //___________________________________________________________________________________________________________
 
-                    //Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
+                    // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 
                     const c2 = definition.sameStudio == true ? evMateConnector(context, { "mateConnector" : definition.profileOrigin }) : otherStudioProfileOrigin;
                     var xAxis = c2.xAxis;
@@ -653,7 +653,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
 
             const patternedSpheres = qCreatedBy(id + "pattern1", EntityType.BODY);
             var tools = qUnion([sphere, patternedSpheres]);
-            //const targets = qSubtraction(qAllSolidBodies(), tools);
+            // const targets = qSubtraction(qAllSolidBodies(), tools);
 
             opCreateCompositePart(context, id + "compositePart1", {
                         "bodies" : tools,
@@ -715,7 +715,7 @@ export function manipulatorFunction(context is Context, output is map, input is 
 
     if (input["sizeManipulator"] is map)
     {
-        // Size manipulator
+        // Size manipulator.
         var thisSize = input["sizeManipulator"].offset;
         output.size = abs(thisSize);
     }

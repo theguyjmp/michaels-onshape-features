@@ -14,7 +14,7 @@ export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01d
 
 icon::import(path : "0ee61af6de5335dcdd6f7a92", version : "3f92419b7143d0c9890cc1e1");
 
-//Invisible character printable ASCII ->"      "
+// Invisible character printable ASCII ->"      "
 
 export enum SizeMethod
 {

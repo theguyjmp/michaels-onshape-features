@@ -24,9 +24,9 @@ import(path : "eb712303e88373103a085b5c/a9a6cd8113b979b1b10d9df1/5b9dfee9d3b70a3
 
 export import(path : "onshape/std/importForeign.fs", version : "2625.0");
 
-//==================================================================
-//============================= Enums ==============================
-//==================================================================
+// ==================================================================
+// ============================= Enums ==============================
+// ==================================================================
 
 /**
  * Curve types.
@@ -118,7 +118,7 @@ export enum OrthoCoordSystem
 }
 
 // Pascoe (Start)
-//Required for sort button
+// Required for sort button.
 export enum Sort
 {
     annotation { "Name" : "One" }
@@ -133,9 +133,9 @@ export enum Sort
 
 // Pascoe (End)
 
-//==================================================================
-//============================= Bounds =============================
-//==================================================================
+// ==================================================================
+// ============================= Bounds =============================
+// ==================================================================
 
 /**
  * Integer bound for segment index in segment edit mode.
@@ -169,9 +169,9 @@ export const CURVE_SAMPLE_BOUNDS =
             (unitless) : [2, 5, 50]
         } as IntegerBoundSpec;
 
-//==================================================================
-//============================= Consts =============================
-//==================================================================
+// ==================================================================
+// ============================= Consts =============================
+// ==================================================================
 
 const emptyPoint = {
         "index" : 0,
@@ -216,9 +216,9 @@ const SEGMENT_MANIPULATOR = "segmentManipulator";
 // These are the parameter ids in the points map that can accept variables.
 const PARAMETERS_TO_COPY = ["dx", "dy", "dz", "pointBendRadius", "magnitude"];
 
-//==================================================================
-//=========================== Predicates ===========================
-//==================================================================
+// ==================================================================
+// =========================== Predicates ===========================
+// ==================================================================
 
 predicate pointsStepPredicate(definition is map)
 {
@@ -389,7 +389,7 @@ predicate pointsPredicate(definition is map)
         point.sortZ is Sort;
         // Pascoe (End)
 
-        // Basis for triad manipulator
+        // Basis for triad manipulator.
         annotation { "Name" : "Rotation matrix", "UIHint" : UIHint.ALWAYS_HIDDEN }
         isAnything(point.rotationMatrix);
 
@@ -479,9 +479,9 @@ predicate orthoPathPredicate(definition is map)
     isButton(definition.confirmOrthoPath);
 }
 
-//==================================================================
-//============================ Feature =============================
-//==================================================================
+// ==================================================================
+// ============================ Feature =============================
+// ==================================================================
 
 /**
  * Creates a routing curve feature.
@@ -533,7 +533,7 @@ export const routingCurve = defineFeature(function(context is Context, id is Id,
             for (var i = 0; i < numPoints; i += 1)
             {
                 definition.points[i].index = newIndicesOrder[i];
-                // This is for the array item label
+                // This is for the array item label.
                 setFeatureComputedParameter(context, id, {
                             "name" : "points[" ~ toString(i) ~ "].index",
                             "value" : newIndicesOrder[i]
@@ -552,11 +552,11 @@ export const routingCurve = defineFeature(function(context is Context, id is Id,
         }
         setFeatureHiddenParameters(context, id, ids);
 
-        // Order the points and compute their positions
+        // Order the points and compute their positions.
         const processedData = processRawPoints(context, definition);
         var positions = extractPositions(processedData.orderedPoints);
 
-        // Show manipulators and polylines if necessary
+        // Show manipulators and polylines if necessary.
         addManipulatorsAsNeeded(context, id, definition, processedData, positions);
 
         if (definition.step == CurveStep.SEGMENTS)
@@ -573,7 +573,7 @@ export const routingCurve = defineFeature(function(context is Context, id is Id,
             showCSys(context, processedData.orderedPoints[definition.pointIndex].cSys);
         }
 
-        // Remove coincident points to actually make the curve
+        // Remove coincident points to actually make the curve.
         const cleanPoints = cleanupPoints(processedData.orderedPoints);
 
         if (size(cleanPoints) < 2 && !definition.isPeriodic)
@@ -585,7 +585,7 @@ export const routingCurve = defineFeature(function(context is Context, id is Id,
             throw regenError(ErrorStringEnum.ROUTING_CURVE_AT_LEAST_THREE_DISTINCT_POINTS, ["points"]);
         }
 
-        // Compute final positions, derivatives/radii
+        // Compute final positions, derivatives/radii.
         positions = extractPositions(cleanPoints);
         var bendRadii = extractBendRadii(cleanPoints, definition.bendRadius);
         var derivatives = extractDerivatives(context, cleanPoints);
@@ -600,7 +600,7 @@ export const routingCurve = defineFeature(function(context is Context, id is Id,
                 bendRadii = append(bendRadii, processedData.orderedPoints[0].overrideBendRadius ? processedData.orderedPoints[0].pointBendRadius : definition.bendRadius);
             }
         }
-        // Make the points and curve
+        // Make the points and curve.
         if (definition.keepPoints)
         {
             createPoints(context, id, positions);
@@ -636,9 +636,9 @@ export const routingCurve = defineFeature(function(context is Context, id is Id,
     }, { "hiddenReferences" : qNothing() });
 
 
-//==================================================================
-//======================== Input processing ========================
-//==================================================================
+// ==================================================================
+// ======================== Input processing ========================
+// ==================================================================
 
 function checkInputs(context is Context, definition is map)
 {
@@ -912,25 +912,25 @@ function processOrthogonalPath(context is Context, definition is map) returns ma
             definition.points[size(definition.points) - 1].sortZ = Sort.PLUS_Y;
             definition.points[size(definition.points) - 1].dzEntity = targetEntity;
 
-            if (entityXDistance > minRoutingDistance && entityYDistance > minRoutingDistance) // Entity is in front, but offset enough so that we can take path directly to entity then make next turn towards entity
+            if (entityXDistance > minRoutingDistance && entityYDistance > minRoutingDistance) // Entity is in front, but offset enough so that we can take path directly to entity then make next turn towards entity.
             {
                 definition.points[size(definition.points) - 1].dz = 0 * inch;
             }
-            else // Entity is not offset enough for a turn, we need to stop early to leave room for a turn
+            else // Entity is not offset enough for a turn, we need to stop early to leave room for a turn.
             {
                 definition.points[size(definition.points) - 1].dz = minRoutingDistance;
             }
         }
-        else // Entity is opposite direction of current route direction, travel min routing distance so we can make a turn
+        else // Entity is opposite direction of current route direction, travel min routing distance so we can make a turn.
         {
             definition.points[size(definition.points) - 1].dz = minRoutingDistance;
         }
     }
-    else if (definition.orthoSolverCounter == 2) // X or Y
+    else if (definition.orthoSolverCounter == 2) // X or Y.
     {
 
     }
-    else if (definition.orthoSolverCounter == 3) // X, Y, or Z
+    else if (definition.orthoSolverCounter == 3) // X, Y, or Z.
     {
 
     }
@@ -1059,9 +1059,9 @@ function getInputCSVPoints(definition is map) returns array
     return points;
 }
 
-//==================================================================
-//======================== Point processing ========================
-//==================================================================
+// ==================================================================
+// ======================== Point processing ========================
+// ==================================================================
 
 function addNewPoints(context is Context, definition is map, points is array, overwrite is boolean) returns map
 {
@@ -1109,9 +1109,9 @@ function addNewPoints(context is Context, definition is map, points is array, ov
     return definition;
 }
 
-//==================================================================
-//============================== CSys ==============================
-//==================================================================
+// ==================================================================
+// ============================== CSys ==============================
+// ==================================================================
 
 function processCSys(context is Context, vertex is Query) returns CoordSystem
 {
@@ -1135,9 +1135,9 @@ function processCSys(context is Context, vertex is Query, base is CoordSystem) r
     return base;
 }
 
-//==================================================================
-//========================== Manipulators ==========================
-//==================================================================
+// ==================================================================
+// ========================== Manipulators ==========================
+// ==================================================================
 
 function addManipulatorsAsNeeded(context is Context, id is Id, definition is map, processedData is map, points is array)
 {
@@ -1167,7 +1167,7 @@ function addPointsManipulator(context is Context, id is Id, points is array, ind
     {
         return;
     }
-    // We remove the position of the currently selected point because the point manipulator would interfere with the triad manipulator
+    // We remove the position of the currently selected point because the point manipulator would interfere with the triad manipulator.
     const pointsWithoutIndex = removeElementAt(points, index);
     const pointManip = pointsManipulator({
                 "points" : pointsWithoutIndex,
@@ -1275,7 +1275,7 @@ function triadManipulatorHandler(context is Context, definition is map, triadTra
         var thisPoint = definition.points[definition.pointIndex];
         const lastPoint = definition.points[definition.pointIndex - 1];
 
-        // Reset the up to entity selections
+        // Reset the up to entity selections.
         thisPoint.sortX = Sort.PLUS_X;
         thisPoint.sortY = Sort.PLUS_X;
         thisPoint.sortZ = Sort.PLUS_X;
@@ -1288,7 +1288,7 @@ function triadManipulatorHandler(context is Context, definition is map, triadTra
         thisPoint.dyEntity = qNothing();
         thisPoint.dzEntity = qNothing();
 
-        // Activate the up to entity in the drag direction
+        // Activate the up to entity in the drag direction.
         if (thisPoint.dx != lastPoint.dx && thisPoint.dx != 0 * inch)
         {
             thisPoint.sortX = Sort.PLUS_Y;
@@ -1306,7 +1306,7 @@ function triadManipulatorHandler(context is Context, definition is map, triadTra
         }
 
         definition.points[definition.pointIndex] = thisPoint;
-        //Pascoe (End)
+        // Pascoe (End)
     }
     else
     {
@@ -1414,9 +1414,9 @@ function addPointsToSegment(context is Context, index is number, definition is m
     return definition;
 }
 
-//==================================================================
-//=========================== Ortho path ===========================
-//==================================================================
+// ==================================================================
+// =========================== Ortho path ===========================
+// ==================================================================
 
 function getOrthoSolutionNumber(context is Context, definition is map) returns number
 {
@@ -1594,9 +1594,9 @@ function addOrthoPathPoints(context is Context, id is Id, definition is map) ret
     return definition;
 }
 
-//==================================================================
-//======================== Data gathering ==========================
-//==================================================================
+// ==================================================================
+// ======================== Data gathering ==========================
+// ==================================================================
 
 // Takes the raw unprocessed definition, returns a map with an orderedPoints array and a baseCSys field.
 // orderedPoints is the same as points, but ordered by point index, with each point having the following additional fields:
@@ -1641,7 +1641,7 @@ function processRawPoints(context is Context, definition is map) returns map
                 catch
                 {
                     invalidPathsParameters = append(invalidPathsParameters, invalidPathPrefix ~ toString(i) ~ invalidPathSuffix);
-                    point.position = WORLD_ORIGIN; // In case there's a relative point afterwards
+                    point.position = WORLD_ORIGIN; // In case there's a relative point afterwards.
                     orderedPoints[i] = point;
                     continue;
                 }
@@ -1659,7 +1659,7 @@ function processRawPoints(context is Context, definition is map) returns map
                                 "edge" : edgeQuery,
                                 "parameter" : edgeParameter
                             }).frame;
-                if (path.flipped[tangentResult.edgeIndices[0]] != point.flipCSys) // Only flip if only one is true
+                if (path.flipped[tangentResult.edgeIndices[0]] != point.flipCSys) // Only flip if only one is true.
                 {
                     point.cSys.zAxis *= -1;
                 }
@@ -1678,60 +1678,60 @@ function processRawPoints(context is Context, definition is map) returns map
         const cSysPlane = plane(point.cSys);
         var newOrigin = worldToPlane3D(cSysPlane, point.cSys.origin);
 
-        if (point.sortX == Sort.PLUS_Y) // Up to Entity
+        if (point.sortX == Sort.PLUS_Y) // Up to Entity.
         {
             var upToVector = extractUpToVector(context, point, point.dxEntity);
 
             if (upToVector != undefined)
             {
-                // Bold debug color for extra visibility
+                // Bold debug color for extra visibility.
                 addDebugPoint(context, upToVector, DebugColor.RED);
                 addDebugPoint(context, upToVector, DebugColor.RED);
                 addDebugPoint(context, upToVector, DebugColor.RED);
 
-                // Plane coords
+                // Plane coords.
                 const local = worldToPlane3D(cSysPlane, upToVector);
                 newOrigin[0] = local[0];
             }
         }
-        if (point.sortY == Sort.PLUS_Y) // Up to Entity
+        if (point.sortY == Sort.PLUS_Y) // Up to Entity.
         {
             var upToVector = extractUpToVector(context, point, point.dyEntity);
 
             if (upToVector != undefined)
             {
-                // Bold debug color for extra visibility
+                // Bold debug color for extra visibility.
                 addDebugPoint(context, upToVector, DebugColor.GREEN);
                 addDebugPoint(context, upToVector, DebugColor.GREEN);
                 addDebugPoint(context, upToVector, DebugColor.GREEN);
 
-                // Plane coords
+                // Plane coords.
                 const local = worldToPlane3D(cSysPlane, upToVector);
                 newOrigin[1] = local[1];
             }
         }
-        if (point.sortZ == Sort.PLUS_Y) // Up to Entity
+        if (point.sortZ == Sort.PLUS_Y) // Up to Entity.
         {
             var upToVector = extractUpToVector(context, point, point.dzEntity);
 
             if (upToVector != undefined)
             {
-                // Bold debug color for extra visibility
+                // Bold debug color for extra visibility.
                 addDebugPoint(context, upToVector, DebugColor.CYAN);
                 addDebugPoint(context, upToVector, DebugColor.CYAN);
                 addDebugPoint(context, upToVector, DebugColor.CYAN);
 
-                // Plane coords
+                // Plane coords.
                 const local = worldToPlane3D(cSysPlane, upToVector);
                 newOrigin[2] = local[2];
             }
         }
 
-        // Convert local measurements back to world coords
+        // Convert local measurements back to world coords.
         newOrigin = planeToWorld3D(cSysPlane) * newOrigin;
 
         // Relocate the coord system up to the reference entity
-        // This allows all previous code to work as intended with manipulators
+        // This allows all previous code to work as intended with manipulators.
         point.cSys = coordSystem(newOrigin, point.cSys.xAxis, point.cSys.zAxis);
         // Pascoe (End)
 
@@ -1873,9 +1873,9 @@ function cleanupPoints(points is array) returns array
     return cleanPoints;
 }
 
-//==================================================================
-//=========================== Edit logic ===========================
-//==================================================================
+// ==================================================================
+// =========================== Edit logic ===========================
+// ==================================================================
 
 /**
  * Edit logic function for routing curve.
@@ -2031,7 +2031,7 @@ function deduplicateIndices(indices is array) returns array
 
 function processAddedOrRemovedPoints(oldDefinition is map, definition is map) returns map
 {
-    // In case the current point has been deleted, we use the previous current point
+    // In case the current point has been deleted, we use the previous current point.
     const index = getArrayIndexOfPointWithIndex(oldDefinition.points, oldDefinition.pointIndex);
     const currentPoint = oldDefinition.points[index];
     // If there are points added by the array button, we need to process them: we copy the currently selected point to the new points.
@@ -2084,7 +2084,7 @@ function pointStepEditLogic(context is Context, id is Id, oldDefinition is map, 
     {
         return definition;
     }
-    // First we check if the points array has changed in size or order
+    // First we check if the points array has changed in size or order.
     if (definition.points == [])
     {
         definition.pointIndex = 0;
@@ -2151,7 +2151,7 @@ function pointStepEditLogic(context is Context, id is Id, oldDefinition is map, 
     {
         definition.points[index].sortXReturned = definition.points[index].sortX;
 
-        // Using up to entity, reset offset
+        // Using up to entity, reset offset.
         if (definition.points[index].sortX == Sort.PLUS_Y)
         {
             definition.points[index].dx = 0 * inch;
@@ -2215,7 +2215,7 @@ function matchNewPointToOldPointInNewCSys(context is Context, oldDefinition is m
         definition.points[arrayParameterIndex].dz = 0 * meter;
         return definition;
     }
-    // The goal is to keep the position we had in oldDefinition
+    // The goal is to keep the position we had in oldDefinition.
     const oldPointInNewCSys = fromWorld(newProcessedData.orderedPoints[definition.pointIndex].cSys, oldProcessedData.orderedPoints[definition.pointIndex].position);
     definition.points[arrayParameterIndex].dx = oldPointInNewCSys[0];
     definition.points[arrayParameterIndex].dy = oldPointInNewCSys[1];
@@ -2223,9 +2223,9 @@ function matchNewPointToOldPointInNewCSys(context is Context, oldDefinition is m
     return definition;
 }
 
-//==================================================================
-//======================= Geometry creation ========================
-//==================================================================
+// ==================================================================
+// ======================= Geometry creation ========================
+// ==================================================================
 
 function createPoints(context is Context, id is Id, points is array)
 {
@@ -2254,19 +2254,19 @@ function createMateConnectors(context is Context, id is Id, definition is map, p
                 const thisOrigin = positions[i];
                 const zDir = normalize(thisOrigin - lastOrigin);
 
-                // Mate Connector A
+                // Mate Connector A.
                 const originA = i > 1 ? lastOrigin + definition.bendRadius * zDir : lastOrigin;
                 opMateConnector(context, id + "mateConnector" + i + "A", {
                             "coordSystem" : coordSystem(plane(originA, zDir)),
                             "owner" : wireQuery
                         });
 
-                // Mate Connector B
+                // Mate Connector B.
                 if (i < (size(positions) - 1))
                 {
                     const nextOrigin = positions[i + 1];
                     const roughXDir = normalize(nextOrigin - thisOrigin);
-                    const xDir = makePerpendicularVector(roughXDir, zDir); // this is now exactly perpendicular to zDir
+                    const xDir = makePerpendicularVector(roughXDir, zDir); // This is now exactly perpendicular to zDir.
                     const cSys = coordSystem(thisOrigin - definition.bendRadius * zDir, xDir, zDir);
 
                     opMateConnector(context, id + "mateConnector" + i + "B", {
@@ -2274,9 +2274,9 @@ function createMateConnectors(context is Context, id is Id, definition is map, p
                                 "owner" : wireQuery
                             });
                 }
-                else // Last point
+                else // Last point.
                 {
-                    // Mate Connector C
+                    // Mate Connector C.
                     opMateConnector(context, id + "mateConnector" + i + "C", {
                                 "coordSystem" : coordSystem(plane(thisOrigin, zDir)),
                                 "owner" : wireQuery
@@ -2290,7 +2290,7 @@ function createMateConnectors(context is Context, id is Id, definition is map, p
 function makePerpendicularVector(preferredDirection is Vector, referenceDirection is Vector) returns Vector
 {
     // Remove the component of preferredDirection along referenceDirection
-    // This gives a vector perpendicular to referenceDirection but close to preferredDirection
+    // This gives a vector perpendicular to referenceDirection but close to preferredDirection.
     return normalize(preferredDirection - referenceDirection * dot(preferredDirection, referenceDirection));
 }
 
@@ -2321,9 +2321,9 @@ function makeInterpolatedSpline(context is Context, id is Id, points is array, d
     opFitSpline(context, id + "fitSpline", splineDefinition);
 }
 
-//==================================================================
-//======================== Display utlities ========================
-//==================================================================
+// ==================================================================
+// ======================== Display utlities ========================
+// ==================================================================
 
 function showCSys(context is Context, cSys is CoordSystem)
 {
@@ -2371,9 +2371,9 @@ function showInterpolatedSplineDerivatives(context is Context, points is array, 
     }
 }
 
-//==================================================================
-//========================= Other utlities =========================
-//==================================================================
+// ==================================================================
+// ========================= Other utlities =========================
+// ==================================================================
 
 function getArrayIndexOfPointWithIndex(points is array, index is number) returns number
 {

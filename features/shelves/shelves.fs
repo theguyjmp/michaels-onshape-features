@@ -186,7 +186,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                             "parameter" : vector(0.5, 0.5)
                         });
 
-                //const evalPlaneYdirection = vector(0, 0, 1);//cross(-evalPlane.normal, evalPlane.x); //Y direction of a plane
+                // const evalPlaneYdirection = vector(0, 0, 1);//cross(-evalPlane.normal, evalPlane.x); //Y direction of a plane
                 const localCsys = planeToCSys(evalPlane);
                 const bbox = evBox3d(context, {
                             "topology" : definition.groups[i].sideFaces,
@@ -226,7 +226,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                     const distanceToBottom = evDistance(context, {
                                     "side0" : bottomReference,
                                     "side1" : bottomPlane
-                                }).distance; //measuringFunctionPascoe(id, context, i, qUnion([bottomReference, bottomEdge]), true);
+                                }).distance; // measuringFunctionPascoe(id, context, i, qUnion([bottomReference, bottomEdge]), true);
 
                     if (definition.groups[i].entryMethod == entryMethod.REFERENCE)
                     {
@@ -384,8 +384,8 @@ export function autoSection(context is Context, id is Id, oldDefinition is map, 
     {
         for (var i = 0; i < size(definition.groups); i += 1)
         {
-            //if (oldDefinition == {}) // Only do anything on preselection /////////////////
-            //return definition;
+            // if (oldDefinition == {}) // Only do anything on preselection /////////////////
+            // return definition;
 
             if (size(evaluateQuery(context, definition.groups[i].mergeScope)) == 0)
             {

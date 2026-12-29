@@ -343,7 +343,7 @@ export function TextFunctionPascoe(
         var edges = qNothing();
         const evFaces = evaluateQuery(context, toThicken);
 
-        // Loop through all of the faces to get the boundaries of each one
+        // Loop through all of the faces to get the boundaries of each one.
         for (var i = 0; i < size(evFaces); i += 1)
         {
             edges = qUnion([edges, qLoopEdges(evFaces[i])]);

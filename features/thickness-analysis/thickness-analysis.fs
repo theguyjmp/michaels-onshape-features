@@ -7,13 +7,13 @@
 
 
 FeatureScript 1777;
-//import(path : "onshape/std/geometry.fs", version : "1777.0");
+// import(path : "onshape/std/geometry.fs", version : "1777.0");
 import(path : "onshape/std/common.fs", version : "2144.0");
 
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f", version : "dc78e9b85c9f16ea9e131d3f");
 
-// Face split projection type enum
+// Face split projection type enum.
 import(path : "12312312345abcabcabcdeff/83a2fdeb51f4c56bc122ab48/ec739638f0a117a475a744af", version : "155a377406ed42a609656207");
 
 
@@ -95,8 +95,8 @@ annotation { "Feature Type Name" : "Thickness analysis",
 export const thicknessAnalysis = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
-        //Get work space units work around. Reference kevin_o_toole_1
-        //https://forum.onshape.com/discussion/comment/43969#Comment_43969
+        // Get work space units work around. Reference kevin_o_toole_1
+        // https://forum.onshape.com/discussion/comment/43969#Comment_43969
         annotation { "Name" : "Invisible length", "UIHint" : UIHint.ALWAYS_HIDDEN }
         isLength(definition.units, {
                         (inch) : [-10000, 1.0, 10000],
@@ -189,7 +189,7 @@ export const thicknessAnalysis = defineFeature(function(context is Context, id i
                 definition.showMeasuringNodes,
                 ColorsConst[toString(definition.color)]);
 
-            //Create variables for min, max, and any distance that exceeds the limits
+            // Create variables for min, max, and any distance that exceeds the limits.
             for (var i = 0; i < size(analyzeThickness.faceMap.face); i += 1)
             {
                 const category = analyzeThickness.faceMap.category[i];
@@ -306,7 +306,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
 
                         if (nodeIndex == faceCount)
                         {
-                            //get document units
+                            // Get document units.
                             var unitMultiplyer = switch (units) {
                                     (inch) : inch,
                                     (meter) : meter,
@@ -316,7 +316,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
                                     (yard) : yard,
                                 };
 
-                            //distance array name work around
+                            // Distance array name work around.
                             var unitsString;
 
                             if (unitMultiplyer == 0.025400000000000002 * meter)
@@ -411,7 +411,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
 
     for (var i = 0; i < size(faceMap.face); i += 1)
     {
-        //Category check
+        // Category check.
         var category = Category.NEUTRAL;
         var rgb;
 
@@ -439,7 +439,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
 
         faceMap.category = append(faceMap.category, category);
 
-        //Color gradient
+        // Color gradient.
         if (category == Category.NEUTRAL || category == Category.SMALLEST || category == Category.LARGEST)
         {
             const calculateRGB = colorGradientPascoe(
@@ -516,7 +516,7 @@ export function faceGridPascoe(id, context, face, uCount is number, vCount is nu
         }
 
         // Depricated
-        // Now we can split the face directly with a curve
+        // Now we can split the face directly with a curve.
 
         // if (splitFace)
         // {
@@ -581,7 +581,7 @@ export function faceGridPascoe(id, context, face, uCount is number, vCount is nu
     return toReturn;
 }
 
-//Reference: https://stackoverflow.com/questions/30143082/how-to-get-color-value-from-gradient-by-percentage-with-javascript
+// Reference: https://stackoverflow.com/questions/30143082/how-to-get-color-value-from-gradient-by-percentage-with-javascript
 /**
  * Creates a color map of red, green, and blue based on a fraction from 0 to 1 and the three base colors. Gradient effect will be produced if this is placed in a for loop with fadeFraction values ranging from 0 to 1.
  *
@@ -608,7 +608,7 @@ export function colorGradientPascoe(fadeFraction, rgbColor1, rgbColor2, rgbColor
     {
         fade = fade * 2;
 
-        // Find which interval to use and adjust the fade percentage
+        // Find which interval to use and adjust the fade percentage.
         if (fade >= 1)
         {
             fade -= 1;

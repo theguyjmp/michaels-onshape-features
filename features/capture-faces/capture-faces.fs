@@ -55,7 +55,7 @@ export const proximityPattern = defineFeature(function(context is Context, id is
 
                 currentLayer = nextLayer;
 
-                // Safety check: if no new faces are found, stop searching
+                // Safety check: if no new faces are found, stop searching.
                 if (evaluateQuery(context, currentLayer) == [])
                     break;
             }

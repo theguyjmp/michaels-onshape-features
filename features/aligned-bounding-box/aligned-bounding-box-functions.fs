@@ -194,7 +194,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
             boxMap.csys = evMateConnector(context, { "mateConnector" : definition.mate });
         }
 
-        // Apply rotation optimizations based on user settings
+        // Apply rotation optimizations based on user settings.
         if (definition.rotation == Rotation.ROTATE_ALL)
         {
             var p = 1;
@@ -204,7 +204,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
 
             if (definition.quality == Quality.HIGH_QUALITY)
             {
-                // Multi-pass rotation for precision
+                // Multi-pass rotation for precision.
                 boxMap = smallestBox(context, id + p, definition, boxMap.csys, AXIS.xAxis, maxLoopCount);
                 boxMap = smallestBox(context, id + p, definition, boxMap.csys, AXIS.yAxis, maxLoopCount);
                 boxMap = smallestBox(context, id + p, definition, boxMap.csys, AXIS.zAxis, maxLoopCount);
@@ -266,7 +266,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
                 if (definition.offsets)
                     boxMap.bbox = extendBox3d(boxMap.bbox, definition.offset, 0);
 
-                // Create the cuboid
+                // Create the cuboid.
                 fCuboid(context, id + "cuboid1", {
                             "corner1" : boxMap.bbox.minCorner,
                             "corner2" : boxMap.bbox.maxCorner
@@ -276,13 +276,13 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
                 toColor = cube;
                 toReturn.boxQuery = cube;
 
-                // Orient cuboid to the calculated coordinate system
+                // Orient cuboid to the calculated coordinate system.
                 opTransform(context, id + "transform1", {
                             "bodies" : cube,
                             "transform" : transform(XY_PLANE, plane(boxMap.csys))
                         });
 
-                // Delete/Offset/Surface logic
+                // Delete/Offset/Surface logic.
                 if (surfaceCheck == 1)
                 {
                     const cubeFaces = qCreatedBy(id + "cuboid1", EntityType.FACE);
@@ -305,7 +305,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
 
                 if (surfaceCheck < 2)
                 {
-                    // Only set properties if we're not in xyzOnly mode
+                    // Only set properties if we're not in xyzOnly mode.
                     if (!definition.xyzOnly)
                     {
                         setProperty(context, { "entities" : toColor, "propertyType" : PropertyType.APPEARANCE, "value" : color(.5, .8, 1, .3) });
@@ -373,7 +373,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
             setVariable(context, "box" ~ vCount ~ "_Z", bboxSize[2]);
         }
     }
-    else // Two vertices logic
+    else // Two vertices logic.
     {
         const point1 = evVertexPoint(context, { "vertex" : referenceEntities[0] });
         const point2 = evVertexPoint(context, { "vertex" : referenceEntities[1] });
@@ -422,7 +422,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
 
     // PHASE 1: Very coarse 3-point sampling (0, 60, 120 degrees)
     // This gives us a good starting point with only 3 evBox3d calls
-    // Covers 0-180° in 60° segments which is sufficient for finding minimum region
+    // Covers 0-180° in 60° segments which is sufficient for finding minimum region.
     var smallestVolume = 1e15;
     var smallestCsys = csys;
     var smallestBbox;
@@ -431,7 +431,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
     const coarseAngles = [0 * degree, 60 * degree, 120 * degree];
     var bestIndex = 0;
 
-    // Cache for coarse volumes to avoid recomputation
+    // Cache for coarse volumes to avoid recomputation.
     var coarseVolumes = [];
 
     for (var i = 0; i < size(coarseAngles); i += 1)
@@ -485,7 +485,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
     }
     else
     {
-        // 60° is best, use full 0-120° range
+        // 60° is best, use full 0-120° range.
         searchStart = 0 * degree;
         searchEnd = 120 * degree;
         startIndex = 0;
@@ -493,7 +493,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
     }
 
     // PHASE 2: Single refinement point at midpoint
-    // Just 1 evBox3d call instead of 2
+    // Just 1 evBox3d call instead of 2.
     const midPoint = (searchStart + searchEnd) / 2;
     const midBox = bboxRotation(context, id, definition, csys, axis, midPoint);
     const midVol = getBoxVolume(midBox.bbox);
@@ -508,7 +508,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
     if (definition.showMyWork)
         toReturn.allBoxes = append(toReturn.allBoxes, midBox.bbox);
 
-    // Update best if midpoint is better
+    // Update best if midpoint is better.
     if (midVol < smallestVolume)
     {
         smallestVolume = midVol;
@@ -519,10 +519,10 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
 
     // PHASE 3: Parabolic interpolation using cached values
     // Use 3 points: best from coarse, midpoint, and neighbor
-    // Zero additional evBox3d calls - all data is cached
+    // Zero additional evBox3d calls - all data is cached.
     var refinedAngle = bestAngle;
 
-    // Set up points for interpolation
+    // Set up points for interpolation.
     var a1;
     var a2;
     var a3;
@@ -532,11 +532,11 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
 
     if (bestAngle == midPoint)
     {
-        // Midpoint is best, use it as center with boundary neighbors
+        // Midpoint is best, use it as center with boundary neighbors.
         a2 = midPoint;
         v2 = midVol;
 
-        // Use the coarse boundary points
+        // Use the coarse boundary points.
         a1 = searchStart;
         v1 = coarseVolumes[startIndex];
         a3 = searchEnd;
@@ -544,15 +544,15 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
     }
     else
     {
-        // One of coarse points is best
+        // One of coarse points is best.
         a2 = bestAngle;
         v2 = smallestVolume;
 
-        // Use midpoint as one neighbor
+        // Use midpoint as one neighbor.
         a1 = midPoint;
         v1 = midVol;
 
-        // Use the other coarse boundary as second neighbor
+        // Use the other coarse boundary as second neighbor.
         if (bestIndex == 0 || (bestIndex == 1 && midPoint > bestAngle))
         {
             a3 = searchEnd;
@@ -565,7 +565,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
         }
     }
 
-    // Parabolic interpolation formula
+    // Parabolic interpolation formula.
     const h1 = (a2 - a1) / degree;
     const h2 = (a3 - a2) / degree;
     const vDiff1 = v2 - v1;
@@ -578,7 +578,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
         const offset = 0.5 * (h1 * h1 * vDiff2 - h2 * h2 * vDiff1) / denom;
         const interpolatedAngle = a2 - offset * degree;
 
-        // Clamp to valid range
+        // Clamp to valid range.
         if (interpolatedAngle > searchStart && interpolatedAngle < searchEnd)
         {
             refinedAngle = interpolatedAngle;
@@ -586,7 +586,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
     }
 
     // PHASE 4: Final precise evaluation
-    // 1 evBox3d call at interpolated angle
+    // 1 evBox3d call at interpolated angle.
     const finalBox = bboxRotation(context, id, definition, csys, axis, refinedAngle);
     const finalVol = getBoxVolume(finalBox.bbox);
 
@@ -665,7 +665,7 @@ export function bboxRotation(context, id, definition, csys, axis is AXIS, degree
     var rotationAxis;
     if (axis == AXIS.yAxis)
     {
-        // Y axis is not directly available on csys, compute from cross product of Z and X
+        // Y axis is not directly available on csys, compute from cross product of Z and X.
         rotationAxis = cross(csys.zAxis, csys.xAxis);
     }
     else if (axis == AXIS.xAxis)
@@ -870,7 +870,7 @@ function sampleSilhouette(context is Context, definition is map, baseCsys is Coo
 {
     const xA = baseCsys.xAxis;
     const zA = baseCsys.zAxis;
-    const yA = cross(zA, xA); // y-axis is not stored on a CoordSystem
+    const yA = cross(zA, xA); // Y-axis is not stored on a CoordSystem.
 
     var axisDir;
     var uDir;

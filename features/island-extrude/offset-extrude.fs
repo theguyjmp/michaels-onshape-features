@@ -24,7 +24,7 @@ annotation {
 export const islandExtrude = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
-        //Required to create a horizontal tab menu.
+        // Required to create a horizontal tab menu.
         annotation { "Name" : "Operation Type", "UIHint" : "HORIZONTAL_ENUM" }
         definition.operationType is OperationType;
 
@@ -72,7 +72,7 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
     }
     {
         var evalFaces = evaluateQuery(context, definition.face);
-        //var queryAdjacentFaces;
+        // var queryAdjacentFaces;
         var qtyFaces = size(evalFaces);
         var queryExtrudedBody;
         var queryOwnerBody;
@@ -124,7 +124,7 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
                         "offsetDistance" : definition.oppositeDirectionWidth ? definition.offsetWidth : -definition.offsetWidth
                     });
 
-            //queryAdjacentFaces = qUnion([queryAdjacentFaces, adjacentFaces]);
+            // queryAdjacentFaces = qUnion([queryAdjacentFaces, adjacentFaces]);
             queryExtrudedBody = i == 0 ? extrudedBody : qUnion([queryExtrudedBody, extrudedBody]);
             queryOwnerBody = i == 0 ? ownerBody : qUnion([queryOwnerBody, ownerBody]);
         }
@@ -162,7 +162,7 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
     });
 
 
-//Required to create a horizontal tab menu.
+// Required to create a horizontal tab menu.
 export enum OperationType
 {
     annotation { "Name" : "New" }

@@ -106,21 +106,21 @@ export const surfaceMateConnector = defineFeature(function(context is Context, i
             bodies = qCreatedBy(id + "compositePart1", EntityType.BODY);
         }
 
-        // Part color
+        // Part color.
         setProperty(context, {
                     "entities" : bodies,
                     "propertyType" : PropertyType.APPEARANCE,
                     "value" : color(0, 0, 0, .25)
                 });
 
-        // Part name
+        // Part name.
         setProperty(context, {
                     "entities" : bodies,
                     "propertyType" : PropertyType.NAME,
                     "value" : "Surface mate connector"
                 });
 
-        // Not revision managed
+        // Not revision managed.
         setProperty(context, {
                     "entities" : bodies,
                     "propertyType" : PropertyType.CUSTOM,
@@ -128,7 +128,7 @@ export const surfaceMateConnector = defineFeature(function(context is Context, i
                     "value" : "true"
                 });
 
-        // Exclude from BOM
+        // Exclude from BOM.
         setProperty(context, {
                     "entities" : bodies,
                     "propertyType" : PropertyType.EXCLUDE_FROM_BOM,

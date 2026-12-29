@@ -31,7 +31,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
     const evEdges = evaluateQuery(context, edges);
     var splineVectors = [];
 
-    // Get additional edges initially for checking
+    // Get additional edges initially for checking.
     var additionalEdges = qNothing();
     for (var i = 0; i < size(additionalParameters); i += 1)
     {
@@ -43,7 +43,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
 
     for (var i = 0; i < size(evEdges); i += 1)
     {
-        // Check if opposite direction is needed
+        // Check if opposite direction is needed.
         var oppositeDirection = false;
         const startVertex = qEdgeVertex(evEdges[i], true);
         const endVertex = qEdgeVertex(evEdges[i], false);
@@ -98,7 +98,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
         previousStartVertex = startVertex;
         previousEndVertex = endVertex;
 
-        // Per edge spline points if selected
+        // Per edge spline points if selected.
         const isAdditionalEdge = evaluateQuery(context, qIntersection([evEdges[i], additionalEdges]))->size() > 0;
         var parameterStep = 1 / (splinePointsPerEdge - 1);
         var splinePoints = splinePointsPerEdge;
@@ -117,7 +117,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
             }
         }
 
-        // Create parameter array
+        // Create parameter array.
         var parameterArray = [];
         for (var k = 0; k < splinePoints; k += 1)
         {
@@ -127,13 +127,13 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
             }
         }
 
-        //If this is the last edge, use the end of the edge as well
+        // If this is the last edge, use the end of the edge as well
         // if (i == size(evEdges))
         // {
         //     parameterArray = append(parameterArray, 1);
         // }
 
-        // Reverse direction of points if needed
+        // Reverse direction of points if needed.
         parameterArray = oppositeDirection ? reverse(parameterArray) : parameterArray;
 
         debug(context, oppositeDirection, DebugColor.RED);

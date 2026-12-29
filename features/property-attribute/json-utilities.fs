@@ -1,7 +1,7 @@
 FeatureScript 1472;
 import(path : "onshape/std/common.fs", version : "1472.0");
 
-// This Json Util script was written by George Anderson
+// This Json Util script was written by George Anderson.
 
 /** 
  * Methods for converting an arbitrary map or array to a JSON string
@@ -60,7 +60,7 @@ function toJson(value) returns string
 
 function toJson(value is string) returns string
 {
-    return "\"" ~ (value as string) ~ "\""; // Strip off type tag
+    return "\"" ~ (value as string) ~ "\""; // Strip off type tag.
 }
 
 function toJson(value is ValueWithUnits) returns string
@@ -79,7 +79,7 @@ function toJson(value is ValueWithUnits) returns string
 
 
 // -------- Methods for restoring types --------
-// Note: You can also just use parseJsonWithUnits to get back your data with no type information
+// Note: You can also just use parseJsonWithUnits to get back your data with no type information.
 
 export function fromJson(s is string) returns map
 {
@@ -100,7 +100,7 @@ function restore_types(m is map) returns map{
     if (canBeLine(m)) return m as Line;
     if (canBeColor(m)) return m as Color;
     
-    // Otherwise, assume we should just recurse on each element of the map
+    // Otherwise, assume we should just recurse on each element of the map.
     var out = m;
     for (var elem in m){        
         out[elem.key] = restore_types(elem.value);

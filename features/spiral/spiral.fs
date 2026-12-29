@@ -29,10 +29,10 @@ annotation {
 export const Spiral = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
-        //Drop down menu example.
+        // Drop down menu example.
         // annotation { "Name" : "Input Method" } definition.inputMethod is InputMethod;
 
-        //Required to create a horizontal tab menu.
+        // Required to create a horizontal tab menu.
         annotation { "Name" : "3D / 2D", "UIHint" : "HORIZONTAL_ENUM" }
         definition.dimensions is Dimensions;
         annotation { "Name" : "Spiral Body", "UIHint" : "HORIZONTAL_ENUM" }
@@ -121,7 +121,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
         if (definition.dimensions != Dimensions.DIMENSION2D && definition.spiralBody != SpiralBody.SURFACE || definition.dimensions != Dimensions.DIMENSION2D && definition.spiralBody != SpiralBody.CURVE)
         {
 
-            //Required for manipulator.
+            // Required for manipulator.
             var extrudeManipulator is Manipulator = linearManipulator({
                     "base" : evalPlane.origin,
                     "direction" : evalPlane.normal,
@@ -187,7 +187,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
 
         if (definition.spiralType == SpiralType.LOGARITHMIC)
         {
-            startDerivative = -toWorld(spiralOrigin, vector(0, 0, pointHeight) * inch) / 3 * definition.spiralMagnitude; //fitSpline fs divides total height by 3.
+            startDerivative = -toWorld(spiralOrigin, vector(0, 0, pointHeight) * inch) / 3 * definition.spiralMagnitude; // fitSpline fs divides total height by 3.
         }
 
         //__________________________________________________________________________________________________________
@@ -341,7 +341,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
 
                 opMoveFace(context, id + "moveFace1", {
                             "moveFaces" : faceToMove[5],
-                            "transform" : transform(spiralOrigin.zAxis * (-transformHeight * inch)) //Thank you Jake_Rosenfeld !
+                            "transform" : transform(spiralOrigin.zAxis * (-transformHeight * inch)) // Thank you Jake_Rosenfeld !
                         });
             }
 
@@ -363,7 +363,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
 
                 opMoveFace(context, id + "moveFace1", {
                             "moveFaces" : faceToMove[5],
-                            "transform" : transform(spiralOrigin.zAxis * (-transformHeight * inch)) //Thank you Jake_Rosenfeld !
+                            "transform" : transform(spiralOrigin.zAxis * (-transformHeight * inch)) // Thank you Jake_Rosenfeld !
                         });
 
                 var faceToMove2 = evaluateQuery(context, qCreatedBy(id + "loft1", EntityType.FACE));
@@ -622,16 +622,16 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
 
     });
 
-//Required for manipulator.
+// Required for manipulator.
 export function SpiralManipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
     var newDepth is ValueWithUnits = newManipulators["myManipulator"].offset;
     definition.height = abs(newDepth);
-    //definition.invert = newDepth > 0;
+    // definition.invert = newDepth > 0;
     return definition;
 }
 
-//Required to create a horizontal tab menu.
+// Required to create a horizontal tab menu.
 export enum Dimensions
 {
     annotation { "Name" : "3D" }
