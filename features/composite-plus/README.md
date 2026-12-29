@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [composite-plus.fs](composite-plus.fs) | 173 | [Composite+ (Pascoe)](https://cad.onshape.com/documents/e26bd9429f2d13979fc8967a/w/47ef4cae26305ee880eb5584/e/9d4187222f8f0dbe4ee0b8fd) |
+| [composite-plus.fs](composite-plus.fs) | 218 | [Composite+ (Pascoe)](https://cad.onshape.com/documents/e26bd9429f2d13979fc8967a/w/47ef4cae26305ee880eb5584/e/9d4187222f8f0dbe4ee0b8fd) |
 
 Tags: [composite_parts](../../tags/composite_parts.md) · [debug_preview](../../tags/debug_preview.md) · [editing_logic](../../tags/editing_logic.md) · [part_properties](../../tags/part_properties.md)
 

@@ -7,13 +7,21 @@
 
 
 FeatureScript 1890;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1890.0");
 
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
+// Imports an icon.
 icon::import(path : "80ee78dc0c18250fb228247a", version : "29e191b48a1c18b14b894e21");
 
+/**
+ * Enum for how the image size is given.
+ *
+ * @value VALUE : Value.
+ * @value UP_TO_ENTITY : Up to entity.
+ */
 export enum SizeMethod
 {
     annotation { "Name" : "Value" }
@@ -26,6 +34,13 @@ export enum SizeMethod
     // BETWEEN_TWO_ENTITIES
 }
 
+/**
+ * Enum for which image dimension drives the size.
+ *
+ * @value WIDTH : Width.
+ * @value HEIGHT : Height.
+ * @value REFERENCE : Reference.
+ */
 export enum SizeOrientation
 {
     annotation { "Name" : "Width" }
@@ -47,6 +62,7 @@ annotation { "Feature Type Name" : "Image",
 export const image = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Placement and image parameters.
         annotation { "Name" : "Size orientation", "UIHint" : [UIHint.HORIZONTAL_ENUM, UIHint.REMEMBER_PREVIOUS_VALUE] }
         definition.sizeOrientation is SizeOrientation;
 
@@ -56,6 +72,7 @@ export const image = defineFeature(function(context is Context, id is Id, defini
         annotation { "Name" : "Image" }
         definition.image is ImageData;
 
+        // Size parameters.
         if (definition.sizeOrientation != SizeOrientation.REFERENCE)
         {
             annotation { "Name" : "Size input", "UIHint" : [UIHint.SHOW_LABEL, UIHint.REMEMBER_PREVIOUS_VALUE] }
@@ -90,6 +107,7 @@ export const image = defineFeature(function(context is Context, id is Id, defini
         }
         else
         {
+            // Reference scaling parameters.
             annotation { "Name" : "Reference length" }
             isLength(definition.referenceLength, { (inch) : [-10000, 1.0, 10000] } as LengthBoundSpec);
 
@@ -115,6 +133,7 @@ export const image = defineFeature(function(context is Context, id is Id, defini
             isReal(definition.refScale, { (unitless) : [-10000, 1, 10000] } as RealBoundSpec);
         }
 
+        // Rotation, centering and appearance parameters.
         annotation { "Group Name" : "Settings", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Rotate" }
@@ -136,11 +155,13 @@ export const image = defineFeature(function(context is Context, id is Id, defini
             definition.removeBorders is boolean;
         }
         
+        // Adds the CADSharp link to the dialog.
         cadsharpUrlPredicate(definition);
     }
     {
         var toDelete = qNothing();
 
+        // Gets the plane of the location mate connector.
         definition.evalPlane = plane(evMateConnector(context, {
                         "mateConnector" : definition.location
                     }));
@@ -148,10 +169,12 @@ export const image = defineFeature(function(context is Context, id is Id, defini
         // Rotate image.
         definition.evalPlane = rotationAround(line(definition.evalPlane.origin, definition.evalPlane.normal), -definition.rotate) * definition.evalPlane;
 
+        // Sizes the image from the distance to the up to entity.
         if (definition.sizeMethod == SizeMethod.UP_TO_ENTITY)
         {
             var measurePlane;
 
+            // Calculates the sketch corners from the width or the height.
             if (definition.sizeOrientation == SizeOrientation.WIDTH || definition.sizeOrientation == SizeOrientation.REFERENCE)
                 measurePlane = plane(definition.evalPlane.origin, definition.evalPlane.x, yAxis(definition.evalPlane));
             else if (definition.sizeOrientation == SizeOrientation.HEIGHT)
@@ -196,11 +219,13 @@ export const image = defineFeature(function(context is Context, id is Id, defini
             definition.secondCornerX = definition.imageHeight / 2 * definition.aspectRatio * (1 - definition.centerX / 100);
         }
 
+        // Adds the manipulators and the line of the reference length.
         if (definition.sizeOrientation == SizeOrientation.REFERENCE)
         {
             const p1 = planeToWorld(definition.evalPlane, vector(definition.firstCornerX, definition.firstCornerY));
             const p2 = planeToWorld(definition.evalPlane, vector(definition.secondCornerX, definition.firstCornerY));
 
+            // Places the reference points relative to the bottom edge of the image.
             var referencePlane = plane(p1, definition.evalPlane.normal, p2 - p1);
 
             var ref1 = planeToWorld3D(referencePlane) * vector(definition.x1, definition.y1, 0 * inch);
@@ -245,7 +270,7 @@ export const image = defineFeature(function(context is Context, id is Id, defini
 
             if (definition.needsRefresh)
             {
-                // //Added 3 debug entities so that the debug color is brighter.
+                // Draws the line three times so that the debug color is brighter. Yellow means a refresh is needed.
                 addDebugLine(context, ref1, ref2, DebugColor.YELLOW);
                 addDebugLine(context, ref1, ref2, DebugColor.YELLOW);
                 addDebugLine(context, ref1, ref2, DebugColor.YELLOW);
@@ -258,18 +283,26 @@ export const image = defineFeature(function(context is Context, id is Id, defini
             }
         }
 
-        // OS doesn't support transparent, stack up 10 transparent images to make opaque.
+        // Onshape doesn't support transparency, so up to 10 transparent images are stacked to make it opaque.
         for (var i = 0; i < definition.alpha; i += 1)
         {
             createImage(context, id + i, definition);
         }
 
+        // Deletes temporary bodies.
         if (!isQueryEmpty(context, toDelete))
             opDeleteBodies(context, id + "deleteBodiesCleanUp", {
                         "entities" : toDelete
                     });
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates one image sketch on the location plane.
+ *
+ * @param definition {map} : Feature definition holding the image, plane and corners.
+ */
 function createImage(context, id, definition)
 {
     const evalPlane = plane(evMateConnector(context, {
@@ -280,6 +313,7 @@ function createImage(context, id, definition)
             "sketchPlane" : definition.evalPlane
         });
 
+    // Places the image between the calculated corners.
     skImage(sketch1, "image1", {
                 "blobInfo" : definition.image,
                 "firstCorner" : vector(definition.firstCornerX, definition.firstCornerY),
@@ -288,6 +322,7 @@ function createImage(context, id, definition)
 
     skSolve(sketch1);
 
+    // Hides the sketch borders by shrinking the sketch and moving it back to the plane.
     if (definition.removeBorders)
     {
         const entities = qCreatedBy(id + "sketch1", EntityType.BODY);
@@ -304,6 +339,16 @@ function createImage(context, id, definition)
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Stores the dragged reference points and marks the reference as needing a refresh.
+ *
+ * @param definition {map} : Feature definition.
+ * @param newManipulators {map} : Changed manipulators.
+ *
+ * @return {map} : The updated definition.
+ */
 export function manipChange(context is Context, definition is map, newManipulators is map) returns map
 {
     if (definition.sizeOrientation == SizeOrientation.REFERENCE)
@@ -326,10 +371,23 @@ export function manipChange(context is Context, definition is map, newManipulato
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the reference scale and rescales the image when the reference length changes or on refresh.
+ *
+ * @param oldDefinition {map} : Definition before the change.
+ * @param definition {map} : Definition after the change.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters set by the user.
+ *
+ * @return {map} : The updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
     
+    // Calculates the scale from the distance between the reference points.
     if (definition.sizeOrientation == SizeOrientation.REFERENCE)
     {
         const ref1 = vector(definition.x1, definition.y1, 0 * inch);
@@ -344,6 +402,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         definition.sizeMethod = SizeMethod.VALUE;
     }
 
+    // Applies the scale to the image and reference points.
     if (definition.sizeOrientation == SizeOrientation.REFERENCE && (oldDefinition.referenceLength != definition.referenceLength || definition.refresh))
     {
         definition.imageWidth *= definition.refScale;

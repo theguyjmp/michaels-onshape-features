@@ -42,11 +42,13 @@ import(path : "onshape/std/tool.fs", version : "1777.0");
 import(path : "onshape/std/valueBounds.fs", version : "1777.0");
 import(path : "onshape/std/vector.fs", version : "1777.0");
 
+// Bounds for the rho and magnitude values.
 const FILLET_RHO_BOUNDS =
 {
             (unitless) : [0.0, 0.5, 0.99999]
         } as RealBoundSpec;
 
+// Radius bounds of the variable fillet points.
 const VR_BLEND_BOUNDS =
 {
             (meter) : [0, 0.005, 500], // Allows zero.
@@ -79,9 +81,7 @@ const EDGE_INTERIOR_PARAMETER_BOUNDS_SPEC =
 const FS_VARIABLE_RADIUS_ARC_LENGTH_PARAMETERIZATION = false; // For better performance. Must use name different from definition map keys
 // [evDistance], [evEdgeTangentLine] etc. called in conjunction with variable radius fillet should use this as value of arcLengthParameterization
 
-/**
-* Feature performing an [opFillet] or [opFullRoundFillet].
- */
+// Feature performing an [opFillet] or [opFullRoundFillet].
 annotation {
         "Feature Type Name" : "Analyze fillet",
         "Manipulator Change Function" : "manipulatorChange",
@@ -93,6 +93,7 @@ annotation {
 export const analyzeFillet = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Analysis parameters.
         annotation { "Name" : "Analyze fillet", "Default" : true }
         definition.analyzeFillet is boolean;
 
@@ -111,6 +112,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
         annotation { "Name" : "Debug color", "Default" : true }
         definition.debugColor is boolean;
 
+        // Selection parameters.
         annotation { "Name" : "Fillet type", "UIHint" : UIHint.ALWAYS_HIDDEN }
         definition.filletType is FilletType;
 
@@ -138,6 +140,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
             definition.centerFaces is Query;
         }
 
+        // Propagation, measurement and cross section parameters.
         annotation { "Name" : "Tangent propagation", "Default" : true }
         definition.tangentPropagation is boolean;
 
@@ -177,6 +180,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
 
             if (definition.blendControlType == BlendControlType.RADIUS)
             {
+                // Variable fillet parameters.
                 annotation { "Name" : "Variable fillet" }
                 definition.isVariable is boolean;
 
@@ -210,6 +214,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
                             }
                         }
 
+                        // Radius values at points along edges.
                         annotation { "Name" : "Points on edges", "Item name" : "point on edge",
                                     "Item label template" : "[#pointOnEdgeRadius] #edge",
                                     "UIHint" : UIHint.PREVENT_ARRAY_REORDER }
@@ -246,6 +251,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
 
                 if (definition.crossSection != FilletCrossSection.CURVATURE)
                 {
+                    // Edge overflow and corner parameters.
                     annotation { "Name" : "Allow edge overflow", "Default" : true }
                     definition.allowEdgeOverflow is boolean;
 
@@ -276,10 +282,12 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
             }
         }
         
+        // Adds the CADSharp link to the dialog.
         cadsharpUrlPredicate(definition);
     }
     {
 
+        // Gets the coordinate system and plane of the split direction, from a face or a mate connector.
         var localCsys;
         var localPlane;
 
@@ -301,6 +309,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
             localPlane = plane(localCsys);
         }
 
+        // Measures the bounding box of the part along the split direction.
         const ownerBody = makeRobustQuery(context, qOwnerBody(definition.entities));
 
         const bbox = evBox3d(context, {
@@ -318,6 +327,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
         // Adjust z by manipulator 2 offset.
         z = z - definition.offset2 - definition.offset1;
 
+        // Calculates the spacing between sections.
         const step = z / definition.sectionCount;
 
         // Reverse direction if needed.
@@ -326,6 +336,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
             localPlane = plane(localPlane.origin, -localPlane.normal, localPlane.x);
         }
 
+        // Creates the planes that hold the two offset manipulators.
         const manipPlane = localPlane;
 
         // Adjust local plane with the manip offset.
@@ -334,6 +345,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
         // Manip plane 2.
         const manipPlane2 = plane(planeToWorld3D(manipPlane) * vector(0 * inch, 0 * inch, z2), -localPlane.normal, localPlane.x);
 
+        // Adds the start and end offset manipulators.
         var manipDef = {};
 
         manipDef.linearManip1 = linearManipulator({
@@ -356,6 +368,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
             var toSplit = ownerBody;
             var toDelete = qNothing();
 
+            // Splits the part into sections, ignoring planes that miss it.
             for (var i = 0; i < definition.sectionCount; i += 1)
             {
                 if (i > 0)
@@ -385,6 +398,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
                 }
             }
 
+            // Deletes the temporary split planes.
             if (!isQueryEmpty(context, toDelete))
             {
                 opDeleteBodies(context, id + "deleteBodies1", {
@@ -392,6 +406,7 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
                         });
             }
 
+            // Fillets each selection on its own so that one failure does not stop the others.
             const entities = definition.entities;
             const evEdges = evaluateQuery(context, entities);
 
@@ -438,6 +453,14 @@ export const analyzeFillet = defineFeature(function(context is Context, id is Id
         });
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a full round fillet. Throws a regeneration error if any selection is active sheet metal.
+ *
+ * @param topLevelId : The id of the feature.
+ * @param definition {map} : Feature definition holding the side faces and faces to round.
+ */
 function performFullRoundFillet(context is Context, topLevelId is Id, definition is map)
 {
     const allSelections = qUnion([definition.side1Face, definition.side2Face, definition.centerFaces]);
@@ -448,12 +471,21 @@ function performFullRoundFillet(context is Context, topLevelId is Id, definition
     opFullRoundFillet(context, topLevelId, definition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds the fillet manipulators and fillets the edges. A failed fillet highlights the part instead.
+ *
+ * @param topLevelId : The id of the feature.
+ * @param definition {map} : Feature definition.
+ */
 function performEdgeFillet(context is Context, topLevelId is Id, definition is map)
 {
     try
     {
         definition.allowEdgeOverflow = (definition.crossSection == FilletCrossSection.CURVATURE) ? true : definition.allowEdgeOverflow;
 
+        // Adds a radius or width manipulator, or point manipulators for a variable fillet.
         if (definition.blendControlType != BlendControlType.RADIUS || !definition.isVariable)
         {
             try(addFilletManipulator(context, topLevelId, definition));
@@ -467,6 +499,7 @@ function performEdgeFillet(context is Context, topLevelId is Id, definition is m
                 try(addPointOnEdgeManipulators(context, topLevelId, definition));
             }
         }
+        // Fillets the selection, handling sheet metal in newer versions.
         if (isAtVersionOrLater(context, FeatureScriptVersionNumber.V575_SHEET_METAL_FILLET_CHAMFER))
         {
             sheetMetalAwareFillet(context, topLevelId, definition);
@@ -477,6 +510,7 @@ function performEdgeFillet(context is Context, topLevelId is Id, definition is m
             opFillet(context, topLevelId, definition);
         }
 
+        // Hides the variable fillet info while the defaults are unchanged.
         if (!definition.defaultsChanged) // Defaults did not change, suppress info if needed.
         {
             var result = getFeatureStatus(context, topLevelId);
@@ -488,6 +522,7 @@ function performEdgeFillet(context is Context, topLevelId is Id, definition is m
     }
     catch
     {
+        // Highlights the part that failed to fillet, and colors it if Debug color is checked.
         debug(context, qOwnerBody(definition.entities), DebugColor.RED);
 
         if (definition.debugColor)
@@ -522,8 +557,12 @@ function performEdgeFillet(context is Context, topLevelId is Id, definition is m
 // }
 
 
-/*
- * Call sheetMetalCornerBreak on active sheet metal entities and opFillet on the remaining entities
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calls sheetMetalCornerBreak on active sheet metal entities and opFillet on the remaining entities.
+ *
+ * @param definition {map} : Feature definition.
  */
 function sheetMetalAwareFillet(context is Context, id is Id, definition is map)
 {
@@ -536,6 +575,7 @@ function sheetMetalAwareFillet(context is Context, id is Id, definition is map)
         throw regenError(ErrorStringEnum.FILLET_SELECT_EDGES, ["entities"]);
     }
 
+    // Rejects options that sheet metal does not support, then breaks the corners.
     if (hasSheetMetalQueries)
     {
         if (definition.blendControlType == BlendControlType.WIDTH)
@@ -558,6 +598,7 @@ function sheetMetalAwareFillet(context is Context, id is Id, definition is map)
         callSubfeatureAndProcessStatus(id, sheetMetalCornerBreak, context, id + "smFillet", cornerBreakDefinition);
     }
 
+    // Fillets the other entities.
     if (hasNonSheetMetalQueries)
     {
         definition.entities = separatedQueries.nonSheetMetalQueries;
@@ -565,17 +606,31 @@ function sheetMetalAwareFillet(context is Context, id is Id, definition is map)
     }
 }
 
+// Manipulator ids.
 const FILLET_RADIUS_MANIPULATOR = "filletRadiusManipulator";
 const FILLET_WIDTH_MANIPULATOR = "filletWidthManipulator";
 const POINT_ON_EDGE_MANIPULATOR = "pointOnEdgeManipulator";
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the manipulator id for the quantity being edited, radius or width.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {string} : Manipulator id.
+ */
 function getManipulatorId(definition is map) returns string
 {
     return definition.blendControlType == BlendControlType.RADIUS ? FILLET_RADIUS_MANIPULATOR : FILLET_WIDTH_MANIPULATOR;
 }
 
-/*
- * Create a linear manipulator for the fillet
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a linear manipulator for the fillet radius or width.
+ *
+ * @param definition {map} : Feature definition.
  */
 function addFilletManipulator(context is Context, id is Id, definition is map)
 {
@@ -585,11 +640,13 @@ function addFilletManipulator(context is Context, id is Id, definition is map)
     {
         // Convert given radius and edge topology into origin, direction, and offset.
         const origin = evEdgeTangentLine(context, { "edge" : operativeEntity, "parameter" : 0.5 }).origin;
+        // Finds the drag direction between the two adjacent faces.
         const normals = try(findSurfaceNormalsAtEdge(context, operativeEntity, origin));
         if (normals != undefined && !parallelVectors(normals[0], normals[1]))
         {
             const direction = normalize(normals[0] + normals[1]);
 
+            // Reverses the drag range for convex edges.
             var convexity = 1.0;
             const bounds = boundsRange(BLEND_BOUNDS);
             var minDragValue = bounds[0];
@@ -602,6 +659,7 @@ function addFilletManipulator(context is Context, id is Id, definition is map)
                 maxDragValue = -tempMin;
             }
 
+            // Converts the radius or width to the manipulator offset.
             var offset;
             if (definition.blendControlType == BlendControlType.RADIUS)
             {
@@ -629,8 +687,12 @@ function addFilletManipulator(context is Context, id is Id, definition is map)
     }
 }
 
-/*
- * Create linear tangtential manipulators for points on edges with the variable radii
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates linear tangential manipulators for the points on edges that have variable radii.
+ *
+ * @param definition {map} : Feature definition.
  */
 function addPointOnEdgeManipulators(context is Context, id is Id, definition is map)
 {
@@ -638,6 +700,7 @@ function addPointOnEdgeManipulators(context is Context, id is Id, definition is 
     {
         return;
     }
+    // Loops through the point settings, each limited to one edge.
     for (var ii = 0; ii < size(definition.pointOnEdgeSettings); ii += 1)
     {
         var setting = definition.pointOnEdgeSettings[ii];
@@ -665,6 +728,16 @@ function addPointOnEdgeManipulators(context is Context, id is Id, definition is 
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Stores the dragged offsets of the two section manipulators.
+ *
+ * @param definition {map} : Feature definition.
+ * @param newManipulators {map} : Changed manipulators.
+ *
+ * @return {map} : The updated definition.
+ */
 export function manipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
     // if (newManipulators["linearManip0"] is map)
@@ -745,10 +818,14 @@ export function manipulatorChange(context is Context, definition is map, newMani
 //     return definition;
 // }
 
-/*
- * Find the final element in the qlv.
- * If it is an edge, return it.
- * If it is a face, return one of its edges arbitrarily
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the last selected edge, or one edge of the last selected face. Throws if nothing is selected.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {query} : The edge that carries the manipulator.
  */
 function findManipulationEntity(context is Context, definition is map) returns Query
 {
@@ -765,9 +842,15 @@ function findManipulationEntity(context is Context, definition is map) returns Q
     throw {};
 }
 
-/*
- * Find surface normals at the point closest to edgePoint on the two faces attached to the given edge.
- * Returns undefined if the edge does not have two faces adjacent to it.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the normals of the two faces attached to an edge, at the points closest to a point on the edge.
+ *
+ * @param edge {query} : The edge to evaluate.
+ * @param edgePoint {Vector} : Point on the edge.
+ *
+ * @return {array} : Two face normals, or undefined when the edge has fewer than two adjacent faces.
  */
 function findSurfaceNormalsAtEdge(context is Context, edge is Query, edgePoint is Vector)
 {
@@ -789,21 +872,35 @@ function findSurfaceNormalsAtEdge(context is Context, edge is Query, edgePoint i
     return normals;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Checks whether an edge is convex.
+ *
+ * @param edge {query} : The edge to check.
+ *
+ * @return {boolean} : True for a convex edge.
+ */
 function isEdgeConvex(context is Context, edge is Query) returns boolean
 {
     return evEdgeConvexity(context, { "edge" : edge }) == EdgeConvexityType.CONVEX;
 }
 
-/*
- * The distance from the center of a corner-inscribed circle to the corner itself is:
- * radius / cos(0.5 * angle between surface normals)
- * Therefore, the distance between the outer ege of the circle and the corner (the offset of the manipulator) is:
- * (radius / cos(0.5 * angle between surface normals)) - radius
- * So:
- * offset = radius * ((1.0 / cos(0.5 * angle between surface normals)) - 1.0)
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the ratio between the manipulator offset and the fillet radius.
+ *
+ * @param normalArray {array} : The two surface normals at the edge.
+ *
+ * @return {number} : Unitless ratio of offset to radius.
  */
 function findRadiusToOffsetRatio(normalArray is array) returns number
 {
+    // The distance from the center of a corner inscribed circle to the corner itself is
+    // radius / cos(0.5 * angle between surface normals).
+    // The manipulator offset is the distance between the outer edge of the circle and the corner, so
+    // offset = radius * ((1.0 / cos(0.5 * angle between surface normals)) - 1.0).
     return (1.0 / cos(0.5 * angleBetween(normalArray[0], normalArray[1]))) - 1.0;
 }
 

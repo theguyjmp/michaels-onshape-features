@@ -8,9 +8,16 @@
 
 FeatureScript 1837;
 import(path : "onshape/std/geometry.fs", version : "1837.0");
+// Imports the feature icon and description image.
 icon::import(path : "8fc73943b11207220e466c25", version : "919f46ed746192b304ad64fa");
 descImage::import(path : "c2943fc5f089b1d162550e53", version : "c0b6f146608d968806126720");
 
+/**
+ * Enum for what is created to simulate regeneration time.
+ *
+ * @value SPHERE : Spheres.
+ * @value VARIABLE : Variables.
+ */
 export enum TestType
 {
     annotation { "Name" : "Sphere" }
@@ -19,6 +26,13 @@ export enum TestType
     VARIABLE,
 }
 
+/**
+ * Enum for the sphere diameter.
+ *
+ * @value METER : 1 meter.
+ * @value CENTIMETER : 1 centimeter.
+ * @value KILOMETER : 1 kilometer.
+ */
 export enum Diameter
 {
     annotation { "Name" : "1m " }
@@ -29,6 +43,7 @@ export enum Diameter
     KILOMETER
 }
 
+// Size and triangle count of each diameter option.
 const sizes = {
         METER : { "size" : meter, "triangles" : 6821 },
         CENTIMETER : { "size" : centimeter, "triangles" : 5861 },
@@ -43,6 +58,7 @@ annotation {
 export const regenSim = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Test type parameters.
         annotation { "Name" : "Type", "UIHint" : UIHint.SHOW_LABEL }
         definition.testType is TestType;
 
@@ -60,6 +76,7 @@ export const regenSim = defineFeature(function(context is Context, id is Id, def
             isAnything(definition.variableValue);
         }
 
+        // Quantity and option parameters.
         annotation { "Name" : "Magnitude (qty)", "Description" : "Quantity of spheres to impact regen time." }
         isInteger(definition.magnitude, { (unitless) : [0, 1, 10000000] } as IntegerBoundSpec);
 
@@ -76,6 +93,7 @@ export const regenSim = defineFeature(function(context is Context, id is Id, def
         definition.suppress is boolean;
     }
     {
+        // Warns about very large quantities.
         if (definition.magnitude >= 5000)
         {
             reportFeatureInfo(context, id, "WARNING: With this feature, Onshape slows exponentially after a magnitude of 5,000 and stops functioning after 30,000.");
@@ -85,6 +103,7 @@ export const regenSim = defineFeature(function(context is Context, id is Id, def
         {
             var toDelete = qNothing();
 
+            // Creates one sphere or variable per unit of magnitude.
             for (var i = 0; i < definition.magnitude; i += 1)
             {
                 if (definition.testType == TestType.SPHERE)
@@ -101,6 +120,7 @@ export const regenSim = defineFeature(function(context is Context, id is Id, def
                 }
             }
 
+            // Deletes the test spheres.
             if (definition.delete && !isQueryEmpty(context, toDelete))
             {
                 opDeleteBodies(context, id + "deleteBodies1", {
@@ -108,6 +128,7 @@ export const regenSim = defineFeature(function(context is Context, id is Id, def
                         });
             }
 
+            // Stores the estimated triangle count.
             if (definition.createVariables)
                 setVariable(context, "triangles", definition.magnitude * sizes[toString(definition.diameter)].triangles);
         }

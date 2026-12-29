@@ -9,6 +9,7 @@
 FeatureScript 1378;
 import(path : "onshape/std/geometry.fs", version : "1378.0");
 
+// Imports the feature icon.
 icon::import(path : "8a3bcd40d4e3b2607cf99ec9", version : "4ec6c080cb7bfbf9bb299987");
 
 
@@ -84,21 +85,21 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
 
             var bodiesToDelete;
 
+            // Loops through each face group.
             for (var g = 0; g < size(definition.groups); g += 1)
             {
 
-                //___________________________________________________________________________________________________________
-                //
-                //                                   Finds the bottom edge of selected face.
-                //___________________________________________________________________________________________________________
+                // Finds the bottom edge of selected face.
 
                 if (definition.splitType == splitType.PANELS)
                 {
+                    // Loops through each selected face.
                     var facesToSplit = evaluateQuery(context, definition.groups[g].faceToSplit);
 
                     for (var i = 0; i < size(facesToSplit); i += 1)
                     {
 
+                        // Finds the bottom edge, or a side edge for a horizontal split.
                         var edges = qAdjacent(facesToSplit[i], AdjacencyType.EDGE, EntityType.EDGE);
                         var centroid = evApproximateCentroid(context, {
                                 "entities" : facesToSplit[i]
@@ -122,11 +123,9 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
                                 "entities" : bottomEdge
                             });
 
-                        //___________________________________________________________________________________________________________
-                        //
-                        //                                              Calculates Widths
-                        //___________________________________________________________________________________________________________
+                        // Calculates Widths.
 
+                        // Works out the panel width and converts the widths into fractions of the edge length.
                         var panelWidth = (bottomEdgeLength - (definition.groups[g].splitPartsQuantity + 1) * definition.stileWidth) / definition.groups[g].splitPartsQuantity;
 
                         if (definition.groups[g].excludeEnds)
@@ -138,6 +137,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
                         var transformDistancePercentage = (panelWidth + definition.stileWidth) / bottomEdgeLength;
                         var stileWidthPercentage = definition.stileWidth / bottomEdgeLength;
 
+                        // Finds the points on the edge where each panel starts and ends.
                         var queryPoints = [];
 
                         for (var i = 0; i < definition.groups[g].splitPartsQuantity; i += 1)
@@ -178,6 +178,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
                             queryPoints = append(queryPoints, point2);
                         }
 
+                        // Creates a plane at each point.
                         var count = -1;
                         var querySplitPlanes = [];
 
@@ -196,6 +197,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
                         }
 
 
+                        // Splits the faces or parts with each plane.
                         var count2 = -1;
                         var querySplitBodies = [];
                         querySplitBodies = append(querySplitBodies, qOwnerBody(facesToSplit[i]));
@@ -239,6 +241,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
                     }
                 }
 
+                // Deletes the helper planes.
                 opDeleteBodies(context, id + g + "deleteBodies1", {
                             "entities" : bodiesToDelete,
                         });
@@ -251,6 +254,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
 
         if (definition.splitType == splitType.PLANE_POINTS)
         {
+            // Takes the split direction from the reference plane or face.
             const direction = extractDirection(context, definition.referencePlane);
             const refPlane = plane(vector(0, 0, 0) * inch, direction);
             const evalPoints = evaluateQuery(context, definition.points);
@@ -258,6 +262,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
             var splitPlanes = [];
             var bodiesToDelete;
 
+            // Creates a plane at each point.
             for (var i = 0; i < size(evaluateQuery(context, definition.points)); i += 1)
             {
 
@@ -283,6 +288,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
             var tools = pointPlanes;
 
 
+            // Splits by each plane in turn.
             for (var i = 0; i < size(pointPlanes); i += 1)
             {
 
@@ -311,6 +317,7 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
                 }
             }
 
+            // Deletes the helper planes.
             opDeleteBodies(context, id + "deleteBodies1", {
                         "entities" : bodiesToDelete
                     });
@@ -320,7 +327,13 @@ export const splitPattern = defineFeature(function(context is Context, id is Id,
 
     });
 
-// Required to create a horizontal tab menu.
+/**
+ * Enum for the split type. Required to create a horizontal tab menu.
+ *
+ * @value STANDARD : Standard.
+ * @value PANELS : Stiles and rails.
+ * @value PLANE_POINTS : Planes through picked points.
+ */
 export enum splitType
 {
     annotation { "Name" : "Standard" }
@@ -333,7 +346,12 @@ export enum splitType
     PLANE_POINTS
 }
 
-// Required to create a drop down menu.
+/**
+ * Enum for the split method. Required to create a drop down menu.
+ *
+ * @value PART : Split parts.
+ * @value FACE : Split faces.
+ */
 export enum splitMethod
 {
     annotation { "Name" : "Part" }
@@ -343,7 +361,12 @@ export enum splitMethod
     FACE
 }
 
-// Required to create a drop down menu.
+/**
+ * Enum for the split direction. Required to create a drop down menu.
+ *
+ * @value VERTICAL : Vertical.
+ * @value HORIZONTAL : Horizontal.
+ */
 export enum splitDirection
 {
     annotation { "Name" : "Vertical" }
@@ -352,4 +375,3 @@ export enum splitDirection
     annotation { "Name" : "Horizontal" }
     HORIZONTAL
 }
-

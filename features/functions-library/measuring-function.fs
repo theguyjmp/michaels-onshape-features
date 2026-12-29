@@ -1,4 +1,5 @@
 FeatureScript 1549;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1549.0");
 
 // If you would like to get the current documents units for rounding, place this in the precondition of your feature:
@@ -19,6 +20,16 @@ import(path : "onshape/std/geometry.fs", version : "1549.0");
 // Reference: measure multiple by Jason G, Thanks Jason!
 // https://cad.onshape.com/documents/ae5a7898d688af24f3831820/v/944bb5d5b4dcf1591689be91/e/d41b87348a35784df8a45f08
 
+/**
+ * Measures the length of one entity, or the distance between two.
+ * Returns zero if the measurement fails.
+ *
+ * @param currentLoopCount {number} : Loop index of the caller, used to keep operation ids unique.
+ * @param faceEdgeOrPointToMeasureBetween {query} : One edge to measure, or two entities to measure between.
+ * @param debugColorBoolean {boolean} : Highlights the measurement in green.
+ *
+ * @return {length} : Returns the measured length or distance.
+ */
 export function measuringFunctionPascoe(id is Id, context is Context,
     currentLoopCount,
     faceEdgeOrPointToMeasureBetween,
@@ -51,12 +62,14 @@ export function measuringFunctionPascoe(id is Id, context is Context,
         {
             var entity0 = evaluateQuery(context, entitiesThisLoop)[0];
 
+            // Finds the type of the first entity.
             const entity0EdgeLogic = size(evaluateQuery(context, qEntityFilter(entity0, EntityType.EDGE))) == 1;
             const entity0PointLogic = size(evaluateQuery(context, qEntityFilter(entity0, EntityType.VERTEX))) == 1;
             const entity0FaceLogic = size(evaluateQuery(context, qEntityFilter(entity0, EntityType.FACE))) == 1;
             const entity0VectorLogic = isLengthVector(entity0);
             var entity0Origin;
 
+            // Finds the type of the second entity.
             var entity1 = evaluateQuery(context, entitiesThisLoop)[1];
             const entity1EdgeLogic = size(evaluateQuery(context, qEntityFilter(entity1, EntityType.EDGE))) == 1;
             const entity1PointLogic = size(evaluateQuery(context, qEntityFilter(entity1, EntityType.VERTEX))) == 1;
@@ -65,6 +78,7 @@ export function measuringFunctionPascoe(id is Id, context is Context,
             var entity1Origin;
 
             // Vector to vertex.
+            // Turns position vectors into points.
             if (entity0VectorLogic)
             {
                 opPoint(context, id + currentLoopCount + "point0", {
@@ -100,11 +114,13 @@ export function measuringFunctionPascoe(id is Id, context is Context,
                 entity1 = plane1;
             }
 
+            // Measures the distance between the two entities.
             measure = evDistance(context, {
                         "side0" : entity0,
                         "side1" : entity1
                     });
 
+            // Creates a temporary line along the measured distance.
             if (debugColorBoolean)
             {
                 opFitSpline(context, id + currentLoopCount + "fitSpline", {
@@ -117,6 +133,7 @@ export function measuringFunctionPascoe(id is Id, context is Context,
             distance = measure.distance;
         }
 
+        // Highlights the result.
         if (debugColorBoolean)
         {
             debug(context, colorEntity, DebugColor.GREEN);
@@ -146,6 +163,7 @@ export function measuringFunctionPascoe(id is Id, context is Context,
     //     distance = round(unitlessResult, roundingPrecision) * resultUnit;
     // }
 
+    // Deletes the temporary lines.
     for (var i = 0; i < size(toDelete); i += 1)
     {
         opDeleteBodies(context, id + currentLoopCount + "deleteBodies1" + i, {

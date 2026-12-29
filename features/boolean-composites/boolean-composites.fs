@@ -7,11 +7,13 @@
 
 
 FeatureScript 1458;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1458.0");
 
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f", version : "dc78e9b85c9f16ea9e131d3f");
 
+// Imports shared functions and an icon.
 export import(path : "c7c08274a0d273b9a5f5b47d/9cc283975b51cc46c93878d1/dac5baeb73168dedecff52b9", version : "44ded57474bda15f5b3c3fbd");
 icon::import(path : "128336cb1dd5ff2b8d05714d", version : "3a99347b82c2a261d113f0a7");
 
@@ -24,6 +26,7 @@ annotation {
 export const booleanComposites = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Boolean parameters.
         annotation { "Name" : "Boolean", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.bool is Bool;
 
@@ -39,8 +42,7 @@ export const booleanComposites = defineFeature(function(context is Context, id i
         annotation { "Name" : "Keep tools" }
         definition.keepTools is boolean;
 
-        //_______________________________________________________________________
-        //
+        // Suppression parameters.
         annotation { "Group Name" : "Suppress by logic", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Suppress by logic (1 or 0)" }
@@ -52,21 +54,24 @@ export const booleanComposites = defineFeature(function(context is Context, id i
             annotation { "Name" : "Status", "Default" : "Status: Unsuppressed", "UIHint" : [UIHint.READ_ONLY, UIHint.DISPLAY_SHORT] }
             definition.status is string;
         }
-        //_______________________________________________________________________
 
+        // Adds the CADSharp link to the dialog.
         cadsharpUrlPredicate(definition);
     }
     {
+        // Checks whether the logic input suppresses the feature.
         const suppressed = suppressByLogicFunctionPascoe(id, context, definition).bool;
 
         // Composite part reference: https://cad.onshape.com/documents/f2ea26b1b495cdf788cf4a7d/v/30412eadc6245d3e9059ca55/e/fef978324a54d5ac224c99dc?configuration=default
         if (!suppressed)
         {
+            // Replaces a single composite selection with the parts it contains.
             const compositeCheckTools = size(evaluateQuery(context, qBodyType(definition.tools, BodyType.COMPOSITE))) == 1;
             const compositeCheckTargets = size(evaluateQuery(context, qBodyType(definition.targets, BodyType.COMPOSITE))) == 1;
             var tools = compositeCheckTools ? qContainedInCompositeParts(definition.tools) : definition.tools;
             var targets = compositeCheckTargets ? qContainedInCompositeParts(definition.targets) : definition.targets;
 
+            // Unions the tools, subtracts them from the targets, or keeps the intersection.
             if (definition.bool == Bool.UNION)
             {
                 const toolsArray = evaluateQuery(context, definition.tools);
@@ -112,6 +117,13 @@ export const booleanComposites = defineFeature(function(context is Context, id i
         }
     });
 
+/**
+ * Enum for the boolean operation.
+ *
+ * @value UNION : Union.
+ * @value SUBTRACT : Subtract.
+ * @value INTERSECT : Intersect.
+ */
 export enum Bool
 {
     annotation { "Name" : "Union" }
@@ -123,6 +135,18 @@ export enum Bool
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Applies the CADSharp URL editing logic and updates the suppression status text.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters the user has specified.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
@@ -131,4 +155,3 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
 
     return definition;
 }
-

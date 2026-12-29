@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [offset-adjacent-faces.fs](offset-adjacent-faces.fs) | 65 | [Offset Adjacent Faces (Pascoe)](https://cad.onshape.com/documents/725911b3d26eaad0ab951314/w/1915daf3a2ddbe886b6609db/e/6dee0c37cda944e0b01e5cb0) |
+| [offset-adjacent-faces.fs](offset-adjacent-faces.fs) | 72 | [Offset Adjacent Faces (Pascoe)](https://cad.onshape.com/documents/725911b3d26eaad0ab951314/w/1915daf3a2ddbe886b6609db/e/6dee0c37cda944e0b01e5cb0) |
 
 Tags: [debug_preview](../../tags/debug_preview.md) · [editing_logic](../../tags/editing_logic.md) · [face_editing](../../tags/face_editing.md)
 

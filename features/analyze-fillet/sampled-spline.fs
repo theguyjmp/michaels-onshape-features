@@ -1,4 +1,5 @@
 FeatureScript 1777;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1777.0");
 
 annotation {
@@ -7,6 +8,7 @@ annotation {
 export const approximateSpline = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Edge and spline parameters.
         annotation { "Name" : "Edges", "Filter" : EntityType.EDGE }
         definition.edges is Query;
 
@@ -16,6 +18,7 @@ export const approximateSpline = defineFeature(function(context is Context, id i
         annotation { "Name" : "Close spline" }
         definition.closeSpline is boolean;
 
+        // Point count overrides.
         annotation { "Name" : "Override spline points", "Item name" : "spline points", "Item label template" : "Parameter" }
         definition.parameters is array;
         for (var parameter in definition.parameters)
@@ -31,6 +34,19 @@ export const approximateSpline = defineFeature(function(context is Context, id i
         approximateSplinePascoe(context, id, definition.edges, definition.points, definition.parameters, definition.closeSpline);
     });
 
+/**
+ * Creates a fit spline through points sampled along a chain of edges.
+ *
+ * @param edges {query} : The edges to sample, in chain order.
+ * @param splinePointsPerEdge {number} : Sample points per edge.
+ * @param additionalParameters {array} : Per edge overrides with the keys edge and point.
+ * @param closed {boolean} : Close the spline.
+ *
+ * @return {{
+ *              @field edge {query} : The spline edge.
+ *              @field body {query} : The spline body.
+ * }}
+ */
 export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge, additionalParameters is array, closed is boolean)
 {
     const evEdges = evaluateQuery(context, edges);
@@ -46,6 +62,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
     var previousStartVertex;
     var previousEndVertex;
 
+    // Samples each edge.
     for (var i = 0; i < size(evEdges); i += 1)
     {
         // Check if opposite direction is needed.
@@ -133,7 +150,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
         }
 
 
-        // If this is the last edge, use the end of the edge as well
+        // If this is the last edge, use the end of the edge as well.
         if (i == size(evEdges) - 1)
         {
             parameterArray = append(parameterArray, 1);
@@ -142,6 +159,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
         // Reverse direction of points if needed.
         parameterArray = oppositeDirection ? reverse(parameterArray) : parameterArray;
 
+        // Evaluates the points.
         const results = evEdgeCurvatures(context, {
                     "edge" : evEdges[i],
                     "parameters" : parameterArray
@@ -156,11 +174,13 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
         }
     }
 
+    // Repeats the first point to close the spline.
     if (closed)
     {
         splineVectors = append(splineVectors, splineVectors[0]);
     }
 
+    // Creates the spline.
     opFitSpline(context, id + "fitSpline1", {
                 "points" : splineVectors
             });

@@ -1,6 +1,6 @@
 # Notice
 
-There is no open source licence on this repository as a whole. Copyright headers in the files are kept as they are.
+There is no open source licence on this repository as a whole. Copyright headers in the files are kept as they are. Comments and doc headers were edited for this repository; the code was not.
 
 ## Michael Pascoe / CADSharp
 

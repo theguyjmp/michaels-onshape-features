@@ -8,11 +8,19 @@
 FeatureScript 2695;
 import(path : "onshape/std/common.fs", version : "2695.0");
 
+// Imports the feature icon.
 icon::import(path : "1b4b79baae7fb0ab5ec723e4", version : "c5fac5baaac1542e97d5fe3b");
+// Imports the CADSharp logo and documentation link functions.
 import(path : "12312312345abcabcabcdeff/f2bb4cfe550d510254d4a301/1609b2014b90745ff149a187", version : "da53888e5c57434ff3cd867f");
 export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f", version : "dc78e9b85c9f16ea9e131d3f");
 
 
+/**
+ * Enum for the way the faces are approximated.
+ *
+ * @value FILL : Fill surface with guide points.
+ * @value CONSTRAINED_SURFACE : Constrained surface fitted to sampled points.
+ */
 export enum OperationType
 {
     annotation { "Name" : "Fill" }
@@ -31,9 +39,11 @@ annotation {
 export const approximateFace = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Operation type parameters.
         annotation { "Name" : "Operation type", "UIHint" : [UIHint.SHOW_LABEL, UIHint.REMEMBER_PREVIOUS_VALUE], "Default" : OperationType.CONSTRAINED_SURFACE }
         definition.operationType is OperationType;
 
+        // Sampling settings parameters.
         annotation { "Group Name" : "Settings", "Collapsed By Default" : false }
         {
             annotation { "Name" : "Samples", "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
@@ -93,6 +103,7 @@ export const approximateFace = defineFeature(function(context is Context, id is 
             }
         }
 
+        // Face selection and per face override parameters.
         annotation { "Name" : "Faces", "Item name" : "Face",
                     "Driven query" : "thisFaces",
                     "Item label template" : "#thisFaces",
@@ -165,48 +176,48 @@ export const approximateFace = defineFeature(function(context is Context, id is 
             }
         }
 
+        // CADSharp link parameters.
         cadsharpUrlPredicate(definition);
     }
     {
         ApproximateFaceFunction(context, id, true, definition);
     });
 
+// Keys of the definition map:
+// operationType : OperationType.FILL or OperationType.CONSTRAINED_SURFACE (default).
+// samples : Number of samples across the entire operation. Default 3.
+// border : Border offset percentage. Default 20.
+// replaceFaces : Only shown for FILL. Default false.
+// includeVerticesM : Whether to include vertices in sampling. Default true.
+// sampleExternalBoundaryEdgesM : Whether to sample external boundary edges. Default false.
+// edgeSamplesM, edgeClearanceM : Sample count (default 3) and clearance percentage (default 20) for external edges.
+// sampleInternalBoundaryEdgesM : Whether to sample internal boundary edges. Default false.
+// edgeSamplesInternalM, edgeClearanceInternalM : Sample count (default 3) and clearance percentage (default 10) for internal edges.
+// trimToBoundary : Whether to trim the surface to boundary. Default true.
+// smooth : Whether to smooth the generated surface. Default true.
+// tolerance : Approximation tolerance. Default 0.05 inch.
+// faces : Array of face entries, each with thisFaces, overrideSettings, uSamples, vSamples, b1, b2, b3, b4, includeVertices,
+// sampleExternalBoundaryEdges, edgeSamples, edgeClearance, sampleInternalBoundaryEdges, edgeSamplesInternal and edgeClearanceInternal.
+
 /**
- * (Approximate Face Function) A function for approximating multiple faces into a single surface.
+ * Creates a single approximated surface from multiple faces.
  *
- * @param context {Context} : The current studio context.
- * @param id {Id} : The top level id.
- * @param showDebugPoints {boolean} : Shows the uv debug points. Default `false` . @eg `false`
- * @param definition {{
- *      @field operationType {OperationType} : The selected operation type. Default `OperationType.CONSTRAINED_SURFACE`. @eg `OperationType.CONSTRAINED_SURFACE`
- *      @field samples {number} : Number of samples across the entire operation. Default `3`. @eg `3`
- *      @field border {number} : Border offset percentage. Default `20`. @eg `20`
- *      @field replaceFaces {boolean} : Only shown if `operationType == OperationType.FILL`. Default `false`. @eg `true`
- *      @field includeVerticesM {boolean} : Whether to include vertices in sampling. Default `true`. @eg `true`
- *      @field sampleExternalBoundaryEdgesM {boolean} : Whether to sample external boundary edges. Default `false`. @eg `false`
- *      @field edgeSamplesM {number} : Edge samples count for external boundary. Only shown if `sampleExternalBoundaryEdgesM == true`. Default `3`. @eg `3`
- *      @field edgeClearanceM {number} : Edge clearance percentage for external boundary. Only shown if `sampleExternalBoundaryEdgesM == true`. Default `20`. @eg `20`
- *      @field sampleInternalBoundaryEdgesM {boolean} : Whether to sample internal boundary edges. Default `false`. @eg `false`
- *      @field edgeSamplesInternalM {number} : Edge samples count for internal boundary. Only shown if `sampleInternalBoundaryEdgesM == true`. Default `3`. @eg `3`
- *      @field edgeClearanceInternalM {number} : Edge clearance percentage for internal boundary. Only shown if `sampleInternalBoundaryEdgesM == true`. Default `20`. @eg `20`
- *      @field trimToBoundary {boolean} : Whether to trim the surface to boundary. Default `true`. @eg `true`
- *      @field smooth {boolean} : Whether to smooth the generated surface. Default `true`. @eg `true`
- *      @field tolerance {ValueWithUnits} : Approximation tolerance. Default `0.05 inch`. @eg `0.05 * inch`
- *      @field faces {array} : Array of face configurations with per-face overrides. @eg `[{"thisFaces" : myQuery,"overrideSettings" : false,"uSamples" : 3,"vSamples" : 3,"b1" : 20,"b2" : 20, "b3" : 20,"b4" : 20,"includeVertices" : true,"sampleExternalBoundaryEdges" : false,"edgeSamples" : 3,"edgeClearance" : 20, "sampleInternalBoundaryEdges" : false,"edgeSamplesInternal" : 3,"edgeClearanceInternal" : 20 }]`
- * }}
- *
- * @return {map}
+ * @param showDebugPoints {boolean} : Shows the sampled points as debug points.
+ * @param definition {map} : Feature definition with the keys operationType, settings and faces listed above.
  */
 export function ApproximateFaceFunction(context is Context, id is Id, showDebugPoints is boolean, definition is map)
 {
+    // Bodies to color at the end.
     var toColor = qNothing();
 
+    // Splits the edges of the selected faces into outer and inner boundaries.
     const allFaces = mapArray(definition.faces, data
             =>data.thisFaces)->qUnion();
     const externalBoundaryEdges = qLoopEdges(allFaces);
     const internalBoundaryEdges = qSubtraction(qAdjacent(allFaces, AdjacencyType.EDGE, EntityType.EDGE), externalBoundaryEdges);
     const ownerBody = makeRobustQuery(context, qOwnerBody(externalBoundaryEdges));
 
+    // Loops through each face entry and collects its sample points.
     const arrayQty = size(definition.faces);
     var gridPoints = qNothing();
     var constrainedSurfaceDefinition = { "points" : [] };
@@ -217,11 +228,13 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
 
         var thisDef = {};
 
+        // Keeps only the boundary edges of this entry.
         thisDef.faces = a.thisFaces;
         const thisEdges = qAdjacent(thisDef.faces, AdjacencyType.EDGE, EntityType.EDGE);
         thisDef.externalBoundaryEdges = qIntersection([externalBoundaryEdges, thisEdges]);
         thisDef.internalBoundaryEdges = qIntersection([internalBoundaryEdges, thisEdges]);
 
+        // Uses the entry settings when overridden, otherwise the shared settings.
         if (a.overrideSettings)
         {
             thisDef.sampleExternalBoundaryEdges = a.sampleExternalBoundaryEdges;
@@ -260,6 +273,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
         const qty = size(evFaces);
 
 
+        // Loops through each face of the entry and samples it.
         var edgeSampleQuery = qNothing();
         edgeSampleQuery = thisDef.sampleExternalBoundaryEdges ? thisDef.externalBoundaryEdges : edgeSampleQuery;
 
@@ -287,6 +301,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
             constrainedSurfaceDefinition.points = mergeArrays(constrainedSurfaceDefinition.points, edgeDef.points);
         }
 
+        // Add points along internal edges.
         if (!isQueryEmpty(context, thisDef.internalBoundaryEdges) && thisDef.sampleInternalBoundaryEdges)
         {
             const edgeDef = createConstrainedSurfacePointDefinitionAlongEdge(context, id, thisDef.edgeSamplesInternal, thisDef.edgeSamplesInternal, thisDef.edgeClearanceInternal, thisDef.internalBoundaryEdges, faces);
@@ -301,6 +316,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
         }
     }
 
+    // Fills the outer boundary, guided by the grid points.
     if (definition.operationType == OperationType.FILL)
     {
         opFillSurface(context, id + "opFillSurface1", {
@@ -310,6 +326,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
                     "guideVertices" : gridPoints,
                 });
 
+        // Removes the temporary point bodies.
         const fillSurface = qCreatedBy(id + "opFillSurface1", EntityType.BODY);
         const fillFaces = qCreatedBy(id + "opFillSurface1", EntityType.FACE);
 
@@ -317,6 +334,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
                     "entities" : qOwnerBody(gridPoints)
                 });
 
+        // Replaces the selected faces, or deletes them and joins the fill surface to the body.
         if (definition.replaceFaces)
         {
             try silent
@@ -379,6 +397,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
         // constrainedSurfaceDefinition.points = cullOverlappingVectors(context, constrainedSurfaceDefinition.points, tooCloseToPointTolerance);
         // println(size(constrainedSurfaceDefinition.points));
 
+        // Shows the sample points.
         if (showDebugPoints)
         {
             const sizePoints = size(constrainedSurfaceDefinition.points);
@@ -389,6 +408,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
             }
         }
 
+        // Builds the constrained surface.
         constrainedSurfaceDefinition.tolerance = definition.tolerance;
         constrainedSurfaceDefinition.smooth = definition.smooth;
         // constrainedSurfaceDefinition.references = definition.faces;
@@ -399,6 +419,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
 
         toColor = qUnion([toColor, constrainedSurface]);
 
+        // Splits the surface with the outer boundary edges and removes the outside piece.
         if (definition.trimToBoundary)
         {
             opSplitFace(context, id + "splitFace1", {
@@ -428,6 +449,7 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
         }
     }
 
+    // Colors the new bodies.
     if (!isQueryEmpty(context, toColor))
     {
         setProperty(context, {
@@ -439,9 +461,16 @@ export function ApproximateFaceFunction(context is Context, id is Id, showDebugP
 }
 
 
+/**
+ * Appends every element of one array to another.
+ *
+ * @param array1 {array} : The first array.
+ * @param array2 {array} : The array to append.
+ *
+ * @return {array} : The combined array.
+ */
 function mergeArrays(array1, array2) returns array
 {
-
     const qty2 = size(array2);
 
     for (var i = 0; i < qty2; i += 1)
@@ -532,8 +561,25 @@ function mergeArrays(array1, array2) returns array
 
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates vertices on a UV grid of a face, leaving out points on the boundary edges.
+ *
+ * @param face {query} : Face to sample.
+ * @param uCount {number} : Number of samples in U.
+ * @param vCount {number} : Number of samples in V.
+ * @param boundaryEdges {query} : Edges that grid points must not lie on.
+ * @param b1 {number} : Border offset percentage at the start of U.
+ * @param b2 {number} : Border offset percentage at the end of U.
+ * @param b3 {number} : Border offset percentage at the start of V.
+ * @param b4 {number} : Border offset percentage at the end of V.
+ *
+ * @return {query} : Vertices of a polyline through the points.
+ */
 function createUVPointGrid(context is Context, id is Id, face is Query, uCount is number, vCount is number, boundaryEdges is Query, b1, b2, b3, b4) returns Query
 {
+    // Converts the border percentages to a parameter range.
     const startParameterU = b1 / 100;
     const endParameterU = 1 - b2 / 100;
     const startParameterV = b3 / 100;
@@ -541,6 +587,7 @@ function createUVPointGrid(context is Context, id is Id, face is Query, uCount i
 
     var parameterArray = [];
 
+    // Creates the grid of parameters.
     for (var u = 0; u < uCount; u += 1)
     {
         for (var v = 0; v < vCount; v += 1)
@@ -552,6 +599,7 @@ function createUVPointGrid(context is Context, id is Id, face is Query, uCount i
         }
     }
 
+    // Evaluates the face, skipping parameters that fall outside it.
     const tangentPlanes = evFaceTangentPlanes(context, {
                 "face" : face,
                 "parameters" : parameterArray,
@@ -578,6 +626,7 @@ function createUVPointGrid(context is Context, id is Id, face is Query, uCount i
         }
     }
 
+    // A polyline gives a vertex at each point for use as fill guides.
     opPolyline(context, id + "polyline1", {
                 "points" : vectors
             });
@@ -587,9 +636,25 @@ function createUVPointGrid(context is Context, id is Id, face is Query, uCount i
     return points;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Samples points and normals on a UV grid of a face for a constrained surface.
+ *
+ * @param face {query} : Face to sample.
+ * @param uCount {number} : Number of samples in U.
+ * @param vCount {number} : Number of samples in V.
+ * @param b1 {number} : Border offset percentage at the start of U.
+ * @param b2 {number} : Border offset percentage at the end of U.
+ * @param b3 {number} : Border offset percentage at the start of V.
+ * @param b4 {number} : Border offset percentage at the end of V.
+ *
+ * @return {map} : Map with a points array, each entry holding a point and a normal.
+ */
 function createConstrainedSurfacePointDefinition(context is Context, id is Id, face is Query, uCount is number, vCount is number, b1, b2, b3, b4) returns map
 {
     // var parameterMatrix = zeroMatrix(uCount, vCount);
+    // Converts the border percentages to a parameter range.
     const startParameterU = b1 / 100;
     const endParameterU = 1 - b2 / 100;
     const startParameterV = b3 / 100;
@@ -597,12 +662,12 @@ function createConstrainedSurfacePointDefinition(context is Context, id is Id, f
     var edgeParameterArray = [];
     var parameterArray = [];
 
+    // Creates the grid of parameters.
     for (var u = 0; u < uCount; u += 1)
     {
         for (var v = 0; v < vCount; v += 1)
         {
-            // Map uNorm and vNorm to range [startParameter, endParameter]
-            // parameterMatrix[u][v] = vector(uNorm, vNorm);
+            // Maps uNorm and vNorm to the range from startParameter to endParameter.
             var uNorm = startParameterU + (endParameterU - startParameterU) * (u / (uCount - 1));
             var vNorm = startParameterV + (endParameterV - startParameterV) * (v / (vCount - 1));
 
@@ -632,6 +697,7 @@ function createConstrainedSurfacePointDefinition(context is Context, id is Id, f
     //     tangentPlanes = mergeArrays(tangentPlanes, tanPlanesOnEdge);
     // }
 
+    // Stores the position and normal of each point on the face.
     var constrainedSurfaceDefinition = { "points" : [] };
 
     for (var p in tangentPlanes)
@@ -648,12 +714,26 @@ function createConstrainedSurfacePointDefinition(context is Context, id is Id, f
     return constrainedSurfaceDefinition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Samples points along edges for a constrained surface.
+ *
+ * @param uCount {number} : Number of samples in U.
+ * @param vCount {number} : Number of samples in V.
+ * @param edgeClearance {number} : Percentage of each edge to leave unsampled at both ends.
+ * @param edges {query} : Edges to sample.
+ * @param faces {query} : Faces that the edges belong to.
+ *
+ * @return {map} : Map with a points array, each entry holding a point.
+ */
 function createConstrainedSurfacePointDefinitionAlongEdge(context is Context, id is Id, uCount is number, vCount is number, edgeClearance, edges, faces) returns map
 {
     const startParameter = edgeClearance / 100;
-    const endParameter = 1 - edgeClearance / 100; // End at 1 so that in the end, all vertices of edges will be included.
+    const endParameter = 1 - edgeClearance / 100; // The same clearance is kept from the end of the edge.
     var edgeParameterArray = [];
 
+    // Creates the edge parameters.
     for (var u = 0; u < uCount; u += 1)
     {
         for (var v = 0; v < vCount; v += 1)
@@ -668,6 +748,7 @@ function createConstrainedSurfacePointDefinitionAlongEdge(context is Context, id
     const boundaryEdges = edges;
     const evBoundaryEdges = evaluateQuery(context, boundaryEdges);
     const qtyEdges = size(evBoundaryEdges);
+    // Loops through each edge, sampling it on the closest face.
     for (var i = 0; i < qtyEdges; i += 1)
     {
         const thisEdge = evBoundaryEdges[i];
@@ -686,6 +767,7 @@ function createConstrainedSurfacePointDefinitionAlongEdge(context is Context, id
         tangentPlanes = mergeArrays(tangentPlanes, tanPlanesOnEdge);
     }
 
+    // Stores the position of each point.
     var constrainedSurfaceDefinition = { "points" : [] };
 
     for (var p in tangentPlanes)
@@ -702,6 +784,15 @@ function createConstrainedSurfacePointDefinitionAlongEdge(context is Context, id
     return constrainedSurfaceDefinition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates constrained surface points at vertices.
+ *
+ * @param vertices {query} : Vertices to include.
+ *
+ * @return {map} : Map with a points array, each entry holding a point.
+ */
 function createConstrainedSurfacePointDefinitionAtVertices(context is Context, id is Id, vertices) returns map
 {
 
@@ -711,6 +802,7 @@ function createConstrainedSurfacePointDefinitionAtVertices(context is Context, i
     const qtyVertices = size(evVertices);
     var constrainedSurfaceDefinition = { "points" : [] };
 
+    // Stores the position of each vertex.
     for (var i = 0; i < qtyVertices; i += 1)
     {
         const thisVertex = evVertices[i];

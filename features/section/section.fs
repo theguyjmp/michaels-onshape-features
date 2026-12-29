@@ -7,13 +7,16 @@
 
 
 FeatureScript 1403;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1403.0");
 
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
+// Imports an icon.
 Icon::import(path : "32653366b1560b3242dd56ac", version : "f9525ef2dd13b7c7d203e71d");
 
+// Id of the offset manipulator.
 const MANIPULATOR_ID = "linear";
 
 annotation {
@@ -26,6 +29,7 @@ annotation {
 export const section = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Section type and its selections.
         annotation { "Name" : "Section type", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.sectionType is sectionType;
 
@@ -53,6 +57,7 @@ export const section = defineFeature(function(context is Context, id is Id, defi
             definition.sectionEntity is Query;
         }
 
+        // Direction and part selection options.
         annotation { "Name" : "Opposite direction", "UIHint" : UIHint.OPPOSITE_DIRECTION }
         definition.oppositeDirection is boolean;
 
@@ -70,30 +75,30 @@ export const section = defineFeature(function(context is Context, id is Id, defi
             definition.keepTools is boolean;
         }
 
+        // CADSharp link.
         cadsharpUrlPredicate(definition);
     }
     {
         if (definition.sectionType == sectionType.PLANAR)
         {
-            //________________________________________________________
-            //
-            //               Complex manipulator movement (Part 1)
-            //
+            // Complex manipulator movement (Part 1)
             // by Jake Rosenfeld - https://forum.onshape.com/discussion/15740/manipulator-offset#latest
             // Thank you Jake!
-            //________________________________________________________
 
+            // Finds the section plane.
             var rootPlane = evPlane(context, {
                     "face" : definition.rootPlane
                 });
 
             if (definition.sectionMethod == sectionMethod.UPTOVERTEX)
             {
+                // Moves the plane to the selected vertex.
                 const limitPoint = evVertexPoint(context, { "vertex" : definition.limitEntity });
                 const originalPlane = evPlane(context, { "face" : definition.rootPlane });
                 rootPlane = plane(limitPoint, originalPlane.normal, originalPlane.x);
             }
 
+            // Creates the offset manipulator.
             const manipulatorParameters = getManipulatorParameters(rootPlane, definition.offset, definition.oppositeDirection);
             const manipulator = linearManipulator({
                         "base" : manipulatorParameters.base,
@@ -103,13 +108,12 @@ export const section = defineFeature(function(context is Context, id is Id, defi
                     });
             addManipulators(context, id, { (MANIPULATOR_ID) : manipulator });
 
+            // Creates the plane at the manipulator offset.
             const offsetPlane = plane(manipulator.base + (manipulator.offset * manipulator.direction), manipulator.direction);
 
-            //________________________________________________________
-            //
-            //                      Split Parts
-            //________________________________________________________
+            // Split Parts.
 
+            // Creates a coordinate system on the plane, centered on all parts.
             var all = qAllNonMeshSolidBodies();
             const centroid3d = evApproximateCentroid(context, {
                         "entities" : all
@@ -124,10 +128,12 @@ export const section = defineFeature(function(context is Context, id is Id, defi
                         "cSys" : localCsys
                     });
 
+            // Measures the bounding box of all parts.
             const bboxX = bbox.maxCorner[0] - bbox.minCorner[0];
             const bboxY = bbox.maxCorner[1] - bbox.minCorner[1];
             const bboxZ = bbox.maxCorner[2] - bbox.minCorner[2];
 
+            // Sketches a rectangle large enough to cover the parts.
             const sketchEntities = newSketchOnPlane(context, id + "sketch1", {
                         "sketchPlane" : centroidPlane
                     });
@@ -141,6 +147,7 @@ export const section = defineFeature(function(context is Context, id is Id, defi
             const sketchItems = qCreatedBy(id + "sketch1", EntityType.FACE);
             const sketchToDelete = qCreatedBy(id + "sketch1", EntityType.EDGE);
 
+            // Extrudes the rectangle into the removal tool.
             opExtrude(context, id + "extrude1", {
                         "entities" : sketchItems,
                         "direction" : offsetPlane.normal,
@@ -150,6 +157,7 @@ export const section = defineFeature(function(context is Context, id is Id, defi
 
             const removalTool = qCreatedBy(id + "extrude1", EntityType.BODY);
 
+            // Chooses the parts to section.
             var targets;
 
             if (evaluateQuery(context, definition.partsToSection) != [] && definition.sectionAll == false)
@@ -162,6 +170,7 @@ export const section = defineFeature(function(context is Context, id is Id, defi
                 targets = qSubtraction(all, removalTool);
             }
 
+            // Subtracts the tool from the parts, then removes the sketch edges.
             opBoolean(context, id + "boolean1", {
                         "tools" : removalTool,
                         "operationType" : BooleanOperationType.SUBTRACTION,
@@ -174,11 +183,9 @@ export const section = defineFeature(function(context is Context, id is Id, defi
         }
         else if (definition.sectionType == sectionType.PROJECTED)
         {
-            //________________________________________________________
-            //
-            //                      Split Parts
-            //________________________________________________________
+            // Split Parts.
 
+            // Sorts the section entity into faces, sheets and sketch edges.
             var allParts = qAllNonMeshSolidBodies();
 
             const sectionEntity = definition.sectionEntity;
@@ -189,6 +196,7 @@ export const section = defineFeature(function(context is Context, id is Id, defi
             var splitEntity;
             var toDelete = qNothing();
 
+            // Uses a face or surface directly, or extrudes sketch edges into a surface.
             if (size(face) > 0 || size(surface) > 0)
             {
                 splitEntity = sectionEntity;
@@ -218,16 +226,15 @@ export const section = defineFeature(function(context is Context, id is Id, defi
 
             try
             {
+                // Splits the parts with the tool.
                 opSplitPart(context, id + ("splitPart1"), {
                             "targets" : definition.sectionAll ? allParts : definition.partsToSection,
                             "tool" : splitEntity,
                         });
 
-                //________________________________________________________
-                //
-                //                      Delete Half
-                //________________________________________________________
+                // Delete Half.
 
+                // Marks the half on the chosen side for deletion.
                 const halfDirection = definition.oppositeDirection ? true : false;
                 const half = qSplitBy(id + ("splitPart1"), EntityType.BODY, halfDirection);
 
@@ -239,6 +246,7 @@ export const section = defineFeature(function(context is Context, id is Id, defi
                 reportFeatureWarning(context, id, "Select parts to section");
             }
 
+            // Deletes the removed half and any temporary tools.
             if (size(evaluateQuery(context, toDelete)) != 0)
             {
                 opDeleteBodies(context, id + "deleteBodies1", {
@@ -249,17 +257,28 @@ export const section = defineFeature(function(context is Context, id is Id, defi
 
     });
 
-//________________________________________________________
-//
-//               Complex manipulator movement (Part 2)
-//
+// Complex manipulator movement (Part 2) {
 // by Jake Rosenfeld - https://forum.onshape.com/discussion/15740/manipulator-offset#latest
 // Thank you Jake!
-//________________________________________________________
 
 // Theoretically you could be more discerning about this by calculating it based off of evBox3d of the selected parts.
 const A_VERY_LARGE_DISTANCE = 250 * meter;
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the base, direction and offset of the section manipulator.
+ *
+ * @param rootPlane {Plane} : Plane the offset is measured from.
+ * @param definitionOffset {length} : The offset entered in the feature.
+ * @param oppositeDirection {boolean} : Whether the section is flipped.
+ *
+ * @return {{
+ *              @field base {Vector} : Base point of the manipulator.
+ *              @field direction {Vector} : Direction of the manipulator.
+ *              @field offset {length} : Offset of the manipulator from its base.
+ * }}
+ */
 function getManipulatorParameters(rootPlane is Plane, definitionOffset is ValueWithUnits, oppositeDirection is boolean) returns map
 {
     // Manipulator will always face this direction.
@@ -281,6 +300,16 @@ function getManipulatorParameters(rootPlane is Plane, definitionOffset is ValueW
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Converts a manipulator offset back into the feature offset.
+ *
+ * @param manipulatorOffset {length} : Offset of the manipulator from its base.
+ * @param oppositeDirection {boolean} : Whether the section is flipped.
+ *
+ * @return {length} : Returns the feature offset.
+ */
 function getDefinitionOffsetFromManipulator(manipulatorOffset is ValueWithUnits, oppositeDirection is boolean) returns ValueWithUnits
 {
     // Rearrange the equation from above:
@@ -289,13 +318,23 @@ function getDefinitionOffsetFromManipulator(manipulatorOffset is ValueWithUnits,
     return (oppositeDirection ? -1 : 1) * (manipulatorOffset - A_VERY_LARGE_DISTANCE);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the offset or flips the direction when the manipulator is used.
+ *
+ * @param definition {map} : The feature definition.
+ * @param newManipulators {map} : The changed manipulators.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function manipulatorChange(context is Context, definition is map, newManipulators is map)
 {
     const newOffset = newManipulators[MANIPULATOR_ID].offset;
     if (newOffset < 0 * meter)
     {
-        // Some trickery here.  If the user clicks on the manipulator, treat that as flipping the oppositeDirection button.
-        // this means that if the user ever drags past A_VERY_LARGE_DISTANCE, the manipulator will do something weird.
+        // Some trickery here. If the user clicks on the manipulator, treat that as flipping the oppositeDirection button.
+        // This means that if the user ever drags past A_VERY_LARGE_DISTANCE, the manipulator will do something weird.
         definition.oppositeDirection = !definition.oppositeDirection;
     }
     else
@@ -306,11 +345,16 @@ export function manipulatorChange(context is Context, definition is map, newMani
     return definition;
 }
 
-//________________________________________________________
-//
-//                    Drop down menu
-//________________________________________________________
+// Complex manipulator movement (Part 2) }
 
+// Drop down menu {
+
+/**
+ * Enum for how the section plane is placed.
+ *
+ * @value BLIND : Offset from the selected plane.
+ * @value UPTOVERTEX : Offset from a plane through the selected vertex.
+ */
 export enum sectionMethod
 {
     annotation { "Name" : "Blind" }
@@ -320,11 +364,16 @@ export enum sectionMethod
     UPTOVERTEX
 }
 
-//________________________________________________________
-//
-//                    Type menu
-//________________________________________________________
+// Drop down menu }
 
+// Type menu {
+
+/**
+ * Enum for the section type.
+ *
+ * @value PLANAR : Cut with a plane.
+ * @value PROJECTED : Split with a face, surface or projected sketch.
+ */
 export enum sectionType
 {
     annotation { "Name" : "Planar" }
@@ -334,14 +383,25 @@ export enum sectionType
     PROJECTED
 }
 
-//________________________________________________________
-//
-//                Auto detect section type
-//________________________________________________________
+// Type menu }
+
+// Auto detect section type {
 
 // Reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/577e2aaf45a542f98d9343c7
 // Reference: Alex Kempen - https://forum.onshape.com/discussion/comment/71047#Comment_71047
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Fills the definition from the preselection when the feature is opened.
+ *
+ * @param oldDefinition {map} : The definition before the change.
+ * @param definition {map} : The definition after the change.
+ * @param isCreating {boolean} : True when the feature is being created.
+ * @param specifiedParameters {map} : The parameters the user has set.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function autoSection(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
@@ -349,6 +409,7 @@ export function autoSection(context is Context, id is Id, oldDefinition is map, 
     if (oldDefinition != {}) // Only do anything on preselection.
         return definition;
 
+    // Splits two preselections into a plane and a vertex or part.
     if (size(evaluateQuery(context, definition.rootPlane)) == 2)
     {
         const autoVertex = qEntityFilter(definition.rootPlane, EntityType.VERTEX);
@@ -370,3 +431,5 @@ export function autoSection(context is Context, id is Id, oldDefinition is map, 
 
     return definition;
 }
+
+// Auto detect section type }

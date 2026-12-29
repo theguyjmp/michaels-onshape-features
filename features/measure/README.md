@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [measure.fs](measure.fs) | 320 | [Measure (Pascoe)](https://cad.onshape.com/documents/e0c13dc3836c7dcba155622a/w/c3a138bc21a0284d4afbea62/e/a2290d1b855aec5d8f5af6f3) |
+| [measure.fs](measure.fs) | 360 | [Measure (Pascoe)](https://cad.onshape.com/documents/e0c13dc3836c7dcba155622a/w/c3a138bc21a0284d4afbea62/e/a2290d1b855aec5d8f5af6f3) |
 
 Tags: [array_parameters](../../tags/array_parameters.md) · [curvature_tangency](../../tags/curvature_tangency.md) · [curves_splines](../../tags/curves_splines.md) · [debug_preview](../../tags/debug_preview.md) · [editing_logic](../../tags/editing_logic.md) · [measuring](../../tags/measuring.md) · [string_formatting](../../tags/string_formatting.md) · [variables](../../tags/variables.md)
 

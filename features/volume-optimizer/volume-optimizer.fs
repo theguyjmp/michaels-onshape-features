@@ -12,8 +12,15 @@ import(path : "onshape/std/common.fs", version : "2075.0");
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f", version : "dc78e9b85c9f16ea9e131d3f");
 
+// Imports an icon.
 icon::import(path : "69de3f47dbb700af24ef45d1", version : "f1f29741a59b71314344f6eb");
 
+/**
+ * Enum for the measurement to optimize.
+ *
+ * @value VOLUME : Volume.
+ * @value SURFACE_AREA : Surface area.
+ */
 export enum OptimizingType
 {
     annotation { "Name" : "Volume" }
@@ -22,6 +29,12 @@ export enum OptimizingType
     SURFACE_AREA,
 }
 
+/**
+ * Enum for how the model is changed to reach the target value.
+ *
+ * @value SCALE : Scale.
+ * @value VARIRABLE : Variable pattern.
+ */
 export enum ModifierType
 {
     annotation { "Name" : "Scale" }
@@ -32,6 +45,16 @@ export enum ModifierType
     VARIRABLE,
 }
 
+/**
+ * Enum for the length unit of the target value.
+ *
+ * @value MM : mm.
+ * @value CM : cm.
+ * @value M : m.
+ * @value IN : in.
+ * @value FT : ft.
+ * @value YD : yd.
+ */
 export enum Units
 {
     annotation { "Name" : "mm" }
@@ -48,6 +71,23 @@ export enum Units
     YD,
 }
 
+/**
+ * Enum for how close the result must be to the target value, in target units.
+ *
+ * @value MILLION : 1000000.
+ * @value HUNDRED_THOUSAND : 100000.
+ * @value TEN_THOUSAND : 10000.
+ * @value ONE_THOUSAND : 1000.
+ * @value ONE_HUNDRED : 100.
+ * @value TEN : 10.
+ * @value ONE : 1.
+ * @value ONE_TENTH : .1.
+ * @value ONE_HUNDREDTH : .01.
+ * @value ONE_THOUSANDTH : .001.
+ * @value ONE_TEN_THOUSANDTH : .0001.
+ * @value ONE_HUNDRED_THOUSANDTH : .00001.
+ * @value ONE_MILLIONTH : .000001.
+ */
 export enum OptimizerTolerance
 {
     annotation { "Name" : "1000000" }
@@ -78,6 +118,7 @@ export enum OptimizerTolerance
     ONE_MILLIONTH,
 }
 
+// Volume unit for each length unit.
 const VolumeUnitConstants =
 {
         Units.MM : cubicMillimeter,
@@ -88,6 +129,7 @@ const VolumeUnitConstants =
         Units.YD : cubicYard,
     };
 
+// Area unit for each length unit.
 const AreaUnitConstants =
 {
         Units.MM : squareMillimeter,
@@ -98,6 +140,7 @@ const AreaUnitConstants =
         Units.YD : squareYard,
     };
 
+// Number for each tolerance option.
 const ToleranceConstants = {
         OptimizerTolerance.MILLION : 1000000,
         OptimizerTolerance.HUNDRED_THOUSAND : 100000,
@@ -124,6 +167,7 @@ annotation {
 export const volumeOptimizer = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Target parameters.
         annotation { "Name" : "Optimizing", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.optimizingType is OptimizingType;
 
@@ -133,11 +177,13 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
         annotation { "Name" : "Target units", "UIHint" : UIHint.SHOW_LABEL }
         definition.units is Units;
 
+        // Modifier parameters.
         annotation { "Name" : "Modifier type", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.modifierType is ModifierType;
 
         if (definition.modifierType == ModifierType.SCALE)
         {
+            // Geometry to scale.
             if (definition.optimizingType == OptimizingType.VOLUME)
             {
                 annotation { "Name" : "Bodies to optimize", "Filter" : EntityType.BODY && (BodyType.SOLID || BodyType.COMPOSITE) }
@@ -154,12 +200,14 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
         }
         else if (definition.modifierType == ModifierType.VARIRABLE)
         {
+            // Variable pattern parameters.
             annotation { "Name" : "Variable name" }
             definition.variableName is string;
 
             annotation { "Name" : "Features to modify" }
             definition.featuresToModify is FeatureList;
 
+            // Geometry to measure.
             if (definition.optimizingType == OptimizingType.VOLUME)
             {
                 annotation { "Name" : "Bodies to measure", "Filter" : EntityType.BODY && (BodyType.SOLID || BodyType.COMPOSITE) }
@@ -171,6 +219,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                 definition.facesToMeasure is Query;
             }
 
+            // Solver parameters.
             annotation { "Name" : "Optimizer tolerance", "UIHint" : UIHint.SHOW_LABEL, "Default" : OptimizerTolerance.ONE_TEN_THOUSANDTH }
             definition.optimizerTolerance is OptimizerTolerance;
 
@@ -181,15 +230,18 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
             definition.keepOriginalPart is boolean;
         }
         
+        // Link to CADSharp.
         cadsharpUrlPredicate(definition);
     }
     {
         var finalValue = 0;
+        // Applies the units to the target value.
         const targetUnits = definition.optimizingType == OptimizingType.VOLUME ? VolumeUnitConstants[definition.units] : AreaUnitConstants[definition.units];
         const targetValue = definition.targetValue * targetUnits;
 
         var originalValue;
 
+        // Measures the starting volume or area.
         if (definition.optimizingType == OptimizingType.VOLUME)
         {
             originalValue = evVolume(context, {
@@ -206,6 +258,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
 
         const originalDifference = targetValue - originalValue;
 
+        // Scales the bodies once by the factor that reaches the target.
         if (definition.modifierType == ModifierType.SCALE)
         {
             const scaleOrigin = evMateConnector(context, {
@@ -214,6 +267,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
 
             var bodiesToScale;
 
+            // Gets the bodies to scale.
             if (definition.optimizingType == OptimizingType.VOLUME)
             {
                 bodiesToScale = definition.bodiesToScale;
@@ -223,6 +277,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                 bodiesToScale = qOwnerBody(definition.facesToScale);
             }
 
+            // Volume grows with the cube of the scale factor and area with the square.
             const exponent = definition.optimizingType == OptimizingType.VOLUME ? (1 / 3) : (1 / 2);
             const scaleFactor = (targetValue / originalValue) ^ exponent;
             const thisTransform = scaleNonuniformly(scaleFactor, scaleFactor, scaleFactor, scaleOrigin);
@@ -232,6 +287,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                         "transform" : thisTransform
                     });
         }
+        // Changes the variable step by step until the measured value is within tolerance.
         else if (definition.modifierType == ModifierType.VARIRABLE)
         {
             const originalVariable = getVariable(context, definition.variableName);
@@ -244,10 +300,12 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
             var toDelete = qNothing();
             var surfaceFaceQuery = definition.facesToMeasure;
 
+            // Loops until the target is reached or the maximum number of iterations is used.
             for (var i = 0; i < definition.solverIterations; i += 1)
             {
                 count = i + 1;
 
+                // Patterns the features in place so they rebuild with the current variable value.
                 const remainingTransform = getRemainderPatternTransform(context, {
                             "references" : qCreatedBy(definition.featuresToModify)
                         });
@@ -266,6 +324,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                 var entitiesToCheck;
                 var currentValue;
 
+                // Measures the volume of the new bodies.
                 if (definition.optimizingType == OptimizingType.VOLUME)
                 {
                     entitiesToCheck = copyParts;
@@ -275,6 +334,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                                 "accuracy" : VolumeAccuracy.HIGH
                             });
                 }
+                // Measures the area of the new faces that match the selected faces.
                 else if (definition.optimizingType == OptimizingType.SURFACE_AREA)
                 {
                     // entitiesToCheck = qAdjacent(copyParts, AdjacencyType.VERTEX, EntityType.FACE);
@@ -283,6 +343,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                     const evalFaces = evaluateQuery(context, surfaceFaceQuery);
                     var matchedFaces = qNothing();
 
+                    // Matches each selected face to the closest new face.
                     for (var k = 0; k < size(evalFaces); k += 1)
                     {
                         const faceOrigin = evFaceTangentPlane(context, {
@@ -302,6 +363,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                             });
                 }
 
+                // Halves and reverses the step when the result moved further from the target.
                 const targetDifference = targetValue - currentValue;
                 const currentFromOriginal = currentValue - originalValue;
 
@@ -310,17 +372,20 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                     percentMultiplyer *= -0.5; // Decrease the percentage multiplier.
                 }
 
+                // Updates the variable for the next iteration.
                 optimizedVariable = optimizedVariable * (1 + percentMultiplyer);
                 setVariable(context, definition.variableName, optimizedVariable);
 
                 lastTargetDifference = targetDifference;
 
+                // Stops when the result is within tolerance.
                 if (abs(targetDifference) <= ToleranceConstants[definition.optimizerTolerance] * targetUnits)
                 {
                     break;
                 }
             }
 
+            // Reports the number of iterations used.
             reportFeatureInfo(context, id, count ~ " iterations to solve.");
 
             // With the target variable calculated, perform the pattern once so that downstream features aren't broken when the values change pattern quantities.
@@ -336,6 +401,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                         "fullFeaturePattern" : true
                     }, remainingTransform);
 
+            // Sets the appearance of the final bodies.
             const finalCopy = qCreatedBy(id + "FeaturePatternFinal", EntityType.BODY);
 
             setProperty(context, {
@@ -345,6 +411,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                     });
 
 
+            // Highlights the measured faces and marks the original geometry for deletion if it is not kept.
             if (definition.optimizingType == OptimizingType.SURFACE_AREA)
             {
                 debug(context, surfaceFaceQuery, DebugColor.GREEN);
@@ -362,6 +429,7 @@ export const volumeOptimizer = defineFeature(function(context is Context, id is 
                 }
             }
 
+            // Deletes the temporary copies.
             opDeleteBodies(context, id + "deleteBodies1", {
                         "entities" : toDelete
                     });

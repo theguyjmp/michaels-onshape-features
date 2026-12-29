@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [boolean-composites.fs](boolean-composites.fs) | 135 | [Boolean Composites (Pascoe)](https://cad.onshape.com/documents/0078df234d4a19c825207d7b/w/c5fea2682f4985f5b8407e04/e/1875d9f368836ab7d30aef62) |
+| [boolean-composites.fs](boolean-composites.fs) | 158 | [Boolean Composites (Pascoe)](https://cad.onshape.com/documents/0078df234d4a19c825207d7b/w/c5fea2682f4985f5b8407e04/e/1875d9f368836ab7d30aef62) |
 
 Tags: [booleans](../../tags/booleans.md) · [composite_parts](../../tags/composite_parts.md) · [editing_logic](../../tags/editing_logic.md)
 

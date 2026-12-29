@@ -1,4 +1,5 @@
 FeatureScript 1847;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1847.0");
 
 // annotation { "Feature Type Name" : "Approximate spline" }
@@ -26,8 +27,23 @@ import(path : "onshape/std/geometry.fs", version : "1847.0");
 //         approximateSplinePascoe(context, id, definition.edges, definition.points, definition.parameters, true);
 //     });
 
+/**
+ * Creates one spline that approximates a chain of edges by sampling points along each edge.
+ * Edges must be given in chain order. Each edge is sampled in the direction that follows the chain.
+ *
+ * @param edges {query} : The edges to approximate.
+ * @param splinePointsPerEdge {number} : The default number of sample divisions per edge.
+ * @param additionalParameters {array} : Maps with keys edge and point that override the point count for an edge.
+ * @param debugBool {boolean} : True shows the sampled points.
+ *
+ * @return {{
+ *              @field edge {query} : The spline edge.
+ *              @field body {query} : The spline body.
+ * }}
+ */
 export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge, additionalParameters is array, debugBool is boolean)
 {
+    // Gets the individual edges.
     const evEdges = evaluateQuery(context, edges);
     var splineVectors = [];
 
@@ -41,6 +57,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
     var previousStartVertex;
     var previousEndVertex;
 
+    // Loops through the edges, collecting spline points.
     for (var i = 0; i < size(evEdges); i += 1)
     {
         // Check if opposite direction is needed.
@@ -118,6 +135,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
         }
 
         // Create parameter array.
+        // Leaves out the end of each edge so that neighbors do not repeat points.
         var parameterArray = [];
         for (var k = 0; k < splinePoints; k += 1)
         {
@@ -138,6 +156,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
 
         debug(context, oppositeDirection, DebugColor.RED);
 
+        // Evaluates the points on the edge.
         const results = evEdgeCurvatures(context, {
                     "edge" : evEdges[i],
                     "parameters" : parameterArray
@@ -154,6 +173,7 @@ export function approximateSplinePascoe(context, id, edges, splinePointsPerEdge,
         }
     }
 
+    // Fits the spline through all the points.
     opFitSpline(context, id + "fitSpline1", {
                 "points" : splineVectors
             });

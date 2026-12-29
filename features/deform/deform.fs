@@ -8,8 +8,10 @@ import(path : "onshape/std/splineUtils.fs", version : "2945.0");
 // CADSharp branding / URL helper.
 export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f", version : "dc78e9b85c9f16ea9e131d3f");
 
+// Imports an icon.
 icon::import(path : "a3178b5dd4240d791848d3a0", version : "0804f26e5ba115f470b83289");
 
+// Bounds for unitless, integer and length parameters.
 export const DEFORM_SCALE_BOUNDS =
 {
             (unitless) : [0.001, 1.0, 1000]
@@ -67,10 +69,12 @@ export const DEFORM_SECTION_INDEX_BOUNDS =
             (unitless) : [0, 0, 10000]
         } as IntegerBoundSpec;
 
+// Attribute names used to tag target and source hole geometry.
 const ATTR_TARGET_EDGES = "deformTargetEdges";
 const ATTR_TARGET_FACES = "deformTargetFaces";
 const ATTR_SOURCE_HOLE_FACES = "deformSourceHoleFaces";
 const ATTR_SOURCE_HOLE_EDGES = "deformSourceHoleEdges";
+// Default sampling values and numeric tolerances.
 const DEFAULT_POINT_QTY = 2;
 const DEFAULT_EDGE_SAMPLE_STEP = 1.0 * millimeter;
 const DEFAULT_FACE_SAMPLE_COUNT = 2;
@@ -78,10 +82,20 @@ const DEFAULT_GUIDE_SAMPLE_COUNT = 17;
 const MAX_EDGE_SAMPLE_COUNT = 80;
 const SURFACE_PARAMETER_EPSILON = 1e-6;
 const SURFACE_PARAMETER_TANGENT_DELTA = 1e-3;
+// Manipulator ids.
 const GLOBAL_PATH_POSITION_MANIPULATOR = "globalPathPositionManipulator";
 const GLOBAL_SURFACE_U_POSITION_MANIPULATOR = "globalSurfaceUPositionManipulator";
 const GLOBAL_SURFACE_V_POSITION_MANIPULATOR = "globalSurfaceVPositionManipulator";
 
+// Enums {
+
+/**
+ * Enum for the transform manipulator mode.
+ *
+ * @value Create : Edit the existing transforms.
+ * @value Insert : Add transforms between existing sections.
+ * @value Delete : Remove selected transforms.
+ */
 export enum DeformManipulatorMode
 {
     Create,
@@ -89,6 +103,14 @@ export enum DeformManipulatorMode
     Delete
 }
 
+/**
+ * Enum for the dialog tab being shown.
+ *
+ * @value INPUTS : Inputs tab.
+ * @value TRANSFORMS : Transforms tab.
+ * @value GUIDES : Guides tab.
+ * @value SETTINGS : Settings tab.
+ */
 export enum DeformUiTab
 {
     annotation { "Name" : "Inputs" }
@@ -101,6 +123,12 @@ export enum DeformUiTab
     SETTINGS
 }
 
+/**
+ * Enum for the guide input type.
+ *
+ * @value CROSS_SECTIONS : Guide with selected entities, shown as "Up to entities".
+ * @value BOUNDARY_VOLUME : Guide with a boundary volume body.
+ */
 export enum DeformGuideInputMode
 {
     annotation { "Name" : "Up to entities" }
@@ -109,6 +137,12 @@ export enum DeformGuideInputMode
     BOUNDARY_VOLUME
 }
 
+/**
+ * Enum for the deformation type of a transform.
+ *
+ * @value RIGID_PROFILE : Move, rotate and scale the whole profile.
+ * @value LATTICE_CAGE : Deform the profile with cage corner offsets.
+ */
 export enum DeformType
 {
     annotation { "Name" : "Rigid Profile" }
@@ -117,6 +151,15 @@ export enum DeformType
     LATTICE_CAGE
 }
 
+// Enums }
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds the CADSharp URL parameters to the feature dialog.
+ *
+ * @param definition {map} : The feature definition.
+ */
 predicate deformCadsharpPredicate(definition is map)
 {
     cadsharpUrlPredicate(definition);
@@ -133,6 +176,7 @@ annotation {
 export const deform = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Hidden parameters that store editing state and legacy values.
         annotation { "Name" : "New feature", "Default" : true, "UIHint" : UIHint.ALWAYS_HIDDEN }
         definition.newFeature is boolean;
 
@@ -160,6 +204,7 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
         annotation { "Name" : "Start position path is surface", "Default" : false, "UIHint" : UIHint.ALWAYS_HIDDEN }
         definition.startPositionPathIsSurface is boolean;
 
+        // Preview and menu parameters.
         annotation {
                     "Name" : "Preview mode",
                     "Description" : "Skip deformed output creation and show a lightweight preview box while editing.",
@@ -170,6 +215,7 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
         annotation { "Name" : "Menu", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.uiTab is DeformUiTab;
 
+        // Input selection and sampling parameters.
         if (definition.uiTab == DeformUiTab.INPUTS)
         {
             annotation {
@@ -229,6 +275,7 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
             }
         }
 
+        // Stretch, start position and global position parameters.
         if (definition.uiTab == DeformUiTab.TRANSFORMS)
         {
             annotation {
@@ -294,6 +341,7 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
                 }
             }
 
+            // Transform quantity and mode parameters.
             annotation {
                         "Name" : "Point qty",
                         "Description" : "Number of uniformly spaced transform points along the path.",
@@ -304,6 +352,7 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
             annotation { "Name" : "Mode", "UIHint" : UIHint.HORIZONTAL_ENUM, "Description" : "Create edits transforms. Insert adds transforms between existing sections. Delete removes selected transforms." }
             definition.mode is DeformManipulatorMode;
 
+            // Parameters for each transform along the path or face.
             annotation {
                         "Name" : "Transforms",
                         "Item name" : "Transform",
@@ -331,6 +380,7 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
                 annotation { "Name" : "Scale" }
                 isReal(section.scale, DEFORM_SCALE_BOUNDS);
 
+                // Reference point parameters.
                 annotation {
                             "Name" : "Reference point",
                             "Description" : "Optional vertex or mate connector used as this cross section's manipulator zero point.",
@@ -352,6 +402,7 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
                 annotation { "Name" : "Reference Z offset", "Default" : 0 * meter, "UIHint" : [UIHint.ALWAYS_HIDDEN, UIHint.MATCH_LAST_ARRAY_ITEM] }
                 isLength(section.referenceOffsetZ, DEFORM_CENTER_OFFSET_BOUNDS);
 
+                // Offset parameters.
                 annotation { "Name" : "dx", "Default" : 0 * meter, "UIHint" : UIHint.MATCH_LAST_ARRAY_ITEM }
                 isLength(section.dx, DEFORM_CENTER_OFFSET_BOUNDS);
 
@@ -370,6 +421,7 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
                 annotation { "Name" : "Center Z offset", "Default" : 0 * meter, "UIHint" : [UIHint.ALWAYS_HIDDEN, UIHint.MATCH_LAST_ARRAY_ITEM] }
                 isLength(section.centerOffsetZ, DEFORM_CENTER_OFFSET_BOUNDS);
 
+                // Lattice cage corner offsets.
                 annotation { "Name" : "Cage corner 1 X offset", "Default" : 0 * meter, "UIHint" : [UIHint.ALWAYS_HIDDEN, UIHint.MATCH_LAST_ARRAY_ITEM] }
                 isLength(section.cageCorner0OffsetX, DEFORM_CENTER_OFFSET_BOUNDS);
 
@@ -408,6 +460,7 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
             }
         }
 
+        // Guide parameters.
         if (definition.uiTab == DeformUiTab.GUIDES)
         {
             annotation { "Name" : "Guide type", "UIHint" : UIHint.HORIZONTAL_ENUM }
@@ -449,6 +502,7 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
             }
         }
 
+        // Re-apply, output and debug parameters.
         if (definition.uiTab == DeformUiTab.SETTINGS)
         {
             annotation {
@@ -485,24 +539,29 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
             definition.enableDebugLogs is boolean;
         }
 
+        // Tracks the active transform and adds the CADSharp URL.
         annotation { "Name" : "Active cross section", "UIHint" : UIHint.ALWAYS_HIDDEN }
         isInteger(definition.activeCrossSectionIndex, DEFORM_SECTION_INDEX_BOUNDS);
 
         deformCadsharpPredicate(definition);
     }
     {
+        // Fills in missing values and checks the inputs.
         definition = normalizeDefinitionDefaults(definition);
         validateDeformInputs(context, definition);
         if (!(definition.crossSections is array) || size(definition.crossSections) == 0)
             definition.crossSections = defaultDeformCrossSectionsForDefinition(context, definition);
         definition = normalizeCrossSectionDefaults(definition);
 
+        // Builds the path and source data used to map points.
         definition.pathData = buildPathData(context, definition);
         definition.sourceData = buildSourceData(context, definition, definition.pathData);
         definition.pathData = finalizePathData(definition.pathData, definition.sourceData);
+        // Updates default sections and reference offsets to match the path and source.
         definition = localizeDefaultCrossSectionsForAnchoredMapping(definition);
         definition = applyCrossSectionReferenceVertices(context, definition, definition.pathData);
         definition = refreshDxDyDzFields(context, definition.pathData, definition);
+        // Draws only a preview box and the manipulators while regeneration is paused.
         if (definition.pauseRegeneration == true)
         {
             definition.guideProfile = [];
@@ -513,14 +572,17 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
             addDeformManipulators(context, id, definition);
             return;
         }
+        // Builds the guide profile and updates the dialog.
         definition.guideProfile = buildGuideProfile(context, definition);
         showDeformProfilesIfEnabled(context, definition);
         updateTransformArrayLabels(context, id, definition);
         hideInactiveTransformParameters(context, id, definition);
 
+        // Reports debug information.
         debugLog(definition, "Source radius=" ~ definition.sourceData.radius ~ ", source length=" ~ definition.sourceData.length ~ ", source stations=" ~ definition.sourceData.stationStart ~ " to " ~ definition.sourceData.stationEnd ~ ", cross sections=" ~ size(definition.crossSections));
         if (definition.enableDebugLogs == true)
             reportFeatureInfo(context, id, "Advanced Deform debug logs enabled. Failed rebuild boundaries and faces are highlighted red.");
+        // Adds manipulators, creates the deformed bodies and handles the input and rigid bodies.
         addDeformManipulators(context, id, definition);
         deformEntities(context, id, definition);
         deleteInputBodiesIfNeeded(context, id + "deleteInputs", definition);
@@ -566,18 +628,42 @@ export const deform = defineFeature(function(context is Context, id is Id, defin
             manipChangedCrossSections : false
         });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Throws a regeneration error when no entities are selected.
+ *
+ * @param definition {map} : The feature definition.
+ */
 function validateDeformInputs(context is Context, definition is map)
 {
     if (definition.entities == undefined || evaluateQueryCount(context, definition.entities) == 0)
         throw regenError("Select entities to deform.", ["entities"]);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Prints a message when debug logs are enabled.
+ *
+ * @param definition {map} : The feature definition.
+ * @param message {string} : Message to print.
+ */
 function debugLog(definition is map, message is string)
 {
     if (definition.enableDebugLogs == true)
         println("DEFORM DEBUG: " ~ message);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Prints the number of entities in a query when debug logs are enabled.
+ *
+ * @param definition {map} : The feature definition.
+ * @param label {string} : Text printed before the count.
+ * @param query {query} : Query to count. A count of -1 is printed if it cannot be evaluated.
+ */
 function debugQueryCount(context is Context, definition is map, label is string, query is Query)
 {
     if (definition.enableDebugLogs != true)
@@ -591,12 +677,29 @@ function debugQueryCount(context is Context, definition is map, label is string,
     println("DEFORM DEBUG: " ~ label ~ " count=" ~ count);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Highlights entities when debug logs are enabled.
+ *
+ * @param definition {map} : The feature definition.
+ * @param entities {query} : Entities to highlight.
+ * @param color {DebugColor} : Highlight color.
+ */
 function debugEntitiesIfEnabled(context is Context, definition is map, entities is Query, color)
 {
     if (definition.enableDebugLogs == true)
         addDebugEntities(context, entities, color);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Draws the deformed outline of each cross section in cyan.
+ * Draws even when debug logs are disabled.
+ *
+ * @param definition {map} : Feature definition containing path data, source data and cross sections.
+ */
 function showDeformProfilesIfEnabled(context is Context, definition is map)
 {
     if (!(definition.crossSections is array) || size(definition.crossSections) == 0)
@@ -608,11 +711,19 @@ function showDeformProfilesIfEnabled(context is Context, definition is map)
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Draws the source bounding box, mapped through the deformation, as black debug lines.
+ *
+ * @param definition {map} : Feature definition containing path data and source data.
+ */
 function showPausedRegenerationPreviewBox(context is Context, definition is map)
 {
     if (definition.sourceData == undefined)
         return;
 
+    // Gets the eight corners of the source bounding box in local coordinates.
     const source = definition.sourceData;
     const x0 = source.minX;
     const x1 = source.maxX;
@@ -631,6 +742,7 @@ function showPausedRegenerationPreviewBox(context is Context, definition is map)
             vector(x1, y0, z1)
         ];
 
+    // Draws the four edges along the X axis, then both end loops.
     const railSampleCount = 33;
     const endSampleCount = 9;
     for (var cornerIndex = 0; cornerIndex < 4; cornerIndex += 1)
@@ -642,6 +754,16 @@ function showPausedRegenerationPreviewBox(context is Context, definition is map)
     drawPausedPreviewBoxLoop(context, definition, corners, [4, 5, 6, 7], endSampleCount);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Draws one closed end loop of the preview box.
+ *
+ * @param definition {map} : The feature definition.
+ * @param corners {array} : Box corner vectors in source local coordinates.
+ * @param indices {array} : Indices of the corners forming the loop, in order.
+ * @param sampleCount {number} : Number of points sampled on each edge.
+ */
 function drawPausedPreviewBoxLoop(context is Context, definition is map, corners is array, indices is array, sampleCount is number)
 {
     for (var i = 0; i < size(indices); i += 1)
@@ -651,9 +773,20 @@ function drawPausedPreviewBoxLoop(context is Context, definition is map, corners
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Draws one deformed edge of the preview box.
+ *
+ * @param definition {map} : The feature definition.
+ * @param startLocal {Vector} : Start of the edge in source local coordinates.
+ * @param endLocal {Vector} : End of the edge in source local coordinates.
+ * @param sampleCount {number} : Number of points sampled on the edge.
+ */
 function drawPausedPreviewBoxEdge(context is Context, definition is map, startLocal is Vector, endLocal is Vector, sampleCount is number)
 {
     var points = [];
+    // Samples along the edge and deforms each point.
     for (var i = 0; i < sampleCount; i += 1)
     {
         const f = i / max(1, sampleCount - 1);
@@ -662,15 +795,36 @@ function drawPausedPreviewBoxEdge(context is Context, definition is map, startLo
     drawDebugPolyline(context, points, DebugColor.BLACK);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Converts a point from the source local coordinate system to world coordinates.
+ *
+ * @param source {map} : Source data with an origin and x, y and z axes.
+ * @param local {Vector} : Local coordinates with length units.
+ *
+ * @return {Vector} : Returns the world position.
+ */
 function sourcePointFromLocal(source is map, local is Vector) returns Vector
 {
     return source.origin + source.xAxis * local[0] + source.yAxis * local[1] + source.zAxis * local[2];
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the deformed corners of the source cross section at a transform station.
+ *
+ * @param definition {map} : The feature definition.
+ * @param section {map} : Cross section whose station is used.
+ *
+ * @return {array} : Returns four deformed corner points.
+ */
 function deformedProfilePointsAtSection(context is Context, definition is map, section is map) returns array
 {
     const source = definition.sourceData;
     const station = clamp01(section.station);
+    // Gets the source cross section corners at the station.
     const sourceCenterOnAxis = source.origin + source.xAxis * sourceLocalXForStation(definition, station);
     const sourceCorners = [
             sourceCenterOnAxis + source.yAxis * source.minY + source.zAxis * source.minZ,
@@ -679,6 +833,7 @@ function deformedProfilePointsAtSection(context is Context, definition is map, s
             sourceCenterOnAxis + source.yAxis * source.minY + source.zAxis * source.maxZ
         ];
 
+    // Deforms each corner.
     var targetCorners = [];
     for (var point in sourceCorners)
     {
@@ -687,6 +842,14 @@ function deformedProfilePointsAtSection(context is Context, definition is map, s
     return targetCorners;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Draws debug lines between consecutive points.
+ *
+ * @param points {array} : Array of position vectors.
+ * @param color {DebugColor} : Line color.
+ */
 function drawDebugPolyline(context is Context, points is array, color is DebugColor)
 {
     if (size(points) < 2)
@@ -698,6 +861,14 @@ function drawDebugPolyline(context is Context, points is array, color is DebugCo
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Draws a bright closed loop of debug lines through the points.
+ *
+ * @param points {array} : Array of position vectors.
+ * @param color {DebugColor} : Line color.
+ */
 function drawBrightDebugClosedPolyline(context is Context, points is array, color is DebugColor)
 {
     if (size(points) < 2)
@@ -710,6 +881,15 @@ function drawBrightDebugClosedPolyline(context is Context, points is array, colo
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Draws the same debug line three times so it appears brighter.
+ *
+ * @param startPoint {Vector} : Start of the line.
+ * @param endPoint {Vector} : End of the line.
+ * @param color {DebugColor} : Line color.
+ */
 function addBrightDebugLine(context is Context, startPoint is Vector, endPoint is Vector, color is DebugColor)
 {
     addDebugLine(context, startPoint, endPoint, color);
@@ -717,6 +897,13 @@ function addBrightDebugLine(context is Context, startPoint is Vector, endPoint i
     addDebugLine(context, startPoint, endPoint, color);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Hides every transform except the active one, and the start position parameters when no path is selected.
+ *
+ * @param definition {map} : The feature definition.
+ */
 function hideInactiveTransformParameters(context is Context, id is Id, definition is map)
 {
     var hiddenIds = startPositionHiddenParameterIds(context, definition);
@@ -734,6 +921,15 @@ function hideInactiveTransformParameters(context is Context, id is Id, definitio
     setFeatureHiddenParameters(context, id, hiddenIds);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the start position parameter ids to hide.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {array} : Returns an empty array if a path or face is selected, otherwise the parameter id strings.
+ */
 function startPositionHiddenParameterIds(context is Context, definition is map) returns array
 {
     const pathState = selectedPathState(context, definition);
@@ -747,6 +943,13 @@ function startPositionHiddenParameterIds(context is Context, definition is map) 
         ];
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the point number shown in each transform's label.
+ *
+ * @param definition {map} : The feature definition.
+ */
 function updateTransformArrayLabels(context is Context, id is Id, definition is map)
 {
     if (!(definition.crossSections is array))
@@ -762,9 +965,23 @@ function updateTransformArrayLabels(context is Context, id is Id, definition is 
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Keeps the definition and the transform array in sync as the dialog is edited.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters the user has specified.
+ * @param hiddenBodies {query} : Hidden bodies, not used.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function deformEditingLogic(context is Context, id is Id, oldDefinition is map, definition is map,
     isCreating is boolean, specifiedParameters is map, hiddenBodies is Query) returns map
 {
+    // Clears legacy values and applies the CADSharp URL editing logic.
     definition = removeStaleDeformParameters(definition);
     try silent
     {
@@ -772,6 +989,7 @@ export function deformEditingLogic(context is Context, id is Id, oldDefinition i
     }
     definition = removeStaleDeformParameters(definition);
 
+    // Records which re-apply options the user chose.
     if (specifiedParameters.reapplyHoles)
         definition.reapplyHolesExplicit = definition.reapplyHoles == true;
     if (specifiedParameters.reapplyFillets)
@@ -781,6 +999,7 @@ export function deformEditingLogic(context is Context, id is Id, oldDefinition i
     definition = normalizeDefinitionDefaults(definition);
     definition = applyStartPositionEditingLogic(context, definition, specifiedParameters);
 
+    // Creates the default transforms for a new feature.
     if (isCreating && definition.newFeature)
     {
         definition.newFeature = false;
@@ -790,6 +1009,7 @@ export function deformEditingLogic(context is Context, id is Id, oldDefinition i
         return definition;
     }
 
+    // Creates default transforms if there are none.
     if (!(definition.crossSections is array) || size(definition.crossSections) == 0)
     {
         definition.crossSections = defaultDeformCrossSectionsForDefinition(context, definition);
@@ -803,6 +1023,7 @@ export function deformEditingLogic(context is Context, id is Id, oldDefinition i
     definition = normalizeCrossSectionDefaults(definition);
     definition = syncCrossSectionEditingModes(context, oldDefinition, definition);
 
+    // Finds which kinds of input changed.
     const pointQtyChanged = specifiedParameters.pointQty || (oldDefinition.pointQty != undefined && definition.pointQty != oldDefinition.pointQty);
     const startPositionChanged = specifiedParameters.setStartPosition || specifiedParameters.startPathParameter ||
         specifiedParameters.startFaceVParameter ||
@@ -813,6 +1034,7 @@ export function deformEditingLogic(context is Context, id is Id, oldDefinition i
         (oldDefinition.globalPathPosition != undefined && definition.globalPathPosition != oldDefinition.globalPathPosition) ||
         (oldDefinition.globalSurfaceVPosition != undefined && definition.globalSurfaceVPosition != oldDefinition.globalSurfaceVPosition);
     const sourceSpanChanged = specifiedParameters.entities || specifiedParameters.path || specifiedParameters.flipPath || specifiedParameters.stretchAlongPath || startPositionChanged;
+    // Resamples the transforms when the quantity or source span changes.
     if (pointQtyChanged || sourceSpanChanged)
     {
         const stationRange = sourceSpanChanged ? sourceStationRangeForDefinition(context, definition) : crossSectionStationRange(definition.crossSections);
@@ -825,6 +1047,7 @@ export function deformEditingLogic(context is Context, id is Id, oldDefinition i
         return definition;
     }
 
+    // Refreshes only the offsets when the global position changes.
     if (globalPositionChanged)
     {
         definition = refreshDxDyDzFieldsForEditing(context, definition);
@@ -832,10 +1055,12 @@ export function deformEditingLogic(context is Context, id is Id, oldDefinition i
         return definition;
     }
 
+    // Applies typed dx, dy and dz values to the transforms.
     definition = applyDxDyDzEditsForEditing(context, oldDefinition, definition);
 
     if (oldDefinition.crossSections is array)
     {
+        // Makes the last transform active after transforms are added.
         if (size(definition.crossSections) > size(oldDefinition.crossSections))
         {
             definition.pointQty = size(definition.crossSections);
@@ -846,6 +1071,7 @@ export function deformEditingLogic(context is Context, id is Id, oldDefinition i
             return definition;
         }
 
+        // Keeps the active index in range after transforms are removed.
         if (size(definition.crossSections) < size(oldDefinition.crossSections))
         {
             definition.pointQty = size(definition.crossSections);
@@ -855,6 +1081,7 @@ export function deformEditingLogic(context is Context, id is Id, oldDefinition i
             return definition;
         }
 
+        // Finds the edited transform, makes it active and resets its offsets if its reference point changed.
         if (!definition.manipChangedCrossSections)
         {
             for (var i = 0; i < min(size(oldDefinition.crossSections), size(definition.crossSections)); i += 1)
@@ -883,6 +1110,16 @@ export function deformEditingLogic(context is Context, id is Id, oldDefinition i
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the start and global position values when the path or face selection changes.
+ *
+ * @param definition {map} : The feature definition.
+ * @param specifiedParameters {map} : Parameters the user has specified.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 function applyStartPositionEditingLogic(context is Context, definition is map, specifiedParameters is map) returns map
 {
     const pathState = selectedPathState(context, definition);
@@ -891,6 +1128,7 @@ function applyStartPositionEditingLogic(context is Context, definition is map, s
     definition.hasPathInput = pathState.hasPath == true;
     definition.startPositionPathIsSurface = pathState.isSurface == true;
 
+    // Resets all position values when there is no path.
     if (pathState.hasPath != true)
     {
         definition.setStartPosition = false;
@@ -901,6 +1139,7 @@ function applyStartPositionEditingLogic(context is Context, definition is map, s
         return definition;
     }
 
+    // Sets the defaults for a newly selected path or face.
     if (pathChanged && !userChangedStartPosition)
     {
         definition.globalPathPosition = 0.0;
@@ -914,6 +1153,7 @@ function applyStartPositionEditingLogic(context is Context, definition is map, s
         return definition;
     }
 
+    // Resets or clamps the start parameters.
     if (definition.setStartPosition != true)
     {
         definition.startPathParameter = 0.0;
@@ -932,6 +1172,18 @@ function applyStartPositionEditingLogic(context is Context, definition is map, s
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether a path is selected and whether it is a face.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {{
+ *              @field hasPath {boolean} : True if a path or face is selected.
+ *              @field isSurface {boolean} : True if the selection includes a face.
+ * }}
+ */
 function selectedPathState(context is Context, definition is map) returns map
 {
     var hasPath = false;
@@ -955,11 +1207,21 @@ function selectedPathState(context is Context, definition is map) returns map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Fills in missing definition values and clamps position values to their ranges.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {map} : Returns the normalized definition.
+ */
 function normalizeDefinitionDefaults(definition is map) returns map
 {
     definition = removeStaleDeformParameters(definition);
     if (definition.mode == undefined)
         definition.mode = DeformManipulatorMode.Create;
+    // Re-apply options stay off unless the user turned them on.
     if (definition.reapplyHoles == undefined)
         definition.reapplyHoles = false;
     if (definition.reapplyHolesExplicit == undefined)
@@ -972,6 +1234,7 @@ function normalizeDefinitionDefaults(definition is map) returns map
         definition.reapplyFilletsExplicit = false;
     if (definition.reapplyFilletsExplicit != true)
         definition.reapplyFillets = false;
+    // Sets defaults for output and preview options.
     if (definition.pocketProtrusionSeedFaces == undefined)
         definition.pocketProtrusionSeedFaces = qNothing();
     if (definition.keepInputBodies == undefined)
@@ -990,11 +1253,13 @@ function normalizeDefinitionDefaults(definition is map) returns map
         definition.hasPathInput = false;
     if (definition.startPositionPathIsSurface == undefined)
         definition.startPositionPathIsSurface = false;
+    // Converts the legacy auto start position value.
     if (definition.setStartPosition == undefined)
         definition.setStartPosition = definition.autoStartPosition != undefined ? definition.autoStartPosition == false : false;
     else if (definition.autoStartPosition == false)
         definition.setStartPosition = true;
     definition.autoStartPosition = true;
+    // Clamps the start and global position values.
     if (definition.startPathParameter == undefined || definition.setStartPosition != true)
         definition.startPathParameter = 0.0;
     else
@@ -1011,6 +1276,7 @@ function normalizeDefinitionDefaults(definition is map) returns map
         definition.globalSurfaceVPosition = 0.0;
     else
         definition.globalSurfaceVPosition = clampSignedUnit(definition.globalSurfaceVPosition);
+    // Sets defaults for sampling options.
     if (definition.edgeSampleStep == undefined)
         definition.edgeSampleStep = DEFAULT_EDGE_SAMPLE_STEP;
     if (definition.faceSamples == undefined)
@@ -1028,6 +1294,15 @@ function normalizeDefinitionDefaults(definition is map) returns map
     return normalizeGuideDefaults(definition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Clears the legacy pocket and protrusion exclusion values.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 function removeStaleDeformParameters(definition is map) returns map
 {
     definition.excludePocketsProtrusions = false;
@@ -1035,6 +1310,15 @@ function removeStaleDeformParameters(definition is map) returns map
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a point quantity based on the number of existing cross sections.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {number} : Returns the point quantity, at least the default of 2.
+ */
 function inferredPointQty(definition is map) returns number
 {
     if (definition.crossSections is array && size(definition.crossSections) > 0)
@@ -1042,6 +1326,15 @@ function inferredPointQty(definition is map) returns number
     return DEFAULT_POINT_QTY;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the cross section reference offsets during editing.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {map} : Returns the definition, unchanged if the path data cannot be built.
+ */
 function updateCrossSectionReferencesForEditing(context is Context, definition is map) returns map
 {
     var pathData;
@@ -1056,11 +1349,22 @@ function updateCrossSectionReferencesForEditing(context is Context, definition i
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Applies changed dx, dy and dz values to their cross sections.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 function applyDxDyDzEditsForEditing(context is Context, oldDefinition is map, definition is map) returns map
 {
     if (!(definition.crossSections is array) || !(oldDefinition.crossSections is array))
         return refreshDxDyDzFieldsForEditing(context, definition);
 
+    // Builds the path data, and leaves the definition unchanged if that fails.
     var pathData;
     var sourceData;
     var hasPathData = false;
@@ -1074,6 +1378,7 @@ function applyDxDyDzEditsForEditing(context is Context, oldDefinition is map, de
     if (!hasPathData)
         return definition;
 
+    // Applies each edited offset.
     var dxDyDzChanged = false;
     for (var i = 0; i < min(size(oldDefinition.crossSections), size(definition.crossSections)); i += 1)
     {
@@ -1090,6 +1395,15 @@ function applyDxDyDzEditsForEditing(context is Context, oldDefinition is map, de
     return refreshDxDyDzFields(context, pathData, definition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Builds the path data and refreshes the dx, dy and dz fields.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {map} : Returns the definition, unchanged if the path data cannot be built.
+ */
 function refreshDxDyDzFieldsForEditing(context is Context, definition is map) returns map
 {
     var pathData;
@@ -1108,6 +1422,16 @@ function refreshDxDyDzFieldsForEditing(context is Context, definition is map) re
     return refreshDxDyDzFields(context, pathData, definition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Writes the current offsets of each cross section into its dx, dy and dz fields.
+ *
+ * @param pathData {map} : Data for the target path or face.
+ * @param definition {map} : The feature definition.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 function refreshDxDyDzFields(context is Context, pathData is map, definition is map) returns map
 {
     if (!(definition.crossSections is array))
@@ -1125,6 +1449,20 @@ function refreshDxDyDzFields(context is Context, pathData is map, definition is 
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the dx, dy and dz values to show for a cross section.
+ *
+ * @param pathData {map} : Data for the target path or face.
+ * @param section {map} : The cross section.
+ *
+ * @return {{
+ *              @field dx {length} : Reference X offset, or distance along the path.
+ *              @field dy {length} : Reference or center Y offset.
+ *              @field dz {length} : Reference or center Z offset.
+ * }}
+ */
 function sectionDxDyDzValues(context is Context, pathData is map, section is map) returns map
 {
     if (hasSectionReference(context, section))
@@ -1143,6 +1481,16 @@ function sectionDxDyDzValues(context is Context, pathData is map, section is map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Stores a cross section's dx, dy and dz values as reference offsets, or as station and center offsets.
+ *
+ * @param pathData {map} : Data for the target path or face.
+ * @param section {map} : The cross section.
+ *
+ * @return {map} : Returns the updated cross section.
+ */
 function applyDxDyDzToSection(context is Context, pathData is map, section is map) returns map
 {
     const dx = getSectionDx(section);
@@ -1164,6 +1512,16 @@ function applyDxDyDzToSection(context is Context, pathData is map, section is ma
     return section;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether the dx, dy or dz value of a cross section changed.
+ *
+ * @param oldSection {map} : Cross section before the edit.
+ * @param section {map} : Cross section after the edit.
+ *
+ * @return {boolean} : Returns true if any of the three values differ.
+ */
 function sectionDxDyDzChanged(oldSection is map, section is map) returns boolean
 {
     return getSectionDx(oldSection) != getSectionDx(section) ||
@@ -1171,6 +1529,16 @@ function sectionDxDyDzChanged(oldSection is map, section is map) returns boolean
         getSectionDz(oldSection) != getSectionDz(section);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether a reference point selection changed.
+ *
+ * @param oldSelection {query} : Previous selection, may be undefined.
+ * @param newSelection {query} : New selection, may be undefined.
+ *
+ * @return {boolean} : Returns true if the selections differ.
+ */
 function referenceSelectionChanged(oldSelection, newSelection) returns boolean
 {
     if (oldSelection == undefined || newSelection == undefined)
@@ -1178,11 +1546,32 @@ function referenceSelectionChanged(oldSelection, newSelection) returns boolean
     return oldSelection.subqueries != newSelection.subqueries;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the default cross sections across the source station range.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {array} : Returns an array of cross section maps.
+ */
 function defaultDeformCrossSectionsForDefinition(context is Context, definition is map) returns array
 {
     return defaultDeformCrossSections(definition.pointQty, sourceStationRangeForDefinition(context, definition));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the station range that the source entities cover on the path.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {{
+ *              @field start {number} : Start station, 0 if the data cannot be built.
+ *              @field end {number} : End station, 1 if the data cannot be built.
+ * }}
+ */
 function sourceStationRangeForDefinition(context is Context, definition is map) returns map
 {
     var stationRange = { "start" : 0.0, "end" : 1.0 };
@@ -1195,6 +1584,16 @@ function sourceStationRangeForDefinition(context is Context, definition is map) 
     return stationRange;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates evenly spaced default cross sections.
+ *
+ * @param pointQty {number} : Number of sections, at least 2 are created.
+ * @param stationRange {map} : Map with "start" and "end" stations.
+ *
+ * @return {array} : Returns an array of cross section maps.
+ */
 function defaultDeformCrossSections(pointQty is number, stationRange is map) returns array
 {
     var sections = [];
@@ -1208,6 +1607,17 @@ function defaultDeformCrossSections(pointQty is number, stationRange is map) ret
     return sections;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates evenly spaced cross sections from the existing ones.
+ *
+ * @param sections {array} : Existing cross section maps.
+ * @param pointQty {number} : Number of sections, at least 2 are created.
+ * @param stationRange {map} : Map with "start" and "end" stations.
+ *
+ * @return {array} : Returns the new cross section maps.
+ */
 function resampleCrossSectionsUniformly(sections is array, pointQty is number, stationRange is map) returns array
 {
     const count = max(2, floor(pointQty));
@@ -1224,6 +1634,15 @@ function resampleCrossSectionsUniformly(sections is array, pointQty is number, s
     return result;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the station range spanned by the cross sections.
+ *
+ * @param sections {array} : Cross section maps.
+ *
+ * @return {map} : Returns a map with "start" and "end" stations.
+ */
 function crossSectionStationRange(sections is array) returns map
 {
     var minStation = 0.0;
@@ -1241,16 +1660,28 @@ function crossSectionStationRange(sections is array) returns map
     return validStationRange(minStation, maxStation);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Clamps and orders a station range, and widens it if it is nearly empty.
+ *
+ * @param startStation {number} : Start station.
+ * @param endStation {number} : End station.
+ *
+ * @return {map} : Returns a map with "start" and "end" stations between 0 and 1.
+ */
 function validStationRange(startStation is number, endStation is number) returns map
 {
     var rangeStart = clamp01(startStation);
     var rangeEnd = clamp01(endStation);
+    // Swaps the ends if they are reversed.
     if (rangeEnd < rangeStart)
     {
         const temp = rangeStart;
         rangeStart = rangeEnd;
         rangeEnd = temp;
     }
+    // Widens a range with almost no length.
     if (rangeEnd - rangeStart < 1e-6)
     {
         rangeStart = max(0, rangeStart - 0.5);
@@ -1259,6 +1690,15 @@ function validStationRange(startStation is number, endStation is number) returns
     return { "start" : rangeStart, "end" : rangeEnd };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a cross section with no deformation at a station.
+ *
+ * @param station {number} : Station from 0 to 1.
+ *
+ * @return {map} : Returns the cross section map.
+ */
 function defaultCrossSectionAt(station is number) returns map
 {
     return {
@@ -1293,8 +1733,18 @@ function defaultCrossSectionAt(station is number) returns map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Moves untouched default cross sections onto the station range of the source.
+ *
+ * @param definition {map} : Feature definition containing path data and source data.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 function localizeDefaultCrossSectionsForAnchoredMapping(definition is map) returns map
 {
+    // Leaves the sections alone unless the source covers only part of the path and the user has not edited them.
     if (definition.pathData.hasPath != true || definition.stretchAlongPath == true)
         return definition;
     if (!(definition.crossSections is array) || size(definition.crossSections) < 2)
@@ -1311,6 +1761,15 @@ function localizeDefaultCrossSectionsForAnchoredMapping(definition is map) retur
     return normalizeCrossSectionDefaults(definition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether the cross sections are unedited defaults spread evenly from 0 to 1.
+ *
+ * @param sections {array} : Cross section maps.
+ *
+ * @return {boolean} : Returns true if every section is an untouched default.
+ */
 function crossSectionsAreUntouchedFullRangeDefaults(sections is array) returns boolean
 {
     const count = size(sections);
@@ -1328,6 +1787,15 @@ function crossSectionsAreUntouchedFullRangeDefaults(sections is array) returns b
     return true;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether a cross section applies no rotation, scale or offset.
+ *
+ * @param section {map} : The cross section.
+ *
+ * @return {boolean} : Returns true if the section is untouched.
+ */
 function crossSectionIsUntouchedDefault(section is map) returns boolean
 {
     if (getSectionDeformType(section) != DeformType.RIGID_PROFILE)
@@ -1339,6 +1807,7 @@ function crossSectionIsUntouchedDefault(section is map) returns boolean
     if (abs(getSectionCenterOffsetY(section)) > 1e-8 * meter || abs(getSectionCenterOffsetZ(section)) > 1e-8 * meter)
         return false;
 
+    // Checks the four cage corners.
     for (var cornerIndex = 0; cornerIndex < 4; cornerIndex += 1)
     {
         if (abs(getCageCornerOffsetX(section, cornerIndex)) > 1e-8 * meter ||
@@ -1349,6 +1818,15 @@ function crossSectionIsUntouchedDefault(section is map) returns boolean
     return true;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Numbers the cross sections and fills in their missing values.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 function normalizeCrossSectionDefaults(definition is map) returns map
 {
     for (var i = 0; i < size(definition.crossSections); i += 1)
@@ -1385,6 +1863,15 @@ function normalizeCrossSectionDefaults(definition is map) returns map
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Fills in missing guide values and converts older guide formats.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 function normalizeGuideDefaults(definition is map) returns map
 {
     if (definition.uiTab == undefined)
@@ -1394,6 +1881,7 @@ function normalizeGuideDefaults(definition is map) returns map
     if (definition.boundaryVolume == undefined)
         definition.boundaryVolume = qNothing();
 
+    // Converts a single guide query into the guide array.
     if (!(definition.guides is array))
     {
         if (definition.guides is Query)
@@ -1402,6 +1890,7 @@ function normalizeGuideDefaults(definition is map) returns map
             definition.guides = [];
     }
 
+    // Fills in each guide.
     for (var i = 0; i < size(definition.guides); i += 1)
     {
         var guide = definition.guides[i];
@@ -1416,6 +1905,15 @@ function normalizeGuideDefaults(definition is map) returns map
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets any missing cage corner offsets to zero.
+ *
+ * @param section {map} : The cross section.
+ *
+ * @return {map} : Returns the updated cross section.
+ */
 function normalizeCageDefaults(section is map) returns map
 {
     if (section.cageCorner0OffsetX == undefined)
@@ -1445,6 +1943,16 @@ function normalizeCageDefaults(section is map) returns map
     return section;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Converts cross sections whose deformation type changed.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 function syncCrossSectionEditingModes(context is Context, oldDefinition is map, definition is map) returns map
 {
     if (!(oldDefinition.crossSections is array) || !(definition.crossSections is array))
@@ -1461,6 +1969,7 @@ function syncCrossSectionEditingModes(context is Context, oldDefinition is map, 
         hasSourceData = true;
     }
 
+    // Resets the cage, or fits a rigid profile to the old cage.
     for (var i = 0; i < min(size(oldDefinition.crossSections), size(definition.crossSections)); i += 1)
     {
         const oldSection = oldDefinition.crossSections[i];
@@ -1487,8 +1996,20 @@ function syncCrossSectionEditingModes(context is Context, oldDefinition is map, 
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Approximates a lattice cage cross section as a rigid profile.
+ *
+ * @param pathData {map} : Data for the target path or face.
+ * @param sourceData {map} : Data for the source entities.
+ * @param section {map} : Cross section with cage corner offsets.
+ *
+ * @return {map} : Returns the section with fitted scale, rotation and center offsets.
+ */
 function fitProfileSectionFromCage(context is Context, pathData is map, sourceData is map, section is map) returns map
 {
+    // Finds the cage center and local axes.
     const frame = sectionFrameAt(context, pathData, section);
     const p0 = sectionCurrentCageCornerPoint(context, pathData, sourceData, section, 0);
     const p1 = sectionCurrentCageCornerPoint(context, pathData, sourceData, section, 1);
@@ -1498,6 +2019,7 @@ function fitProfileSectionFromCage(context is Context, pathData is map, sourceDa
     const yVector = ((p1 + p2) / 2) - ((p0 + p3) / 2);
     const zVector = ((p2 + p3) / 2) - ((p0 + p1) / 2);
 
+    // Averages the Y and Z scales.
     var scale = section.scale;
     const sourceYSpan = sourceData.maxY - sourceData.minY;
     const sourceZSpan = sourceData.maxZ - sourceData.minZ;
@@ -1512,6 +2034,7 @@ function fitProfileSectionFromCage(context is Context, pathData is map, sourceDa
         scale = (scaleSamples[0] + scaleSamples[1]) / 2;
 
     section.scale = max(0.001, scale);
+    // Sets the rotation and center offsets.
     if (norm(yVector) > 1e-8 * meter)
         section.rotation = signedAngleAroundAxis(frame.yAxis, normalize(yVector), frame.xAxis);
 
@@ -1522,6 +2045,15 @@ function fitProfileSectionFromCage(context is Context, pathData is map, sourceDa
     return section;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets all twelve cage corner offsets of a cross section to zero.
+ *
+ * @param section {map} : Cross section to reset.
+ *
+ * @return {map} : The cross section with zero X, Y and Z offsets on all four cage corners.
+ */
 function resetCageOffsets(section is map) returns map
 {
     section.cageCorner0OffsetX = 0 * meter;
@@ -1539,6 +2071,18 @@ function resetCageOffsets(section is map) returns map
     return section;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the candidate cross sections offered by the insert manipulator.
+ * With one section, a single candidate is placed halfway to the farther end of the station range.
+ * Otherwise one candidate is placed midway between each pair of neighboring sections.
+ *
+ * @param pathData {map} : Path data of the feature. Not used.
+ * @param sections {array} : Existing cross section maps.
+ *
+ * @return {array} : Array of candidate cross section maps.
+ */
 function getInsertCrossSectionCandidates(context is Context, pathData is map, sections is array) returns array
 {
     var candidates = [];
@@ -1547,12 +2091,14 @@ function getInsertCrossSectionCandidates(context is Context, pathData is map, se
     if (size(ordered) == 0)
         return candidates;
 
+    // With a single section, places the candidate on the side with more room.
     if (size(ordered) == 1)
     {
         const station = ordered[0].station <= 0.5 ? (ordered[0].station + 1) / 2 : ordered[0].station / 2;
         return [makeCrossSectionAtStation(sections, station)];
     }
 
+    // Places a candidate between each pair of sections, skipping coincident stations.
     for (var i = 0; i < size(ordered) - 1; i += 1)
     {
         const a = ordered[i];
@@ -1567,6 +2113,16 @@ function getInsertCrossSectionCandidates(context is Context, pathData is map, se
     return candidates;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a new cross section at a station, using the values interpolated from the existing sections.
+ *
+ * @param sections {array} : Existing cross section maps.
+ * @param station {number} : Unitless position along the path, from 0 to 1.
+ *
+ * @return {map} : A cross section map with no reference vertex.
+ */
 function makeCrossSectionAtStation(sections is array, station is number) returns map
 {
     const state = crossSectionAt(sections, station);
@@ -1602,11 +2158,31 @@ function makeCrossSectionAtStation(sections is array, station is number) returns
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds a cross section and keeps the array sorted by station.
+ *
+ * @param sections {array} : Existing cross section maps.
+ * @param section {map} : Cross section to add.
+ *
+ * @return {array} : The sorted cross sections including the new one.
+ */
 function insertCrossSectionSorted(sections is array, section is map) returns array
 {
     return sortCrossSectionsByStation(append(sections, section));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Removes the cross section at an index.
+ *
+ * @param sections {array} : Existing cross section maps.
+ * @param index {number} : Index of the section to remove.
+ *
+ * @return {array} : A new array without that section.
+ */
 function removeCrossSectionAt(sections is array, index is number) returns array
 {
     var result = [];
@@ -1618,6 +2194,15 @@ function removeCrossSectionAt(sections is array, index is number) returns array
     return result;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sorts cross sections by station, in ascending order.
+ *
+ * @param sections {array} : Cross section maps.
+ *
+ * @return {array} : The sorted cross sections.
+ */
 function sortCrossSectionsByStation(sections is array) returns array
 {
     return sort(sections, function(a, b)
@@ -1626,6 +2211,16 @@ function sortCrossSectionsByStation(sections is array) returns array
         });
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the index of the cross section at a station, within a tolerance of 1e-8.
+ *
+ * @param sections {array} : Cross section maps.
+ * @param station {number} : Unitless station to look for.
+ *
+ * @return {number} : Index of the matching section, or the clamped index 0 when none matches.
+ */
 function findMatchingCrossSectionIndex(sections is array, station is number) returns number
 {
     for (var i = 0; i < size(sections); i += 1)
@@ -1636,13 +2231,24 @@ function findMatchingCrossSectionIndex(sections is array, station is number) ret
     return clampSectionIndex(0, sections);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Builds the description of the deformation target: a target face, a path of edges, or a default when nothing is selected.
+ *
+ * @param definition {map} : Feature definition. Reads path, flipPath and the global position values.
+ *
+ * @return {map} : Path data with hasPath, length, the axes, origin and global position offsets, or surface path data for a face.
+ */
 function buildPathData(context is Context, definition is map) returns map
 {
+    // Checks whether anything is selected as the path.
     var hasSelectedPath = false;
     try silent
     {
         hasSelectedPath = evaluateQueryCount(context, definition.path) > 0;
     }
+    // Returns a world aligned default when there is no selection.
     if (!hasSelectedPath)
     {
         return {
@@ -1657,6 +2263,7 @@ function buildPathData(context is Context, definition is map) returns map
             };
     }
 
+    // Handles a target face, which cannot be mixed with path edges.
     const selectedFaces = qEntityFilter(definition.path, EntityType.FACE);
     const selectedEdges = qEntityFilter(definition.path, EntityType.EDGE);
     const faceCount = evaluateQueryCount(context, selectedFaces);
@@ -1668,10 +2275,12 @@ function buildPathData(context is Context, definition is map) returns map
         return buildSurfacePathData(context, definition, qNthElement(selectedFaces, 0));
     }
 
+    // Builds the path from the selected edges.
     var path = constructPath(context, definition.path);
     if (definition.flipPath)
         path = reverse(path);
 
+    // Uses the owner sketch plane normal as the Z axis when there is one.
     const pathLength = evPathLength(context, path);
     const startLine = evPathTangentLines(context, path, [0]).tangentLines[0];
     var zAxis = perpendicularVector(startLine.direction);
@@ -1682,6 +2291,7 @@ function buildPathData(context is Context, definition is map) returns map
         zAxis = sketchPlane.normal;
     }
 
+    // Creates the Y axis from the corrected normal and the start direction.
     zAxis = safeNormalForDirection(zAxis, startLine.direction);
     const yAxis = normalize(cross(zAxis, startLine.direction));
 
@@ -1698,12 +2308,24 @@ function buildPathData(context is Context, definition is map) returns map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Builds the path data for deforming onto a face.
+ * The start frame is taken at the middle of V, at U of 0, or at U of 1 when flipped.
+ *
+ * @param definition {map} : Feature definition.
+ * @param targetFace {query} : The face to deform onto.
+ *
+ * @return {map} : Path data with the face, its start frame, U and V lengths, periodicity and global position offsets.
+ */
 function buildSurfacePathData(context is Context, definition is map, targetFace is Query) returns map
 {
     const startU = definition.flipPath == true ? 1.0 : 0.0;
     const startFrame = surfaceFrameFromFaceParameter(context, targetFace, vector(startU, 0.5), definition.flipPath == true);
     const uLength = max(surfaceIsoLength(context, targetFace, true, 0.5), 1 * millimeter);
     const vLength = max(surfaceIsoLength(context, targetFace, false, 0.5), 1 * millimeter);
+    // Faces whose periodicity cannot be evaluated are treated as not periodic.
     var periodicity = [false, false];
     try silent
     {
@@ -1728,17 +2350,30 @@ function buildSurfacePathData(context is Context, definition is map, targetFace 
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Completes the path data with values that are only known once the source data is built.
+ *
+ * @param pathData {map} : Path data from buildPathData.
+ * @param sourceData {map} : Source data of the selected entities.
+ *
+ * @return {map} : The completed path data.
+ */
 function finalizePathData(pathData is map, sourceData is map) returns map
 {
+    // A target face takes its length and base V from the source.
     if (pathData.isSurface == true)
     {
         pathData.length = sourceData.length;
         pathData.globalSurfaceBaseV = sourceData.anchorV;
         return pathData;
     }
+    // A selected path is already complete.
     if (pathData.hasPath == true)
         return pathData;
 
+    // With no selection, the source basis is used as a straight path.
     return {
             "hasPath" : false,
             "length" : sourceData.length,
@@ -1751,6 +2386,16 @@ function finalizePathData(pathData is map, sourceData is map) returns map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Moves every cross section that has a reference point to that point plus its reference offsets.
+ *
+ * @param definition {map} : Feature definition holding the cross sections.
+ * @param pathData {map} : Path data of the feature.
+ *
+ * @return {map} : The definition with updated stations and center offsets.
+ */
 function applyCrossSectionReferenceVertices(context is Context, definition is map, pathData is map) returns map
 {
     for (var i = 0; i < size(definition.crossSections); i += 1)
@@ -1762,10 +2407,12 @@ function applyCrossSectionReferenceVertices(context is Context, definition is ma
         if (evaluateQueryCount(context, referenceVertex) == 0)
             continue;
 
+        // Finds the station nearest to the reference point.
         const referencePoint = referencePointPosition(context, referenceVertex);
         const referenceStation = nearestPathParameter(context, pathData, referencePoint);
         const referenceFrame = pathFrameAt(context, pathData, referenceStation);
 
+        // Starts a newly picked reference point with zero offsets.
         if (section.referenceInitialized != true)
         {
             section.referenceOffsetX = 0 * meter;
@@ -1774,6 +2421,7 @@ function applyCrossSectionReferenceVertices(context is Context, definition is ma
             section.referenceInitialized = true;
         }
 
+        // Offsets the section from the reference point in the frame at that point.
         const offsetX = getSectionReferenceOffsetX(section);
         const offsetY = getSectionReferenceOffsetY(section);
         const offsetZ = getSectionReferenceOffsetZ(section);
@@ -1782,6 +2430,7 @@ function applyCrossSectionReferenceVertices(context is Context, definition is ma
         const sectionCenter = referencePoint + referenceFrame.xAxis * offsetX + referenceFrame.yAxis * offsetY + referenceFrame.zAxis * offsetZ;
         const centerDelta = sectionCenter - sectionFrame.origin;
 
+        // Stores the new station and center offsets, which are zero when the section stays on the path.
         section.station = sectionStation;
         if (section.stayOnPath == true)
         {
@@ -1799,8 +2448,19 @@ function applyCrossSectionReferenceVertices(context is Context, definition is ma
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the position of a reference vertex or mate connector.
+ * Throws a regeneration error if the query is neither.
+ *
+ * @param referenceQuery {query} : A vertex or a mate connector.
+ *
+ * @return {Vector} : The position of the reference.
+ */
 function referencePointPosition(context is Context, referenceQuery is Query) returns Vector
 {
+    // Tries the query as a vertex.
     var vertexPoint;
     var isVertexPoint = false;
     try silent
@@ -1813,6 +2473,7 @@ function referencePointPosition(context is Context, referenceQuery is Query) ret
     if (isVertexPoint)
         return vertexPoint;
 
+    // Tries the query as a mate connector.
     var mateConnector;
     var isMateConnector = false;
     try silent
@@ -1828,6 +2489,17 @@ function referencePointPosition(context is Context, referenceQuery is Query) ret
     throw regenError("The reference point could not be evaluated.", ["crossSections"]);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the path parameter closest to a point.
+ * Without a path the point is projected onto the X axis, and a target face uses its U parameter.
+ *
+ * @param pathData {map} : Path data of the feature.
+ * @param point {Vector} : World point.
+ *
+ * @return {number} : Unitless parameter from 0 to 1.
+ */
 function nearestPathParameter(context is Context, pathData is map, point is Vector) returns number
 {
     if (pathData.hasPath != true)
@@ -1835,6 +2507,7 @@ function nearestPathParameter(context is Context, pathData is map, point is Vect
     if (pathData.isSurface == true)
         return nearestSurfaceUParameter(context, pathData, point);
 
+    // Samples the path to find the closest frame.
     var bestParameter = 0.0;
     var bestDistance = inf * meter;
     const sampleCount = 101;
@@ -1850,6 +2523,7 @@ function nearestPathParameter(context is Context, pathData is map, point is Vect
         }
     }
 
+    // Refines the result by testing both neighbors while halving the step.
     var step = 1.0 / (sampleCount - 1);
     for (var refinement = 0; refinement < 8; refinement += 1)
     {
@@ -1869,8 +2543,20 @@ function nearestPathParameter(context is Context, pathData is map, point is Vect
     return bestParameter;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Measures the selected entities in the source basis.
+ * Throws a regeneration error if they have no length along the basis X axis.
+ *
+ * @param definition {map} : Feature definition.
+ * @param pathData {map} : Path data of the feature.
+ *
+ * @return {map} : Source data with the origin, length, axes, local bounds, anchor, station range and radius.
+ */
 function buildSourceData(context is Context, definition is map, pathData is map) returns map
 {
+    // Gets the bounding box corners and the basis to measure them in.
     const bounds = evBox3d(context, {
                 "topology" : definition.entities,
                 "tight" : false
@@ -1878,6 +2564,7 @@ function buildSourceData(context is Context, definition is map, pathData is map)
     const corners = boxCorners(bounds);
     const basis = sourceBasisForDefinition(context, definition, pathData, sourceAnchorSamples(context, definition.entities, bounds));
 
+    // Measures the extents of the box in the basis.
     var minX = inf * meter;
     var maxX = -inf * meter;
     var minY = inf * meter;
@@ -1903,6 +2590,7 @@ function buildSourceData(context is Context, definition is map, pathData is map)
     if (sourceSpan <= 1e-8 * meter)
         throw regenError("The selected entities have no usable length in the path start direction.", ["entities"]);
 
+    // Chooses the source origin and length according to the target type and the stretch option.
     var origin;
     var length;
     var stationStart = 0.0;
@@ -1936,6 +2624,7 @@ function buildSourceData(context is Context, definition is map, pathData is map)
     if (length <= 1e-8 * meter)
         throw regenError("The selected entities have no usable length in the path start direction.", ["entities"]);
 
+    // Measures the local bounds and the radius about the X axis from the chosen origin.
     var sourceRadius = 0 * meter;
     var sourceMinX = inf * meter;
     var sourceMaxX = -inf * meter;
@@ -1954,6 +2643,7 @@ function buildSourceData(context is Context, definition is map, pathData is map)
         sourceMaxZ = max(sourceMaxZ, local[2]);
         sourceRadius = max(sourceRadius, norm(basis.yAxis * local[1] + basis.zAxis * local[2]));
     }
+    // Gives flat or zero size sources a usable radius and cross section.
     if (sourceRadius <= 1e-8 * meter)
         sourceRadius = 1 * millimeter;
     if (sourceMaxY - sourceMinY <= 1e-8 * meter)
@@ -1967,6 +2657,7 @@ function buildSourceData(context is Context, definition is map, pathData is map)
         sourceMaxZ = sourceRadius;
     }
 
+    // Without stretching, the source covers only part of the target.
     if (pathData.hasPath == true && definition.stretchAlongPath != true)
     {
         const stationRange = sourceTargetStationRange(pathData, basis, sourceMinX, sourceMaxX);
@@ -1994,6 +2685,17 @@ function buildSourceData(context is Context, definition is map, pathData is map)
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the basis in which the selected entities are measured, according to the target type.
+ *
+ * @param definition {map} : Feature definition.
+ * @param pathData {map} : Path data of the feature.
+ * @param corners {array} : Sample points of the selected entities.
+ *
+ * @return {map} : Basis with origin, xAxis, yAxis, zAxis, anchorStation, anchorV and usesManualStartPosition.
+ */
 function sourceBasisForDefinition(context is Context, definition is map, pathData is map, corners is array) returns map
 {
     if (pathData.isSurface == true)
@@ -2012,10 +2714,22 @@ function sourceBasisForDefinition(context is Context, definition is map, pathDat
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Collects points used to anchor the selected entities to the target: the box corners and center,
+ * up to 80 edge midpoints and up to 40 face points.
+ *
+ * @param entities {query} : The selected entities.
+ * @param bounds {Box3d} : Bounding box of the entities.
+ *
+ * @return {array} : Array of world points.
+ */
 function sourceAnchorSamples(context is Context, entities is Query, bounds is Box3d) returns array
 {
     var samples = append(boxCorners(bounds), boxCenter(bounds));
 
+    // Gathers the faces and edges of the selection, including those of selected bodies.
     const bodyQuery = qEntityFilter(entities, EntityType.BODY);
     const faceQuery = qUnion([qEntityFilter(entities, EntityType.FACE), qOwnedByBody(bodyQuery, EntityType.FACE)]);
     const edgeQuery = qUnion([
@@ -2024,6 +2738,7 @@ function sourceAnchorSamples(context is Context, entities is Query, bounds is Bo
                 qAdjacent(faceQuery, AdjacencyType.EDGE, EntityType.EDGE)
             ]);
 
+    // Samples edge midpoints.
     var edgeSampleCount = 0;
     for (var edge in evaluateQuery(context, edgeQuery))
     {
@@ -2039,6 +2754,7 @@ function sourceAnchorSamples(context is Context, entities is Query, bounds is Bo
         }
     }
 
+    // Samples face points.
     var faceSampleCount = 0;
     for (var face in evaluateQuery(context, faceQuery))
     {
@@ -2057,6 +2773,17 @@ function sourceAnchorSamples(context is Context, entities is Query, bounds is Bo
     return samples;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the source basis on a path, at the manual start position or at the sample point closest to the path.
+ *
+ * @param definition {map} : Feature definition.
+ * @param pathData {map} : Path data of the feature.
+ * @param corners {array} : Sample points of the selected entities.
+ *
+ * @return {map} : Source basis at the anchor station.
+ */
 function pathSourceBasisForCorners(context is Context, definition is map, pathData is map, corners is array) returns map
 {
     if (definition.setStartPosition == true)
@@ -2074,6 +2801,7 @@ function pathSourceBasisForCorners(context is Context, definition is map, pathDa
             };
     }
 
+    // Finds the sample point closest to the path.
     var anchorStation = 0.0;
     var anchorPoint = pathData.origin;
     var bestDistance = inf * meter;
@@ -2102,6 +2830,17 @@ function pathSourceBasisForCorners(context is Context, definition is map, pathDa
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the source basis on a target face, at the manual start position or at the sample point closest to the face.
+ *
+ * @param definition {map} : Feature definition.
+ * @param pathData {map} : Surface path data.
+ * @param corners {array} : Sample points of the selected entities.
+ *
+ * @return {map} : Source basis at the anchor U and V parameters.
+ */
 function surfaceSourceBasisForCorners(context is Context, definition is map, pathData is map, corners is array) returns map
 {
     if (definition.setStartPosition == true)
@@ -2120,6 +2859,7 @@ function surfaceSourceBasisForCorners(context is Context, definition is map, pat
             };
     }
 
+    // Projects each sample point onto the face and keeps the closest one.
     var anchorU = 0.0;
     var anchorV = 0.5;
     var anchorPoint = pathData.origin;
@@ -2153,6 +2893,15 @@ function surfaceSourceBasisForCorners(context is Context, definition is map, pat
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the manual start parameter along the path, or along U of a face.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {number} : Parameter from 0 to 1, or 0 when no start position is set.
+ */
 function manualStartPathParameter(definition is map) returns number
 {
     if (definition.setStartPosition != true || definition.startPathParameter == undefined)
@@ -2160,6 +2909,15 @@ function manualStartPathParameter(definition is map) returns number
     return clamp01(definition.startPathParameter);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the manual start V parameter of the target face.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {number} : Parameter from 0 to 1, or 0.5 when no start position is set.
+ */
 function manualStartFaceVParameter(definition is map) returns number
 {
     if (definition.setStartPosition != true || definition.startFaceVParameter == undefined)
@@ -2167,6 +2925,15 @@ function manualStartFaceVParameter(definition is map) returns number
     return clamp01(definition.startFaceVParameter);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the global position offset along the path, clamped to the signed unit range.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {number} : Unitless offset, 0 when unset.
+ */
 function globalPathPositionOffset(definition is map) returns number
 {
     if (definition.globalPathPosition == undefined)
@@ -2174,6 +2941,15 @@ function globalPathPositionOffset(definition is map) returns number
     return clampSignedUnit(definition.globalPathPosition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the global position offset along V of a face, clamped to the signed unit range.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {number} : Unitless offset, 0 when unset.
+ */
 function globalSurfaceVPositionOffset(definition is map) returns number
 {
     if (definition.globalSurfaceVPosition == undefined)
@@ -2181,6 +2957,18 @@ function globalSurfaceVPositionOffset(definition is map) returns number
     return clampSignedUnit(definition.globalSurfaceVPosition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the range of target stations covered by the source when it is not stretched.
+ *
+ * @param pathData {map} : Path data of the feature.
+ * @param basis {map} : Source basis holding the anchor station.
+ * @param sourceMinX {length} : Lowest local X of the source.
+ * @param sourceMaxX {length} : Highest local X of the source.
+ *
+ * @return {map} : Station range with start and end.
+ */
 function sourceTargetStationRange(pathData is map, basis is map, sourceMinX, sourceMaxX) returns map
 {
     var stationScale = pathData.length;
@@ -2191,12 +2979,22 @@ function sourceTargetStationRange(pathData is map, basis is map, sourceMinX, sou
     return validStationRange(startStation, endStation);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Builds the guide profile from the boundary volume or from the guide entries.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {array} : One guide envelope per path sample, undefined where no guide applies.
+ */
 function buildGuideProfile(context is Context, definition is map) returns array
 {
     const sampleCount = definition.guideSampleCount;
     var profile = makeArray(sampleCount, undefined);
     const pathFrames = samplePathFrames(context, definition.pathData, sampleCount);
 
+    // Uses the boundary volume alone, at full influence.
     if (definition.guideMode == DeformGuideInputMode.BOUNDARY_VOLUME)
     {
         if (definition.boundaryVolume == undefined)
@@ -2216,6 +3014,7 @@ function buildGuideProfile(context is Context, definition is map) returns array
     if (!(definition.guides is array) || size(definition.guides) == 0)
         return profile;
 
+    // Merges the profile of every guide that has geometry and some influence.
     for (var guideIndex = 0; guideIndex < size(definition.guides); guideIndex += 1)
     {
         const guide = definition.guides[guideIndex];
@@ -2240,6 +3039,20 @@ function buildGuideProfile(context is Context, definition is map) returns array
     return profile;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Samples the edges and faces of guide geometry into a smoothed guide profile.
+ *
+ * @param definition {map} : Feature definition.
+ * @param guideEntities {query} : Guide edges, faces or bodies.
+ * @param influence {number} : Weight of the guide, from 0 to 1.
+ * @param pathFrames {array} : Sampled path frames.
+ * @param label {string} : Name used in debug logging.
+ * @param useClosestSamples {boolean} : True offsets each section by its closest sample. False grows the envelope to fit the samples.
+ *
+ * @return {array} : One guide envelope per path frame, undefined where there are no samples.
+ */
 function buildGuideProfileFromEntities(context is Context, definition is map, guideEntities is Query, influence is number, pathFrames is array, label is string, useClosestSamples is boolean) returns array
 {
     const sampleCount = size(pathFrames);
@@ -2249,6 +3062,7 @@ function buildGuideProfileFromEntities(context is Context, definition is map, gu
     debugQueryCount(context, definition, label ~ " sample edges", guideEdges);
     debugQueryCount(context, definition, label ~ " sample faces", guideFaces);
 
+    // Samples points along every guide edge.
     for (var guideEdge in evaluateQuery(context, guideEdges))
     {
         const guideLength = evLength(context, { "entities" : guideEdge });
@@ -2266,8 +3080,10 @@ function buildGuideProfileFromEntities(context is Context, definition is map, gu
         }
     }
 
+    // Samples points on every guide face.
     rawProfile = addGuideFaceSamplesToProfile(context, definition, rawProfile, guideFaces, pathFrames, !useClosestSamples);
 
+    // Applies the guide influence against the unguided envelope of each station.
     var profile = makeArray(sampleCount, undefined);
     for (var profileIndex = 0; profileIndex < sampleCount; profileIndex += 1)
     {
@@ -2281,6 +3097,7 @@ function buildGuideProfileFromEntities(context is Context, definition is map, gu
         else
             profile[profileIndex] = guideEnvelopeWithInfluence(baseEnvelope, rawProfile[profileIndex], influence);
     }
+    // Smooths the profile with its neighbors.
     if (useClosestSamples)
         profile = smoothGuideOffsetProfile(profile);
     else
@@ -2288,6 +3105,16 @@ function buildGuideProfileFromEntities(context is Context, definition is map, gu
     return profile;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Merges two guide profiles station by station: envelopes are united, samples joined and offsets averaged.
+ *
+ * @param baseProfile {array} : Profile to merge into.
+ * @param candidateProfile {array} : Profile to add.
+ *
+ * @return {array} : The merged profile.
+ */
 function mergeGuideProfiles(baseProfile is array, candidateProfile is array) returns array
 {
     for (var i = 0; i < min(size(baseProfile), size(candidateProfile)); i += 1)
@@ -2327,17 +3154,43 @@ function mergeGuideProfiles(baseProfile is array, candidateProfile is array) ret
     return baseProfile;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds a guide point to the profile entry of the nearest path frame, at full influence.
+ *
+ * @param profile {array} : Guide profile.
+ * @param point {Vector} : World point on the guide.
+ * @param pathFrames {array} : Sampled path frames.
+ * @param definition {map} : Feature definition.
+ *
+ * @return {array} : The updated profile.
+ */
 function addGuideSampleToProfile(profile is array, point is Vector, pathFrames is array, definition is map) returns array
 {
     const nearestIndex = nearestPathFrameIndex(point, pathFrames);
     return addGuideSampleToProfileAtIndex(profile, point, pathFrames, definition, nearestIndex, 1.0, true);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds a guide point to the nearest station only, or spreads it over neighboring stations with a falloff.
+ *
+ * @param profile {array} : Guide profile.
+ * @param point {Vector} : World point on the guide.
+ * @param pathFrames {array} : Sampled path frames.
+ * @param definition {map} : Feature definition.
+ * @param spreadAcrossStations {boolean} : Spread the point over neighboring stations.
+ *
+ * @return {array} : The updated profile.
+ */
 function addGuideSampleToProfileForMode(profile is array, point is Vector, pathFrames is array, definition is map, spreadAcrossStations is boolean) returns array
 {
     if (spreadAcrossStations != true)
         return addGuideSampleToProfile(profile, point, pathFrames, definition);
 
+    // Weights the point down smoothly with distance from the nearest station.
     const nearestIndex = nearestPathFrameIndex(point, pathFrames);
     const spreadRadius = max(2, ceil(size(pathFrames) / 8));
     const startIndex = max(0, nearestIndex - spreadRadius);
@@ -2351,8 +3204,24 @@ function addGuideSampleToProfileForMode(profile is array, point is Vector, pathF
     return profile;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds a guide point to the profile entry at an index and grows the envelope to include it.
+ *
+ * @param profile {array} : Guide profile.
+ * @param point {Vector} : World point on the guide.
+ * @param pathFrames {array} : Sampled path frames.
+ * @param definition {map} : Feature definition.
+ * @param profileIndex {number} : Station index, clamped to the frame array.
+ * @param influence {number} : Weight of the point, from 0 to 1.
+ * @param includeBaseEnvelope {boolean} : Start a new entry from the section envelope instead of an empty one.
+ *
+ * @return {array} : The updated profile.
+ */
 function addGuideSampleToProfileAtIndex(profile is array, point is Vector, pathFrames is array, definition is map, profileIndex is number, influence is number, includeBaseEnvelope is boolean) returns array
 {
+    // Finds the point in the local Y and Z of the section center.
     const nearestIndex = floor(max(0, min(size(pathFrames) - 1, profileIndex)));
     const frame = pathFrames[nearestIndex];
     const station = nearestIndex / max(1, size(pathFrames) - 1);
@@ -2362,6 +3231,7 @@ function addGuideSampleToProfileAtIndex(profile is array, point is Vector, pathF
     const offset = point - center;
     const y = dot(offset, frame.yAxis);
     const z = dot(offset, frame.zAxis);
+    // Records the sample on the station envelope.
     var envelope = profile[nearestIndex];
     if (envelope == undefined)
     {
@@ -2373,6 +3243,7 @@ function addGuideSampleToProfileAtIndex(profile is array, point is Vector, pathF
     if (!(envelope.samples is array))
         envelope.samples = [];
     envelope.samples = append(envelope.samples, { "y" : y, "z" : z, "influence" : influence });
+    // Blends the point toward the base envelope by the influence, then grows the envelope.
     var profileY = 0 * meter;
     var profileZ = 0 * meter;
     if (includeBaseEnvelope == true)
@@ -2390,6 +3261,13 @@ function addGuideSampleToProfileAtIndex(profile is array, point is Vector, pathF
     return profile;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns an inverted envelope that any added sample will replace.
+ *
+ * @return {map} : Envelope with infinite bounds, no samples and no offset.
+ */
 function emptyGuideEnvelope() returns map
 {
     return {
@@ -2404,6 +3282,17 @@ function emptyGuideEnvelope() returns map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the Y and Z bounds of the four cage corners of a section.
+ *
+ * @param sourceData {map} : Source data of the selected entities.
+ * @param section {map} : Cross section.
+ * @param frame {map} : Path frame of the section.
+ *
+ * @return {map} : Guide envelope with the bounds of the section.
+ */
 function sectionGuideEnvelope(sourceData is map, section is map, frame is map) returns map
 {
     var minY = inf * meter;
@@ -2433,6 +3322,17 @@ function sectionGuideEnvelope(sourceData is map, section is map, frame is map) r
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates an envelope that keeps the base bounds and offsets them toward the closest guide sample.
+ *
+ * @param baseEnvelope {map} : Envelope of the unguided section.
+ * @param guideProfile {map} : Profile entry holding the guide samples.
+ * @param influence {number} : Weight of the guide, from 0 to 1.
+ *
+ * @return {map} : Guide envelope with offsetY and offsetZ.
+ */
 function guideOffsetWithInfluence(baseEnvelope is map, guideProfile is map, influence is number) returns map
 {
     const offset = closestGuideOffsetComponents(baseEnvelope, guideProfile.samples, influence);
@@ -2449,6 +3349,17 @@ function guideOffsetWithInfluence(baseEnvelope is map, guideProfile is map, infl
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the sample closest to the envelope and returns its weighted distance outside the envelope.
+ *
+ * @param profileEnvelope {map} : Envelope bounds.
+ * @param samples {array} : Guide samples with y and z.
+ * @param influence {number} : Weight of the guide, from 0 to 1.
+ *
+ * @return {map} : Offset with y and z lengths, zero when there are no samples.
+ */
 function closestGuideOffsetComponents(profileEnvelope is map, samples is array, influence is number) returns map
 {
     var bestSample;
@@ -2480,6 +3391,15 @@ function closestGuideOffsetComponents(profileEnvelope is map, samples is array, 
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Smooths guide offsets by averaging each entry, counted twice, with its nearest defined neighbors.
+ *
+ * @param profile {array} : Guide profile.
+ *
+ * @return {array} : The smoothed profile.
+ */
 function smoothGuideOffsetProfile(profile is array) returns array
 {
     var result = profile;
@@ -2515,6 +3435,15 @@ function smoothGuideOffsetProfile(profile is array) returns array
     return result;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Smooths envelope bounds by averaging each entry, counted twice, with its nearest defined neighbors.
+ *
+ * @param profile {array} : Guide profile.
+ *
+ * @return {array} : The smoothed profile.
+ */
 function smoothGuideEnvelopeProfile(profile is array) returns array
 {
     var result = profile;
@@ -2558,6 +3487,17 @@ function smoothGuideEnvelopeProfile(profile is array) returns array
     return result;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Blends the bounds of a guide envelope with the base bounds by the influence.
+ *
+ * @param baseEnvelope {map} : Envelope of the unguided section.
+ * @param envelope {map} : Envelope fitted to the guide samples.
+ * @param influence {number} : Weight of the guide, from 0 to 1.
+ *
+ * @return {map} : The blended envelope.
+ */
 function guideEnvelopeWithInfluence(baseEnvelope is map, envelope is map, influence is number) returns map
 {
     return {
@@ -2572,6 +3512,16 @@ function guideEnvelopeWithInfluence(baseEnvelope is map, envelope is map, influe
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Appends guide samples to an array, starting a new array if the target is not one.
+ *
+ * @param target {array} : Array to add to, may be undefined.
+ * @param samples {array} : Samples to add.
+ *
+ * @return {array} : The combined samples.
+ */
 function appendGuideSamples(target, samples is array) returns array
 {
     if (!(target is array))
@@ -2583,6 +3533,15 @@ function appendGuideSamples(target, samples is array) returns array
     return target;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the edges of guide geometry: selected edges, edges of selected faces and edges of selected bodies.
+ *
+ * @param guideEntities {query} : Guide edges, faces or bodies.
+ *
+ * @return {query} : Query of edges.
+ */
 function guideEdgesForSampling(guideEntities is Query) returns Query
 {
     const guideEdges = qEntityFilter(guideEntities, EntityType.EDGE);
@@ -2593,6 +3552,15 @@ function guideEdgesForSampling(guideEntities is Query) returns Query
     return qUnion([guideEdges, faceEdges, bodyEdges]);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the faces of guide geometry: selected faces and faces of selected bodies.
+ *
+ * @param guideEntities {query} : Guide edges, faces or bodies.
+ *
+ * @return {query} : Query of faces.
+ */
 function guideFacesForSampling(guideEntities is Query) returns Query
 {
     const guideFaces = qEntityFilter(guideEntities, EntityType.FACE);
@@ -2601,6 +3569,19 @@ function guideFacesForSampling(guideEntities is Query) returns Query
     return qUnion([guideFaces, bodyFaces]);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Samples a three by three grid of points on each guide face into the profile.
+ *
+ * @param definition {map} : Feature definition.
+ * @param profile {array} : Guide profile.
+ * @param guideFaces {query} : Guide faces.
+ * @param pathFrames {array} : Sampled path frames.
+ * @param spreadAcrossStations {boolean} : Spread each point over neighboring stations.
+ *
+ * @return {array} : The updated profile.
+ */
 function addGuideFaceSamplesToProfile(context is Context, definition is map, profile is array, guideFaces is Query, pathFrames is array, spreadAcrossStations is boolean) returns array
 {
     const sampleParameters = [
@@ -2617,6 +3598,7 @@ function addGuideFaceSamplesToProfile(context is Context, definition is map, pro
 
     for (var guideFace in evaluateQuery(context, guideFaces))
     {
+        // Evaluates all points at once.
         var tangentPlanes = [];
         try silent
         {
@@ -2635,6 +3617,7 @@ function addGuideFaceSamplesToProfile(context is Context, definition is map, pro
         }
         else
         {
+            // Falls back to one point at a time, skipping the ones that fail.
             for (var parameter in sampleParameters)
             {
                 try silent
@@ -2651,11 +3634,23 @@ function addGuideFaceSamplesToProfile(context is Context, definition is map, pro
     return profile;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates evenly spaced frames along the target.
+ * A path or face is evaluated in one batch, falling back to one frame at a time.
+ *
+ * @param pathData {map} : Path data of the feature.
+ * @param sampleCount {number} : Number of frames.
+ *
+ * @return {array} : Frames with origin, xAxis, yAxis and zAxis.
+ */
 function samplePathFrames(context is Context, pathData is map, sampleCount is number) returns array
 {
     const parameters = range(0, 1, sampleCount);
     var frames = [];
 
+    // Without a path the frames lie on a straight line.
     if (pathData.hasPath != true)
     {
         for (var parameter in parameters)
@@ -2670,6 +3665,7 @@ function samplePathFrames(context is Context, pathData is map, sampleCount is nu
         return frames;
     }
 
+    // Evaluates frames on the target face.
     if (pathData.isSurface == true)
     {
         const baseV = pathData.globalSurfaceBaseV == undefined ? 0.5 : pathData.globalSurfaceBaseV;
@@ -2711,6 +3707,7 @@ function samplePathFrames(context is Context, pathData is map, sampleCount is nu
     }
     else
     {
+        // Evaluates frames along the path.
         var targetParameters = [];
         for (var parameter in parameters)
         {
@@ -2738,6 +3735,7 @@ function samplePathFrames(context is Context, pathData is map, sampleCount is nu
         }
     }
 
+    // Falls back to evaluating each frame separately.
     frames = [];
     for (var parameter in parameters)
     {
@@ -2746,6 +3744,17 @@ function samplePathFrames(context is Context, pathData is map, sampleCount is nu
     return frames;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the scale manipulator values from the cage corner that reaches farthest along the manipulator Y axis.
+ *
+ * @param pathData {map} : Path data of the feature.
+ * @param sourceData {map} : Source data of the selected entities.
+ * @param section {map} : Active cross section.
+ *
+ * @return {map} : Lengths offset, reference, signedReference and additive.
+ */
 function sectionScaleManipulatorData(context is Context, pathData is map, sourceData is map, section is map) returns map
 {
     const sectionFrame = sectionFrameAt(context, pathData, section);
@@ -2781,6 +3790,19 @@ function sectionScaleManipulatorData(context is Context, pathData is map, source
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the scaled and rotated vector from the section center to a cage corner, without user offsets.
+ *
+ * @param sourceData {map} : Source data of the selected entities.
+ * @param frame {map} : Frame of the section.
+ * @param section {map} : Cross section holding the rotation.
+ * @param cornerIndex {number} : Cage corner from 0 to 3.
+ * @param scale {number} : Unitless scale of the section.
+ *
+ * @return {Vector} : World vector with length units.
+ */
 function sectionBaseCornerVector(sourceData is map, frame is map, section is map, cornerIndex is number, scale is number) returns Vector
 {
     const y = cageCornerBaseY(sourceData, cornerIndex) * scale;
@@ -2791,6 +3813,16 @@ function sectionBaseCornerVector(sourceData is map, frame is map, section is map
     return frame.yAxis * rotatedY + frame.zAxis * rotatedZ;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds the manipulators that slide the whole selection: one along a path, or U and V ones on a face.
+ *
+ * @param definition {map} : Feature definition.
+ * @param manipulators {map} : Manipulators to add to.
+ *
+ * @return {map} : The manipulators including the position ones.
+ */
 function addGlobalPositionManipulators(context is Context, definition is map, manipulators is map) returns map
 {
     if (definition.pathData.hasPath != true)
@@ -2827,6 +3859,15 @@ function addGlobalPositionManipulators(context is Context, definition is map, ma
     return manipulators;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the current path parameter of the selection, the source anchor plus the global offset.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {number} : Unitless path parameter, not clamped.
+ */
 function currentGlobalPathParameter(definition is map) returns number
 {
     if (definition.sourceData != undefined && definition.sourceData.anchorStation != undefined)
@@ -2834,6 +3875,15 @@ function currentGlobalPathParameter(definition is map) returns number
     return globalPathPositionOffset(definition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the current U parameter of the selection on the target face.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {number} : Unitless U parameter.
+ */
 function currentGlobalSurfaceUParameter(definition is map) returns number
 {
     if (definition.sourceData != undefined && definition.sourceData.anchorStation != undefined)
@@ -2841,6 +3891,15 @@ function currentGlobalSurfaceUParameter(definition is map) returns number
     return surfaceParameterComponent(globalPathPositionOffset(definition), definition.pathData.isUPeriodic == true);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the current V parameter of the selection on the target face.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {number} : Unitless V parameter.
+ */
 function currentGlobalSurfaceVParameter(definition is map) returns number
 {
     if (definition.sourceData != undefined && definition.sourceData.anchorV != undefined)
@@ -2848,6 +3907,18 @@ function currentGlobalSurfaceVParameter(definition is map) returns number
     return surfaceParameterComponent(0.5 + globalSurfaceVPositionOffset(definition), definition.pathData.isVPeriodic == true);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the global path position from a drag of the path position manipulator.
+ *
+ * @param definition {map} : Feature definition.
+ * @param pathData {map} : Path data of the feature.
+ * @param sourceData {map} : Source data of the selected entities.
+ * @param manipulator {map} : The dragged linear manipulator.
+ *
+ * @return {map} : The updated definition.
+ */
 function applyGlobalPathPositionManipulatorChange(context is Context, definition is map, pathData is map, sourceData is map, manipulator is map) returns map
 {
     if (pathData.hasPath != true || pathData.isSurface == true)
@@ -2861,11 +3932,24 @@ function applyGlobalPathPositionManipulatorChange(context is Context, definition
     return refreshAfterGlobalPositionManipulatorChange(context, definition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the global U and V positions from a drag of the face position manipulators.
+ *
+ * @param definition {map} : Feature definition.
+ * @param pathData {map} : Surface path data.
+ * @param sourceData {map} : Source data of the selected entities.
+ * @param newManipulators {map} : Changed manipulators.
+ *
+ * @return {map} : The updated definition.
+ */
 function applyGlobalSurfacePositionManipulatorChange(context is Context, definition is map, pathData is map, sourceData is map, newManipulators is map) returns map
 {
     if (pathData.isSurface != true)
         return definition;
 
+    // Combines the U and V drags into one point.
     var draggedPoint;
     var hasDraggedPoint = false;
     if (newManipulators[GLOBAL_SURFACE_U_POSITION_MANIPULATOR] is map)
@@ -2885,6 +3969,7 @@ function applyGlobalSurfacePositionManipulatorChange(context is Context, definit
     if (!hasDraggedPoint)
         return definition;
 
+    // Projects the dragged point onto the target face.
     var distanceResult;
     var succeeded = false;
     try silent
@@ -2898,6 +3983,7 @@ function applyGlobalSurfacePositionManipulatorChange(context is Context, definit
     if (!succeeded)
         return definition;
 
+    // Stores the new position as offsets from the source anchor.
     var u = distanceResult.sides[1].parameter[0];
     if (pathData.flipSurfaceU == true)
         u = 1 - u;
@@ -2910,6 +3996,17 @@ function applyGlobalSurfacePositionManipulatorChange(context is Context, definit
     return refreshAfterGlobalPositionManipulatorChange(context, definition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the signed offset from an anchor parameter, taking the short way round when periodic.
+ *
+ * @param targetParameter {number} : Parameter to reach.
+ * @param anchorParameter {number} : Parameter of the source anchor.
+ * @param isPeriodic {boolean} : Whether the parameter wraps around.
+ *
+ * @return {number} : Offset clamped to the signed unit range.
+ */
 function parameterOffsetFromAnchor(targetParameter is number, anchorParameter is number, isPeriodic is boolean) returns number
 {
     var offset = targetParameter - anchorParameter;
@@ -2918,6 +4015,15 @@ function parameterOffsetFromAnchor(targetParameter is number, anchorParameter is
     return clampSignedUnit(offset);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Rebuilds the path and source data and refreshes the dx, dy and dz fields of the sections.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {map} : The updated definition, only with defaults normalized if the data cannot be built.
+ */
 function refreshAfterGlobalPositionManipulatorChange(context is Context, definition is map) returns map
 {
     definition = normalizeDefinitionDefaults(definition);
@@ -2940,6 +4046,14 @@ function refreshAfterGlobalPositionManipulatorChange(context is Context, definit
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds the on screen manipulators for the current mode: insert nodes, delete nodes,
+ * or the move, scale, position and cage corner manipulators of the active section.
+ *
+ * @param definition {map} : Feature definition.
+ */
 function addDeformManipulators(context is Context, id is Id, definition is map)
 {
     if (size(definition.crossSections) == 0)
@@ -2952,6 +4066,7 @@ function addDeformManipulators(context is Context, id is Id, definition is map)
         sectionPoints = append(sectionPoints, sectionCenterPoint(context, definition.pathData, section));
     }
 
+    // Insert mode shows only the candidate nodes.
     if (definition.mode == DeformManipulatorMode.Insert)
     {
         reportFeatureInfo(context, id, "Click an insertion node to add a cross section.");
@@ -2973,6 +4088,7 @@ function addDeformManipulators(context is Context, id is Id, definition is map)
         return;
     }
 
+    // Delete mode shows only the section nodes.
     if (definition.mode == DeformManipulatorMode.Delete)
     {
         reportFeatureInfo(context, id, "Click a cross section node to remove it.");
@@ -2985,6 +4101,7 @@ function addDeformManipulators(context is Context, id is Id, definition is map)
         return;
     }
 
+    // Creates the node, move and scale manipulators of the active section.
     const activeSection = definition.crossSections[activeIndex];
     const activeProfileFrame = sectionManipulatorFrameAt(context, definition.pathData, definition.sourceData, activeSection);
     const scaleData = sectionScaleManipulatorData(context, definition.pathData, definition.sourceData, activeSection);
@@ -3009,6 +4126,7 @@ function addDeformManipulators(context is Context, id is Id, definition is map)
     };
     manipulators = addGlobalPositionManipulators(context, definition, manipulators);
 
+    // A lattice cage also gets one manipulator per corner.
     if (getSectionDeformType(activeSection) == DeformType.LATTICE_CAGE)
     {
         for (var cornerIndex = 0; cornerIndex < 4; cornerIndex += 1)
@@ -3025,11 +4143,24 @@ function addDeformManipulators(context is Context, id is Id, definition is map)
     addManipulators(context, id, manipulators);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the Deform definition after a manipulator is dragged or clicked: path position, surface position,
+ * section insert, delete or select, lattice cage corners, section move and section scale.
+ *
+ * @param definition {map} : The feature definition.
+ * @param newManipulators {map} : The changed manipulators, keyed by manipulator id.
+ *
+ * @return {map} : The updated definition.
+ */
 export function deformManipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
+    // Returns early: there is nothing to edit without cross sections.
     if (definition.crossSections == undefined || size(definition.crossSections) == 0)
         return definition;
 
+    // Fills in the active section and manipulator mode when they are not set.
     if (definition.activeCrossSectionIndex == undefined)
         definition.activeCrossSectionIndex = 0;
     if (definition.mode == undefined)
@@ -3037,6 +4168,7 @@ export function deformManipulatorChange(context is Context, definition is map, n
 
     const activeIndex = clampSectionIndex(definition.activeCrossSectionIndex, definition.crossSections);
 
+    // Rebuilds the path and source data. The definition is returned unchanged if that fails.
     var pathData;
     var sourceData;
     try silent
@@ -3051,12 +4183,14 @@ export function deformManipulatorChange(context is Context, definition is map, n
         return definition;
     }
 
+    // Applies the global position manipulators, which move along the path or across the target surface.
     if (newManipulators[GLOBAL_PATH_POSITION_MANIPULATOR] is map)
         return applyGlobalPathPositionManipulatorChange(context, definition, pathData, sourceData, newManipulators[GLOBAL_PATH_POSITION_MANIPULATOR]);
 
     if (newManipulators[GLOBAL_SURFACE_U_POSITION_MANIPULATOR] is map || newManipulators[GLOBAL_SURFACE_V_POSITION_MANIPULATOR] is map)
         return applyGlobalSurfacePositionManipulatorChange(context, definition, pathData, sourceData, newManipulators);
 
+    // Inserts the clicked candidate section and makes it active.
     if (newManipulators["insertSectionNodes"] is map)
     {
         const insertIndex = newManipulators["insertSectionNodes"].index;
@@ -3073,6 +4207,7 @@ export function deformManipulatorChange(context is Context, definition is map, n
         return definition;
     }
 
+    // Deletes the clicked section, always keeping at least one.
     if (newManipulators["deleteSectionNodes"] is map)
     {
         const deleteIndex = newManipulators["deleteSectionNodes"].index;
@@ -3088,6 +4223,7 @@ export function deformManipulatorChange(context is Context, definition is map, n
         return definition;
     }
 
+    // Selects the clicked section.
     if (newManipulators["sectionNodes"] is map)
     {
         definition.activeCrossSectionIndex = clampSectionIndex(newManipulators["sectionNodes"].index, definition.crossSections);
@@ -3097,11 +4233,13 @@ export function deformManipulatorChange(context is Context, definition is map, n
         return definition;
     }
 
+    // Gets the frames of the active section.
     const section = definition.crossSections[activeIndex];
     const frame = targetPathFrameAt(context, pathData, section.station);
     const sectionFrame = sectionFrameAt(context, pathData, section);
     const sectionProfileFrame = sectionManipulatorFrameAt(context, pathData, sourceData, section);
 
+    // Stores the new offset of a dragged lattice cage corner.
     for (var cornerIndex = 0; cornerIndex < 4; cornerIndex += 1)
     {
         const manipulatorId = "cageCorner" ~ cornerIndex;
@@ -3131,6 +4269,7 @@ export function deformManipulatorChange(context is Context, definition is map, n
         }
     }
 
+    // Moves and rotates the active section with the triad.
     if (newManipulators["sectionMove"] is map)
     {
         var newCenter = sectionFrame.origin;
@@ -3138,6 +4277,7 @@ export function deformManipulatorChange(context is Context, definition is map, n
         var sectionMoveTransform;
         var hasSectionMoveTransform = false;
         var hasSectionProfileTilt = false;
+        // Reads the new center and roll. Without a transform only the offset is used, as the new center.
         if (newManipulators["sectionMove"].transform != undefined)
         {
             sectionMoveTransform = newManipulators["sectionMove"].transform;
@@ -3152,6 +4292,7 @@ export function deformManipulatorChange(context is Context, definition is map, n
         {
             newCenter = newManipulators["sectionMove"].offset;
         }
+        // Stores a referenced section as offsets from its reference vertex.
         if (hasSectionReference(context, section))
         {
             const referencePoint = referencePointPosition(context, section.referenceVertex);
@@ -3169,6 +4310,7 @@ export function deformManipulatorChange(context is Context, definition is map, n
             definition.crossSections[activeIndex] = referencedSection;
             definition = applyCrossSectionReferenceVertices(context, definition, pathData);
         }
+        // Moves a free section to a new station, with offsets from the path in Y and Z.
         else
         {
             const stationDelta = dot(newCenter - frame.origin, frame.xAxis) / pathData.length;
@@ -3204,6 +4346,7 @@ export function deformManipulatorChange(context is Context, definition is map, n
         return definition;
     }
 
+    // Converts the dragged offset back into a section scale.
     if (newManipulators["sectionScale"] is map)
     {
         var scaledSection = definition.crossSections[activeIndex];
@@ -3221,16 +4364,27 @@ export function deformManipulatorChange(context is Context, definition is map, n
         return definition;
     }
 
+    // Records that no handled manipulator changed.
     definition.manipChangedCrossSections = false;
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Deforms the selected entities: prepares the source faces, deforms the edges and vertices,
+ * rebuilds and joins the faces, then deletes the outputs that are not kept.
+ *
+ * @param definition {map} : The feature definition.
+ */
 function deformEntities(context is Context, id is Id, definition is map)
 {
+    // Sorts the selection by entity type.
     const sourceQueries = collectDeformSourceQueries(definition);
     const rebuildFaces = shouldRebuildFaces(definition);
     var sourceFaces = qNothing();
 
+    // Prepares faces only when they are rebuilt, or needed for curve output.
     if (rebuildFaces)
     {
         var solidPreparation = prepareSolidSourceFaces(context, id + "prepareSolids", definition, sourceQueries.solidBodies);
@@ -3248,6 +4402,7 @@ function deformEntities(context is Context, id is Id, definition is map)
             sourceFaces = qUnion([qOwnedByBody(sourceQueries.solidBodies, EntityType.FACE), qOwnedByBody(sourceQueries.sheetBodies, EntityType.FACE), sourceQueries.faceQuery]);
     }
 
+    // Deforms the edges and vertices.
     var targetEdgeBodies = [];
     if (rebuildFaces || definition.keepCurves == true)
         targetEdgeBodies = deformSourceEdges(context, id, definition, sourceQueries, sourceFaces);
@@ -3255,6 +4410,7 @@ function deformEntities(context is Context, id is Id, definition is map)
         debugLog(definition, "curve output disabled; skipping edge deformation");
     deformSelectedVertices(context, id, definition, sourceQueries.vertexQuery);
 
+    // Returns here when only curves are wanted.
     if (!rebuildFaces)
     {
         debugLog(definition, "solid and surface output disabled; face rebuild skipped");
@@ -3262,13 +4418,31 @@ function deformEntities(context is Context, id is Id, definition is map)
         return;
     }
 
+    // Rebuilds the faces and joins them into the output bodies.
     const targetFaceBodies = rebuildSourceFaces(context, id, definition, sourceFaces);
     joinDeformedOutputs(context, id, definition, sourceQueries);
 
+    // Deletes the surfaces and curves that are not kept.
     deleteSheetBodiesFromQueryArrayIfNeeded(context, id + "deleteSurfaces", targetFaceBodies, definition.keepSurfaces);
     deleteQueryArrayIfNeeded(context, id + "deleteCurves", targetEdgeBodies, definition.keepCurves);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Splits the selected entities into solid, sheet and wire bodies, faces, edges and vertices.
+ *
+ * @param definition {map} : The feature definition. Uses entities.
+ *
+ * @return {{
+ *              @field solidBodies {query} : The selected solid bodies.
+ *              @field sheetBodies {query} : The selected sheet bodies.
+ *              @field wireBodies {query} : The selected wire bodies.
+ *              @field faceQuery {query} : The directly selected faces.
+ *              @field directEdgeQuery {query} : The directly selected edges.
+ *              @field vertexQuery {query} : The selected vertices.
+ * }}
+ */
 function collectDeformSourceQueries(definition is map) returns map
 {
     const bodyQuery = qEntityFilter(definition.entities, EntityType.BODY);
@@ -3282,8 +4456,23 @@ function collectDeformSourceQueries(definition is map) returns map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the solid faces to rebuild. Resets the hole, fillet and exclusion data in the definition, then records
+ * the fillets and holes to remove or reapply and drops hole faces from the source faces.
+ *
+ * @param definition {map} : The feature definition.
+ * @param solidBodies {query} : The selected solid bodies.
+ *
+ * @return {{
+ *              @field definition {map} : The definition with the preparation data added.
+ *              @field solidSourceFaces {query} : The faces of the solid bodies that are to be rebuilt.
+ * }}
+ */
 function prepareSolidSourceFaces(context is Context, id is Id, definition is map, solidBodies is Query) returns map
 {
+    // Starts with all solid faces and empty preparation data.
     var solidSourceFaces = qOwnedByBody(solidBodies, EntityType.FACE);
     definition.reapplyHoleData = { "allFaces" : [], "byBody" : [] };
     definition.deformedHoleData = { "allFaces" : [], "byBody" : [] };
@@ -3294,6 +4483,7 @@ function prepareSolidSourceFaces(context is Context, id is Id, definition is map
     definition.hasDeformedHoleCutters = false;
     definition.sourceFilletsRemovedForReapply = false;
 
+    // Returns early: holes and fillets only matter for solid output.
     if (definition.keepSolid != true)
     {
         debugLog(definition, "solid output disabled; skipping solid hole and fillet preparation");
@@ -3303,6 +4493,7 @@ function prepareSolidSourceFaces(context is Context, id is Id, definition is map
             };
     }
 
+    // Removes the source fillets so they can be applied again after deformation.
     if (definition.reapplyFillets == true)
     {
         definition.reapplyFilletData = buildReapplyFilletData(context, definition, solidBodies);
@@ -3316,6 +4507,7 @@ function prepareSolidSourceFaces(context is Context, id is Id, definition is map
         }
     }
 
+    // Removes hole faces from the rebuild. Holes are reapplied, or cut again from their deformed shape.
     if (definition.reapplyHoles == true)
     {
         definition.reapplyHoleData = buildReapplyHoleData(context, definition, solidBodies);
@@ -3347,8 +4539,19 @@ function prepareSolidSourceFaces(context is Context, id is Id, definition is map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Removes the recorded fillets from the source bodies, one group at a time.
+ * Does nothing when "Keep input bodies" is on.
+ *
+ * @param definition {map} : The feature definition. Uses reapplyFilletData.
+ *
+ * @return {boolean} : True if at least one fillet group was removed.
+ */
 function removeSourceFilletsForReapply(context is Context, id is Id, definition is map) returns boolean
 {
+    // Keeps the fillets when removing them would change the input bodies.
     if (definition.keepInputBodies == true)
     {
         debugLog(definition, "source fillet removal skipped because Keep input bodies is enabled");
@@ -3360,6 +4563,7 @@ function removeSourceFilletsForReapply(context is Context, id is Id, definition 
 
     var groupCount = 0;
     var removedCount = 0;
+    // Deletes each fillet group, falling back to one face at a time.
     for (var bodyData in definition.reapplyFilletData.byBody)
     {
         for (var filletInfo in bodyData.fillets)
@@ -3382,12 +4586,23 @@ function removeSourceFilletsForReapply(context is Context, id is Id, definition 
     return removedCount > 0;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Removes a set of fillet faces and heals the body.
+ *
+ * @param definition {map} : The feature definition, used for logging.
+ * @param filletFaces {query} : The fillet faces to remove.
+ *
+ * @return {boolean} : True if the faces are gone, or there were none to remove.
+ */
 function tryDeleteFilletFacesForReapply(context is Context, id is Id, definition is map, filletFaces is Query) returns boolean
 {
     if (!queryHasEntities(context, filletFaces))
         return true;
 
     var removed = false;
+    // Removes the fillet. A failure is reported by the return value, not thrown.
     try silent
     {
         opModifyFillet(context, id, {
@@ -3406,6 +4621,16 @@ function tryDeleteFilletFacesForReapply(context is Context, id is Id, definition
     return false;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Removes fillet faces one at a time, for a group that could not be removed together.
+ *
+ * @param definition {map} : The feature definition, used for logging.
+ * @param filletFaces {query} : The fillet faces to remove.
+ *
+ * @return {boolean} : True if none of the faces remain.
+ */
 function tryDeleteFilletFacesIndividuallyForReapply(context is Context, id is Id, definition is map, filletFaces is Query) returns boolean
 {
     var faces = [];
@@ -3417,6 +4642,7 @@ function tryDeleteFilletFacesIndividuallyForReapply(context is Context, id is Id
     if (size(faces) == 0)
         return !queryHasEntities(context, filletFaces);
 
+    // Tries every face; what is left is checked afterwards.
     for (var faceIndex, face in faces)
     {
         tryDeleteFilletFacesForReapply(context, id + ("face" ~ faceIndex), definition, face);
@@ -3429,11 +4655,21 @@ function tryDeleteFilletFacesIndividuallyForReapply(context is Context, id is Id
     return false;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the sharp edges left on each healed body, so that the fillets can be applied to them again.
+ *
+ * @param definition {map} : The feature definition. Uses reapplyFilletData.
+ *
+ * @return {map} : The fillet data with refilletEdges added to each fillet.
+ */
 function resolveReapplyFilletEdgesAfterRemoval(context is Context, definition is map) returns map
 {
     if (definition.reapplyFilletData == undefined || !(definition.reapplyFilletData.byBody is array))
         return definition.reapplyFilletData;
 
+    // Resolves the edges of every fillet on every body.
     var byBody = [];
     for (var bodyIndex = 0; bodyIndex < size(definition.reapplyFilletData.byBody); bodyIndex += 1)
     {
@@ -3459,12 +4695,24 @@ function resolveReapplyFilletEdgesAfterRemoval(context is Context, definition is
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the body edges that lie at, or closest to, the points recorded for a fillet.
+ *
+ * @param definition {map} : The feature definition.
+ * @param bodyEdges {query} : The edges of the body to search.
+ * @param filletInfo {map} : The fillet record. Uses edgePoints.
+ *
+ * @return {array} : Array of edge queries.
+ */
 function resolveRefilletSourceEdges(context is Context, definition is map, bodyEdges is Query, filletInfo is map) returns array
 {
     var resolvedEdges = [];
     if (!(filletInfo.edgePoints is array))
         return resolvedEdges;
 
+    // Matches each point to an edge through it, or else to the closest edge.
     for (var point in filletInfo.edgePoints)
     {
         var edge = qNothing();
@@ -3481,10 +4729,25 @@ function resolveRefilletSourceEdges(context is Context, definition is map, bodyE
     return resolvedEdges;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Removes the pocket and protrusion faces chosen for exclusion from the source faces,
+ * and marks their edges to be skipped.
+ *
+ * @param definition {map} : The feature definition.
+ * @param solidSourceFaces {query} : The solid faces to be rebuilt.
+ *
+ * @return {{
+ *              @field definition {map} : The updated definition.
+ *              @field solidSourceFaces {query} : The source faces without the excluded faces.
+ * }}
+ */
 function applySelectedFaceExclusions(context is Context, definition is map, solidSourceFaces is Query) returns map
 {
     const excludedFaces = computePocketProtrusionFacesToExclude(context, definition);
 
+    // Returns early when there is nothing to exclude.
     var hasExcludedFaces = false;
     try silent
     {
@@ -3493,6 +4756,7 @@ function applySelectedFaceExclusions(context is Context, definition is map, soli
     if (!hasExcludedFaces)
         return { "definition" : definition, "solidSourceFaces" : solidSourceFaces };
 
+    // Records the exclusions and takes them out of the source faces.
     definition.pocketProtrusionFacesToExclude = excludedFaces;
     definition.hasPocketProtrusionFaceExclusions = true;
     solidSourceFaces = qSubtraction(solidSourceFaces, excludedFaces);
@@ -3506,6 +4770,15 @@ function applySelectedFaceExclusions(context is Context, definition is map, soli
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns all faces to exclude, resolved from the selected pocket and protrusion seed faces.
+ *
+ * @param definition {map} : The feature definition. Uses pocketProtrusionSeedFaces.
+ *
+ * @return {query} : The faces to exclude, or an empty query.
+ */
 function computePocketProtrusionFacesToExclude(context is Context, definition is map) returns Query
 {
     var exclusionQueries = [];
@@ -3516,14 +4789,26 @@ function computePocketProtrusionFacesToExclude(context is Context, definition is
     return queryUnionOrNothing(exclusionQueries);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Expands each seed face into the faces of its hole, pocket or protrusion.
+ *
+ * @param definition {map} : The feature definition.
+ * @param seedFaces {query} : The selected seed faces.
+ *
+ * @return {query} : The resolved faces.
+ */
 function resolvePocketProtrusionFacesFromSeeds(context is Context, definition is map, seedFaces is Query) returns Query
 {
     var resolvedFaces = [];
     for (var seedFace in evaluateQuery(context, seedFaces))
     {
+        // Skips seeds already covered by an earlier one.
         if (queryArrayContains(context, resolvedFaces, seedFace))
             continue;
 
+        // Uses the hole faces when holes are reapplied and the seed is on a hole.
         if (definition.reapplyHoles == true)
         {
             const seedHoleFaces = holeFacesForPocketProtrusionSeed(context, seedFace);
@@ -3534,6 +4819,7 @@ function resolvePocketProtrusionFacesFromSeeds(context is Context, definition is
             }
         }
 
+        // Otherwise grows a face island from the seed.
         const featureFaces = growPocketProtrusionFaceIsland(context, seedFace, definition);
         resolvedFaces = appendQueryArray(resolvedFaces, featureFaces);
     }
@@ -3543,8 +4829,18 @@ function resolvePocketProtrusionFacesFromSeeds(context is Context, definition is
     return result;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the faces of the hole that a cylindrical seed face belongs to.
+ *
+ * @param seedFace {query} : The selected face.
+ *
+ * @return {query} : The hole faces, or an empty query if the seed does not look like a hole.
+ */
 function holeFacesForPocketProtrusionSeed(context is Context, seedFace is Query) returns Query
 {
+    // Only cylindrical faces are treated as holes.
     var surface;
     var isCylinderFace = false;
     try silent
@@ -3557,6 +4853,7 @@ function holeFacesForPocketProtrusionSeed(context is Context, seedFace is Query)
     if (!isCylinderFace)
         return qNothing();
 
+    // Asks for the hole faces first, then falls back to testing the cylinder itself.
     var holeFaces = qNothing();
     var holeFaceCount = 0;
     try silent
@@ -3573,14 +4870,27 @@ function holeFacesForPocketProtrusionSeed(context is Context, seedFace is Query)
     return qNothing();
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Grows two face islands from a seed face, one stopping at concave edges and one at convex edges,
+ * and returns the one that best isolates a feature.
+ *
+ * @param seedFace {query} : The face to grow from.
+ * @param definition {map} : The feature definition, used for logging.
+ *
+ * @return {array} : Array of face queries.
+ */
 function growPocketProtrusionFaceIsland(context is Context, seedFace is Query, definition is map) returns array
 {
+    // Counts the faces of the body so an island covering all of it can be rejected.
     var ownerFaceCount = 0;
     try silent
     {
         ownerFaceCount = evaluateQueryCount(context, qOwnedByBody(qOwnerBody(seedFace), EntityType.FACE));
     }
 
+    // Grows both islands and picks one.
     const convexBounded = growFaceIslandStoppingAtConvexity(context, seedFace, EdgeConvexityType.CONCAVE, ownerFaceCount);
     const concaveBounded = growFaceIslandStoppingAtConvexity(context, seedFace, EdgeConvexityType.CONVEX, ownerFaceCount);
     const selected = smallerUsefulFaceIsland(convexBounded, concaveBounded, ownerFaceCount);
@@ -3588,12 +4898,24 @@ function growPocketProtrusionFaceIsland(context is Context, seedFace is Query, d
     return selected;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Grows a group of adjacent faces from a seed face without crossing edges of the given convexity.
+ *
+ * @param seedFace {query} : The face to grow from.
+ * @param stopConvexity {EdgeConvexityType} : Edges of this convexity are not crossed.
+ * @param ownerFaceCount {number} : The number of faces on the owner body, 0 if unknown.
+ *
+ * @return {array} : Array of face queries. Only the seed face if the island covers the whole body.
+ */
 function growFaceIslandStoppingAtConvexity(context is Context, seedFace is Query, stopConvexity, ownerFaceCount is number) returns array
 {
     var component = [seedFace];
     var frontier = [seedFace];
     var frontierIndex = 0;
 
+    // Searches breadth first across the edges that may be crossed.
     while (frontierIndex < size(frontier))
     {
         const currentFace = frontier[frontierIndex];
@@ -3610,12 +4932,24 @@ function growFaceIslandStoppingAtConvexity(context is Context, seedFace is Query
         }
     }
 
+    // Rejects an island that covers the whole body, since it does not isolate a feature.
     if (ownerFaceCount > 0 && size(component) >= ownerFaceCount)
         return [seedFace];
 
     return component;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Picks the better of two face islands: a useful one, then one with more than the seed face, then the smaller one.
+ *
+ * @param first {array} : Array of face queries.
+ * @param second {array} : Array of face queries.
+ * @param ownerFaceCount {number} : The number of faces on the owner body, 0 if unknown.
+ *
+ * @return {array} : The chosen island.
+ */
 function smallerUsefulFaceIsland(first is array, second is array, ownerFaceCount is number) returns array
 {
     const firstUseful = usefulFeatureIsland(first, ownerFaceCount);
@@ -3636,6 +4970,16 @@ function smallerUsefulFaceIsland(first is array, second is array, ownerFaceCount
     return size(first) <= size(second) ? first : second;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether a face island is not empty and does not cover the whole body.
+ *
+ * @param component {array} : Array of face queries.
+ * @param ownerFaceCount {number} : The number of faces on the owner body, 0 if unknown.
+ *
+ * @return {boolean} : True if the island is usable.
+ */
 function usefulFeatureIsland(component is array, ownerFaceCount is number) returns boolean
 {
     if (size(component) == 0)
@@ -3645,6 +4989,16 @@ function usefulFeatureIsland(component is array, ownerFaceCount is number) retur
     return true;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether an entity is already in an array of queries.
+ *
+ * @param queries {array} : Array of queries.
+ * @param candidate {query} : The entity to look for.
+ *
+ * @return {boolean} : True if the candidate intersects the union of the queries.
+ */
 function queryArrayContains(context is Context, queries is array, candidate is Query) returns boolean
 {
     if (size(queries) == 0)
@@ -3652,6 +5006,15 @@ function queryArrayContains(context is Context, queries is array, candidate is Q
     return queryHasEntities(context, qIntersection(candidate, qUnion(queries)));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether a query resolves to at least one entity. A query that fails to evaluate counts as empty.
+ *
+ * @param query {query} : The query to test.
+ *
+ * @return {boolean} : True if the query has entities.
+ */
 function queryHasEntities(context is Context, query is Query) returns boolean
 {
     var hasEntities = false;
@@ -3662,12 +5025,26 @@ function queryHasEntities(context is Context, query is Query) returns boolean
     return hasEntities;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a deformed curve for every selected edge, wire edge and source face edge, and stores each result
+ * on its source edge as an attribute.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sourceQueries {map} : The selection by type, from collectDeformSourceQueries.
+ * @param sourceFaces {query} : The faces to be rebuilt.
+ *
+ * @return {array} : Array of queries for the created curve bodies.
+ */
 function deformSourceEdges(context is Context, id is Id, definition is map, sourceQueries is map, sourceFaces is Query) returns array
 {
+    // Gathers the edges to deform.
     const faceBoundaryEdges = qAdjacent(sourceFaces, AdjacencyType.EDGE, EntityType.EDGE);
     const wireEdges = qOwnedByBody(sourceQueries.wireBodies, EntityType.EDGE);
     const edgeTable = evaluateQuery(context, qUnion([sourceQueries.directEdgeQuery, wireEdges, faceBoundaryEdges]));
 
+    // Logs the input counts.
     debugQueryCount(context, definition, "solid bodies", sourceQueries.solidBodies);
     debugQueryCount(context, definition, "sheet bodies", sourceQueries.sheetBodies);
     debugQueryCount(context, definition, "wire bodies", sourceQueries.wireBodies);
@@ -3676,6 +5053,7 @@ function deformSourceEdges(context is Context, id is Id, definition is map, sour
     debugQueryCount(context, definition, "face boundary edges", faceBoundaryEdges);
     debugLog(definition, "edge table size=" ~ size(edgeTable));
 
+    // Deforms each edge and records the result for the face rebuild.
     var targetEdgeBodies = [];
     for (var edgeIndex, edge in edgeTable)
     {
@@ -3691,6 +5069,14 @@ function deformSourceEdges(context is Context, id is Id, definition is map, sour
     return targetEdgeBodies;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a deformed point for every selected vertex.
+ *
+ * @param definition {map} : The feature definition.
+ * @param vertexQuery {query} : The selected vertices.
+ */
 function deformSelectedVertices(context is Context, id is Id, definition is map, vertexQuery is Query)
 {
     for (var vertexIndex, vertex in evaluateQuery(context, vertexQuery))
@@ -3699,16 +5085,37 @@ function deformSelectedVertices(context is Context, id is Id, definition is map,
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether the deformed faces need to be rebuilt, for solid or surface output.
+ *
+ * @param definition {map} : The feature definition. Uses keepSolid and keepSurfaces.
+ *
+ * @return {boolean} : True if either output is kept.
+ */
 function shouldRebuildFaces(definition is map) returns boolean
 {
     return definition.keepSolid == true || definition.keepSurfaces == true;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Rebuilds every source face from its deformed boundary edges and stores the result on the
+ * source face as an attribute.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sourceFaces {query} : The faces to rebuild.
+ *
+ * @return {array} : Array of queries for the rebuilt faces.
+ */
 function rebuildSourceFaces(context is Context, id is Id, definition is map, sourceFaces is Query) returns array
 {
     var targetFaceBodies = [];
     for (var faceIndex, face in evaluateQuery(context, sourceFaces))
     {
+        // Gets the deformed edges of the face.
         const targetEdges = targetEdgesForSourceFace(context, definition, face);
         if (size(targetEdges) < 1)
         {
@@ -3716,6 +5123,7 @@ function rebuildSourceFaces(context is Context, id is Id, definition is map, sou
             continue;
         }
 
+        // Creates the face, retrying with the automatically excluded edges left out if that fails.
         var targetFaces = createFaceFromTargetEdges(context, id + ("face" ~ faceIndex), definition, face, qUnion(targetEdges), targetEdges);
         if (evaluateQueryCount(context, targetFaces) == 0)
             targetFaces = retryFaceRebuildWithAutoExcludedEdges(context, id + ("face" ~ faceIndex) + "exclude", definition, face, faceIndex);
@@ -3727,6 +5135,7 @@ function rebuildSourceFaces(context is Context, id is Id, definition is map, sou
             continue;
         }
 
+        // Records the new face for joining.
         setAttribute(context, {
                     "entities" : face,
                     "name" : ATTR_TARGET_FACES,
@@ -3737,9 +5146,20 @@ function rebuildSourceFaces(context is Context, id is Id, definition is map, sou
     return targetFaceBodies;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the deformed edges stored on the boundary of a source face, leaving out skipped edges.
+ *
+ * @param definition {map} : The feature definition.
+ * @param face {query} : The source face.
+ *
+ * @return {array} : The target edge attributes.
+ */
 function targetEdgesForSourceFace(context is Context, definition is map, face is Query) returns array
 {
     var baseEdges = qLoopEdges(face);
+    // Leaves out the edges of holes and excluded faces.
     if (definition.reapplyHoles == true || definition.hasDeformedHoleCutters == true || definition.hasPocketProtrusionFaceExclusions == true)
         baseEdges = qSubtraction(baseEdges, definition.reapplyBoundaryEdgesToSkip);
 
@@ -3749,8 +5169,20 @@ function targetEdgesForSourceFace(context is Context, definition is map, face is
             });
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Retries a failed face rebuild with the pocket and protrusion boundary edges excluded.
+ *
+ * @param definition {map} : The feature definition.
+ * @param face {query} : The source face.
+ * @param faceIndex {number} : The index of the face, used for logging.
+ *
+ * @return {query} : The rebuilt face, or an empty query.
+ */
 function retryFaceRebuildWithAutoExcludedEdges(context is Context, id is Id, definition is map, face is Query, faceIndex is number) returns Query
 {
+    // Gives up if there are no other edges to exclude.
     const faceFallbackEdgesToExclude = autoExcludeBoundaryEdges(context, definition);
     var hasFallbackEdgesToExclude = false;
     try silent
@@ -3760,6 +5192,7 @@ function retryFaceRebuildWithAutoExcludedEdges(context is Context, id is Id, def
     if (!hasFallbackEdgesToExclude)
         return qNothing();
 
+    // Rebuilds from the remaining edges.
     const fallbackTargetEdges = getAttributes(context, {
                 "entities" : qSubtraction(qLoopEdges(face), faceFallbackEdgesToExclude),
                 "name" : ATTR_TARGET_EDGES
@@ -3771,8 +5204,17 @@ function retryFaceRebuildWithAutoExcludedEdges(context is Context, id is Id, def
     return createFaceFromTargetEdges(context, id, definition, face, qUnion(fallbackTargetEdges), fallbackTargetEdges);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Joins the rebuilt faces into solids or surfaces, according to the output options.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sourceQueries {map} : The selection by type, from collectDeformSourceQueries.
+ */
 function joinDeformedOutputs(context is Context, id is Id, definition is map, sourceQueries is map)
 {
+    // Joins solid bodies into solids, or into surfaces for surface only output.
     if (definition.keepSolid == true)
     {
         joinTargetFaces(context, id + "joinSolids", definition, sourceQueries.solidBodies, true);
@@ -3788,6 +5230,14 @@ function joinDeformedOutputs(context is Context, id is Id, definition is map, so
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Deletes the bodies of an array of queries unless they are to be kept.
+ *
+ * @param queries {array} : Array of body queries.
+ * @param keep {boolean} : Keep the bodies.
+ */
 function deleteQueryArrayIfNeeded(context is Context, id is Id, queries is array, keep is boolean)
 {
     if (keep == true || size(queries) == 0)
@@ -3801,6 +5251,14 @@ function deleteQueryArrayIfNeeded(context is Context, id is Id, queries is array
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Deletes only the sheet bodies of an array of queries unless they are to be kept.
+ *
+ * @param queries {array} : Array of queries.
+ * @param keep {boolean} : Keep the sheet bodies.
+ */
 function deleteSheetBodiesFromQueryArrayIfNeeded(context is Context, id is Id, queries is array, keep is boolean)
 {
     if (keep == true || size(queries) == 0)
@@ -3814,11 +5272,19 @@ function deleteSheetBodiesFromQueryArrayIfNeeded(context is Context, id is Id, q
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Deletes the selected input bodies unless they are to be kept. Transform only bodies are not deleted.
+ *
+ * @param definition {map} : The feature definition. Uses keepInputBodies, entities and rigidBodies.
+ */
 function deleteInputBodiesIfNeeded(context is Context, id is Id, definition is map)
 {
     if (definition.keepInputBodies == true)
         return;
 
+    // Leaves out the bodies that are only moved.
     var bodiesToDelete = qEntityFilter(definition.entities, EntityType.BODY);
     if (definition.rigidBodies != undefined)
         bodiesToDelete = qSubtraction(bodiesToDelete, definition.rigidBodies);
@@ -3831,6 +5297,7 @@ function deleteInputBodiesIfNeeded(context is Context, id is Id, definition is m
     if (!hasBodies)
         return;
 
+    // Deletes the input bodies.
     try silent
     {
         opDeleteBodies(context, id, {
@@ -3839,6 +5306,13 @@ function deleteInputBodiesIfNeeded(context is Context, id is Id, definition is m
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Moves the transform only bodies rigidly to follow the deformation.
+ *
+ * @param definition {map} : The feature definition. Uses rigidBodies.
+ */
 function transformRigidBodies(context is Context, id is Id, definition is map)
 {
     if (definition.rigidBodies == undefined)
@@ -3853,6 +5327,7 @@ function transformRigidBodies(context is Context, id is Id, definition is map)
         return;
 
     debugLog(definition, "transform-only body count=" ~ size(rigidBodies));
+    // Moves each body according to the deformation at the center of its bounding box.
     for (var bodyIndex, body in rigidBodies)
     {
         var center;
@@ -3872,6 +5347,7 @@ function transformRigidBodies(context is Context, id is Id, definition is map)
             continue;
         }
 
+        // Transforms the body, logging and skipping a failure.
         var transformSucceeded = false;
         try silent
         {
@@ -3889,12 +5365,24 @@ function transformRigidBodies(context is Context, id is Id, definition is map)
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the rigid transform that carries a point and its orientation to the deformed position.
+ *
+ * @param definition {map} : The feature definition.
+ * @param point {Vector} : The source point.
+ *
+ * @return {Transform} : The transform from the source frame to the target frame.
+ */
 function rigidTransformAtPoint(context is Context, definition is map, point is Vector) returns Transform
 {
+    // Finds the station of the point along the source.
     const source = definition.sourceData;
     const local = worldToLocal(point, source.origin, source.xAxis, source.yAxis, source.zAxis);
     var baseT = sourceStationForLocalX(definition, local[0]);
 
+    // Builds the target frame, including the section rotation.
     const section = crossSectionAt(definition.crossSections, baseT);
     const frame = targetPathFrameAt(context, definition.pathData, baseT);
     const targetPoint = deformPoint(context, definition, point);
@@ -3904,6 +5392,19 @@ function rigidTransformAtPoint(context is Context, definition is map, point is V
     return toWorld(targetFrame) * fromWorld(sourceFrame);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the constant radius fillets of the solid bodies, so that they can be applied again.
+ *
+ * @param definition {map} : The feature definition.
+ * @param solidBodies {query} : The solid bodies to search.
+ *
+ * @return {{
+ *              @field allFaces {array} : Array of fillet face queries.
+ *              @field byBody {array} : One record per body, with the body and its fillets.
+ * }}
+ */
 function buildReapplyFilletData(context is Context, definition is map, solidBodies is Query) returns map
 {
     var allFilletFaces = [];
@@ -3915,9 +5416,11 @@ function buildReapplyFilletData(context is Context, definition is map, solidBodi
         var bodyFillets = [];
         for (var face in evaluateQuery(context, qOwnedByBody(body, EntityType.FACE)))
         {
+            // Skips faces already in a fillet group.
             if (size(processedFilletFaceGroups) > 0 && queryHasEntities(context, qIntersection(face, queryUnionOrNothing(processedFilletFaceGroups))))
                 continue;
 
+            // Starts a fillet group from a cylindrical face that is not a hole.
             var surface;
             var isCylinder = false;
             try silent
@@ -3939,6 +5442,7 @@ function buildReapplyFilletData(context is Context, definition is map, solidBodi
             if (holeFaceCount > 0)
                 continue;
 
+            // Gets the tangent connected fillet faces of the same radius.
             var filletFaces = qNothing();
             var filletFaceCount = 0;
             try silent
@@ -3950,6 +5454,7 @@ function buildReapplyFilletData(context is Context, definition is map, solidBodi
             if (filletFaceCount == 0)
                 continue;
 
+            // Records the fillet.
             const filletInfo = buildReapplyFilletInfo(context, filletFaces, face, surface);
             if (filletInfo == undefined)
                 continue;
@@ -3972,12 +5477,24 @@ function buildReapplyFilletData(context is Context, definition is map, solidBodi
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Records the radius, faces, boundary edges and reference points of one fillet.
+ *
+ * @param filletFaces {query} : The faces of the fillet.
+ * @param seedFilletFace {query} : The cylindrical face the fillet was found from.
+ * @param cylinderSurface {Cylinder} : The surface of the seed face.
+ *
+ * @return {map} : The fillet record, or undefined if it has no boundary edges.
+ */
 function buildReapplyFilletInfo(context is Context, filletFaces is Query, seedFilletFace is Query, cylinderSurface is Cylinder)
 {
     const boundaryEdges = evaluateQuery(context, refilletBoundaryEdges(context, filletFaces, cylinderSurface.coordSystem.zAxis));
     if (size(boundaryEdges) < 1)
         return undefined;
 
+    // Gets a point on the fillet face.
     var facePoint;
     try silent
     {
@@ -3987,6 +5504,7 @@ function buildReapplyFilletInfo(context is Context, filletFaces is Query, seedFi
                     }).origin;
     }
 
+    // Gets the point on the cylinder axis halfway along the fillet.
     var axisPoint;
     const boundaryPoints = sampleFaceBoundaryPoints(context, filletFaces);
     if (size(boundaryPoints) > 0)
@@ -4014,12 +5532,23 @@ function buildReapplyFilletInfo(context is Context, filletFaces is Query, seedFi
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the boundary edges of a fillet, preferring the edges that run along its axis.
+ *
+ * @param filletFaces {query} : The faces of the fillet.
+ * @param axisDirection {Vector} : The direction of the fillet axis.
+ *
+ * @return {query} : The boundary edges.
+ */
 function refilletBoundaryEdges(context is Context, filletFaces is Query, axisDirection is Vector) returns Query
 {
     var boundaryEdges = [];
     var axisAlignedEdges = [];
     for (var edge in evaluateQuery(context, qLoopEdges(filletFaces)))
     {
+        // Collects the edges that touch a face outside the fillet.
         const outsideFaces = qSubtraction(qAdjacent(edge, AdjacencyType.EDGE, EntityType.FACE), filletFaces);
         if (!queryHasEntities(context, outsideFaces))
             continue;
@@ -4034,6 +5563,16 @@ function refilletBoundaryEdges(context is Context, filletFaces is Query, axisDir
     return queryUnionOrNothing(boundaryEdges);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether the middle of an edge is within 60 degrees of a direction.
+ *
+ * @param edge {query} : The edge to test.
+ * @param direction {Vector} : The direction to compare with.
+ *
+ * @return {boolean} : True if aligned. False if the edge cannot be evaluated.
+ */
 function edgeAlignedWithDirection(context is Context, edge is Query, direction is Vector) returns boolean
 {
     var aligned = false;
@@ -4048,6 +5587,15 @@ function edgeAlignedWithDirection(context is Context, edge is Query, direction i
     return aligned;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the midpoint of each edge, skipping edges that cannot be evaluated.
+ *
+ * @param edges {array} : Array of edge queries.
+ *
+ * @return {array} : Array of points.
+ */
 function sampleEdgeMidpoints(context is Context, edges is array) returns array
 {
     var points = [];
@@ -4064,6 +5612,19 @@ function sampleEdgeMidpoints(context is Context, edges is array) returns array
     return points;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the holes of the solid bodies, so that they can be cut again after deformation.
+ *
+ * @param definition {map} : The feature definition.
+ * @param solidBodies {query} : The solid bodies to search.
+ *
+ * @return {{
+ *              @field allFaces {array} : Array of hole face queries.
+ *              @field byBody {array} : One record per body, with the body and its holes.
+ * }}
+ */
 function buildReapplyHoleData(context is Context, definition is map, solidBodies is Query) returns map
 {
     var allHoleFaces = [];
@@ -4075,6 +5636,7 @@ function buildReapplyHoleData(context is Context, definition is map, solidBodies
         var bodyHoles = [];
         for (var face in evaluateQuery(context, qOwnedByBody(body, EntityType.FACE)))
         {
+            // Tests the cylindrical faces not already in a hole group.
             var surface;
             var isCylinder = false;
             try silent
@@ -4091,6 +5653,7 @@ function buildReapplyHoleData(context is Context, definition is map, solidBodies
             if (size(processedHoleFaceGroups) > 0 && evaluateQueryCount(context, qIntersection(face, queryUnionOrNothing(processedHoleFaceGroups))) > 0)
                 continue;
 
+            // Gets the hole faces, or takes the single face if it looks like a hole.
             var holeFaces = qNothing();
             var holeFaceCount = 0;
             try silent
@@ -4106,6 +5669,7 @@ function buildReapplyHoleData(context is Context, definition is map, solidBodies
                 holeFaceCount = 1;
             }
 
+            // Records the hole.
             const holeInfo = buildReapplyHoleInfo(context, definition, holeFaces, surface);
             if (holeInfo == undefined)
                 continue;
@@ -4128,6 +5692,17 @@ function buildReapplyHoleData(context is Context, definition is map, solidBodies
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Records the deformed axis, radius and tool size of one hole.
+ *
+ * @param definition {map} : The feature definition.
+ * @param holeFace {query} : The faces of the hole.
+ * @param cylinderSurface {Cylinder} : The surface of the cylindrical hole face.
+ *
+ * @return {map} : The hole record, or undefined if the hole cannot be measured.
+ */
 function buildReapplyHoleInfo(context is Context, definition is map, holeFace is Query, cylinderSurface is Cylinder)
 {
     const axisDirection = cylinderSurface.coordSystem.zAxis;
@@ -4140,6 +5715,7 @@ function buildReapplyHoleInfo(context is Context, definition is map, holeFace is
         return undefined;
     }
 
+    // Measures the extent of the hole along its axis.
     var minParameter = inf * meter;
     var maxParameter = -inf * meter;
     for (var point in boundaryPoints)
@@ -4155,6 +5731,7 @@ function buildReapplyHoleInfo(context is Context, definition is map, holeFace is
         return undefined;
     }
 
+    // Deforms both ends of the axis.
     const sourceStart = axisOrigin + axisDirection * minParameter;
     const sourceEnd = axisOrigin + axisDirection * maxParameter;
     const targetStart = deformPoint(context, definition, sourceStart);
@@ -4167,6 +5744,7 @@ function buildReapplyHoleInfo(context is Context, definition is map, holeFace is
     }
     targetDirection = normalize(targetDirection);
 
+    // Takes the largest deformed distance from the axis as the new radius.
     const targetCenter = (targetStart + targetEnd) / 2;
     var deformedRadius = 0 * meter;
     for (var point in boundaryPoints)
@@ -4175,9 +5753,11 @@ function buildReapplyHoleInfo(context is Context, definition is map, holeFace is
         const axialPoint = targetCenter + targetDirection * dot(deformedPoint - targetCenter, targetDirection);
         deformedRadius = max(deformedRadius, norm(deformedPoint - axialPoint));
     }
+    // Keeps the source radius if it shrank to less than a quarter, which is unreliable.
     if (deformedRadius < cylinderSurface.radius * 0.25)
         deformedRadius = cylinderSurface.radius;
 
+    // Makes the cutting tool extend well past both ends of the hole.
     const profileBoundaryEdges = holeBoundaryProfileEdges(context, boundaryEdges, axisOrigin, axisDirection, minParameter, maxParameter);
     const toolSetback = max(max(cylinderSurface.radius * 8, definition.sourceData.radius * 2), 10 * millimeter);
     const halfAxisSpan = max(norm(targetEnd - targetStart) / 2, cylinderSurface.radius * 2) + toolSetback;
@@ -4193,12 +5773,26 @@ function buildReapplyHoleInfo(context is Context, definition is map, holeFace is
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sorts the boundary edges of a hole into those at the start and those at the end of its axis.
+ *
+ * @param boundaryEdges {array} : Array of edge queries.
+ * @param axisOrigin {Vector} : A point on the hole axis.
+ * @param axisDirection {Vector} : The direction of the hole axis.
+ * @param minParameter {length} : The start of the hole along the axis.
+ * @param maxParameter {length} : The end of the hole along the axis.
+ *
+ * @return {array} : The start edges and the end edges, or an empty array if either end has none.
+ */
 function holeBoundaryProfileEdges(context is Context, boundaryEdges is array, axisOrigin is Vector, axisDirection is Vector, minParameter, maxParameter) returns array
 {
     const holeSpan = maxParameter - minParameter;
     if (size(boundaryEdges) < 2 || holeSpan <= 1e-8 * meter)
         return [];
 
+    // Sorts each edge by the end it is nearer to.
     var startEdges = [];
     var endEdges = [];
     for (var edge in boundaryEdges)
@@ -4224,6 +5818,7 @@ function holeBoundaryProfileEdges(context is Context, boundaryEdges is array, ax
         if (!sampled)
             continue;
 
+        // Skips edges that run along the hole.
         if (edgeMax - edgeMin > holeSpan * 0.25)
             continue;
 
@@ -4240,8 +5835,18 @@ function holeBoundaryProfileEdges(context is Context, boundaryEdges is array, ax
     return [startEdges, endEdges];
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether a cylindrical face has a closed boundary edge and a concave boundary edge.
+ *
+ * @param face {query} : The cylindrical face.
+ *
+ * @return {boolean} : True if the face looks like a hole.
+ */
 function isLikelyHoleCylinder(context is Context, face is Query) returns boolean
 {
+    // Counts the closed boundary edges.
     var closedBoundaryCount = 0;
     for (var edge in evaluateQuery(context, qLoopEdges(face)))
     {
@@ -4254,6 +5859,7 @@ function isLikelyHoleCylinder(context is Context, face is Query) returns boolean
             closedBoundaryCount += 1;
     }
 
+    // Counts the concave boundary edges.
     var concaveBoundaryCount = 0;
     try silent
     {
@@ -4262,6 +5868,15 @@ function isLikelyHoleCylinder(context is Context, face is Query) returns boolean
     return closedBoundaryCount >= 1 && concaveBoundaryCount > 0;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns four points along each boundary edge of a face.
+ *
+ * @param face {query} : The face to sample.
+ *
+ * @return {array} : Array of points.
+ */
 function sampleFaceBoundaryPoints(context is Context, face is Query) returns array
 {
     var points = [];
@@ -4283,6 +5898,16 @@ function sampleFaceBoundaryPoints(context is Context, face is Query) returns arr
     return points;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a point at the deformed position of a vertex.
+ *
+ * @param definition {map} : The feature definition.
+ * @param vertex {query} : The source vertex.
+ *
+ * @return {query} : The created point.
+ */
 function deformVertex(context is Context, id is Id, definition is map, vertex is Query) returns Query
 {
     const sourcePoint = evVertexPoint(context, { "vertex" : vertex });
@@ -4292,6 +5917,16 @@ function deformVertex(context is Context, id is Id, definition is map, vertex is
     return qCreatedBy(id);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a spline through the deformed sample points of an edge.
+ *
+ * @param definition {map} : The feature definition.
+ * @param edge {query} : The source edge.
+ *
+ * @return {query} : The created edge.
+ */
 function deformEdge(context is Context, id is Id, definition is map, edge is Query) returns Query
 {
     const points = deformEdgePoints(context, definition, edge);
@@ -4301,8 +5936,19 @@ function deformEdge(context is Context, id is Id, definition is map, edge is Que
     return qCreatedBy(id, EntityType.EDGE);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Samples an edge and returns the deformed position of each sample.
+ *
+ * @param definition {map} : The feature definition. Uses edgeSampleStep and showSamples.
+ * @param edge {query} : The source edge.
+ *
+ * @return {array} : Array of deformed points.
+ */
 function deformEdgePoints(context is Context, definition is map, edge is Query) returns array
 {
+    // Samples the edge by arc length.
     const edgeLength = evLength(context, { "entities" : edge });
     const sampleCount = edgeSampleCountForLength(edgeLength, definition.edgeSampleStep);
 
@@ -4313,12 +5959,14 @@ function deformEdgePoints(context is Context, definition is map, edge is Query) 
             "arcLengthParameterization" : true
         });
 
+    // Uses the exact vertex positions at the ends of an open edge.
     if (isClosed(context, edge) == false)
     {
         tangents[0].origin = evVertexPoint(context, { "vertex" : qEdgeVertex(edge, true) });
         tangents[size(tangents) - 1].origin = evVertexPoint(context, { "vertex" : qEdgeVertex(edge, false) });
     }
 
+    // Deforms each sample.
     var targetPoints = [];
     for (var tangent in tangents)
     {
@@ -4334,24 +5982,57 @@ function deformEdgePoints(context is Context, definition is map, edge is Query) 
     return targetPoints;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the number of samples for an edge, from 3 up to MAX_EDGE_SAMPLE_COUNT.
+ *
+ * @param edgeLength {length} : The length of the edge.
+ * @param sampleStep {length} : The wanted spacing between samples.
+ *
+ * @return {number} : The sample count.
+ */
 function edgeSampleCountForLength(edgeLength, sampleStep) returns number
 {
     return min(MAX_EDGE_SAMPLE_COUNT, max(3, ceil(edgeLength / sampleStep)));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Converts a source local X position into a station along the path.
+ *
+ * @param definition {map} : The feature definition. Uses pathData and sourceData.
+ * @param localX {length} : The X position in the source frame.
+ *
+ * @return {number} : The station.
+ */
 function sourceStationForLocalX(definition is map, localX)
 {
+    // Preserves distance from the anchor station when not stretching.
     if (definition.pathData.hasPath == true && definition.stretchAlongPath != true)
     {
         if (definition.pathData.isSurface == true)
             return surfaceParameterComponent(definition.sourceData.anchorStation + localX / definition.pathData.uLength, definition.pathData.isUPeriodic == true);
         return definition.sourceData.anchorStation + localX / definition.pathData.length;
     }
+    // Spreads the source extent over the whole path otherwise.
     return normalizedBetween(localX, definition.sourceData.minX, definition.sourceData.maxX);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Converts a station along the path back into a source local X position.
+ *
+ * @param definition {map} : The feature definition. Uses pathData and sourceData.
+ * @param station {number} : The station along the path.
+ *
+ * @return {length} : The X position in the source frame.
+ */
 function sourceLocalXForStation(definition is map, station is number)
 {
+    // Preserves distance from the anchor station when not stretching.
     if (definition.pathData.hasPath == true && definition.stretchAlongPath != true)
     {
         var stationDelta = station - definition.sourceData.anchorStation;
@@ -4364,9 +6045,20 @@ function sourceLocalXForStation(definition is map, station is number)
         return stationDelta * definition.pathData.length;
     }
 
+    // Spreads the station over the source extent otherwise.
     return definition.sourceData.minX + (definition.sourceData.maxX - definition.sourceData.minX) * clamp01(station);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a station shifted by the global path position, wrapped as needed for a target surface.
+ *
+ * @param pathData {map} : The path data.
+ * @param station {number} : The source station.
+ *
+ * @return {number} : The target parameter.
+ */
 function targetPathParameter(pathData is map, station is number) returns number
 {
     const offset = pathData.globalPathPosition == undefined ? 0.0 : pathData.globalPathPosition;
@@ -4375,18 +6067,48 @@ function targetPathParameter(pathData is map, station is number) returns number
     return station + offset;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a station shifted by the global path position, without surface handling.
+ *
+ * @param pathData {map} : The path data.
+ * @param station {number} : The source station.
+ *
+ * @return {number} : The shifted parameter.
+ */
 function targetRawPathParameter(pathData is map, station is number) returns number
 {
     const offset = pathData.globalPathPosition == undefined ? 0.0 : pathData.globalPathPosition;
     return station + offset;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a surface V parameter shifted by the global V position.
+ *
+ * @param pathData {map} : The path data.
+ * @param v {number} : The source V parameter.
+ *
+ * @return {number} : The target V parameter.
+ */
 function targetSurfaceVParameter(pathData is map, v is number) returns number
 {
     const offset = pathData.globalSurfaceVPosition == undefined ? 0.0 : pathData.globalSurfaceVPosition;
     return surfaceParameterComponent(v + offset, pathData.isVPeriodic == true);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the frame of the target path or surface at a station.
+ *
+ * @param pathData {map} : The path data.
+ * @param station {number} : The station, from 0 to 1.
+ *
+ * @return {map} : The frame.
+ */
 function targetPathFrameAt(context is Context, pathData is map, station is number) returns map
 {
     if (pathData.isSurface == true)
@@ -4398,6 +6120,15 @@ function targetPathFrameAt(context is Context, pathData is map, station is numbe
     return pathFrameAt(context, pathData, clamp01(targetPathParameter(pathData, station)));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the shortest signed difference on a periodic parameter with a period of 1.
+ *
+ * @param delta {number} : The parameter difference.
+ *
+ * @return {number} : The difference wrapped by one period if beyond half.
+ */
 function shortestPeriodicParameterDelta(delta is number) returns number
 {
     if (delta > 0.5)
@@ -4407,13 +6138,25 @@ function shortestPeriodicParameterDelta(delta is number) returns number
     return delta;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the deformed position of a source point, applying the cross sections, offsets and cages.
+ *
+ * @param definition {map} : The feature definition.
+ * @param point {Vector} : The source point.
+ *
+ * @return {Vector} : The deformed point.
+ */
 function deformPoint(context is Context, definition is map, point is Vector) returns Vector
 {
     const source = definition.sourceData;
     const local = worldToLocal(point, source.origin, source.xAxis, source.yAxis, source.zAxis);
+    // Handles target surfaces separately.
     if (definition.pathData.isSurface == true)
         return deformPointToSurface(context, definition, local);
 
+    // Finds the target parameter. Anything past the ends of the path carries on straight.
     var baseStation = sourceStationForLocalX(definition, local[0]);
     var targetStation = targetPathParameter(definition.pathData, baseStation);
     var t = targetStation;
@@ -4430,6 +6173,7 @@ function deformPoint(context is Context, definition is map, point is Vector) ret
         t = 1;
     }
 
+    // Scales and rotates the point within its cross section.
     const section = crossSectionAt(definition.crossSections, baseStation);
     const angle = section.rotation;
 
@@ -4438,6 +6182,7 @@ function deformPoint(context is Context, definition is map, point is Vector) ret
     const rotatedY = y * cos(angle) - z * sin(angle);
     const rotatedZ = y * sin(angle) + z * cos(angle);
 
+    // Places the point on the path frame and adds the cage offsets.
     const frame = pathFrameAt(context, definition.pathData, t);
     const center = frame.origin + frame.yAxis * section.centerOffsetY + frame.zAxis * section.centerOffsetZ + frame.xAxis * overflow;
     return center + frame.yAxis * rotatedY + frame.zAxis * rotatedZ +
@@ -4445,9 +6190,20 @@ function deformPoint(context is Context, definition is map, point is Vector) ret
         cageOffsetAt(definition, section, frame, local);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the deformed position of a source point on a target surface.
+ *
+ * @param definition {map} : The feature definition.
+ * @param local {Vector} : The point in the source frame.
+ *
+ * @return {Vector} : The deformed point.
+ */
 function deformPointToSurface(context is Context, definition is map, local is Vector) returns Vector
 {
     const source = definition.sourceData;
+    // Maps the source X and Y extents onto the surface U and V when stretching.
     if (definition.stretchAlongPath == true)
     {
         const baseT = normalizedBetween(local[0], source.minX, source.maxX);
@@ -4469,11 +6225,13 @@ function deformPointToSurface(context is Context, definition is map, local is Ve
             cageOffsetAt(definition, section, frame, local);
     }
 
+    // Preserves distances from the anchor point when not stretching.
     var rawU = source.anchorStation + local[0] / definition.pathData.uLength;
     var baseU = surfaceParameterComponent(rawU, definition.pathData.isUPeriodic == true);
     var targetRawU = targetRawPathParameter(definition.pathData, rawU);
     var u = surfaceParameterComponent(targetRawU, definition.pathData.isUPeriodic == true);
     var overflow = 0 * meter;
+    // Carries anything past the ends of a non periodic surface on along the X axis.
     if (definition.pathData.isUPeriodic != true)
     {
         if (targetRawU < 0)
@@ -4482,12 +6240,14 @@ function deformPointToSurface(context is Context, definition is map, local is Ve
             overflow = (targetRawU - 1) * definition.pathData.uLength;
     }
 
+    // Scales and rotates the point within its cross section.
     const section = crossSectionAt(definition.crossSections, baseU);
     const angle = section.rotation;
     const y = local[1] * section.scale;
     const z = local[2] * section.scale;
     const rotatedY = y * cos(angle) - z * sin(angle);
     const rotatedZ = y * sin(angle) + z * cos(angle);
+    // Places the point on the surface frame and adds the cage offsets.
     const rawV = source.anchorV + (definition.pathData.globalSurfaceVPosition == undefined ? 0.0 : definition.pathData.globalSurfaceVPosition) +
         (rotatedY + getSectionCenterOffsetY(section)) / definition.pathData.vLength;
     const v = surfaceParameterComponent(rawV, definition.pathData.isVPeriodic == true);
@@ -4499,13 +6259,25 @@ function deformPointToSurface(context is Context, definition is map, local is Ve
         cageOffsetAt(definition, section, frame, local);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the cross section state at a station, smoothly blended between the neighbouring sections.
+ *
+ * @param sections {array} : Array of cross sections.
+ * @param t {number} : The station.
+ *
+ * @return {map} : The section state.
+ */
 function crossSectionAt(sections is array, t is number) returns map
 {
+    // Orders the sections by station.
     var ordered = sort(sections, function(a, b)
     {
         return a.station - b.station;
     });
 
+    // Returns the nearest end section for stations outside the sections.
     if (size(ordered) == 1 || t <= ordered[0].station)
         return sectionState(ordered[0]);
 
@@ -4513,6 +6285,7 @@ function crossSectionAt(sections is array, t is number) returns map
     if (t >= ordered[lastIndex].station)
         return sectionState(ordered[lastIndex]);
 
+    // Blends the two sections around the station.
     for (var i = 0; i < lastIndex; i += 1)
     {
         const a = ordered[i];
@@ -4546,6 +6319,15 @@ function crossSectionAt(sections is array, t is number) returns map
     return sectionState(defaultCrossSectionAt(0.0));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a copy of a cross section holding only its shape fields, with defaults filled in.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {map} : Deform type, rotation, scale, center offsets and the twelve cage corner offsets.
+ */
 function sectionState(section is map) returns map
 {
     return {
@@ -4569,14 +6351,29 @@ function sectionState(section is map) returns map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the lattice cage offset at a point by blending the four corner offsets.
+ * Returns a zero vector when the section is not a lattice cage.
+ *
+ * @param definition {map} : The feature definition.
+ * @param section {map} : Cross section settings of one station.
+ * @param frame {map} : Path frame with origin, xAxis, yAxis and zAxis.
+ * @param local {Vector} : Point in source local coordinates, with units of length.
+ *
+ * @return {Vector} : World offset with units of length.
+ */
 function cageOffsetAt(definition is map, section is map, frame is map, local is Vector) returns Vector
 {
     if (getSectionDeformType(section) != DeformType.LATTICE_CAGE)
         return vector(0, 0, 0) * meter;
 
+    // Finds where the point sits across the source width and height, from 0 to 1.
     const source = definition.sourceData;
     const u = normalizedBetween(local[1], source.minY, source.maxY);
     const v = normalizedBetween(local[2], source.minZ, source.maxZ);
+    // Blends the four corner offsets bilinearly.
     const offset0 = cageCornerOffsetVector(section, 0, frame);
     const offset1 = cageCornerOffsetVector(section, 1, frame);
     const offset2 = cageCornerOffsetVector(section, 2, frame);
@@ -4584,6 +6381,20 @@ function cageOffsetAt(definition is map, section is map, frame is map, local is 
     return offset0 * (1 - u) * (1 - v) + offset1 * u * (1 - v) + offset2 * u * v + offset3 * (1 - u) * v;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the offset the guide profile applies to a point at a station.
+ * Returns a zero vector when there is no guide profile or envelope.
+ *
+ * @param definition {map} : The feature definition.
+ * @param section {map} : Cross section settings of one station.
+ * @param frame {map} : Path frame with origin, xAxis, yAxis and zAxis.
+ * @param local {Vector} : Point in source local coordinates, with units of length.
+ * @param station {number} : Position along the path from 0 to 1.
+ *
+ * @return {Vector} : World offset with units of length.
+ */
 function guideCageOffsetAt(definition is map, section is map, frame is map, local is Vector, station is number) returns Vector
 {
     if (definition.guideProfile == undefined)
@@ -4593,9 +6404,11 @@ function guideCageOffsetAt(definition is map, section is map, frame is map, loca
     if (envelope == undefined)
         return vector(0, 0, 0) * meter;
 
+    // A direct guide offset moves the whole section by the same amount.
     if (envelope.hasGuideOffset == true)
         return frame.yAxis * envelope.offsetY + frame.zAxis * envelope.offsetZ;
 
+    // Otherwise blends the four corner offsets that reach the guide envelope.
     const source = definition.sourceData;
     const u = normalizedBetween(local[1], source.minY, source.maxY);
     const v = normalizedBetween(local[2], source.minZ, source.maxZ);
@@ -4606,6 +6419,20 @@ function guideCageOffsetAt(definition is map, section is map, frame is map, loca
     return offset0 * (1 - u) * (1 - v) + offset1 * u * (1 - v) + offset2 * u * v + offset3 * (1 - u) * v;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the offset that moves a cage corner onto the matching corner of a guide envelope.
+ * Only the Y and Z directions of the frame are changed.
+ *
+ * @param sourceData {map} : Measured source data, including minY, maxY, minZ and maxZ.
+ * @param section {map} : Cross section settings of one station.
+ * @param frame {map} : Path frame with origin, xAxis, yAxis and zAxis.
+ * @param envelope {map} : Guide envelope with minY, maxY, minZ and maxZ.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {Vector} : World offset with units of length.
+ */
 function guideCornerOffsetVector(sourceData is map, section is map, frame is map, envelope is map, cornerIndex is number) returns Vector
 {
     const userOffset = cageCornerOffsetVector(section, cornerIndex, frame);
@@ -4617,6 +6444,16 @@ function guideCornerOffsetVector(sourceData is map, section is map, frame is map
     return frame.yAxis * (guideY - currentY) + frame.zAxis * (guideZ - currentZ);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the envelope Y value of a cage corner. Corners 0 and 3 use the minimum.
+ *
+ * @param envelope {map} : Guide envelope with minY, maxY, minZ and maxZ.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {length} : The minY or maxY of the envelope.
+ */
 function guideCornerY(envelope is map, cornerIndex is number)
 {
     if (cornerIndex == 0 || cornerIndex == 3)
@@ -4624,6 +6461,16 @@ function guideCornerY(envelope is map, cornerIndex is number)
     return envelope.maxY;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the envelope Z value of a cage corner. Corners 0 and 1 use the minimum.
+ *
+ * @param envelope {map} : Guide envelope with minY, maxY, minZ and maxZ.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {length} : The minZ or maxZ of the envelope.
+ */
 function guideCornerZ(envelope is map, cornerIndex is number)
 {
     if (cornerIndex == 0 || cornerIndex == 1)
@@ -4631,6 +6478,18 @@ function guideCornerZ(envelope is map, cornerIndex is number)
     return envelope.maxZ;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates where a length sits between two limits, clamped from 0 to 1.
+ * Returns 0.5 when the limits are almost equal.
+ *
+ * @param value {length} : Length to locate.
+ * @param minValue {length} : Lower limit.
+ * @param maxValue {length} : Upper limit.
+ *
+ * @return {number} : Fraction between the limits.
+ */
 function normalizedBetween(value, minValue, maxValue) returns number
 {
     const span = maxValue - minValue;
@@ -4639,6 +6498,18 @@ function normalizedBetween(value, minValue, maxValue) returns number
     return clamp01((value - minValue) / span);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the world point of a cage corner after section scale and rotation, without the corner offsets.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param sourceData {map} : Measured source data, including minY, maxY, minZ and maxZ.
+ * @param section {map} : Cross section settings of one station.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {Vector} : World point.
+ */
 function sectionCageBasePoint(context is Context, pathData is map, sourceData is map, section is map, cornerIndex is number) returns Vector
 {
     const frame = sectionFrameAt(context, pathData, section);
@@ -4650,6 +6521,16 @@ function sectionCageBasePoint(context is Context, pathData is map, sourceData is
     return frame.origin + frame.yAxis * rotatedY + frame.zAxis * rotatedZ;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the source Y value of a cage corner. Corners 0 and 3 use the minimum.
+ *
+ * @param sourceData {map} : Measured source data, including minY, maxY, minZ and maxZ.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {length} : The minY or maxY of the source.
+ */
 function cageCornerBaseY(sourceData is map, cornerIndex is number)
 {
     if (cornerIndex == 0 || cornerIndex == 3)
@@ -4657,6 +6538,16 @@ function cageCornerBaseY(sourceData is map, cornerIndex is number)
     return sourceData.maxY;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the source Z value of a cage corner. Corners 0 and 1 use the minimum.
+ *
+ * @param sourceData {map} : Measured source data, including minY, maxY, minZ and maxZ.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {length} : The minZ or maxZ of the source.
+ */
 function cageCornerBaseZ(sourceData is map, cornerIndex is number)
 {
     if (cornerIndex == 0 || cornerIndex == 1)
@@ -4664,6 +6555,17 @@ function cageCornerBaseZ(sourceData is map, cornerIndex is number)
     return sourceData.maxZ;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a cage corner offset as a world vector in the axes of a frame.
+ *
+ * @param section {map} : Cross section settings of one station.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ * @param frame {map} : Path frame with origin, xAxis, yAxis and zAxis.
+ *
+ * @return {Vector} : World offset with units of length.
+ */
 function cageCornerOffsetVector(section is map, cornerIndex is number, frame is map) returns Vector
 {
     return frame.xAxis * getCageCornerOffsetX(section, cornerIndex) +
@@ -4671,6 +6573,16 @@ function cageCornerOffsetVector(section is map, cornerIndex is number, frame is 
         frame.zAxis * getCageCornerOffsetZ(section, cornerIndex);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a cage corner offset in local X, Y and Z components.
+ *
+ * @param section {map} : Cross section settings of one station.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {Vector} : Local offset with units of length.
+ */
 function cageCornerOffsetLocalVector(section is map, cornerIndex is number) returns Vector
 {
     return vector(
@@ -4679,12 +6591,26 @@ function cageCornerOffsetLocalVector(section is map, cornerIndex is number) retu
         getCageCornerOffsetZ(section, cornerIndex));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Stores a world offset on a cage corner as local components of a frame.
+ *
+ * @param section {map} : Cross section settings of one station.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ * @param offset {Vector} : World offset with units of length.
+ * @param frame {map} : Path frame with origin, xAxis, yAxis and zAxis.
+ *
+ * @return {map} : The updated cross section.
+ */
 function setCageCornerOffset(section is map, cornerIndex is number, offset is Vector, frame is map) returns map
 {
+    // Splits the offset into the frame directions.
     const offsetX = dot(offset, frame.xAxis);
     const offsetY = dot(offset, frame.yAxis);
     const offsetZ = dot(offset, frame.zAxis);
 
+    // Saves the components on the matching corner fields.
     if (cornerIndex == 0)
     {
         section.cageCorner0OffsetX = offsetX;
@@ -4712,6 +6638,15 @@ function setCageCornerOffset(section is map, cornerIndex is number, offset is Ve
     return section;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the deform type of a cross section, or RIGID_PROFILE when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {DeformType} : The deform type.
+ */
 function getSectionDeformType(section is map)
 {
     if (section.deformType == undefined)
@@ -4719,6 +6654,16 @@ function getSectionDeformType(section is map)
     return section.deformType;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the X offset of a cage corner, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {length} : A length.
+ */
 function getCageCornerOffsetX(section is map, cornerIndex is number)
 {
     if (cornerIndex == 0 && section.cageCorner0OffsetX != undefined)
@@ -4732,6 +6677,16 @@ function getCageCornerOffsetX(section is map, cornerIndex is number)
     return 0 * meter;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the Y offset of a cage corner, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {length} : A length.
+ */
 function getCageCornerOffsetY(section is map, cornerIndex is number)
 {
     if (cornerIndex == 0 && section.cageCorner0OffsetY != undefined)
@@ -4745,6 +6700,16 @@ function getCageCornerOffsetY(section is map, cornerIndex is number)
     return 0 * meter;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the Z offset of a cage corner, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {length} : A length.
+ */
 function getCageCornerOffsetZ(section is map, cornerIndex is number)
 {
     if (cornerIndex == 0 && section.cageCorner0OffsetZ != undefined)
@@ -4758,24 +6723,46 @@ function getCageCornerOffsetZ(section is map, cornerIndex is number)
     return 0 * meter;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates a fifth order smooth step of a value clamped from 0 to 1.
+ *
+ * @param value {number} : Input value.
+ *
+ * @return {number} : Eased value from 0 to 1.
+ */
 function smoothStep(value is number) returns number
 {
     const t = clamp01(value);
     return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Interpolates the guide envelope at a position along the profile.
+ * Uses the nearest defined envelopes when a station has none.
+ *
+ * @param profile {array} : Guide envelopes at evenly spaced stations. Entries can be undefined.
+ * @param t {number} : Position along the profile from 0 to 1.
+ *
+ * @return {map} : Blended envelope, or undefined when the profile has none.
+ */
 function guideEnvelopeAt(profile is array, t is number)
 {
     const count = size(profile);
     if (count == 0)
         return undefined;
 
+    // Finds the stations on either side of the position.
     const raw = t * (count - 1);
     var lower = floor(raw);
     var upper = ceil(raw);
     lower = max(0, min(count - 1, lower));
     upper = max(0, min(count - 1, upper));
 
+    // Finds a defined envelope for each side, searching outward first and then the other way.
     var lowerEnvelope = nearestDefinedGuideEnvelope(profile, lower, -1);
     var upperEnvelope = nearestDefinedGuideEnvelope(profile, upper, 1);
 
@@ -4791,6 +6778,7 @@ function guideEnvelopeAt(profile is array, t is number)
     if (upperEnvelope == undefined)
         return lowerEnvelope;
 
+    // Blends the guide offsets. A side without an offset counts as zero.
     const f = raw - floor(raw);
     var hasGuideOffset = lowerEnvelope.hasGuideOffset == true || upperEnvelope.hasGuideOffset == true;
     var offsetY = 0 * meter;
@@ -4805,6 +6793,7 @@ function guideEnvelopeAt(profile is array, t is number)
         offsetZ = (1 - f) * lowerOffsetZ + f * upperOffsetZ;
     }
 
+    // Blends the envelope limits.
     return {
             "minY" : (1 - f) * lowerEnvelope.minY + f * upperEnvelope.minY,
             "maxY" : (1 - f) * lowerEnvelope.maxY + f * upperEnvelope.maxY,
@@ -4817,6 +6806,17 @@ function guideEnvelopeAt(profile is array, t is number)
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the first defined envelope from a start index, stepping in one direction.
+ *
+ * @param profile {array} : Guide envelopes. Entries can be undefined.
+ * @param startIndex {number} : Index to start at.
+ * @param direction {number} : Step of -1 or 1.
+ *
+ * @return {map} : The envelope, or undefined when none is found.
+ */
 function nearestDefinedGuideEnvelope(profile is array, startIndex is number, direction is number)
 {
     var i = startIndex;
@@ -4829,11 +6829,23 @@ function nearestDefinedGuideEnvelope(profile is array, startIndex is number, dir
     return undefined;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the frame at a position along the target path or surface.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param t {number} : Position from 0 to 1.
+ *
+ * @return {map} : Frame with origin, xAxis, yAxis and zAxis.
+ */
 function pathFrameAt(context is Context, pathData is map, t is number) returns map
 {
+    // A surface target uses the middle of the V direction.
     if (pathData.isSurface == true)
         return surfaceFrameAt(context, pathData, t, 0.5);
 
+    // Without a path, steps along a straight line in the X direction.
     if (pathData.hasPath != true)
     {
         return {
@@ -4844,6 +6856,7 @@ function pathFrameAt(context is Context, pathData is map, t is number) returns m
             };
     }
 
+    // Builds the frame from the path tangent and the stored up direction.
     const line = evPathTangentLines(context, pathData.path, [t]).tangentLines[0];
     const xAxis = line.direction;
     const zAxis = safeNormalForDirection(pathData.zAxis, xAxis);
@@ -4857,6 +6870,17 @@ function pathFrameAt(context is Context, pathData is map, t is number) returns m
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Estimates the length of an isoparametric line on a face from 17 sample points.
+ *
+ * @param targetFace {query} : Face to evaluate.
+ * @param alongU {boolean} : Whether the line runs in the U direction.
+ * @param fixedParameter {number} : Parameter held constant in the other direction.
+ *
+ * @return {length} : A length.
+ */
 function surfaceIsoLength(context is Context, targetFace is Query, alongU is boolean, fixedParameter is number)
 {
     const sampleCount = 17;
@@ -4864,6 +6888,7 @@ function surfaceIsoLength(context is Context, targetFace is Query, alongU is boo
     var hasPreviousPoint = false;
     var totalLength = 0 * meter;
 
+    // Adds up the distances between neighboring samples.
     for (var i = 0; i < sampleCount; i += 1)
     {
         const parameter = i / (sampleCount - 1);
@@ -4878,10 +6903,21 @@ function surfaceIsoLength(context is Context, targetFace is Query, alongU is boo
     return totalLength;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the surface parameter closest to a point, applying the U flip and periodic wrapping.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param point {Vector} : World point.
+ *
+ * @return {Vector} : Two dimensional parameter, or undefined when the measurement fails.
+ */
 function projectedSurfaceParameter(context is Context, pathData is map, point is Vector)
 {
     var distanceResult;
     var succeeded = false;
+    // Measures from the point to the target face.
     try silent
     {
         distanceResult = evDistance(context, {
@@ -4902,6 +6938,17 @@ function projectedSurfaceParameter(context is Context, pathData is map, point is
         surfaceParameterComponent(v, pathData.isVPeriodic == true));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the frame on the target surface at a U and V parameter.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param u {number} : U parameter.
+ * @param v {number} : V parameter.
+ *
+ * @return {map} : Frame with origin, xAxis, yAxis and zAxis.
+ */
 function surfaceFrameAt(context is Context, pathData is map, u is number, v is number) returns map
 {
     const rawU = pathData.flipSurfaceU == true ? 1 - u : u;
@@ -4910,6 +6957,16 @@ function surfaceFrameAt(context is Context, pathData is map, u is number, v is n
     return surfaceFrameFromFaceParameter(context, pathData.face, vector(surfaceU, surfaceV), pathData.flipSurfaceU == true);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Wraps a periodic surface parameter into 0 to 1, or clamps it when not periodic.
+ *
+ * @param value {number} : Surface parameter.
+ * @param isPeriodic {boolean} : Whether the surface is periodic in this direction.
+ *
+ * @return {number} : Parameter from 0 to 1.
+ */
 function surfaceParameterComponent(value is number, isPeriodic is boolean) returns number
 {
     if (isPeriodic == true)
@@ -4922,6 +6979,17 @@ function surfaceParameterComponent(value is number, isPeriodic is boolean) retur
     return clamp01(value);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Builds a frame from the tangent plane of a face at a parameter.
+ *
+ * @param targetFace {query} : Face to evaluate.
+ * @param parameter {Vector} : Two dimensional face parameter.
+ * @param flipU {boolean} : Whether to reverse the X axis.
+ *
+ * @return {map} : Frame with origin, xAxis, yAxis and zAxis, where zAxis is the face normal.
+ */
 function surfaceFrameFromFaceParameter(context is Context, targetFace is Query, parameter is Vector, flipU is boolean) returns map
 {
     const tangentPlane = evFaceTangentPlaneSafe(context, targetFace, parameter);
@@ -4938,6 +7006,18 @@ function surfaceFrameFromFaceParameter(context is Context, targetFace is Query, 
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a surface frame whose axes follow the actual U and V directions, for manipulators.
+ * Falls back to the tangent plane frame when the directions cannot be found.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param u {number} : U parameter.
+ * @param v {number} : V parameter.
+ *
+ * @return {map} : Frame with origin, xAxis, yAxis and zAxis.
+ */
 function surfaceParameterManipulatorFrameAt(context is Context, pathData is map, u is number, v is number) returns map
 {
     const rawU = pathData.flipSurfaceU == true ? 1 - u : u;
@@ -4947,12 +7027,14 @@ function surfaceParameterManipulatorFrameAt(context is Context, pathData is map,
     var uAxis = surfaceParameterDirection(context, pathData.face, surfaceU, surfaceV, true, pathData.isUPeriodic == true);
     var vAxis = surfaceParameterDirection(context, pathData.face, surfaceU, surfaceV, false, pathData.isVPeriodic == true);
 
+    // Uses the plain surface frame if either direction failed.
     if (uAxis == undefined || vAxis == undefined)
         return surfaceFrameAt(context, pathData, u, v);
 
     if (pathData.flipSurfaceU == true)
         uAxis = -uAxis;
 
+    // Makes the V direction perpendicular to the U direction.
     var yAxis = vAxis - uAxis * dot(vAxis, uAxis);
     if (norm(yAxis) < 1e-8)
         return surfaceFrameAt(context, pathData, u, v);
@@ -4966,8 +7048,22 @@ function surfaceParameterManipulatorFrameAt(context is Context, pathData is map,
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Estimates the direction of increasing U or V from two nearby points on a face.
+ *
+ * @param targetFace {query} : Face to evaluate.
+ * @param u {number} : U parameter.
+ * @param v {number} : V parameter.
+ * @param alongU {boolean} : True for the U direction, false for V.
+ * @param isPeriodic {boolean} : Whether the surface is periodic in the chosen direction.
+ *
+ * @return {Vector} : Unit direction, or undefined when it cannot be measured.
+ */
 function surfaceParameterDirection(context is Context, targetFace is Query, u is number, v is number, alongU is boolean, isPeriodic is boolean)
 {
+    // Steps a small amount to each side of the parameter.
     const lowerValue = offsetSurfaceParameterComponent(alongU ? u : v, -SURFACE_PARAMETER_TANGENT_DELTA, isPeriodic);
     const upperValue = offsetSurfaceParameterComponent(alongU ? u : v, SURFACE_PARAMETER_TANGENT_DELTA, isPeriodic);
     const lowerParameter = alongU ? vector(lowerValue, v) : vector(u, lowerValue);
@@ -4984,12 +7080,24 @@ function surfaceParameterDirection(context is Context, targetFace is Query, u is
     if (!succeeded)
         return undefined;
 
+    // Takes the direction from the lower point to the upper point.
     const direction = upperPoint - lowerPoint;
     if (norm(direction) < 1e-8 * meter)
         return undefined;
     return normalize(direction);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Offsets a surface parameter, wrapping it when periodic and keeping it off the edges when not.
+ *
+ * @param value {number} : Surface parameter.
+ * @param offset {number} : Amount to add.
+ * @param isPeriodic {boolean} : Whether the surface is periodic in this direction.
+ *
+ * @return {number} : The new parameter.
+ */
 function offsetSurfaceParameterComponent(value is number, offset is number, isPeriodic is boolean) returns number
 {
     if (isPeriodic == true)
@@ -4997,10 +7105,22 @@ function offsetSurfaceParameterComponent(value is number, offset is number, isPe
     return clampBetween(value + offset, SURFACE_PARAMETER_EPSILON, 1 - SURFACE_PARAMETER_EPSILON);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Evaluates the tangent plane of a face, retrying at safer parameters when it fails.
+ * Throws a regeneration error when every attempt fails.
+ *
+ * @param targetFace {query} : Face to evaluate.
+ * @param parameter {Vector} : Two dimensional face parameter.
+ *
+ * @return {Plane} : Tangent plane.
+ */
 function evFaceTangentPlaneSafe(context is Context, targetFace is Query, parameter is Vector) returns Plane
 {
     var tangentPlane;
     var succeeded = false;
+    // Tries the requested parameter.
     try silent
     {
         tangentPlane = evFaceTangentPlane(context, {
@@ -5012,6 +7132,7 @@ function evFaceTangentPlaneSafe(context is Context, targetFace is Query, paramet
     if (succeeded)
         return tangentPlane;
 
+    // Tries again with the parameter moved in from the edges.
     const nudgedParameter = vector(
         clampBetween(parameter[0], SURFACE_PARAMETER_EPSILON, 1 - SURFACE_PARAMETER_EPSILON),
         clampBetween(parameter[1], SURFACE_PARAMETER_EPSILON, 1 - SURFACE_PARAMETER_EPSILON));
@@ -5026,6 +7147,7 @@ function evFaceTangentPlaneSafe(context is Context, targetFace is Query, paramet
     if (succeeded)
         return tangentPlane;
 
+    // Tries the middle of the face as a last resort.
     try silent
     {
         tangentPlane = evFaceTangentPlane(context, {
@@ -5040,6 +7162,17 @@ function evFaceTangentPlaneSafe(context is Context, targetFace is Query, paramet
     throw regenError("The selected target face could not be evaluated for surface deformation.", ["path"], targetFace);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the U parameter of the target surface closest to a point.
+ * Returns 0.5 when the measurement fails.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param point {Vector} : World point.
+ *
+ * @return {number} : U parameter from 0 to 1.
+ */
 function nearestSurfaceUParameter(context is Context, pathData is map, point is Vector) returns number
 {
     var distanceResult;
@@ -5061,6 +7194,16 @@ function nearestSurfaceUParameter(context is Context, pathData is map, point is 
     return surfaceParameterComponent(u, pathData.isUPeriodic == true);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the path frame at a section station, moved by the section center offsets.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {map} : Frame with origin, xAxis, yAxis and zAxis.
+ */
 function sectionFrameAt(context is Context, pathData is map, section is map) returns map
 {
     const frame = targetPathFrameAt(context, pathData, section.station);
@@ -5073,6 +7216,16 @@ function sectionFrameAt(context is Context, pathData is map, section is map) ret
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the section frame with its rotation applied.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {map} : Frame with origin, xAxis, yAxis and zAxis.
+ */
 function sectionProfileFrameAt(context is Context, pathData is map, section is map) returns map
 {
     const frame = sectionFrameAt(context, pathData, section);
@@ -5085,6 +7238,16 @@ function sectionProfileFrameAt(context is Context, pathData is map, section is m
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Rotates the Y and Z axes of a frame about its X axis by the section rotation.
+ *
+ * @param frame {map} : Path frame with origin, xAxis, yAxis and zAxis.
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {map} : The xAxis, yAxis and zAxis.
+ */
 function sectionProfileAxes(frame is map, section is map) returns map
 {
     const rotation = rotationAround(line(frame.origin, frame.xAxis), section.rotation);
@@ -5095,16 +7258,30 @@ function sectionProfileAxes(frame is map, section is map) returns map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the frame for a section manipulator.
+ * A lattice cage section takes its axes from the current corner points.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param sourceData {map} : Measured source data, including minY, maxY, minZ and maxZ.
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {map} : Frame with origin, xAxis, yAxis and zAxis.
+ */
 function sectionManipulatorFrameAt(context is Context, pathData is map, sourceData is map, section is map) returns map
 {
     const fallbackFrame = sectionProfileFrameAt(context, pathData, section);
     if (getSectionDeformType(section) != DeformType.LATTICE_CAGE)
         return fallbackFrame;
 
+    // Finds the current cage corners.
     const p0 = sectionCurrentCageCornerPoint(context, pathData, sourceData, section, 0);
     const p1 = sectionCurrentCageCornerPoint(context, pathData, sourceData, section, 1);
     const p2 = sectionCurrentCageCornerPoint(context, pathData, sourceData, section, 2);
     const p3 = sectionCurrentCageCornerPoint(context, pathData, sourceData, section, 3);
+    // Takes the Y and Z directions from the midpoints of opposite cage edges.
     const yVector = ((p1 + p2) / 2) - ((p0 + p3) / 2);
     const zVector = ((p2 + p3) / 2) - ((p0 + p1) / 2);
     if (norm(yVector) < 1e-8 * meter || norm(zVector) < 1e-8 * meter)
@@ -5116,6 +7293,7 @@ function sectionManipulatorFrameAt(context is Context, pathData is map, sourceDa
         return fallbackFrame;
     var zAxis = normalize(zProjected);
 
+    // Keeps the X axis pointing the same way as the profile frame.
     var xAxis = normalize(cross(yAxis, zAxis));
     if (dot(xAxis, fallbackFrame.xAxis) < 0)
         xAxis = -xAxis;
@@ -5129,12 +7307,38 @@ function sectionManipulatorFrameAt(context is Context, pathData is map, sourceDa
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the world point of a cage corner including its offset.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param sourceData {map} : Measured source data, including minY, maxY, minZ and maxZ.
+ * @param section {map} : Cross section settings of one station.
+ * @param cornerIndex {number} : Cage corner index from 0 to 3.
+ *
+ * @return {Vector} : World point.
+ */
 function sectionCurrentCageCornerPoint(context is Context, pathData is map, sourceData is map, section is map, cornerIndex is number) returns Vector
 {
     const frame = sectionFrameAt(context, pathData, section);
     return sectionCageBasePoint(context, pathData, sourceData, section, cornerIndex) + cageCornerOffsetVector(section, cornerIndex, frame);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Applies a triad manipulator rotation to the cage corners and switches the section to a lattice cage.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param sourceData {map} : Measured source data, including minY, maxY, minZ and maxZ.
+ * @param oldSection {map} : Cross section before the rotation.
+ * @param newSection {map} : Cross section that receives the corner offsets.
+ * @param oldProfileFrame {map} : Profile frame before the rotation.
+ * @param triadTransform {Transform} : Transform from the triad manipulator.
+ *
+ * @return {map} : The updated cross section.
+ */
 function applyTriadRotationToSectionCage(context is Context, pathData is map, sourceData is map, oldSection is map, newSection is map, oldProfileFrame is map, triadTransform is Transform) returns map
 {
     var cagedSection = newSection;
@@ -5143,6 +7347,7 @@ function applyTriadRotationToSectionCage(context is Context, pathData is map, so
     const newCenter = newFrame.origin;
     const triadLinear = transpose(triadTransform.linear);
 
+    // Rotates each old corner and stores the difference from its new base point.
     for (var cornerIndex = 0; cornerIndex < 4; cornerIndex += 1)
     {
         const oldCorner = sectionCurrentCageCornerPoint(context, pathData, sourceData, oldSection, cornerIndex);
@@ -5156,11 +7361,30 @@ function applyTriadRotationToSectionCage(context is Context, pathData is map, so
     return cagedSection;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the center point of a cross section.
+ *
+ * @param pathData {map} : Target path or surface data.
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {Vector} : World point.
+ */
 function sectionCenterPoint(context is Context, pathData is map, section is map) returns Vector
 {
     return sectionFrameAt(context, pathData, section).origin;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the dx value of a section, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {length} : A length.
+ */
 function getSectionDx(section is map)
 {
     if (section.dx == undefined)
@@ -5168,6 +7392,15 @@ function getSectionDx(section is map)
     return section.dx;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the dy value of a section, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {length} : A length.
+ */
 function getSectionDy(section is map)
 {
     if (section.dy == undefined)
@@ -5175,6 +7408,15 @@ function getSectionDy(section is map)
     return section.dy;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the dz value of a section, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {length} : A length.
+ */
 function getSectionDz(section is map)
 {
     if (section.dz == undefined)
@@ -5182,6 +7424,15 @@ function getSectionDz(section is map)
     return section.dz;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the Y center offset of a section, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {length} : A length.
+ */
 function getSectionCenterOffsetY(section is map)
 {
     if (section.centerOffsetY == undefined)
@@ -5189,6 +7440,15 @@ function getSectionCenterOffsetY(section is map)
     return section.centerOffsetY;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the Z center offset of a section, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {length} : A length.
+ */
 function getSectionCenterOffsetZ(section is map)
 {
     if (section.centerOffsetZ == undefined)
@@ -5196,6 +7456,15 @@ function getSectionCenterOffsetZ(section is map)
     return section.centerOffsetZ;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether a section has a reference vertex that still resolves.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {boolean} : True when the reference exists.
+ */
 function hasSectionReference(context is Context, section is map) returns boolean
 {
     if (section.referenceVertex == undefined)
@@ -5209,6 +7478,15 @@ function hasSectionReference(context is Context, section is map) returns boolean
     return hasReference;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the X offset from the reference vertex, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {length} : A length.
+ */
 function getSectionReferenceOffsetX(section is map)
 {
     if (section.referenceOffsetX == undefined)
@@ -5216,6 +7494,15 @@ function getSectionReferenceOffsetX(section is map)
     return section.referenceOffsetX;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the Y offset from the reference vertex, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {length} : A length.
+ */
 function getSectionReferenceOffsetY(section is map)
 {
     if (section.referenceOffsetY == undefined)
@@ -5223,6 +7510,15 @@ function getSectionReferenceOffsetY(section is map)
     return section.referenceOffsetY;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the Z offset from the reference vertex, or zero when it is not set.
+ *
+ * @param section {map} : Cross section settings of one station.
+ *
+ * @return {length} : A length.
+ */
 function getSectionReferenceOffsetZ(section is map)
 {
     if (section.referenceOffsetZ == undefined)
@@ -5230,6 +7526,16 @@ function getSectionReferenceOffsetZ(section is map)
     return section.referenceOffsetZ;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a unit normal perpendicular to a direction, as close as possible to a given normal.
+ *
+ * @param normal {Vector} : Preferred normal.
+ * @param direction {Vector} : Unit direction the result must be perpendicular to.
+ *
+ * @return {Vector} : Unit vector.
+ */
 function safeNormalForDirection(normal is Vector, direction is Vector) returns Vector
 {
     var zAxis = normal - direction * dot(normal, direction);
@@ -5238,6 +7544,16 @@ function safeNormalForDirection(normal is Vector, direction is Vector) returns V
     return normalize(zAxis);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the signed angle from the profile Y axis to the triad rotated Y axis, about the profile X axis.
+ *
+ * @param profileFrame {map} : Profile frame before the rotation.
+ * @param triadTransform {Transform} : Transform from the triad manipulator.
+ *
+ * @return {angle} : A signed angle.
+ */
 function triadRollAngle(profileFrame is map, triadTransform is Transform)
 {
     const triadLinear = transpose(triadTransform.linear);
@@ -5246,6 +7562,15 @@ function triadRollAngle(profileFrame is map, triadTransform is Transform)
     return signedAngleAroundAxis(profileFrame.yAxis, targetYAxis, profileFrame.xAxis);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether a triad rotation tilts the profile out of its plane.
+ *
+ * @param triadTransform {Transform} : Transform from the triad manipulator.
+ *
+ * @return {boolean} : True when the X axis is moved.
+ */
 function triadHasProfileTilt(triadTransform is Transform) returns boolean
 {
     const triadLinear = transpose(triadTransform.linear);
@@ -5253,6 +7578,18 @@ function triadHasProfileTilt(triadTransform is Transform) returns boolean
     return norm(localXAxis - X_DIRECTION) > 1e-8;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the signed angle between two directions as seen along an axis.
+ * Returns zero when either direction is parallel to the axis.
+ *
+ * @param fromDirection {Vector} : Starting direction.
+ * @param toDirection {Vector} : Ending direction.
+ * @param axis {Vector} : Unit axis of rotation.
+ *
+ * @return {angle} : A signed angle.
+ */
 function signedAngleAroundAxis(fromDirection is Vector, toDirection is Vector, axis is Vector)
 {
     var fromProjected = fromDirection - axis * dot(fromDirection, axis);
@@ -5268,6 +7605,16 @@ function signedAngleAroundAxis(fromDirection is Vector, toDirection is Vector, a
     return angle;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the index of the frame whose origin is closest to a point.
+ *
+ * @param point {Vector} : World point.
+ * @param frames {array} : Array of frame maps.
+ *
+ * @return {number} : Array index.
+ */
 function nearestPathFrameIndex(point is Vector, frames is array) returns number
 {
     var bestIndex = 0;
@@ -5284,27 +7631,79 @@ function nearestPathFrameIndex(point is Vector, frames is array) returns number
     return bestIndex;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Converts a world point into the coordinates of a set of axes.
+ *
+ * @param point {Vector} : World point.
+ * @param origin {Vector} : Origin of the local system.
+ * @param xAxis {Vector} : Unit X axis.
+ * @param yAxis {Vector} : Unit Y axis.
+ * @param zAxis {Vector} : Unit Z axis.
+ *
+ * @return {Vector} : Local coordinates.
+ */
 function worldToLocal(point is Vector, origin is Vector, xAxis is Vector, yAxis is Vector, zAxis is Vector) returns Vector
 {
     const offset = point - origin;
     return vector(dot(offset, xAxis), dot(offset, yAxis), dot(offset, zAxis));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Clamps a number from 0 to 1.
+ *
+ * @param value {number} : Value to limit.
+ *
+ * @return {number} : Clamped value.
+ */
 function clamp01(value is number) returns number
 {
     return max(0, min(1, value));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Clamps a number from -1 to 1.
+ *
+ * @param value {number} : Value to limit.
+ *
+ * @return {number} : Clamped value.
+ */
 function clampSignedUnit(value is number) returns number
 {
     return max(-1, min(1, value));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Clamps a value between two limits.
+ *
+ * @param value {number} : Value to limit.
+ * @param minValue {number} : Lower limit.
+ * @param maxValue {number} : Upper limit.
+ *
+ * @return {number} : Clamped value.
+ */
 function clampBetween(value, minValue, maxValue)
 {
     return max(minValue, min(maxValue, value));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Clamps an index to the range of a section array and rounds it down.
+ *
+ * @param index {number} : Requested index.
+ * @param sections {array} : Cross sections.
+ *
+ * @return {number} : Valid index, or 0 when the array is empty.
+ */
 function clampSectionIndex(index is number, sections is array) returns number
 {
     if (size(sections) == 0)
@@ -5312,6 +7711,15 @@ function clampSectionIndex(index is number, sections is array) returns number
     return floor(max(0, min(size(sections) - 1, index)));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the union of an array of queries, or an empty query for an empty array.
+ *
+ * @param queries {array} : Array of queries.
+ *
+ * @return {query} : Union of the queries.
+ */
 function queryUnionOrNothing(queries is array) returns Query
 {
     if (size(queries) == 0)
@@ -5319,6 +7727,15 @@ function queryUnionOrNothing(queries is array) returns Query
     return qUnion(queries);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the center of a bounding box.
+ *
+ * @param bounds {Box3d} : Bounding box.
+ *
+ * @return {Vector} : Center point.
+ */
 function boxCenter(bounds is Box3d) returns Vector
 {
     const minCorner = bounds.minCorner;
@@ -5329,6 +7746,15 @@ function boxCenter(bounds is Box3d) returns Vector
         (minCorner[2] + maxCorner[2]) / 2);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the eight corner points of a bounding box.
+ *
+ * @param bounds {Box3d} : Bounding box.
+ *
+ * @return {array} : Array of points.
+ */
 function boxCorners(bounds is Box3d) returns array
 {
     const minCorner = bounds.minCorner;
@@ -5345,10 +7771,25 @@ function boxCorners(bounds is Box3d) returns array
         ];
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Rebuilds a deformed face from its new boundary edges, trying several methods in turn.
+ * The order is loft, fill surface, B-spline approximation and then sampled face curves.
+ * Reports a warning when every method fails.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sourceFace {query} : Source face that is being rebuilt.
+ * @param edgesQuery {query} : Deformed boundary edges as one query.
+ * @param edges {array} : The same deformed boundary edges as an array.
+ *
+ * @return {query} : The new surface body, or an empty query.
+ */
 function createFaceFromTargetEdges(context is Context, id is Id, definition is map, sourceFace is Query, edgesQuery is Query, edges is array) returns Query
 {
     debugLog(definition, "rebuilding face with " ~ size(edges) ~ " boundary edge(s)");
 
+    // Two edges can be lofted directly.
     if (size(edges) == 2)
     {
         var loftTwoSucceeded = false;
@@ -5368,6 +7809,7 @@ function createFaceFromTargetEdges(context is Context, id is Id, definition is m
         debugLog(definition, "two-profile loft failed");
     }
 
+    // Three edges are lofted with the third as a guide.
     if (size(edges) == 3)
     {
         var loftGuideSucceeded = false;
@@ -5388,6 +7830,7 @@ function createFaceFromTargetEdges(context is Context, id is Id, definition is m
         debugLog(definition, "two-profile loft with guide failed");
     }
 
+    // Fills the boundary edges.
     var fillSucceeded = false;
     try silent
     {
@@ -5407,6 +7850,7 @@ function createFaceFromTargetEdges(context is Context, id is Id, definition is m
     }
     debugLog(definition, "fill surface failed; trying B-spline approximation");
 
+    // Tries a deformed B-spline copy of the source face.
     if (shouldTryBSplineFaceRebuild(definition, edges))
     {
         var splineResult = qNothing();
@@ -5426,6 +7870,7 @@ function createFaceFromTargetEdges(context is Context, id is Id, definition is m
         debugLog(definition, "B-spline approximation disabled; trying sampled face-curve fallback");
     }
 
+    // Tries a fill guided by points sampled across the source face.
     if (shouldTryFaceCurveRebuild(definition))
     {
         var faceCurveResult = qNothing();
@@ -5441,28 +7886,61 @@ function createFaceFromTargetEdges(context is Context, id is Id, definition is m
         debugLog(definition, "sampled face-curve fallback failed");
     }
 
+    // Shows the failed edges and reports the warning.
     debugLog(definition, "all face rebuild methods failed");
     debugEntitiesIfEnabled(context, definition, edgesQuery, DebugColor.RED);
     reportFeatureWarning(context, id, "A deformed face could not be reconstructed.");
     return qNothing();
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether the sampled face curve rebuild is allowed.
+ * Requires more samples than the default and Keep solid turned off.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {boolean} : True when the rebuild should be tried.
+ */
 function shouldTryFaceCurveRebuild(definition is map) returns boolean
 {
     return requestedFaceSamples(definition) > DEFAULT_FACE_SAMPLE_COUNT && definition.keepSolid != true;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether the B-spline face rebuild is allowed.
+ *
+ * @param definition {map} : The feature definition.
+ * @param edges {array} : Deformed boundary edges.
+ *
+ * @return {boolean} : True when enabled and there are at least two edges.
+ */
 function shouldTryBSplineFaceRebuild(definition is map, edges is array) returns boolean
 {
     return definition.useBSplineFaceRebuild == true && size(edges) >= 2;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Fills the deformed boundary edges using guide points sampled from curves on the source face.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sourceFace {query} : Source face that is being rebuilt.
+ * @param boundaryEdges {query} : Deformed boundary edges.
+ *
+ * @return {query} : The new surface body, or an empty query.
+ */
 function createFaceFromSampledFaceCurves(context is Context, id is Id, definition is map, sourceFace is Query, boundaryEdges is Query) returns Query
 {
     const sampleCount = resolvedFaceSamples(definition);
     var helperBodies = [];
     var guidePoints = [];
 
+    // Creates isoparametric curves on the source face.
     const sourceCurves = createFaceSampleCurves(context, id + "source", sourceFace, sampleCount);
     helperBodies = appendQueryArray(helperBodies, sourceCurves.helperBodies);
 
@@ -5472,6 +7950,7 @@ function createFaceFromSampledFaceCurves(context is Context, id is Id, definitio
         return qNothing();
     }
 
+    // Deforms the sampled points and creates the interior guide points.
     const profileResult = sampleDeformedFaceInteriorGuides(context, id + "profile", definition, sourceCurves.profileEdges, sampleCount);
     helperBodies = appendQueryArray(helperBodies, profileResult.helperBodies);
     guidePoints = appendQueryArray(guidePoints, profileResult.guidePoints);
@@ -5481,6 +7960,7 @@ function createFaceFromSampledFaceCurves(context is Context, id is Id, definitio
         return qNothing();
     }
 
+    // Fills the boundary and removes the temporary bodies.
     const boundaryFillSucceeded = fillBoundaryWithGuidePoints(context, id + "boundaryFill", boundaryEdges, guidePoints);
     deleteQueryArrayIfNeeded(context, id + "deleteHelpers", helperBodies, false);
 
@@ -5494,11 +7974,29 @@ function createFaceFromSampledFaceCurves(context is Context, id is Id, definitio
     return qNothing();
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the face sample count as a whole number of at least 3.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {number} : Sample count.
+ */
 function resolvedFaceSamples(definition is map) returns number
 {
     return max(3, floor(requestedFaceSamples(definition)));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the requested face sample count, or the default when it is not set.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {number} : Sample count.
+ */
 function requestedFaceSamples(definition is map) returns number
 {
     if (definition.faceSamples == undefined)
@@ -5506,6 +8004,16 @@ function requestedFaceSamples(definition is map) returns number
     return definition.faceSamples;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates isoparametric curves in the first direction of a face.
+ *
+ * @param sourceFace {query} : Face to draw the curves on.
+ * @param sampleCount {number} : Number of samples.
+ *
+ * @return {map} : The profileEdges array and the helperBodies to delete later.
+ */
 function createFaceSampleCurves(context is Context, id is Id, sourceFace is Query, sampleCount is number) returns map
 {
     const profileCurves = createFaceIsoCurves(context, id + "Profile", sourceFace, sampleCount, false);
@@ -5517,12 +8025,24 @@ function createFaceSampleCurves(context is Context, id is Id, sourceFace is Quer
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates deformed guide points from the inner curves of a face.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sourceEdges {array} : Curve edges on the source face.
+ * @param sampleCount {number} : Number of samples.
+ *
+ * @return {map} : Success flag, helper bodies, guide points and curve count.
+ */
 function sampleDeformedFaceInteriorGuides(context is Context, id is Id, definition is map, sourceEdges is array, sampleCount is number) returns map
 {
     var helperBodies = [];
     var guidePoints = [];
     var curveCount = 0;
 
+    // Loops through the curves, skipping the first and last for guide points.
     for (var curveIndex = 0; curveIndex < size(sourceEdges); curveIndex += 1)
     {
         const curveData = sampleDeformedFaceCurveFromEdge(context, definition, sourceEdges[curveIndex], sampleCount);
@@ -5542,6 +8062,18 @@ function sampleDeformedFaceInteriorGuides(context is Context, id is Id, definiti
     return faceGuideSampleResult(true, helperBodies, guidePoints, curveCount);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Packs the results of guide sampling into a map.
+ *
+ * @param success {boolean} : Whether every curve was sampled.
+ * @param helperBodies {array} : Temporary body queries to delete.
+ * @param guidePoints {array} : Vertex queries used to guide the fill.
+ * @param curveCount {number} : Number of curves sampled.
+ *
+ * @return {map} : The four values keyed by their names.
+ */
 function faceGuideSampleResult(success is boolean, helperBodies is array, guidePoints is array, curveCount is number) returns map
 {
     return {
@@ -5552,6 +8084,15 @@ function faceGuideSampleResult(success is boolean, helperBodies is array, guideP
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a point at each sample of a curve except the two ends.
+ *
+ * @param curveData {map} : Sampled curve with a points array.
+ *
+ * @return {map} : The guidePoints vertex queries and the helperBodies.
+ */
 function createInteriorGuidePoints(context is Context, id is Id, curveData is map) returns map
 {
     var guidePoints = [];
@@ -5571,6 +8112,16 @@ function createInteriorGuidePoints(context is Context, id is Id, curveData is ma
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Fills a boundary with a surface guided by points.
+ *
+ * @param boundaryEdges {query} : Boundary edges.
+ * @param guidePoints {array} : Vertex queries.
+ *
+ * @return {boolean} : True when the fill succeeded.
+ */
 function fillBoundaryWithGuidePoints(context is Context, id is Id, boundaryEdges is Query, guidePoints is array) returns boolean
 {
     var succeeded = false;
@@ -5588,6 +8139,16 @@ function fillBoundaryWithGuidePoints(context is Context, id is Id, boundaryEdges
     return succeeded;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Appends every query of one array to another.
+ *
+ * @param target {array} : Array to add to.
+ * @param queries {array} : Queries to add.
+ *
+ * @return {array} : The combined array.
+ */
 function appendQueryArray(target is array, queries is array) returns array
 {
     for (var query in queries)
@@ -5597,8 +8158,20 @@ function appendQueryArray(target is array, queries is array) returns array
     return target;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates evenly spaced isoparametric curves on a face.
+ *
+ * @param sourceFace {query} : Face to draw the curves on.
+ * @param curveCount {number} : Number of curves.
+ * @param secondaryDirection {boolean} : True for the second face direction.
+ *
+ * @return {query} : The created edges.
+ */
 function createFaceIsoCurves(context is Context, id is Id, sourceFace is Query, curveCount is number, secondaryDirection is boolean) returns Query
 {
+    // Names each curve, as the operation requires.
     var curveNames = [];
     for (var curveIndex = 0; curveIndex < curveCount; curveIndex += 1)
     {
@@ -5614,6 +8187,17 @@ function createFaceIsoCurves(context is Context, id is Id, sourceFace is Query, 
     return qCreatedBy(id, EntityType.EDGE);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Samples a curve evenly by arc length and deforms each point.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sourceCurve {query} : Edge to sample.
+ * @param sampleCount {number} : Number of samples.
+ *
+ * @return {map} : The deformed points and their parameters, or undefined when sampling fails.
+ */
 function sampleDeformedFaceCurveFromEdge(context is Context, definition is map, sourceCurve is Query, sampleCount is number)
 {
     var sourceTangents = [];
@@ -5628,6 +8212,7 @@ function sampleDeformedFaceCurveFromEdge(context is Context, definition is map, 
     if (size(sourceTangents) != sampleCount)
         return undefined;
 
+    // Deforms each sample and shows it when sample display is on.
     var points = [];
     for (var tangentLine in sourceTangents)
     {
@@ -5646,6 +8231,17 @@ function sampleDeformedFaceCurveFromEdge(context is Context, definition is map, 
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a surface by deforming the control points of a B-spline approximation of a face.
+ * Inner loops are not recreated.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sourceFace {query} : Source face that is being rebuilt.
+ *
+ * @return {query} : The new body, or an empty query when the boundary curves cannot be deformed.
+ */
 function createDeformedBSplineFace(context is Context, id is Id, definition is map, sourceFace is Query) returns Query
 {
     const approximation = evApproximateBSplineSurface(context, {
@@ -5660,6 +8256,7 @@ function createDeformedBSplineFace(context is Context, id is Id, definition is m
     var deformedControlPoints = [];
     debugLog(definition, "B-spline approximation: uDegree=" ~ sourceSurface.uDegree ~ ", vDegree=" ~ sourceSurface.vDegree ~ ", control net=" ~ rowCount ~ "x" ~ columnCount);
 
+    // Deforms the control net.
     for (var row in sourceSurface.controlPoints)
     {
         var deformedRow = [];
@@ -5687,6 +8284,7 @@ function createDeformedBSplineFace(context is Context, id is Id, definition is m
         "bSplineSurface" : bSplineSurface(surfaceDefinition)
     };
 
+    // Deforms the trimming curves. Without them the surface would be untrimmed, so it is skipped.
     if (approximation.boundaryBSplineCurves != undefined && size(approximation.boundaryBSplineCurves) > 0)
     {
         var deformedBoundaryCurves = [];
@@ -5716,6 +8314,16 @@ function createDeformedBSplineFace(context is Context, id is Id, definition is m
     return qCreatedBy(id, EntityType.BODY);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Deforms an array of B-spline curves.
+ *
+ * @param definition {map} : The feature definition.
+ * @param curves {array} : B-spline curve maps.
+ *
+ * @return {array} : Deformed B-spline curves.
+ */
 function deformBSplineCurveArray(context is Context, definition is map, curves is array) returns array
 {
     var deformedCurves = [];
@@ -5726,6 +8334,16 @@ function deformBSplineCurveArray(context is Context, definition is map, curves i
     return deformedCurves;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Deforms the control points of a B-spline curve, keeping its degree, knots and weights.
+ *
+ * @param definition {map} : The feature definition.
+ * @param curve {map} : B-spline curve.
+ *
+ * @return {BSplineCurve} : Deformed curve.
+ */
 function deformBSplineCurve(context is Context, definition is map, curve is map)
 {
     var deformedControlPoints = [];
@@ -5749,6 +8367,17 @@ function deformBSplineCurve(context is Context, definition is map, curve is map)
     return bSplineCurve(curveDefinition);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Joins the rebuilt faces of each source body by union, then by enclose for solids.
+ * Deformed holes, holes and fillets are then applied to the joined body.
+ * A solid that still fails is retried with pocket and protrusion loops excluded.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sourceBodies {query} : Source bodies that hold the target face attributes.
+ * @param makeSolid {boolean} : Whether the joined result is to be a solid.
+ */
 function joinTargetFaces(context is Context, id is Id, definition is map, sourceBodies is Query, makeSolid is boolean)
 {
     for (var bodyIndex, body in evaluateQuery(context, sourceBodies))
@@ -5764,6 +8393,7 @@ function joinTargetFaces(context is Context, id is Id, definition is map, source
         }
 
         debugLog(definition, "joining body " ~ bodyIndex ~ " target face count=" ~ size(targetFaces) ~ ", makeSolid=" ~ makeSolid);
+        // First attempt: a boolean union of the target faces.
         var booleanSucceeded = false;
         var joinedBody = qNothing();
         try silent
@@ -5780,6 +8410,7 @@ function joinTargetFaces(context is Context, id is Id, definition is map, source
         if (booleanSucceeded)
         {
             debugLog(definition, "body " ~ bodyIndex ~ " joined by opBoolean");
+            // Restores holes and fillets on the joined body.
             const deformedHolesSubtracted = subtractDeformedHolesToJoinedBody(context, id + ("deformedHoles" ~ bodyIndex), definition, bodyIndex, joinedBody, makeSolid);
             const holesReapplied = reapplyHolesToJoinedBody(context, id + ("reapplyHoles" ~ bodyIndex), definition, bodyIndex, joinedBody, makeSolid);
             const filletsReapplied = reapplyFilletsToJoinedBody(context, id + ("reapplyFillets" ~ bodyIndex), definition, bodyIndex, joinedBody, makeSolid);
@@ -5798,6 +8429,7 @@ function joinTargetFaces(context is Context, id is Id, definition is map, source
         }
         debugLog(definition, "body " ~ bodyIndex ~ " opBoolean join failed");
 
+        // Second attempt for solids: encloses the faces.
         if (makeSolid)
         {
             var encloseSucceeded = false;
@@ -5829,6 +8461,7 @@ function joinTargetFaces(context is Context, id is Id, definition is map, source
                 continue;
             }
 
+            // Third attempt: excludes pocket and protrusion loops.
             if (tryJoinAutoExcludedTargetFaces(context, id + ("autoExclude" ~ bodyIndex), definition, bodyIndex, body, targetFaces))
                 continue;
 
@@ -5845,6 +8478,18 @@ function joinTargetFaces(context is Context, id is Id, definition is map, source
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Retries a solid join after leaving out the edges of pockets and protrusions.
+ *
+ * @param definition {map} : The feature definition.
+ * @param bodyIndex {number} : Index of the source body being processed.
+ * @param sourceBody {query} : Source body being rebuilt.
+ * @param originalTargetFaces {array} : Faces from the failed attempt, deleted on success.
+ *
+ * @return {boolean} : True when a solid was created.
+ */
 function tryJoinAutoExcludedTargetFaces(context is Context, id is Id, definition is map, bodyIndex is number, sourceBody is Query, originalTargetFaces is array) returns boolean
 {
     var hasEdgesToExclude = false;
@@ -5856,6 +8501,7 @@ function tryJoinAutoExcludedTargetFaces(context is Context, id is Id, definition
     if (!hasEdgesToExclude)
         return false;
 
+    // Rebuilds the source faces without the excluded edges.
     var fallbackTargetFaces = [];
     for (var faceIndex, face in evaluateQuery(context, autoExcludeSourceFaces(context, definition, sourceBody)))
     {
@@ -5879,6 +8525,7 @@ function tryJoinAutoExcludedTargetFaces(context is Context, id is Id, definition
     const fallbackFaces = qUnion(fallbackTargetFaces);
     var joined = false;
     var joinedBody = qNothing();
+    // Joins the rebuilt faces, falling back to enclose.
     try silent
     {
         opBoolean(context, id + "boolean", {
@@ -5909,6 +8556,7 @@ function tryJoinAutoExcludedTargetFaces(context is Context, id is Id, definition
         return false;
     }
 
+    // Removes the old surfaces and restores holes and fillets.
     try silent
     {
         opDeleteBodies(context, id + "deleteOriginalSurfaces", {
@@ -5924,6 +8572,16 @@ function tryJoinAutoExcludedTargetFaces(context is Context, id is Id, definition
     return true;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the faces of a body that take part in the retry, leaving out holes, pockets and protrusions.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sourceBody {query} : Source body.
+ *
+ * @return {query} : Faces to rebuild.
+ */
 function autoExcludeSourceFaces(context is Context, definition is map, sourceBody is Query) returns Query
 {
     var faces = qOwnedByBody(sourceBody, EntityType.FACE);
@@ -5945,6 +8603,15 @@ function autoExcludeSourceFaces(context is Context, definition is map, sourceBod
     return faces;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the boundary edges to leave out of the retry.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {query} : Edges to exclude.
+ */
 function autoExcludeBoundaryEdges(context is Context, definition is map) returns Query
 {
     var edgeQueries = [definition.reapplyBoundaryEdgesToSkip];
@@ -5961,6 +8628,19 @@ function autoExcludeBoundaryEdges(context is Context, definition is map) returns
     return queryUnionOrNothing(edgeQueries);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the body that results from a join, since a union can keep a tool body instead of creating one.
+ *
+ * @param definition {map} : The feature definition.
+ * @param createdBody {query} : Bodies created by the operation.
+ * @param toolBodies {query} : Entities given to the operation.
+ * @param makeSolid {boolean} : Whether the joined result is to be a solid.
+ * @param label {string} : Text used in debug logs.
+ *
+ * @return {query} : The result bodies.
+ */
 function joinedBooleanResultBody(context is Context, definition is map, createdBody is Query, toolBodies is Query, makeSolid is boolean, label is string) returns Query
 {
     debugQueryCount(context, definition, label ~ " created bodies", createdBody);
@@ -5981,8 +8661,21 @@ function joinedBooleanResultBody(context is Context, definition is map, createdB
     return createdBody;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Fillets the joined body again where the source fillets were removed before deforming.
+ *
+ * @param definition {map} : The feature definition.
+ * @param bodyIndex {number} : Index of the source body being processed.
+ * @param targetBody {query} : Joined body.
+ * @param makeSolid {boolean} : Whether the joined result is to be a solid.
+ *
+ * @return {boolean} : False when any fillet could not be applied.
+ */
 function reapplyFilletsToJoinedBody(context is Context, id is Id, definition is map, bodyIndex is number, targetBody is Query, makeSolid is boolean) returns boolean
 {
+    // Skips when there is nothing to re-apply.
     if (definition.reapplyFillets != true || !makeSolid)
         return true;
     if (definition.sourceFilletsRemovedForReapply != true)
@@ -6001,6 +8694,7 @@ function reapplyFilletsToJoinedBody(context is Context, id is Id, definition is 
 
     debugLog(definition, "re-applying " ~ size(filletInfos) ~ " cylindrical fillet candidate(s) to body " ~ bodyIndex);
     var allSucceeded = true;
+    // Loops through each stored fillet, trying all edges at once and then one at a time.
     for (var filletIndex, filletInfo in filletInfos)
     {
         const candidateEdges = filletCandidateEdgesForReapply(context, definition, targetBody, filletInfo);
@@ -6035,10 +8729,22 @@ function reapplyFilletsToJoinedBody(context is Context, id is Id, definition is 
     return allSucceeded;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the edges of the rebuilt body that match the edges of a source fillet.
+ *
+ * @param definition {map} : The feature definition.
+ * @param targetBody {query} : Joined body.
+ * @param filletInfo {map} : Stored fillet data, including radius and edgePoints.
+ *
+ * @return {array} : Array of edge queries.
+ */
 function filletCandidateEdgesForReapply(context is Context, definition is map, targetBody is Query, filletInfo is map) returns array
 {
     var candidateEdges = [];
     const sourceEdges = filletSourceEdgesForReapply(filletInfo);
+    // First looks up the deformed curves stored on the source edges.
     if (queryHasEntities(context, sourceEdges))
     {
         const targetCurves = getAttributes(context, {
@@ -6069,6 +8775,7 @@ function filletCandidateEdgesForReapply(context is Context, definition is map, t
     if (size(candidateEdges) > 0)
         return candidateEdges;
 
+    // Otherwise deforms the stored edge points and finds the nearest edges.
     if (filletInfo.edgePoints is array)
     {
         for (var sourcePoint in filletInfo.edgePoints)
@@ -6082,6 +8789,16 @@ function filletCandidateEdgesForReapply(context is Context, definition is map, t
     return candidateEdges;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns an array of queries with a query appended, unless the array already holds it.
+ *
+ * @param queries {array} : Array of queries.
+ * @param candidate {query} : Query to add.
+ *
+ * @return {array} : Returns the array of queries.
+ */
 function appendUniqueQuery(context is Context, queries is array, candidate is Query) returns array
 {
     if (!queryArrayContains(context, queries, candidate))
@@ -6089,6 +8806,15 @@ function appendUniqueQuery(context is Context, queries is array, candidate is Qu
     return queries;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the source edges to fillet again, using the refillet edges first and the stored edges otherwise.
+ *
+ * @param filletInfo {map} : Stored data of one fillet, with the keys refilletEdges and edges.
+ *
+ * @return {query} : Returns the edges, or nothing if neither array has any.
+ */
 function filletSourceEdgesForReapply(filletInfo is map) returns Query
 {
     if (filletInfo.refilletEdges is array && size(filletInfo.refilletEdges) > 0)
@@ -6098,6 +8824,16 @@ function filletSourceEdgesForReapply(filletInfo is map) returns Query
     return qNothing();
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the edge of a body that contains a point, or the closest edge if none contains it.
+ *
+ * @param targetBody {query} : Body to search.
+ * @param point {Vector} : Point to match.
+ *
+ * @return {query} : Returns the edge, or nothing if the search fails.
+ */
 function targetBodyEdgeNearPoint(context is Context, targetBody is Query, point is Vector) returns Query
 {
     var targetEdge = qNothing();
@@ -6111,6 +8847,17 @@ function targetBodyEdgeNearPoint(context is Context, targetBody is Query, point 
     return targetEdge;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Fillets a set of edges without tangent propagation.
+ *
+ * @param definition {map} : Feature definition.
+ * @param filletEdges {query} : Edges to fillet.
+ * @param radius {length} : Fillet radius.
+ *
+ * @return {boolean} : Returns true if the fillet succeeded.
+ */
 function tryApplyFilletToEdges(context is Context, id is Id, definition is map, filletEdges is Query, radius) returns boolean
 {
     if (!queryHasEntities(context, filletEdges))
@@ -6129,8 +8876,21 @@ function tryApplyFilletToEdges(context is Context, id is Id, definition is map, 
     return filletSucceeded;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Cuts the stored source holes into a deformed body as straight cylinders, with loft and extended cylinder fallbacks.
+ *
+ * @param definition {map} : Feature definition.
+ * @param bodyIndex {number} : Index of the body in the stored hole data.
+ * @param targetBody {query} : Deformed body to cut.
+ * @param makeSolid {boolean} : True if the result is a solid. Nothing is cut otherwise.
+ *
+ * @return {boolean} : Returns false if any hole could not be cut.
+ */
 function reapplyHolesToJoinedBody(context is Context, id is Id, definition is map, bodyIndex is number, targetBody is Query, makeSolid is boolean) returns boolean
 {
+    // Skips when hole re-apply is off or there is no hole data for this body.
     if (definition.reapplyHoles != true || !makeSolid)
         return true;
     if (definition.reapplyHoleData == undefined || !(definition.reapplyHoleData.byBody is array))
@@ -6143,11 +8903,14 @@ function reapplyHolesToJoinedBody(context is Context, id is Id, definition is ma
         return true;
 
     debugLog(definition, "re-applying " ~ size(holeInfos) ~ " cylindrical hole(s) to body " ~ bodyIndex);
+    // Loops through the holes, trying each cutter until one succeeds.
     var allSucceeded = true;
     for (var holeIndex, holeInfo in holeInfos)
     {
+        // Cuts a cylinder between the stored hole ends.
         var holeSucceeded = subtractHoleCylinder(context, id + ("holeSubtract" ~ holeIndex), definition, targetBody, holeInfo.topCenter, holeInfo.bottomCenter, holeInfo.radius, holeInfo);
         var fallbackMethod = "";
+        // Falls back to a loft through the deformed hole loops.
         if (!holeSucceeded)
         {
             debugLog(definition, "Boolean cylinder cut failed for hole " ~ holeIndex ~ "; trying deformed loop loft cutter");
@@ -6155,6 +8918,7 @@ function reapplyHolesToJoinedBody(context is Context, id is Id, definition is ma
             if (holeSucceeded)
                 fallbackMethod = "deformed loop loft ";
         }
+        // Falls back to a longer cylinder along the same axis.
         if (!holeSucceeded)
         {
             const toolAxis = holeInfo.topCenter - holeInfo.bottomCenter;
@@ -6180,8 +8944,21 @@ function reapplyHolesToJoinedBody(context is Context, id is Id, definition is ma
     return allSucceeded;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Cuts the deformed holes into a body with a loft cutter, or a cylinder if the loft fails. Used when hole re-apply is off.
+ *
+ * @param definition {map} : Feature definition.
+ * @param bodyIndex {number} : Index of the body in the stored hole data.
+ * @param targetBody {query} : Deformed body to cut.
+ * @param makeSolid {boolean} : True if the result is a solid. Nothing is cut otherwise.
+ *
+ * @return {boolean} : Returns false if any hole could not be cut.
+ */
 function subtractDeformedHolesToJoinedBody(context is Context, id is Id, definition is map, bodyIndex is number, targetBody is Query, makeSolid is boolean) returns boolean
 {
+    // Skips when holes are re-applied elsewhere or there is no hole data for this body.
     if (definition.reapplyHoles == true || !makeSolid)
         return true;
     if (definition.deformedHoleData == undefined || !(definition.deformedHoleData.byBody is array))
@@ -6195,6 +8972,7 @@ function subtractDeformedHolesToJoinedBody(context is Context, id is Id, definit
 
     debugLog(definition, "subtracting " ~ size(holeInfos) ~ " deformed cylindrical hole cutter(s) from body " ~ bodyIndex);
     var allSucceeded = true;
+    // Loops through the holes, cutting each one.
     for (var holeIndex, holeInfo in holeInfos)
     {
         var holeSucceeded = subtractHoleLoftFromTargetEdges(context, id + ("hole" ~ holeIndex), definition, targetBody, holeInfo);
@@ -6221,6 +8999,15 @@ function subtractDeformedHolesToJoinedBody(context is Context, id is Id, definit
     return allSucceeded;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the larger of the source and deformed hole radii.
+ *
+ * @param holeInfo {map} : Stored data of one hole.
+ *
+ * @return {length} : Returns the cutter radius.
+ */
 function deformedHoleCutRadius(holeInfo is map)
 {
     if (holeInfo.deformedRadius != undefined)
@@ -6228,6 +9015,18 @@ function deformedHoleCutRadius(holeInfo is map)
     return holeInfo.radius;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Cuts a cylinder along the stored hole axis, and retries with a longer cylinder if that fails.
+ *
+ * @param definition {map} : Feature definition.
+ * @param targetBody {query} : Deformed body to cut.
+ * @param holeInfo {map} : Stored data of one hole.
+ * @param radius {length} : Cutter radius.
+ *
+ * @return {boolean} : Returns true if a cut succeeded.
+ */
 function subtractHoleCylinderAlongStoredAxis(context is Context, id is Id, definition is map, targetBody is Query, holeInfo is map, radius) returns boolean
 {
     if (holeInfo.topCenter == undefined || holeInfo.bottomCenter == undefined)
@@ -6236,6 +9035,7 @@ function subtractHoleCylinderAlongStoredAxis(context is Context, id is Id, defin
     if (subtractHoleCylinder(context, id, definition, targetBody, holeInfo.topCenter, holeInfo.bottomCenter, radius, holeInfo))
         return true;
 
+    // Extends the cylinder well past both ends of the hole.
     const toolAxis = holeInfo.topCenter - holeInfo.bottomCenter;
     if (norm(toolAxis) <= 1e-8 * meter)
         return false;
@@ -6246,17 +9046,30 @@ function subtractHoleCylinderAlongStoredAxis(context is Context, id is Id, defin
     return subtractHoleCylinder(context, id + "Extended", definition, targetBody, toolCenter + toolDirection * fallbackHalfLength, toolCenter - toolDirection * fallbackHalfLength, radius, holeInfo);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Cuts a hole with a loft between its two deformed edge loops, building an enclosed surface cutter if the solid loft fails.
+ *
+ * @param definition {map} : Feature definition.
+ * @param targetBody {query} : Deformed body to cut.
+ * @param holeInfo {map} : Stored data of one hole.
+ *
+ * @return {boolean} : Returns true if a cut succeeded.
+ */
 function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definition is map, targetBody is Query, holeInfo is map) returns boolean
 {
     if (!(holeInfo.boundaryEdges is array) || size(holeInfo.boundaryEdges) < 2)
         return false;
 
+    // Gets the deformed edge loops and the bodies to cut.
     const targetProfiles = holeLoftTargetProfiles(context, definition, holeInfo);
     if (size(targetProfiles) != 2)
         return false;
 
     const booleanTargets = solidBooleanTargets(context, definition, targetBody);
     const toolId = id + "Tool";
+    // Tries a solid loft cutter first.
     var solidLoftCreated = false;
     try silent
     {
@@ -6271,6 +9084,7 @@ function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definitio
         debugLog(definition, "solid loft cutter created");
         debugQueryCount(context, definition, "solid loft cutter bodies", qCreatedBy(toolId, EntityType.BODY));
         var solidBooleanSucceeded = false;
+        // Subtracts the solid cutter.
         try silent
         {
             opBoolean(context, id + "Boolean", {
@@ -6288,6 +9102,7 @@ function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definitio
         }
 
         debugLog(definition, "solid loft cutter boolean subtraction failed");
+        // Deletes the cutter that failed to subtract.
         try silent
         {
             opDeleteBodies(context, id + "DeleteFailedSolidTool", {
@@ -6301,11 +9116,13 @@ function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definitio
     }
 
     debugLog(definition, "trying enclosed surface cutter");
+    // Creates ids for the surface cutter parts.
     const sideId = id + "SideSurface";
     const cap0Id = id + "Cap0";
     const cap1Id = id + "Cap1";
     const enclosedToolId = id + "EnclosedTool";
 
+    // Lofts the side surface.
     var sideCreated = false;
     try silent
     {
@@ -6322,6 +9139,7 @@ function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definitio
     }
     debugLog(definition, "surface side loft cutter created");
 
+    // Fills the first end cap.
     var cap0Created = false;
     try silent
     {
@@ -6346,6 +9164,7 @@ function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definitio
         return false;
     }
 
+    // Fills the second end cap.
     var cap1Created = false;
     try silent
     {
@@ -6374,6 +9193,7 @@ function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definitio
     }
     debugLog(definition, "surface cutter caps created");
 
+    // Encloses the three surfaces into a solid.
     var enclosedCreated = false;
     try silent
     {
@@ -6404,6 +9224,7 @@ function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definitio
     debugLog(definition, "surface cutter enclosed solid created");
     debugQueryCount(context, definition, "enclosed surface cutter bodies", qCreatedBy(enclosedToolId, EntityType.BODY));
 
+    // Subtracts the enclosed cutter.
     var enclosedBooleanSucceeded = false;
     try silent
     {
@@ -6416,6 +9237,7 @@ function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definitio
         enclosedBooleanSucceeded = true;
     }
 
+    // Deletes the helper surfaces.
     try silent
     {
         opDeleteBodies(context, id + "DeleteSurfaceCutterHelpers", {
@@ -6433,6 +9255,7 @@ function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definitio
         return true;
     }
 
+    // Deletes the cutter that failed to subtract.
     debugLog(definition, "enclosed surface cutter boolean subtraction failed");
     try silent
     {
@@ -6443,8 +9266,19 @@ function subtractHoleLoftFromTargetEdges(context is Context, id is Id, definitio
     return false;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the two deformed edge loops that profile a hole loft, read from attributes on the source edges.
+ *
+ * @param definition {map} : Feature definition.
+ * @param holeInfo {map} : Stored data of one hole, with the keys profileBoundaryEdges and boundaryEdges.
+ *
+ * @return {array} : Returns two queries, or an empty array if two cannot be found.
+ */
 function holeLoftTargetProfiles(context is Context, definition is map, holeInfo is map) returns array
 {
+    // Uses the two stored source loops when they are available.
     if (holeInfo.profileBoundaryEdges is array && size(holeInfo.profileBoundaryEdges) == 2)
     {
         var targetProfiles = [];
@@ -6462,6 +9296,7 @@ function holeLoftTargetProfiles(context is Context, definition is map, holeInfo 
         return targetProfiles;
     }
 
+    // Otherwise reads both target edges from all the boundary edges.
     const targetEdges = getAttributes(context, {
                 "entities" : qUnion(holeInfo.boundaryEdges),
                 "name" : ATTR_TARGET_EDGES
@@ -6473,12 +9308,27 @@ function holeLoftTargetProfiles(context is Context, definition is map, holeInfo 
     return targetEdges;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Subtracts a new cylinder from a body and records the faces and edges it leaves.
+ *
+ * @param definition {map} : Feature definition.
+ * @param targetBody {query} : Deformed body to cut.
+ * @param topCenter {Vector} : Center of one end of the cylinder.
+ * @param bottomCenter {Vector} : Center of the other end.
+ * @param radius {length} : Cylinder radius.
+ * @param holeInfo {map} : Stored data of one hole.
+ *
+ * @return {boolean} : Returns true if the cut succeeded.
+ */
 function subtractHoleCylinder(context is Context, id is Id, definition is map, targetBody is Query, topCenter is Vector, bottomCenter is Vector, radius, holeInfo is map) returns boolean
 {
     const toolId = id + "Tool";
     const booleanTargets = solidBooleanTargets(context, definition, targetBody);
     var toolCreated = false;
     debugLog(definition, "cylinder cutter attempt radius=" ~ radius ~ ", top=" ~ topCenter ~ ", bottom=" ~ bottomCenter);
+    // Creates the cylinder.
     try silent
     {
         fCylinder(context, toolId, {
@@ -6497,6 +9347,7 @@ function subtractHoleCylinder(context is Context, id is Id, definition is map, t
     debugLog(definition, "cylinder cutter created");
     debugQueryCount(context, definition, "cylinder cutter bodies", qCreatedBy(toolId, EntityType.BODY));
     var booleanSucceeded = false;
+    // Subtracts it from the body.
     try silent
     {
         opBoolean(context, id + "Boolean", {
@@ -6515,6 +9366,7 @@ function subtractHoleCylinder(context is Context, id is Id, definition is map, t
     }
 
     debugLog(definition, "cylinder cutter boolean subtraction failed");
+    // Deletes the cylinder if the cut failed.
     try silent
     {
         opDeleteBodies(context, id + "DeleteFailedTool", {
@@ -6524,8 +9376,19 @@ function subtractHoleCylinder(context is Context, id is Id, definition is map, t
     return false;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Stores attributes that link the faces and edges of a source hole to those created by the cut.
+ *
+ * @param operationId {Id} : Id of the boolean that cut the hole.
+ * @param definition {map} : Feature definition.
+ * @param targetBody {query} : Deformed body to cut.
+ * @param holeInfo {map} : Stored data of one hole.
+ */
 function tagSubtractedHoleTargets(context is Context, operationId is Id, definition is map, targetBody is Query, holeInfo is map)
 {
+    // Gets the created geometry, searching the body near the hole if the boolean reports none.
     var createdFaces = qCreatedBy(operationId, EntityType.FACE);
     var createdEdges = qCreatedBy(operationId, EntityType.EDGE);
     debugQueryCount(context, definition, "subtracted hole created faces", createdFaces);
@@ -6536,6 +9399,7 @@ function tagSubtractedHoleTargets(context is Context, operationId is Id, definit
     if (!queryHasEntities(context, createdEdges))
         createdEdges = fallbackHoleTargetEdges(context, definition, targetBody, holeInfo);
 
+    // Links the source hole faces and the new faces.
     if (holeInfo.faces != undefined && queryHasEntities(context, holeInfo.faces) && queryHasEntities(context, createdFaces))
     {
         setAttribute(context, {
@@ -6550,6 +9414,7 @@ function tagSubtractedHoleTargets(context is Context, operationId is Id, definit
                 });
     }
 
+    // Links the source hole edges and the new edges.
     if ((holeInfo.boundaryEdges is array) && size(holeInfo.boundaryEdges) > 0 && queryHasEntities(context, createdEdges))
     {
         const sourceBoundaryEdges = qUnion(holeInfo.boundaryEdges);
@@ -6566,6 +9431,17 @@ function tagSubtractedHoleTargets(context is Context, operationId is Id, definit
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the face of a body closest to the middle of a stored hole axis.
+ *
+ * @param definition {map} : Feature definition.
+ * @param targetBody {query} : Body to search.
+ * @param holeInfo {map} : Stored data of one hole.
+ *
+ * @return {query} : Returns the face, or nothing if the hole has no axis ends.
+ */
 function fallbackHoleTargetFaces(context is Context, definition is map, targetBody is Query, holeInfo is map) returns Query
 {
     if (holeInfo.topCenter == undefined || holeInfo.bottomCenter == undefined)
@@ -6577,12 +9453,24 @@ function fallbackHoleTargetFaces(context is Context, definition is map, targetBo
     return candidateFaces;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the edges of a body closest to the deformed midpoints of the source hole edges.
+ *
+ * @param definition {map} : Feature definition.
+ * @param targetBody {query} : Body to search.
+ * @param holeInfo {map} : Stored data of one hole.
+ *
+ * @return {query} : Returns the edges, or nothing if the hole has no boundary edges.
+ */
 function fallbackHoleTargetEdges(context is Context, definition is map, targetBody is Query, holeInfo is map) returns Query
 {
     if (!(holeInfo.boundaryEdges is array) || size(holeInfo.boundaryEdges) == 0)
         return qNothing();
 
     var candidateEdges = [];
+    // Deforms the midpoint of each source edge and finds the closest edge.
     for (var sourceEdge in holeInfo.boundaryEdges)
     {
         try silent
@@ -6601,6 +9489,16 @@ function fallbackHoleTargetEdges(context is Context, definition is map, targetBo
     return result;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the solid bodies of a target, or the target itself if it has none.
+ *
+ * @param definition {map} : Feature definition.
+ * @param targetBody {query} : Bodies to filter.
+ *
+ * @return {query} : Returns the bodies to use as boolean targets.
+ */
 function solidBooleanTargets(context is Context, definition is map, targetBody is Query) returns Query
 {
     const solidTargets = qBodyType(targetBody, BodyType.SOLID);
@@ -6617,8 +9515,17 @@ function solidBooleanTargets(context is Context, definition is map, targetBody i
     return targetBody;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Unions the deformed faces that came from the selected source faces.
+ *
+ * @param definition {map} : Feature definition.
+ * @param sourceFaces {query} : Selected source faces.
+ */
 function joinSelectedFaceTargets(context is Context, id is Id, definition is map, sourceFaces is Query)
 {
+    // Gets the deformed faces from attributes on the source faces.
     const targetFaces = getAttributes(context, {
                 "entities" : sourceFaces,
                 "name" : ATTR_TARGET_FACES
@@ -6629,6 +9536,7 @@ function joinSelectedFaceTargets(context is Context, id is Id, definition is map
         return;
     }
 
+    // Unions them as a sheet, reporting failure in the debug output.
     var booleanSucceeded = false;
     try silent
     {

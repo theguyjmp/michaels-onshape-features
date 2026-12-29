@@ -1,6 +1,13 @@
 FeatureScript 2345;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2345.0");
 
+/**
+ * Enum for which entities are measured.
+ *
+ * @value ENTIRE_PART : The whole bodies of the selection.
+ * @value EVERYTHING : Only the selected entities.
+ */
 export enum InputMethod
 {
     annotation { "Name" : "Body entities" }
@@ -9,6 +16,14 @@ export enum InputMethod
     EVERYTHING
 }
 
+/**
+ * Enum for the shape of the bounding volume.
+ *
+ * @value RECTANGULAR : A box.
+ * @value CIRCULAR : A cylinder.
+ * @value SPHERE : A sphere.
+ * @value SPLINE : A prism with a smooth spline profile.
+ */
 export enum BoxType
 {
     annotation { "Name" : "Rectangular" }
@@ -21,6 +36,15 @@ export enum BoxType
     SPLINE
 }
 
+/**
+ * Enum for how the box may be rotated to find the smallest size.
+ *
+ * @value ROTATE_ALL : Rotate around all three axes.
+ * @value NONE : No rotation.
+ * @value ROTATE_X : Rotate around X only.
+ * @value ROTATE_Y : Rotate around Y only.
+ * @value ROTATE_Z : Rotate around Z only.
+ */
 export enum Rotation
 {
     annotation { "Name" : "Rotate all" }
@@ -35,6 +59,12 @@ export enum Rotation
     ROTATE_Z,
 }
 
+/**
+ * Enum for the quality of the rotation search.
+ *
+ * @value FAST : One pass around each axis.
+ * @value HIGH_QUALITY : Two passes around each axis, and more silhouette directions for fitted shapes.
+ */
 export enum Quality
 {
     annotation { "Name" : "Fast" }
@@ -43,6 +73,13 @@ export enum Quality
     HIGH_QUALITY
 }
 
+/**
+ * Enum for the starting coordinate system of the box.
+ *
+ * @value FIRST_FACE : Aligned with the first face of the selection.
+ * @value MATE_CONNECTOR : Aligned with a mate connector.
+ * @value WORLD_CSYS : Aligned with the world coordinate system.
+ */
 export enum CalculateFrom
 {
     annotation { "Name" : "First face" }
@@ -53,6 +90,13 @@ export enum CalculateFrom
     WORLD_CSYS
 }
 
+/**
+ * Enum for an axis of a coordinate system.
+ *
+ * @value xAxis : The X axis.
+ * @value yAxis : The Y axis.
+ * @value zAxis : The Z axis.
+ */
 export enum AXIS
 {
     xAxis,
@@ -62,44 +106,48 @@ export enum AXIS
 
 /**
  * Returns an aligned bounding box or the measurements of that box.
+ * Also creates a cylinder, sphere or spline prism when that box type is chosen.
+ * Keys of definition:
+ * xyzOnly (boolean): If true, returns only the xyz values.
+ * inputMethod (InputMethod): Only a solid body, or any type of entity.
+ * entities (query): Entities to measure.
+ * calculateFrom (CalculateFrom): The method used to calculate the bounding box.
+ * mate (query): The mate connector used as the reference coordinate system, if calculateFrom is MATE_CONNECTOR.
+ * rotation (Rotation): The rotation type applied to the bounding box.
+ * quality (Quality): The quality of the rotation, if rotation is ROTATE_ALL.
+ * tolerance (length): The tolerance for box change, if rotation is ROTATE_ALL.
+ * showMyWork (boolean): Whether to show calculation boxes.
+ * offsets (boolean): Whether offsets are applied.
+ * offset (length): The offset value, if offsets is true.
+ * intersectCurves (boolean): Whether intersection curves are included.
+ * keepBox (boolean): Whether to keep the box after calculation.
+ * showResultBox (boolean): Shows the resulting bounding box.
+ * boxType (BoxType): Choose if the box type is rectangular or best fit.
  *
- * @param definition {{
- *      @field xyzOnly {boolean} : If true, returns only the xyz values.
- *      @field inputMethod {InputMethod} : Only a solid body, or any type of entity.
- *      @field entities {Query} : Entities to measure.
- *      @field calculateFrom {CalculateFrom} : The method used to calculate the bounding box.
- *      @field mate {Query} : The mate connector used as the reference coordinate system (if calculateFrom is MATE_CONNECTOR).
- *      @field rotation {Rotation} : The rotation type applied to the bounding box.
- *      @field quality {Quality} : The quality of the rotation (if rotation is ROTATE_ALL).
- *      @field tolerance {Length} : The tolerance for box change (if rotation is ROTATE_ALL).
- *      @field showMyWork {boolean} : Flag to indicate whether to show calculation boxes.
- *      @field offsets {boolean} : Flag to indicate whether offsets are applied.
- *      @field offset {Length} : The offset value (if offsets is true).
- *      @field intersectCurves {boolean} : Flag to indicate whether intersection curves are included.
- *      @field keepBox {boolean} : Flag to indicate whether to keep the box after calculation.
- *      @field showResultBox {boolean} : Shows the resulting bounding box.
- *      @field boxType {BoxType} : Choose if the box type is rectangular or best fit.
- * }}
+ * @param definition {map} : The box settings, keyed as listed above.
  *
  * @return {{
- *      @field boxQuery {query} : Bounding box as a solid body.
- *      @field x {length} : x length of the box.
- *      @field y {length} : y length of the box.
- *      @field z {length} : z length of the box.
- *      @field origin : csys placed at the bottom left front corner of the box.
+ *              @field boxQuery {query} : Bounding shape as a body.
+ *              @field x {length} : X length of the box.
+ *              @field y {length} : Y length of the box.
+ *              @field z {length} : Z length of the box.
+ *              @field origin {CoordSystem} : Coordinate system at the minimum corner of the box.
  * }}
  */
 export function AlignedBoundingBoxFunction(context is Context, id is Id, definition is map)
 {
+    // Creates the return map with empty results.
     var toReturn = {};
     toReturn.boxQuery = qNothing();
     toReturn.x = undefined;
     toReturn.y = undefined;
     toReturn.z = undefined;
 
+    // Uses a rectangular box when no type is given.
     if (definition.boxType == undefined)
         definition.boxType = BoxType.RECTANGULAR;
 
+    // Counts and references used to choose how to measure.
     var toColor = qNothing();
     var toDelete = qNothing();
 
@@ -110,11 +158,13 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
     var isSketch = 0;
     var referenceFace = qNothing();
 
+    // Finds the face that sets the orientation.
     if (definition.calculateFrom == CalculateFrom.FIRST_FACE)
     {
         referenceFace = getFirstReferenceFace(context, definition.entities);
     }
 
+    // Counts the selected entities, vertices and sketch entities.
     if (definition.inputMethod != InputMethod.ENTIRE_PART)
     {
         referenceEntities = evaluateQuery(context, definition.entities);
@@ -131,6 +181,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
         isSketch = size(evaluateQuery(context, qSketchFilter(definition.entities, SketchObject.YES)));
     }
 
+    // Measures the owner bodies when the whole part is wanted.
     if (definition.inputMethod == InputMethod.ENTIRE_PART)
     {
         try silent
@@ -141,7 +192,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
         }
     }
 
-    // --- Feature-pattern support (mirrors CADSharp Laser Measure) -----------------------
+    // Feature-pattern support (mirrors CADSharp Laser Measure)
     // Compute the remainder pattern transform from the SAME query evBox3d measures
     // (definition.entities, now resolved to owner bodies above) plus the reference frame
     // (the mate connector, when used).  This MUST be computed here -- in the same scope and
@@ -155,6 +206,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
         patternReferences = qUnion([definition.entities, definition.mate]);
     const remainingTransform = getRemainderPatternTransform(context, { "references" : patternReferences });
 
+    // Highlights the measured entities.
     if (definition.showMyWork)
     {
         try silent
@@ -166,10 +218,12 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
         }
     }
 
+    // Measures a box, unless the selection is one vertex or two vertices.
     var boxMap = {};
 
     if (!(sizeEntities == 1 && isVertex == 1) && !(isVertex == 2 && sizeEntities == 2))
     {
+        // Chooses the starting coordinate system.
         boxMap.csys = WORLD_COORD_SYSTEM;
 
         if (definition.calculateFrom == CalculateFrom.FIRST_FACE)
@@ -184,6 +238,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
                 boxMap.csys = coordSystem(facePlane);
             }
 
+            // Only rotates around Z when everything selected is sketch geometry.
             if (definition.inputMethod != InputMethod.ENTIRE_PART && sizeEntities == isSketch)
             {
                 definition.rotation = Rotation.ROTATE_Z;
@@ -227,13 +282,14 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
             boxMap = bboxRotation(context, id, definition, boxMap.csys, AXIS.zAxis, 0 * degree);
         }
 
+        // Records the size of the box.
         const bboxSize = boxMap.bbox.maxCorner - boxMap.bbox.minCorner;
 
         toReturn.x = bboxSize[0];
         toReturn.y = bboxSize[1];
         toReturn.z = bboxSize[2];
 
-        // Show result box debug if requested (works even with xyzOnly)
+        // Show result box debug if requested (works even with xyzOnly).
         if (definition.showResultBox)
         {
             try silent
@@ -242,9 +298,10 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
             }
         }
 
-        // Create and keep the bounding box if requested (works even with xyzOnly)
+        // Create and keep the bounding box if requested (works even with xyzOnly).
         if (definition.keepBox || !definition.xyzOnly)
         {
+            // Counts the dimensions that are nearly zero.
             var surfaceCheck = 0;
             if (bboxSize[0] < 0.001 * inch)
                 surfaceCheck += 1;
@@ -258,6 +315,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
             // (line- or point-like, surfaceCheck >= 2) always fall back to the box.
             const useFitShape = definition.boxType != BoxType.RECTANGULAR && surfaceCheck < 2;
 
+            // Creates a cuboid. A flat box is first thickened.
             if (!useFitShape)
             {
                 const z = 0.01 * inch;
@@ -300,6 +358,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
                             });
                 }
 
+                // Marks the box for deletion if it is not kept.
                 if (!definition.keepBox)
                     toDelete = qUnion([toDelete, toColor]);
 
@@ -315,13 +374,13 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
             }
             else
             {
-                // --- BEST-FIT CYLINDER / SPHERE / SMOOTH-SPLINE SHAPES ---
+                // Best-fit cylinder / sphere / smooth-spline shapes.
                 var fitBody = qNothing();
                 if (definition.boxType == BoxType.CIRCULAR)
                     fitBody = buildBoundingCylinder(context, id, definition, boxMap.csys, bboxSize);
                 else if (definition.boxType == BoxType.SPHERE)
                     fitBody = buildBoundingSphere(context, id, definition, boxMap, bboxSize);
-                else // SPLINE
+                else // SPLINE.
                     fitBody = buildBoundingSplinePrism(context, id, definition, boxMap.csys, bboxSize);
 
                 toColor = fitBody;
@@ -346,7 +405,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
                 }
             }
 
-            // --- ORIGIN CALCULATION: BOTTOM LEFT (MIN CORNER) ---
+            // Origin calculation: bottom left (min corner)
             const bottomLeftWorld = toWorld(boxMap.csys, boxMap.bbox.minCorner);
             toReturn.origin = coordSystem(bottomLeftWorld, boxMap.csys.xAxis, boxMap.csys.zAxis);
         }
@@ -354,7 +413,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
         if (definition.xyzOnly)
             return toReturn;
 
-        // Variable creation logic (skipped when xyzOnly)
+        // Variable creation logic (skipped when xyzOnly).
         var vCount = 0;
         var loop = true;
         while (loop)
@@ -375,6 +434,7 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
     }
     else // Two vertices logic.
     {
+        // Draws a line between the two vertices.
         const point1 = evVertexPoint(context, { "vertex" : referenceEntities[0] });
         const point2 = evVertexPoint(context, { "vertex" : referenceEntities[1] });
         opFitSpline(context, id + "fitSpline1", { "points" : [point1, point2] });
@@ -388,8 +448,18 @@ export function AlignedBoundingBoxFunction(context is Context, id is Id, definit
     return toReturn;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the first face of the entities, their owner bodies, or the bodies themselves.
+ *
+ * @param entities {query} : The selected entities.
+ *
+ * @return {query} : The first face found, or an empty query.
+ */
 function getFirstReferenceFace(context is Context, entities is Query) returns Query
 {
+    // Tries a selected face, then a face of the owner body.
     var face = qNthElement(qEntityFilter(entities, EntityType.FACE), 0);
     if (!isQueryEmpty(context, face))
         return face;
@@ -406,13 +476,19 @@ function getFirstReferenceFace(context is Context, entities is Query) returns Qu
 }
 
 /**
- * Smart hybrid optimization strategy:
- * Phase 1: Very coarse sampling (4 points) with evBox3d to find minimum region
- * Phase 2: Two-stage refinement with just 2-3 more evBox3d calls
- * Total: ~7 evBox3d calls per axis instead of ~15
+ * Finds the rotation around one axis that gives the smallest bounding box volume.
+ * Samples 0, 60 and 120 degrees, then a midpoint, then an angle from parabolic interpolation.
+ *
+ * @param definition {map} : The feature definition. Uses entities, tolerance and showMyWork.
+ * @param csys {CoordSystem} : The coordinate system to rotate.
+ * @param axis {AXIS} : The axis to rotate around.
+ * @param maxLoopCount {number} : Not used.
+ *
+ * @return {map} : The keys csys, bbox and allBoxes of the smallest box found.
  */
 export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoopCount is number)
 {
+    // Creates the result map.
     var toReturn = {};
     toReturn.csys = csys;
     toReturn.bbox;
@@ -420,8 +496,8 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
 
     const tolInch = definition.tolerance / inch;
 
-    // PHASE 1: Very coarse 3-point sampling (0, 60, 120 degrees)
-    // This gives us a good starting point with only 3 evBox3d calls
+    // PHASE 1: Very coarse 3-point sampling (0, 60, 120 degrees).
+    // This gives us a good starting point with only 3 evBox3d calls.
     // Covers 0-180° in 60° segments which is sufficient for finding minimum region.
     var smallestVolume = 1e15;
     var smallestCsys = csys;
@@ -462,8 +538,8 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
             toReturn.allBoxes = append(toReturn.allBoxes, thisBox.bbox);
     }
 
-    // Define search range based on best coarse point
-    // Narrow to 60° region: 0° best → 0-60°, 60° best → 0-120°, 120° best → 60-180°
+    // Define search range based on best coarse point.
+    // Narrow to 60° region: 0° best → 0-60°, 60° best → 0-120°, 120° best → 60-180°.
     var searchStart;
     var searchEnd;
     var startIndex;
@@ -492,7 +568,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
         endIndex = 2;
     }
 
-    // PHASE 2: Single refinement point at midpoint
+    // PHASE 2: Single refinement point at midpoint.
     // Just 1 evBox3d call instead of 2.
     const midPoint = (searchStart + searchEnd) / 2;
     const midBox = bboxRotation(context, id, definition, csys, axis, midPoint);
@@ -517,8 +593,8 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
         bestAngle = midPoint;
     }
 
-    // PHASE 3: Parabolic interpolation using cached values
-    // Use 3 points: best from coarse, midpoint, and neighbor
+    // PHASE 3: Parabolic interpolation using cached values.
+    // Use 3 points: best from coarse, midpoint, and neighbor.
     // Zero additional evBox3d calls - all data is cached.
     var refinedAngle = bestAngle;
 
@@ -585,7 +661,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
         }
     }
 
-    // PHASE 4: Final precise evaluation
+    // PHASE 4: Final precise evaluation.
     // 1 evBox3d call at interpolated angle.
     const finalBox = bboxRotation(context, id, definition, csys, axis, refinedAngle);
     const finalVol = getBoxVolume(finalBox.bbox);
@@ -604,6 +680,7 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
         }
     }
 
+    // Returns the smallest box found.
     toReturn.csys = smallestCsys;
     toReturn.bbox = smallestBbox;
 
@@ -611,24 +688,23 @@ export function smallestBox(context, id, definition, csys, axis is AXIS, maxLoop
 }
 
 /**
- * Compares two evBox by volume (more accurate than sum of dimensions).
+ * Compares two boxes by volume, which is more accurate than the sum of their dimensions.
  *
- * @param boxA {box} : A box created from evBox;
- * @param boxB {box} : A box created from evBox;
+ * @param boxA {Box3d} : A box created by evBox3d.
+ * @param boxB {Box3d} : A box created by evBox3d.
  *
  * @return {{
- *          @field differenceSum {ValueWithUnits} : Volume difference (positive if boxB is larger).
- *          @field largerBox {Box} : The larger of the two boxes.
- *          @field smallerBox {Box} : The smaller of the two boxes.
- *
+ *              @field differenceSum {ValueWithUnits} : Volume of boxB minus volume of boxA.
+ *              @field largerBox {Box3d} : The larger of the two boxes.
+ *              @field smallerBox {Box3d} : The smaller of the two boxes.
  * }}
- **/
+ */
 export function compareBox(boxA, boxB)
 {
     const boxSizeA = boxA.maxCorner - boxA.minCorner;
     const boxSizeB = boxB.maxCorner - boxB.minCorner;
 
-    // Use volume for comparison (more accurate for 3D boxes)
+    // Use volume for comparison (more accurate for 3D boxes).
     const minDim = 0.001 * inch;
     const ax = max(boxSizeA[0], minDim);
     const ay = max(boxSizeA[1], minDim);
@@ -648,7 +724,13 @@ export function compareBox(boxA, boxB)
 }
 
 /**
- * Calculate box volume for comparison.
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the volume of a box in cubic inches, treating each side as at least 0.001 inch.
+ *
+ * @param bbox {Box3d} : The box.
+ *
+ * @return {number} : The volume.
  */
 function getBoxVolume(bbox)
 {
@@ -660,8 +742,23 @@ function getBoxVolume(bbox)
     return x * y * z / (inch^3);
 }
 
+/**
+ * Rotates a coordinate system about one of its axes and measures the entities in it.
+ *
+ * @param definition {map} : The feature definition. Uses entities.
+ * @param csys {CoordSystem} : The coordinate system to rotate.
+ * @param axis {AXIS} : The axis to rotate around.
+ * @param degrees {angle} : The rotation angle.
+ *
+ * @return {{
+ *              @field size {Vector} : Size of the box.
+ *              @field csys {CoordSystem} : The rotated coordinate system.
+ *              @field bbox {Box3d} : The box in that coordinate system.
+ * }}
+ */
 export function bboxRotation(context, id, definition, csys, axis is AXIS, degrees)
 {
+    // Picks the rotation axis.
     var rotationAxis;
     if (axis == AXIS.yAxis)
     {
@@ -677,6 +774,7 @@ export function bboxRotation(context, id, definition, csys, axis is AXIS, degree
         rotationAxis = csys.zAxis;
     }
 
+    // Rotates the coordinate system and measures the box.
     const localCsys = rotationAround(line(csys.origin, rotationAxis), degrees) * csys;
 
     const bbox = evBox3d(context, {
@@ -692,8 +790,7 @@ export function bboxRotation(context, id, definition, csys, axis is AXIS, degree
     };
 }
 
-// =====================================================================================
-//  BEST-FIT SHAPE BUILDERS (cylinder / sphere / smooth spline)
+// Best-fit shape builders (cylinder / sphere / smooth spline).
 //
 //  These all reuse the rotation-optimised coordinate system computed above.  For the
 //  cylinder and spline shapes the part's silhouette is recovered from its support
@@ -703,22 +800,24 @@ export function bboxRotation(context, id, definition, csys, axis is AXIS, degree
 //  and sphere (half the box diagonal) strictly enclose the part, while the smooth
 //  spline wraps the silhouette with a small outward margin so it stays clear of flat
 //  faces (an interpolating spline otherwise bows inward and would clip them).
-// =====================================================================================
 
 /**
- * Builds a best-fit bounding cylinder around `definition.entities`.
+ * Builds a best-fit bounding cylinder around the measured entities.
+ * The axis is chosen from the three axes of the base coordinate system to minimise the cylinder volume.
+ * The radius is the minimum enclosing circle of the silhouette in the plane perpendicular to that axis.
  *
- * The axis is chosen from the three axes of `baseCsys` to minimise the cylinder
- * volume; the radius is the minimum enclosing circle of the part's silhouette in the
- * plane perpendicular to that axis.
+ * @param definition {map} : The feature definition. Uses entities and quality.
+ * @param baseCsys {CoordSystem} : The rotation optimised coordinate system.
+ * @param bboxSize {Vector} : The size of the bounding box.
  *
- * @return {Query} : the created cylinder body, already oriented in world space.
+ * @return {query} : The created cylinder body, already oriented in world space.
  */
 export function buildBoundingCylinder(context is Context, id is Id, definition is map, baseCsys is CoordSystem, bboxSize is Vector) returns Query
 {
     const dirCalls = (definition.quality == Quality.HIGH_QUALITY) ? 24 : 12;
 
     var best = undefined;
+    // Tries each axis and keeps the cylinder with the smallest volume.
     for (var axisIndex = 0; axisIndex < 3; axisIndex += 1)
     {
         const section = sampleSilhouette(context, definition, baseCsys, axisIndex, dirCalls);
@@ -730,6 +829,7 @@ export function buildBoundingCylinder(context is Context, id is Id, definition i
             best = { "volume" : volume, "section" : section, "circle" : circle, "radius" : radius };
     }
 
+    // Keeps the height from collapsing to zero.
     const center = best.circle.center;
     var zLo = best.section.zMin;
     var zHi = best.section.zMax;
@@ -757,14 +857,18 @@ export function buildBoundingCylinder(context is Context, id is Id, definition i
 }
 
 /**
- * Builds a best-fit bounding sphere, centred at the centre of the rotation-optimised
- * bounding box with a radius of half the box's space diagonal.  This is guaranteed to
- * enclose the part for any input.
+ * Builds a best-fit bounding sphere centred on the bounding box, with a radius of half its space diagonal.
+ * This is guaranteed to enclose the part for any input.
  *
- * @return {Query} : the created sphere body.
+ * @param definition {map} : The feature definition.
+ * @param boxMap {map} : The keys bbox and csys of the measured box.
+ * @param bboxSize {Vector} : The size of the bounding box.
+ *
+ * @return {query} : The created sphere body.
  */
 export function buildBoundingSphere(context is Context, id is Id, definition is map, boxMap is map, bboxSize is Vector) returns Query
 {
+    // Places the sphere at the centre of the box, with half its diagonal as the radius.
     const centerLocal = (boxMap.bbox.minCorner + boxMap.bbox.maxCorner) / 2;
     const centerWorld = toWorld(boxMap.csys, centerLocal);
     const radius = max(0.5 * norm(bboxSize), 0.005 * inch);
@@ -778,12 +882,15 @@ export function buildBoundingSphere(context is Context, id is Id, definition is 
 }
 
 /**
- * Builds a smooth best-fit prism.  The part's silhouette in the plane perpendicular to
- * its shortest box axis is recovered from the support function, nudged outward by the
- * local chord sagitta (so the smooth curve stays outside flat faces), wrapped with a
- * closed periodic fit spline, and extruded the length of that axis.
+ * Builds a smooth best-fit prism along the shortest box axis.
+ * The silhouette is recovered from the support function, nudged outward by the local chord sagitta
+ * so the curve stays outside flat faces, wrapped with a closed fit spline and extruded.
  *
- * @return {Query} : the created prism body, already oriented in world space.
+ * @param definition {map} : The feature definition. Uses entities and quality.
+ * @param baseCsys {CoordSystem} : The rotation optimised coordinate system.
+ * @param bboxSize {Vector} : The size of the bounding box.
+ *
+ * @return {query} : The created prism body, already oriented in world space.
  */
 export function buildBoundingSplinePrism(context is Context, id is Id, definition is map, baseCsys is CoordSystem, bboxSize is Vector) returns Query
 {
@@ -798,6 +905,7 @@ export function buildBoundingSplinePrism(context is Context, id is Id, definitio
 
     const section = sampleSilhouette(context, definition, baseCsys, axisIndex, dirCalls);
 
+    // Keeps the height from collapsing to zero.
     var zLo = section.zMin;
     var zHi = section.zMax;
     if (zHi - zLo < 0.01 * inch)
@@ -819,6 +927,7 @@ export function buildBoundingSplinePrism(context is Context, id is Id, definitio
     var profilePoints = profile;
     profilePoints = append(profilePoints, profile[0]);
 
+    // Sketches the profile and extrudes it.
     const sketchId = id + "fitSplineSketch";
     var sketchPlane = XY_PLANE;
     sketchPlane.origin[2] = zLo;
@@ -835,6 +944,7 @@ export function buildBoundingSplinePrism(context is Context, id is Id, definitio
                 "endDepth" : zHi - zLo
             });
 
+    // Deletes the sketch and moves the prism into place.
     opDeleteBodies(context, id + "fitSplineDeleteSketch", {
                 "entities" : qCreatedBy(sketchId, EntityType.BODY)
             });
@@ -849,21 +959,22 @@ export function buildBoundingSplinePrism(context is Context, id is Id, definitio
 }
 
 /**
- * Samples the convex silhouette of `definition.entities`, projected onto the plane
- * perpendicular to local axis `axisIndex` of `baseCsys`.
+ * INTENDED FOR INTERNAL USE ONLY
  *
- * The part's support distance is measured in `2 * dirCalls` evenly spaced directions
- * using evBox3d in rotated frames (each call yields two opposite directions), and the
- * silhouette polygon is reconstructed as the intersection of consecutive support
- * lines.  Coordinates are expressed in `buildCsys`, a frame whose z-axis is the chosen
- * axis and whose xy-plane holds the polygon.
+ * Samples the convex silhouette of the entities, projected perpendicular to one axis of the base coordinate system.
+ * Support distances are measured in twice dirCalls evenly spaced directions using evBox3d in rotated frames,
+ * and the polygon is built from the intersections of consecutive support lines.
+ *
+ * @param definition {map} : The feature definition. Uses entities.
+ * @param baseCsys {CoordSystem} : The base coordinate system.
+ * @param axisIndex {number} : The projection axis: 0 for X, 1 for Y, 2 for Z.
+ * @param dirCalls {number} : The number of evBox3d calls, each giving two opposite directions.
  *
  * @return {{
- *      @field polygon {array} : convex silhouette points, as 2D length vectors in the
- *              `buildCsys` xy-plane, ordered by angle.
- *      @field zMin {ValueWithUnits} : minimum part extent along the chosen axis.
- *      @field zMax {ValueWithUnits} : maximum part extent along the chosen axis.
- *      @field buildCsys {CoordSystem} : frame in which the polygon and z-range live.
+ *              @field polygon {array} : Convex silhouette points as 2D length vectors, ordered by angle.
+ *              @field zMin {ValueWithUnits} : Minimum part extent along the chosen axis.
+ *              @field zMax {ValueWithUnits} : Maximum part extent along the chosen axis.
+ *              @field buildCsys {CoordSystem} : Frame in which the polygon and the Z range live.
  * }}
  */
 function sampleSilhouette(context is Context, definition is map, baseCsys is CoordSystem, axisIndex is number, dirCalls is number)
@@ -872,6 +983,7 @@ function sampleSilhouette(context is Context, definition is map, baseCsys is Coo
     const zA = baseCsys.zAxis;
     const yA = cross(zA, xA); // Y-axis is not stored on a CoordSystem.
 
+    // Picks the projection axis and the first direction in the plane.
     var axisDir;
     var uDir;
     if (axisIndex == 0)
@@ -890,6 +1002,7 @@ function sampleSilhouette(context is Context, definition is map, baseCsys is Coo
         uDir = xA;
     }
 
+    // Builds the frame of the section.
     const vDir = cross(axisDir, uDir);
     const buildCsys = coordSystem(baseCsys.origin, uDir, axisDir);
 
@@ -900,6 +1013,7 @@ function sampleSilhouette(context is Context, definition is map, baseCsys is Coo
     var zMin;
     var zMax;
 
+    // Measures the support distances. The first call also gives the extent along the axis.
     for (var s = 0; s < dirCalls; s += 1)
     {
         const phi = s * step;
@@ -931,12 +1045,13 @@ function sampleSilhouette(context is Context, definition is map, baseCsys is Coo
         const support1 = (k < dirCalls) ? supportMax[k] : supportMin[k - dirCalls];
 
         const kNext = (k + 1) % total;
-        const angle2 = (k + 1) * step; // kept increasing so sin(angle2 - angle1) > 0
+        const angle2 = (k + 1) * step; // Kept increasing so sin(angle2 - angle1) > 0.
         const support2 = (kNext < dirCalls) ? supportMax[kNext] : supportMin[kNext - dirCalls];
 
         polygon = append(polygon, intersectSupportLines(angle1, support1, angle2, support2));
     }
 
+    // Returns the polygon and its frame.
     return {
         "polygon" : polygon,
         "zMin" : zMin,
@@ -946,7 +1061,16 @@ function sampleSilhouette(context is Context, definition is map, baseCsys is Coo
 }
 
 /**
- * Intersection point of two support lines  p . (cos a, sin a) = h.
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the intersection point of two support lines, p . (cos a, sin a) = h.
+ *
+ * @param angle1 {angle} : Direction of the first line normal.
+ * @param support1 {length} : Distance of the first line from the origin.
+ * @param angle2 {angle} : Direction of the second line normal.
+ * @param support2 {length} : Distance of the second line from the origin.
+ *
+ * @return {Vector} : The 2D intersection point.
  */
 function intersectSupportLines(angle1, support1, angle2, support2) returns Vector
 {
@@ -954,7 +1078,7 @@ function intersectSupportLines(angle1, support1, angle2, support2) returns Vecto
     const s1 = sin(angle1);
     const c2 = cos(angle2);
     const s2 = sin(angle2);
-    const det = c1 * s2 - s1 * c2; // = sin(angle2 - angle1), > 0 for our spacing
+    const det = c1 * s2 - s1 * c2; // Equals sin(angle2 - angle1), which is > 0 for our spacing.
 
     const x = (support1 * s2 - support2 * s1) / det;
     const y = (support2 * c1 - support1 * c2) / det;
@@ -962,19 +1086,27 @@ function intersectSupportLines(angle1, support1, angle2, support2) returns Vecto
 }
 
 /**
- * Minimum (near-optimal) enclosing circle of a set of 2D length points, using the
- * Badoiu-Clarkson iterative scheme.  The final radius is the exact maximum distance
- * from the converged centre, so every input point is enclosed.
+ * INTENDED FOR INTERNAL USE ONLY
  *
- * @return {{ @field center {Vector} : the 2D centre. @field radius {ValueWithUnits} }}
+ * Finds a near-optimal minimum enclosing circle of 2D points with the Badoiu-Clarkson iterative scheme.
+ * The radius is the exact maximum distance from the converged centre, so every point is enclosed.
+ *
+ * @param points {array} : Array of 2D length vectors.
+ *
+ * @return {{
+ *              @field center {Vector} : The 2D centre.
+ *              @field radius {ValueWithUnits} : The radius.
+ * }}
  */
 function minimumEnclosingCircle(points is array)
 {
+    // Starts at the average of the points.
     var center = vector(0 * inch, 0 * inch);
     for (var p in points)
         center = center + p;
     center = center / size(points);
 
+    // Steps the centre toward the farthest point by a shrinking amount.
     const iterations = 300;
     for (var i = 1; i <= iterations; i += 1)
     {
@@ -992,6 +1124,7 @@ function minimumEnclosingCircle(points is array)
         center = center + (farPoint - center) * (1.0 / (i + 1));
     }
 
+    // Sets the radius to the farthest point.
     var radius = 0 * inch;
     for (var p in points)
         radius = max(radius, norm(p - center));
@@ -1000,9 +1133,14 @@ function minimumEnclosingCircle(points is array)
 }
 
 /**
- * Collapses consecutive (and wrap-around) coincident points.  Flat faces of the part
- * produce several support-line intersections at the same corner, which must be merged
- * before a spline is fitted through them.
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Collapses consecutive and wrap-around coincident points.
+ * Flat faces produce several support line intersections at one corner, which must be merged before a spline fit.
+ *
+ * @param polygon {array} : Array of 2D length vectors.
+ *
+ * @return {array} : The polygon without duplicate points.
  */
 function dedupePolygon(polygon is array) returns array
 {
@@ -1010,6 +1148,7 @@ function dedupePolygon(polygon is array) returns array
     if (n < 2)
         return polygon;
 
+    // Sets the merge tolerance from the size of the polygon.
     var centroid = vector(0 * inch, 0 * inch);
     for (var p in polygon)
         centroid = centroid + p;
@@ -1020,6 +1159,7 @@ function dedupePolygon(polygon is array) returns array
         maxR = max(maxR, norm(p - centroid));
     const mergeTol = max(1e-5 * maxR, 1e-7 * meter);
 
+    // Keeps each point that is away from the one before it.
     var result = [];
     for (var p in polygon)
     {
@@ -1033,9 +1173,15 @@ function dedupePolygon(polygon is array) returns array
 }
 
 /**
- * Nudges each convex-polygon vertex outward (along the outward bisector of its two
- * edges) by the local chord sagitta, so a spline interpolated through the result stays
- * outside the original circumscribing polygon's edges and therefore outside the part.
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Moves each convex polygon vertex outward along its bisector by the local chord sagitta,
+ * so a spline through the result stays outside the original polygon and therefore outside the part.
+ *
+ * @param polygon {array} : Array of 2D length vectors.
+ * @param step {angle} : The angle between support directions.
+ *
+ * @return {array} : The inflated polygon.
  */
 function inflatePolygonForSpline(polygon is array, step) returns array
 {
@@ -1044,6 +1190,7 @@ function inflatePolygonForSpline(polygon is array, step) returns array
         return polygon;
 
     var result = [];
+    // Pushes each vertex outward, away from its two neighbours.
     for (var k = 0; k < n; k += 1)
     {
         const prev = polygon[(k - 1 + n) % n];
@@ -1067,7 +1214,13 @@ function inflatePolygonForSpline(polygon is array, step) returns array
 }
 
 /**
- * Display name for a fitted bounding shape.
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the display name for a fitted bounding shape.
+ *
+ * @param boxType {BoxType} : The shape.
+ *
+ * @return {string} : The part name.
  */
 function boundingShapeName(boxType is BoxType) returns string
 {
@@ -1079,4 +1232,3 @@ function boundingShapeName(boxType is BoxType) returns string
         return "Bounding spline";
     return "Bounding box";
 }
-

@@ -1,14 +1,18 @@
 FeatureScript 2815;
 import(path : "onshape/std/common.fs", version : "2815.0");
-// =======================================================
-// ROUTED EDGE PATH:
+// Finds the routed edge path:
 // * Leaves planes by furthest vertex
 // * Removes all edges closer to either plane than first step
 // * BFS in interior region only
-// =======================================================
 
 
-// Midpoint of an edge (world coordinates)
+/**
+ * Returns the midpoint between the two end vertices of an edge, in world coordinates.
+ *
+ * @param edge {query} : The edge to measure.
+ *
+ * @return {Vector} : The midpoint.
+ */
 function edgeMidpoint(context is Context, edge is Query) returns Vector
 {
     const v0 = qEdgeVertex(edge, true);
@@ -20,7 +24,14 @@ function edgeMidpoint(context is Context, edge is Query) returns Vector
     return (p0 + p1) * 0.5;
 }
 
-// Find index of an edge inside an array (FS-safe)
+/**
+ * Returns the index of an edge inside an array of edges.
+ *
+ * @param edges {array} : Array of edge queries to search.
+ * @param target {query} : The edge to find.
+ *
+ * @return {number} : The index of the edge, or -1 when it is not found.
+ */
 function findEdgeIndex(context is Context,
                        edges is array,
                        target is Query) returns number
@@ -31,13 +42,27 @@ function findEdgeIndex(context is Context,
     return -1;
 }
 
-// Signed distance from point to plane.
+/**
+ * Returns the signed distance from a point to a plane, positive on the normal side.
+ *
+ * @param pt {Vector} : The point.
+ * @param pl {Plane} : The plane.
+ *
+ * @return {ValueWithUnits} : The signed distance.
+ */
 function signedDistance(pt is Vector, pl is Plane) returns ValueWithUnits
 {
     return dot(pl.normal, pt - pl.origin);
 }
 
-// Choose the vertex on an edge furthest from some origin.
+/**
+ * Returns the end vertex of an edge that is furthest from a point.
+ *
+ * @param edge {query} : The edge to check.
+ * @param origin {Vector} : The point to measure from.
+ *
+ * @return {query} : The furthest vertex.
+ */
 function furthestVertex(context is Context,
                         edge is Query,
                         origin is Vector) returns Query
@@ -54,7 +79,14 @@ function furthestVertex(context is Context,
         return vB;
 }
 
-// Adjacent edges by vertex, constrained to a set.
+/**
+ * Returns the edges that share a vertex with an edge, limited to a set of allowed edges.
+ *
+ * @param allowedEdges {query} : The edges that may be returned.
+ * @param edge {query} : The edge to start from.
+ *
+ * @return {query} : The adjacent edges, without the input edge.
+ */
 function adjacentEdges(context is Context,
                        allowedEdges is Query,
                        edge is Query) returns Query
@@ -72,7 +104,14 @@ function adjacentEdges(context is Context,
     return adj;
 }
 
-// Pick closest adjacent edge to other side.
+/**
+ * Returns the candidate edge whose midpoint is closest to the midpoint of a target edge.
+ *
+ * @param candidates {query} : The edges to choose from.
+ * @param target {query} : The edge to measure toward.
+ *
+ * @return {query} : The closest edge, or an empty query when there are no candidates.
+ */
 function pickClosest(context is Context,
                      candidates is Query,
                      target is Query) returns Query
@@ -100,9 +139,19 @@ function pickClosest(context is Context,
 }
 
 
-// =======================================================
-// MAIN ROUTER
-// =======================================================
+/**
+ * Finds a chain of connected edges between a start edge and an end edge.
+ * Leaves each plane by the furthest vertex, drops edges closer to a plane than the first step,
+ * then runs a breadth first search on the remaining edges.
+ *
+ * @param allEdges {query} : The edges the chain may use.
+ * @param startEdge {query} : The first edge of the chain.
+ * @param endEdge {query} : The last edge of the chain.
+ * @param startPlane {Plane} : The plane at the start.
+ * @param endPlane {Plane} : The plane at the end.
+ *
+ * @return {query} : The edges of the chain. Only the start and end edges when no route is found.
+ */
 export function getEdgeChainBetween(context is Context,
                                   allEdges is Query,
                                   startEdge is Query,
@@ -113,19 +162,15 @@ export function getEdgeChainBetween(context is Context,
     if (isQueryEmpty(context, startEdge) || isQueryEmpty(context, endEdge))
         return qNothing();
 
-    // Same edge.
+    // Returns early when both are the same edge.
     if (!isQueryEmpty(context, qIntersection(startEdge, endEdge)))
         return startEdge;
 
-    // ---------------------------------------------------
-    // 1) Choose furthest vertices from plane origins
-    // ---------------------------------------------------
+    // 1) Chooses the vertices furthest from the plane origins.
     const startVertex = furthestVertex(context, startEdge, startPlane.origin);
     const endVertex   = furthestVertex(context, endEdge,   endPlane.origin);
 
-    // ---------------------------------------------------
-    // 2) First interior edges
-    // ---------------------------------------------------
+    // 2) Picks the first interior edge from each end.
     var startAdj = qAdjacent(startVertex, AdjacencyType.VERTEX, EntityType.EDGE);
     startAdj = qSubtraction(startAdj, startEdge);
     startAdj = qIntersection(startAdj, allEdges);
@@ -139,15 +184,11 @@ export function getEdgeChainBetween(context is Context,
     if (isQueryEmpty(context, startFirst) || isQueryEmpty(context, endFirst))
         return qUnion([startEdge, endEdge]);
 
-    // ---------------------------------------------------
-    // 3) Interior graph only (strip plane edges)
-    // ---------------------------------------------------
+    // 3) Builds the interior set, without the start and end edges.
     var interiorAll = qSubtraction(allEdges, qUnion([startEdge, endEdge]));
     const interiorArr = evaluateQuery(context, interiorAll);
 
-    // ---------------------------------------------------
-    // 4) Remove edges closer to planes than first step
-    // ---------------------------------------------------
+    // 4) Removes edges closer to the planes than the first step.
     const dStartBase = signedDistance(edgeMidpoint(context, startFirst), startPlane);
     const dEndBase   = signedDistance(edgeMidpoint(context, endFirst),   endPlane);
 
@@ -190,9 +231,7 @@ export function getEdgeChainBetween(context is Context,
         }
     }
 
-    // ---------------------------------------------------
-    // 5) BFS on remaining interior graph
-    // ---------------------------------------------------
+    // 5) Runs a breadth first search on the remaining interior edges.
     const n = size(edges);
     const startIdx = findEdgeIndex(context, edges, startFirst);
     const endIdx   = findEdgeIndex(context, edges, endFirst);
@@ -242,9 +281,7 @@ export function getEdgeChainBetween(context is Context,
         }
     }
 
-    // ---------------------------------------------------
-    // 6) Rebuild interior + endpoints
-    // ---------------------------------------------------
+    // 6) Rebuilds the path from the search results and adds the end edges.
     var interiorPath = qNothing();
     if (found)
     {
@@ -258,5 +295,3 @@ export function getEdgeChainBetween(context is Context,
 
     return qUnion([startEdge, interiorPath, endEdge]);
 }
-
-

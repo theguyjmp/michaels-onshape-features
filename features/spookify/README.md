@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [spookify.fs](spookify.fs) | 52 | [Spookify (Pascoe)](https://cad.onshape.com/documents/1d0ce47ea5c653b0c737c885/w/44ba518ced34715b86cc2c52/e/963a1215819475bd4f2ebd33) |
+| [spookify.fs](spookify.fs) | 58 | [Spookify (Pascoe)](https://cad.onshape.com/documents/1d0ce47ea5c653b0c737c885/w/44ba518ced34715b86cc2c52/e/963a1215819475bd4f2ebd33) |
 
 Tags: [bounding_box](../../tags/bounding_box.md) · [derive_instantiate](../../tags/derive_instantiate.md) · [error_messages](../../tags/error_messages.md)
 

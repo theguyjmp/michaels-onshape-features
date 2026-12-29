@@ -4,15 +4,15 @@ References that survive later changes. Shortest file first.
 
 | File | Lines | Where |
 |---|---|---|
-| [query-finder-set-query-attribute/set-query-attribute.fs](../features/query-finder-set-query-attribute/set-query-attribute.fs) | 123 | [L55](../features/query-finder-set-query-attribute/set-query-attribute.fs#L55) |
-| [analyze-fillet/split-sweep.fs](../features/analyze-fillet/split-sweep.fs) | 430 | [L277](../features/analyze-fillet/split-sweep.fs#L277) [L278](../features/analyze-fillet/split-sweep.fs#L278) [L282](../features/analyze-fillet/split-sweep.fs#L282) [L283](../features/analyze-fillet/split-sweep.fs#L283) |
-| [pattern-and-sweep/pattern-and-sweep.fs](../features/pattern-and-sweep/pattern-and-sweep.fs) | 496 | [L251](../features/pattern-and-sweep/pattern-and-sweep.fs#L251) |
-| [sweep-blend/sweep-blend.fs](../features/sweep-blend/sweep-blend.fs) | 554 | [L336](../features/sweep-blend/sweep-blend.fs#L336) [L337](../features/sweep-blend/sweep-blend.fs#L337) [L343](../features/sweep-blend/sweep-blend.fs#L343) |
-| [thickness-analysis/thickness-analysis.fs](../features/thickness-analysis/thickness-analysis.fs) | 647 | [L485](../features/thickness-analysis/thickness-analysis.fs#L485) |
-| [door/door.fs](../features/door/door.fs) | 688 | [L415](../features/door/door.fs#L415) [L563](../features/door/door.fs#L563) |
-| [approximate-face/approximate-face.fs](../features/approximate-face/approximate-face.fs) | 730 | [L208](../features/approximate-face/approximate-face.fs#L208) |
-| [analyze-fillet/analyze-fillet.fs](../features/analyze-fillet/analyze-fillet.fs) | 810 | [L304](../features/analyze-fillet/analyze-fillet.fs#L304) |
-| [frame-plus/frame-trim-plus.fs](../features/frame-plus/frame-trim-plus.fs) | 874 | [L255](../features/frame-plus/frame-trim-plus.fs#L255) [L257](../features/frame-plus/frame-trim-plus.fs#L257) [L304](../features/frame-plus/frame-trim-plus.fs#L304) [L360](../features/frame-plus/frame-trim-plus.fs#L360) |
-| [multi-fillet/multi-fillet.fs](../features/multi-fillet/multi-fillet.fs) | 893 | [L753](../features/multi-fillet/multi-fillet.fs#L753) |
-| [aligned-bounding-box/aligned-bounding-box-functions.fs](../features/aligned-bounding-box/aligned-bounding-box-functions.fs) | 1083 | [L290](../features/aligned-bounding-box/aligned-bounding-box-functions.fs#L290) |
-| [frame-plus/frame-plus.fs](../features/frame-plus/frame-plus.fs) | 2109 | [L685](../features/frame-plus/frame-plus.fs#L685) [L986](../features/frame-plus/frame-plus.fs#L986) [L994](../features/frame-plus/frame-plus.fs#L994) [L1112](../features/frame-plus/frame-plus.fs#L1112) [L1317](../features/frame-plus/frame-plus.fs#L1317) |
+| [query-finder-set-query-attribute/set-query-attribute.fs](../features/query-finder-set-query-attribute/set-query-attribute.fs) | 147 | [L63](../features/query-finder-set-query-attribute/set-query-attribute.fs#L63) |
+| [analyze-fillet/split-sweep.fs](../features/analyze-fillet/split-sweep.fs) | 471 | [L295](../features/analyze-fillet/split-sweep.fs#L295) [L296](../features/analyze-fillet/split-sweep.fs#L296) [L300](../features/analyze-fillet/split-sweep.fs#L300) [L301](../features/analyze-fillet/split-sweep.fs#L301) |
+| [pattern-and-sweep/pattern-and-sweep.fs](../features/pattern-and-sweep/pattern-and-sweep.fs) | 527 | [L259](../features/pattern-and-sweep/pattern-and-sweep.fs#L259) |
+| [sweep-blend/sweep-blend.fs](../features/sweep-blend/sweep-blend.fs) | 606 | [L375](../features/sweep-blend/sweep-blend.fs#L375) [L376](../features/sweep-blend/sweep-blend.fs#L376) [L382](../features/sweep-blend/sweep-blend.fs#L382) |
+| [door/door.fs](../features/door/door.fs) | 707 | [L428](../features/door/door.fs#L428) [L574](../features/door/door.fs#L574) |
+| [thickness-analysis/thickness-analysis.fs](../features/thickness-analysis/thickness-analysis.fs) | 709 | [L535](../features/thickness-analysis/thickness-analysis.fs#L535) |
+| [approximate-face/approximate-face.fs](../features/approximate-face/approximate-face.fs) | 822 | [L218](../features/approximate-face/approximate-face.fs#L218) |
+| [analyze-fillet/analyze-fillet.fs](../features/analyze-fillet/analyze-fillet.fs) | 907 | [L313](../features/analyze-fillet/analyze-fillet.fs#L313) |
+| [multi-fillet/multi-fillet.fs](../features/multi-fillet/multi-fillet.fs) | 987 | [L828](../features/multi-fillet/multi-fillet.fs#L828) |
+| [frame-plus/frame-trim-plus.fs](../features/frame-plus/frame-trim-plus.fs) | 1062 | [L287](../features/frame-plus/frame-trim-plus.fs#L287) [L289](../features/frame-plus/frame-trim-plus.fs#L289) [L338](../features/frame-plus/frame-trim-plus.fs#L338) [L411](../features/frame-plus/frame-trim-plus.fs#L411) |
+| [aligned-bounding-box/aligned-bounding-box-functions.fs](../features/aligned-bounding-box/aligned-bounding-box-functions.fs) | 1235 | [L348](../features/aligned-bounding-box/aligned-bounding-box-functions.fs#L348) |
+| [frame-plus/frame-plus.fs](../features/frame-plus/frame-plus.fs) | 3060 | [L913](../features/frame-plus/frame-plus.fs#L913) [L1398](../features/frame-plus/frame-plus.fs#L1398) [L1406](../features/frame-plus/frame-plus.fs#L1406) [L1565](../features/frame-plus/frame-plus.fs#L1565) [L1869](../features/frame-plus/frame-plus.fs#L1869) |

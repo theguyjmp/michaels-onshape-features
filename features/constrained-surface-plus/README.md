@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [constrained-surface-plus.fs](constrained-surface-plus.fs) | 57 | [Constrained Surface+ (Pascoe)](https://cad.onshape.com/documents/03e17583f729788b354e8208/w/63d440976e0d45024c9d2b88/e/54a02dab21e5809a0b79acca) |
+| [constrained-surface-plus.fs](constrained-surface-plus.fs) | 77 | [Constrained Surface+ (Pascoe)](https://cad.onshape.com/documents/03e17583f729788b354e8208/w/63d440976e0d45024c9d2b88/e/54a02dab21e5809a0b79acca) |
 
 Tags: [editing_logic](../../tags/editing_logic.md) · [error_messages](../../tags/error_messages.md) · [surfaces](../../tags/surfaces.md)
 

@@ -1,7 +1,10 @@
 FeatureScript 2878;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2878.0");
 
+// Imports helper functions.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
+// Imports an icon.
 icon::import(path : "73914d313766a0019052d713", version : "23394a73b1885556b65452ac");
 
 annotation {
@@ -13,6 +16,7 @@ annotation {
 export const proximityPattern = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Face selection parameters.
         annotation { "Name" : "Faces", "Item name" : "Face", "UIHint" : UIHint.COLLAPSE_ARRAY_ITEMS,
                     "Driven query" : "entities", "Item label template" : "#entities" }
         definition.myWidgets is array;
@@ -22,6 +26,7 @@ export const proximityPattern = defineFeature(function(context is Context, id is
             widget.entities is Query;
         }
 
+        // Output parameters.
         annotation { "Name" : "Spread", "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
         isInteger(definition.spread, { (unitless) : [0, 5, 10000] } as IntegerBoundSpec);
 
@@ -42,6 +47,7 @@ export const proximityPattern = defineFeature(function(context is Context, id is
 
         var toCapture = qNothing();
 
+        // Grows each selection outward by the spread count.
         for (var data in definition.myWidgets)
         {
             var currentLayer = data.entities;
@@ -61,9 +67,11 @@ export const proximityPattern = defineFeature(function(context is Context, id is
             }
         }
 
+        // Highlights the captured faces, repeated to make them stand out.
         for (var i = 0; i < 3; i += 1)
             addDebugEntities(context, toCapture, DebugColor.CYAN);
 
+        // Copies the faces as new surfaces.
         opExtractSurface(context, id + "extractFace", {
                     "faces" : toCapture,
                     "offset" : 0 * inch });
@@ -71,6 +79,7 @@ export const proximityPattern = defineFeature(function(context is Context, id is
         const createdBodies = qCreatedBy(id + "extractFace", EntityType.BODY);
         var compositePart = qNothing();
 
+        // Groups the copies into a closed composite part.
         if (definition.composite)
         {
             opCreateCompositePart(context, id + "compositePart1", {
@@ -81,6 +90,7 @@ export const proximityPattern = defineFeature(function(context is Context, id is
             compositePart = qCreatedBy(id + "compositePart1", EntityType.BODY);
         }
 
+        // Deletes every other body.
         if (definition.deleteEverything)
         {
             opDeleteBodies(context, id + "deleteBodies1", {
@@ -88,6 +98,7 @@ export const proximityPattern = defineFeature(function(context is Context, id is
                     });
         }
 
+        // Colors the copies cyan.
         setProperty(context, {
                     "entities" : qUnion([createdBodies, compositePart]),
                     "propertyType" : PropertyType.APPEARANCE,
@@ -95,6 +106,18 @@ export const proximityPattern = defineFeature(function(context is Context, id is
                 });
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calls the CADSharp link editing logic and returns the definition.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters set by the user.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);

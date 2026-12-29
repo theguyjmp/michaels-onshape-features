@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [poly-loft.fs](poly-loft.fs) | 71 | [Poly Loft (Pascoe)](https://cad.onshape.com/documents/8fe7a6620aad6c2461779c19/w/1ba3f9949c41673e959e96a6/e/7a801a3c9ac40ffd8e08a406) |
+| [poly-loft.fs](poly-loft.fs) | 79 | [Poly Loft (Pascoe)](https://cad.onshape.com/documents/8fe7a6620aad6c2461779c19/w/1ba3f9949c41673e959e96a6/e/7a801a3c9ac40ffd8e08a406) |
 
 Tags: [booleans](../../tags/booleans.md) · [editing_logic](../../tags/editing_logic.md) · [loft](../../tags/loft.md)
 

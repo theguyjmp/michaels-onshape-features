@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [compare.fs](compare.fs) | 368 | [Compare (Pascoe)](https://cad.onshape.com/documents/8bcc926ebabd1dcafd35bd54/w/3850beeea25b91c0f0e0c699/e/2d7aeef5dfe85af729a0bda8) |
+| [compare.fs](compare.fs) | 409 | [Compare (Pascoe)](https://cad.onshape.com/documents/8bcc926ebabd1dcafd35bd54/w/3850beeea25b91c0f0e0c699/e/2d7aeef5dfe85af729a0bda8) |
 
 Tags: [computed_parameters](../../tags/computed_parameters.md) · [debug_preview](../../tags/debug_preview.md) · [derive_instantiate](../../tags/derive_instantiate.md) · [editing_logic](../../tags/editing_logic.md) · [error_messages](../../tags/error_messages.md) · [feature_name_template](../../tags/feature_name_template.md) · [imported_data](../../tags/imported_data.md) · [measuring](../../tags/measuring.md) · [part_properties](../../tags/part_properties.md) · [string_formatting](../../tags/string_formatting.md)
 

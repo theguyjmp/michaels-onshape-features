@@ -1,6 +1,17 @@
 FeatureScript 2368;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2368.0");
 
+/**
+ * Enum for the length unit of the target value.
+ *
+ * @value MM : mm.
+ * @value CM : cm.
+ * @value M : m.
+ * @value IN : in.
+ * @value FT : ft.
+ * @value YD : yd.
+ */
 export enum Units
 {
     annotation { "Name" : "mm" }
@@ -37,15 +48,11 @@ const unitStrings = {
 
 
 /**
- * Converts a to a string to the desired units.
+ * Converts a value with units to a string in the chosen units, rounded to 3 decimal places.
  *
- * @param definition {{
- *      @field valueWithUnits {Length} : Value with units to convert to string..
- *      @field units {Units} : Units to convert to.
- *      @field precision {Length} : Precision to roud to. For example, 3.
- * }}
+ * @param definition {map} : Has keys valueWithUnits (the length to convert), units (a Units value) and precision (not used).
  *
- * @returns {string} : Returns a string with the converted units.
+ * @return {string} : Returns a string with the converted units.
  */
 export function ConvertToUnitsString(definition is map)
 {

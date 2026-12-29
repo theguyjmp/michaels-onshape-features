@@ -7,15 +7,24 @@
 
 
 FeatureScript 1847;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1847.0");
 
-// CADSharp
+// Imports CADSharp functions.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
 import(path : "19e7a186cb8a33aa7d8a3a8e", version : "c0fe4a9af9220cf970b077a4");
+// Imports the feature icon.
 icon::import(path : "720c87808b3aa30908f34ffd", version : "87d90e5df44e2f4d879c290e");
+// Imports the description image.
 descImage::import(path : "9e31caafcbfbdbdd10c6dba9", version : "ae02ee123c79810dd17a094d");
 
+/**
+ * Enum for the profile shape.
+ *
+ * @value RECTANGULAR : Rectangular.
+ * @value ELLIPSOIDE : Ellipsoid.
+ */
 export enum Shape
 {
     annotation { "Name" : "Rectangular" }
@@ -24,6 +33,13 @@ export enum Shape
     ELLIPSOIDE,
 }
 
+/**
+ * Enum for the continuity of the fill surface edges.
+ *
+ * @value TANGENT : Match tangent.
+ * @value CURVATURE : Match curvature.
+ * @value NONE : None.
+ */
 export enum FillEdgeCondition
 {
     annotation { "Name" : "Match tangent" }
@@ -34,6 +50,12 @@ export enum FillEdgeCondition
     NONE
 }
 
+/**
+ * Enum for how the ends of the loft are finished.
+ *
+ * @value NONE : Leave the ends open.
+ * @value CAP : Cap the ends.
+ */
 export enum LoftEndConditions
 {
     annotation { "Name" : "None" }
@@ -55,6 +77,7 @@ annotation {
 export const sweepBlend = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Selection parameters.
         annotation { "Name" : "Edges", "Filter" : EntityType.EDGE, "UIHint" : UIHint.ALLOW_QUERY_ORDER }
         definition.edges is Query;
 
@@ -67,6 +90,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
             definition.targets is Query;
         }
 
+        // Size parameters.
         annotation { "Name" : "From edge distance" }
         isLength(definition.distance, { (millimeter) : [-10000, 3, 10000] } as LengthBoundSpec);
 
@@ -76,13 +100,14 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
         annotation { "Name" : "End offset 2" }
         isLength(definition.offset2, { (millimeter) : [-10000, 0, 10000] } as LengthBoundSpec);
 
+        // Loft and fill parameters.
         annotation { "Name" : "Closed loop" }
         definition.closedLoop is boolean;
 
         annotation { "Name" : "Create loft fillet" }
         definition.createFillet is boolean;
 
-        // For future use
+        // For future use.
 
         if (definition.createFillet)
         {
@@ -114,6 +139,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
             }
         }
 
+        // Spline approximation parameters.
         annotation { "Name" : "Approximate edges" }
         definition.approximateEdges is boolean;
 
@@ -140,10 +166,12 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
         cadsharpUrlPredicate(definition);
     }
     {
+        // Records whether the edges belong to a solid.
         const isSolid = evaluateQuery(context, qBodyType(qOwnerBody(definition.edges), BodyType.SOLID))->size() > 0;
         const originalEdges = definition.edges;
         var toDelete = qNothing();
 
+        // Replaces the edges with an approximated spline.
         if (definition.approximateEdges)
         {
             const approxSpline = approximateSplinePascoe(context, id, definition.edges, definition.points, definition.parameters, true);
@@ -151,6 +179,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
             definition.edges = approxSpline.edge;
         }
 
+        // Creates the variables shared by the steps below.
         var tools = qNothing();
         var targets = qNothing();
         var sweepPath = definition.edges;
@@ -160,6 +189,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
         var endFace;
         const closedLoop = definition.closedLoop;
 
+        // Sketches a circle at the middle of the first edge.
         const line = evEdgeTangentLine(context, {
                     "edge" : evaluateQuery(context, definition.edges)[0],
                     "parameter" : .5,
@@ -181,6 +211,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
 
         const profile = qSketchRegion(id + "sketch1", true);
 
+        // Sweeps the circle along the edges.
         try
         {
             opSweep(context, id + "sweep1", {
@@ -194,6 +225,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
             return;
         }
 
+        // Finds the swept faces and the faces to split.
         tools = qCreatedBy(id + "sweep1", EntityType.BODY);
         var startCap = qCapEntity(id + "sweep1", CapType.START, EntityType.FACE);
         var endCap = qCapEntity(id + "sweep1", CapType.END, EntityType.FACE);
@@ -203,6 +235,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
         targets = definition.splitAll ? ownerFaces : definition.targets;
         var manipulatorDef = {};
 
+        // Creates the distance manipulator.
         const firstEdge = evaluateQuery(context, originalEdges)[0];
         const startVector = evEdgeTangentLine(context, {
                         "edge" : firstEdge,
@@ -225,6 +258,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
 
         manipulatorDef.linearManip0 = linearManip0;
 
+        // Offsets the ends of an open sweep.
         if (!closedLoop)
         {
             try
@@ -239,6 +273,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
                             "parameter" : vector(0.5, 0.5)
                         });
 
+                // Creates the end offset manipulators.
                 const linearManip1 = linearManipulator({
                             "base" : originPlane1.origin,
                             "direction" : originPlane1.normal,
@@ -254,6 +289,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
                 manipulatorDef.linearManip1 = linearManip1;
                 manipulatorDef.linearManip2 = linearManip2;
 
+                // Extends each end outward, or offsets it inward, and unions the extensions.
                 var toBoolean = qNothing();
 
                 if (definition.offset1 > 0 * inch)
@@ -304,6 +340,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
                             });
                 }
 
+                // Records the end planes of the sweep.
                 startPlane = evFaceTangentPlane(context, {
                             "face" : startCap,
                             "parameter" : vector(0.5, 0.5)
@@ -318,6 +355,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
 
         addManipulators(context, id, manipulatorDef);
 
+        // Splits the target faces with the sweep faces.
         toDelete = qUnion([toDelete, tools, qCreatedBy(id + "sketch1", EntityType.EDGE), qCreatedBy(id + "sketch1", EntityType.VERTEX)]);
 
         // opSplitFace(context, id + "splitFace1", {
@@ -330,6 +368,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
                     "faceTools" : qCreatedBy(id + "sweep1", EntityType.FACE)
                 });
 
+        // Separates the split edges into the two sides of the blend.
         const splitFaces = qSplitBy(id + "splitFace1", EntityType.FACE, true);
         const splitEdges = qCreatedBy(id + "splitFace1", EntityType.EDGE);
         const loopedEdges = qLoopEdges(splitFaces);
@@ -349,6 +388,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
         var loftEdges;
         var loftFace;
 
+        // Deletes the split faces.
         opDeleteFace(context, id + "deleteFace1", {
                     "deleteFaces" : splitFaces,
                     "includeFillet" : false,
@@ -356,6 +396,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
                     "leaveOpen" : true
                 });
 
+        // Bridges the gap with a loft or a fill surface.
         if (definition.createFillet)
         {
             try
@@ -391,6 +432,7 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
         }
         else if (definition.fill)
         {
+            // Fills the gap with the chosen edge condition.
             try
             {
                 if (definition.fillEdgeCondition == FillEdgeCondition.TANGENT)
@@ -512,6 +554,16 @@ export const sweepBlend = defineFeature(function(context is Context, id is Id, d
 
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the distance and end offsets from the manipulators.
+ *
+ * @param definition {map} : The feature definition.
+ * @param newManipulators {map} : The changed manipulators.
+ *
+ * @return {map} : The updated definition.
+ */
 export function manipulatorChange1(context is Context, definition is map, newManipulators is map) returns map
 {
     if (newManipulators["linearManip0"] is map)
@@ -535,7 +587,7 @@ export function manipulatorChange1(context is Context, definition is map, newMan
     return definition;
 }
 
-// Depricated. Use "connectedComponents" instead.
+// Deprecated. Use "connectedComponents" instead.
 
 // export function qConnectedEdges(context, startingEdge, queryToSearch)
 // {

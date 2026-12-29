@@ -12,20 +12,38 @@ import(path : "onshape/std/geometry.fs", version : "1777.0");
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
+// Imports an icon.
 icon::import(path : "0ee61af6de5335dcdd6f7a92", version : "3f92419b7143d0c9890cc1e1");
 
 // Invisible character printable ASCII ->"      "
 
+/**
+ * Enum for how the image size is given.
+ *
+ * @value VALUE : Value.
+ * @value UP_TO_ENTITY : Up to entity.
+ */
 export enum SizeMethod
 {
     annotation { "Name" : "Value" }
     VALUE,
     annotation { "Name" : "Up to entity" }
     UP_TO_ENTITY,
+    // annotation { "Name" : "Image reference" }
+    // IMAGE_REFERENCE,
     // annotation { "Name" : "Between two entities" }
     // BETWEEN_TWO_ENTITIES
 }
 
+/**
+ * Enum for the type of shape to create.
+ *
+ * @value POLYGON : Polygon.
+ * @value CYLINDER : Cylinder.
+ * @value SPHERE : Sphere.
+ * @value CONE : Cone.
+ * @value PYRAMID : Pyramid.
+ */
 export enum Shape
 {
     annotation { "Name" : "Polygon" }
@@ -50,16 +68,19 @@ annotation {
 export const shape = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Shape list parameters.
         annotation { "Name" : "Shapes", "Item name" : "Shape", "Item label template" : "Shape" }
         definition.shapes is array;
         for (var shape in definition.shapes)
         {
+            // Shape type and location parameters.
             annotation { "Name" : "Shape", "UIHint" : [UIHint.REMEMBER_PREVIOUS_VALUE, UIHint.MATCH_LAST_ARRAY_ITEM] }
             shape.shape is Shape;
 
             annotation { "Name" : "Locations", "Filter" : BodyType.MATE_CONNECTOR }
             shape.locations is Query;
 
+            // Size parameters.
             annotation { "Name" : "Size input", "UIHint" : [UIHint.SHOW_LABEL, UIHint.REMEMBER_PREVIOUS_VALUE, UIHint.MATCH_LAST_ARRAY_ITEM] }
             shape.sizeMethod is SizeMethod;
 
@@ -77,6 +98,7 @@ export const shape = defineFeature(function(context is Context, id is Id, defini
                 isLength(shape.upToOffset, { (inch) : [-10000, 0, 10000] } as LengthBoundSpec);
             }
 
+            // Options that depend on the type of shape.
             if (shape.shape == Shape.POLYGON || shape.shape == Shape.PYRAMID)
             {
                 annotation { "Name" : "Measure from inside", "UIHint" : UIHint.OPPOSITE_DIRECTION }
@@ -96,11 +118,14 @@ export const shape = defineFeature(function(context is Context, id is Id, defini
             }
         }
 
+        // Link to CADSharp.
         cadsharpUrlPredicate(definition);
     }
     {
+        // Counter that gives every operation a unique id.
         var count = 1;
 
+        // Loops through each shape of the list.
         for (var k = 0; k < size(definition.shapes); k += 1)
         {
             count += 1;
@@ -109,6 +134,7 @@ export const shape = defineFeature(function(context is Context, id is Id, defini
 
             const evLocations = evaluateQuery(context, def.locations);
 
+            // Creates the shape at each selected location.
             for (var i = 0; i < size(evLocations); i += 1)
             {
                 count += 1;
@@ -117,6 +143,7 @@ export const shape = defineFeature(function(context is Context, id is Id, defini
                 {
                     def.location = evLocations[i];
 
+                    // The size is twice the offset distance from the location to the selected entity.
                     if (def.sizeMethod == SizeMethod.UP_TO_ENTITY)
                     {
                         def.size = (evDistance(context, {
@@ -131,6 +158,16 @@ export const shape = defineFeature(function(context is Context, id is Id, defini
         }
     });
 
+/**
+ * Creates one shape body at a mate connector and colors it white.
+ *
+ * @param size {length} : Diameter of a cylinder, cone or sphere. Sets the size of a polygon or pyramid.
+ * @param thickness {length} : Extrude depth, or height of the tip of a cone or pyramid. Not used for a sphere.
+ * @param sides {number} : Number of sides of a polygon or pyramid.
+ * @param location {query} : Mate connector at the center of the shape.
+ * @param shape {Shape} : The type of shape.
+ * @param flipMeasureSide {boolean} : Changes how the size of a polygon or pyramid places its first vertex.
+ */
 export function shapePascoe(id, context, size, thickness, sides, location, shape, flipMeasureSide)
 {
     const localCsys = evMateConnector(context, {
@@ -140,6 +177,7 @@ export function shapePascoe(id, context, size, thickness, sides, location, shape
     var part;
     var toDelete = qNothing();
 
+    // Every shape except the sphere starts from a sketch on the mate connector plane.
     if (shape != Shape.SPHERE)
     {
         const localPlane = plane(localCsys);
@@ -147,6 +185,7 @@ export function shapePascoe(id, context, size, thickness, sides, location, shape
                     "sketchPlane" : localPlane
                 });
 
+        // Sketches a regular polygon or a circle.
         if (shape == Shape.POLYGON || shape == Shape.PYRAMID)
         {
             const firstVertex = !flipMeasureSide ? vector(0 * inch, size / 2) : vector(0 * inch, size / sqrt(3));
@@ -167,9 +206,11 @@ export function shapePascoe(id, context, size, thickness, sides, location, shape
 
         skSolve(sketch1);
 
+        // Gets the sketch region and marks the sketch edges for deletion.
         const profile = qCreatedBy(id + "sketch1", EntityType.FACE);
         toDelete = qUnion([toDelete, qCreatedBy(id + "sketch1", EntityType.EDGE)]);
 
+        // Extrudes a polygon or cylinder.
         if (shape == Shape.POLYGON || shape == Shape.CYLINDER)
         {
             opExtrude(context, id + "extrude1", {
@@ -181,6 +222,7 @@ export function shapePascoe(id, context, size, thickness, sides, location, shape
 
             part = qCreatedBy(id + "extrude1", EntityType.BODY);
         }
+        // Lofts a cone or pyramid from the sketch region to a tip point.
         else
         {
             opPoint(context, id + "point1", {
@@ -197,6 +239,7 @@ export function shapePascoe(id, context, size, thickness, sides, location, shape
             part = qCreatedBy(id + "loft1", EntityType.BODY);
         }
     }
+    // Creates a sphere around a point at the mate connector origin.
     else if (shape == Shape.SPHERE)
     {
         opPoint(context, id + "originVertex", {
@@ -214,12 +257,14 @@ export function shapePascoe(id, context, size, thickness, sides, location, shape
         part = qCreatedBy(id + "sphere1", EntityType.BODY);
     }
 
+    // Sets the appearance of the new part.
     setProperty(context, {
                 "entities" : part,
                 "propertyType" : PropertyType.APPEARANCE,
                 "value" : color(1, 1, 1)
             });
 
+    // Deletes the helper geometry.
     opDeleteBodies(context, id + "deleteBodies1", {
                 "entities" : toDelete
             });

@@ -7,19 +7,33 @@
 FeatureScript 2559;
 import(path : "onshape/std/common.fs", version : "2559.0");
 
+// Imports the query finder, CADSharp URL and icon studios.
 export import(path : "c7c08274a0d273b9a5f5b47d/251c70da58e70a0ce6282d15/0abb9be049d15f1839c40841", version : "5edb21665078267cde055f8f");
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 Icon::import(path : "30cff2150d7252ea272c2563", version : "f3d5a597ba0b17154eea21da");
 
+// Suffixes of the query finder parameters for each group.
 export const suffixA = "Group A";
 export const suffixB = "Group B";
 
+/**
+ * Enum for what is being compared.
+ *
+ * @value Entity : Bodies.
+ * @value Variable : Variable values.
+ */
 export enum ThisCompareType
 {
     Entity,
     Variable,
 }
 
+/**
+ * Enum for where the entities of a group come from.
+ *
+ * @value CURRENT_STUDIO : Current studio.
+ * @value OTHER_STUDIO : Other studio.
+ */
 export enum Scope
 {
     annotation { "Name" : "Current studio" }
@@ -39,11 +53,13 @@ annotation {
 export const compare = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Compare type parameter.
         annotation { "Name" : "Compare type", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.compareType is ThisCompareType;
 
         if (definition.compareType == ThisCompareType.Entity)
         {
+            // Which measurements to report.
             annotation { "Group Name" : "Settings", "Collapsed By Default" : true }
             {
                 annotation { "Name" : "Total", "Default" : true }
@@ -62,6 +78,7 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
                 definition.vertices is boolean;
             }
 
+            // Group A parameters.
             annotation { "Group Name" : "Group A", "Collapsed By Default" : false }
             {
                 annotation { "Name" : "Scope", "UIHint" : UIHint.HORIZONTAL_ENUM }
@@ -84,6 +101,7 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
                 }
             }
 
+            // Group B parameters.
             annotation { "Group Name" : "Group B", "Collapsed By Default" : false }
             {
                 annotation { "Name" : "Scope", "UIHint" : UIHint.HORIZONTAL_ENUM }
@@ -108,6 +126,7 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
         }
         else if (definition.compareType == ThisCompareType.Variable)
         {
+            // Variable comparison parameters.
             annotation { "Name" : "Result name" }
             definition.resultName is string;
 
@@ -124,11 +143,13 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
         var toDelete = qNothing();
         var results = "";
 
+        // Adds the query finder results to each group.
         definition.entitiesA = qUnion([definition.entitiesA, QFinderFunction(context, definition, suffixA)]);
         definition.entitiesB = qUnion([definition.entitiesB, QFinderFunction(context, definition, suffixB)]);
 
         if (definition.compareType == ThisCompareType.Entity)
         {
+            // Brings in group A from another studio.
             if (definition.scopeA == Scope.OTHER_STUDIO)
             {
                 const instantiator = newInstantiator(id + "inst", {});
@@ -150,6 +171,7 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
                 }
             }
 
+            // Brings in group B from another studio.
             if (definition.scopeB == Scope.OTHER_STUDIO)
             {
                 const instantiator = newInstantiator(id + "inst", {});
@@ -171,9 +193,11 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
                 }
             }
 
+            // Highlights group A and group B.
             addDebugEntities(context, definition.entitiesA, DebugColor.CYAN);
             addDebugEntities(context, definition.entitiesB, DebugColor.RED);
 
+            // Measures the volume, area, edge length and vertex count of each group.
             const volumeA = evVolume(context, {
                         "entities" : definition.entitiesA,
                         "accuracy" : VolumeAccuracy.HIGH
@@ -203,6 +227,7 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
             const vertexCountA = size(evaluateQuery(context, qOwnedByBody(definition.entitiesA, EntityType.VERTEX)));
             const vertexCountB = size(evaluateQuery(context, qOwnedByBody(definition.entitiesB, EntityType.VERTEX)));
 
+            // Calculates the difference percentages.
             const volumeDifferencePercent = abs(volumeA - volumeB) / ((volumeA + volumeB) / 2) * 100;
             const areaDifferencePercent = abs(areaA - areaB) / ((areaA + areaB) / 2) * 100;
             const edgeDifferencePercent = abs(edgeLengthsA - edgeLengthsB) / ((edgeLengthsA + edgeLengthsB) / 2) * 100;
@@ -233,6 +258,7 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
             edgeMatchPercent = roundToPrecision(edgeMatchPercent, 2);
             vertexMatchPercent = roundToPrecision(vertexMatchPercent, 2);
 
+            // Collects the selected measurements for the total.
             var differencesMap = {};
             var count = 0;
             var total = 0;
@@ -265,12 +291,14 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
                 count += 1;
             }
 
+            // Builds the result text.
             results = definition.total ? "[Total: " ~ roundToPrecision(total / count, 2) ~ "%]" : results;
             results = definition.volume ? results ~ " [Volume: " ~ volumeMatchPercent ~ "%]" : results;
             results = definition.area ? results ~ " [Area: " ~ areaMatchPercent ~ "%]" : results;
             results = definition.edges ? results ~ " [Edge: " ~ edgeMatchPercent ~ "%]" : results;
             results = definition.vertices ? results ~ " [Vertex: " ~ vertexMatchPercent ~ "%]" : results;
 
+            // Deletes the parts that are not kept.
             if (!isQueryEmpty(context, toDelete))
             {
                 opDeleteBodies(context, id + "deleteBodies1", {
@@ -301,6 +329,7 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
             results = "[" ~ definition.resultName ~ ": " ~ valueMatchPercent ~ "%]";
         }
 
+        // Reports the result and uses it in the feature name.
         reportFeatureInfo(context, id, results);
 
         setFeatureComputedParameter(context, id, {
@@ -309,6 +338,18 @@ export const compare = defineFeature(function(context is Context, id is Id, defi
                 });
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Applies the CADSharp URL editing logic and sets the query finder defaults for both groups.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters the user has specified.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function myEditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);

@@ -5,12 +5,25 @@
 //_______________________________________________________________________________________________________________________________________________
 
 FeatureScript 2180;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2180.0");
+// Imports the feature icon.
 icon::import(path : "8f497b8002155949a8edb31c", version : "f15134a863b72095d00f1d79");
 
-// CADSharp
+// Imports CADSharp functions.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
+/**
+ * Enum for what is evaluated.
+ *
+ * @value ANGLE : Angle.
+ * @value DISTANCE : Distance.
+ * @value VOLUME : Volume.
+ * @value AREA : Area.
+ * @value TOUCHING : Touching.
+ * @value CENTROID_POSITION : Centroid position.
+ * @value BOOL_EXPRESSION : Boolean expression.
+ */
 export enum EvaluationType
 {
     annotation { "Name" : "Angle" }
@@ -29,6 +42,16 @@ export enum EvaluationType
     BOOL_EXPRESSION,
 }
 
+/**
+ * Enum for the comparison symbol.
+ *
+ * @value LESS_THAN : Less than.
+ * @value LESS_THAN_OR_EQUAL : Less than or equal.
+ * @value EQUAL : Equal.
+ * @value NOT_EQUAL : Not equal.
+ * @value GREATER_THAN_OR_EQUAL : Greater than or equal.
+ * @value GREATER_THAN : Greater than.
+ */
 export enum CompareSymbol
 {
     annotation { "Name" : "<" }
@@ -56,12 +79,14 @@ annotation {
 export const validator = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Hidden parameters.
         annotation { "Name" : "isValid", "UIHint" : UIHint.ALWAYS_HIDDEN }
         definition.isValid is boolean;
 
         annotation { "Name" : "name", "Default" : "Validator_", "UIHint" : UIHint.ALWAYS_HIDDEN }
         definition.name is string;
 
+        // Variable name and evaluation parameters.
         annotation { "Name" : "Name", "Default" : "ev" }
         definition.suffix is string;
 
@@ -85,6 +110,7 @@ export const validator = defineFeature(function(context is Context, id is Id, de
             definition.boolExpression is boolean;
         }
 
+        // Output parameters.
         annotation { "Name" : "Turn feature red if not valid" }
         definition.red is boolean;
 
@@ -94,25 +120,37 @@ export const validator = defineFeature(function(context is Context, id is Id, de
         cadsharpUrlPredicate(definition);
     }
     {
+        // Evaluates the condition.
         const isValid is boolean = checkValidity(context, id, definition);
 
+        // Highlights the entities green or red.
         if (definition.evalType != EvaluationType.BOOL_EXPRESSION)
         {
             addDebugEntities(context, qUnion([definition.entityA, definition.entityB]), isValid ? DebugColor.GREEN : DebugColor.RED);
         }
 
+        // Warns when the condition fails.
         if (definition.red && !isValid)
         {
             reportFeatureWarning(context, id, length(definition.description) == 0 ? "Validation failed" : "Validation failed: " ~ definition.description);
         }
 
+        // Stores the result in a variable and shows it in the feature name.
         setVariable(context, definition.name ~ definition.suffix, isValid);
 
         setFeatureComputedParameter(context, id, { "name" : "d", "value" : definition.suffix ~ "_" ~ isValid->toString() });
     });
 
 /**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
  * Compares two values with units using a CompareSymbol.
+ *
+ * @param valueA {ValueWithUnits} : The left value.
+ * @param valueB {ValueWithUnits} : The right value.
+ * @param symbol {CompareSymbol} : The comparison.
+ *
+ * @return {boolean} : The result of the comparison.
  */
 function compare(valueA is ValueWithUnits, valueB is ValueWithUnits, symbol is CompareSymbol) returns boolean
 {
@@ -131,9 +169,19 @@ function compare(valueA is ValueWithUnits, valueB is ValueWithUnits, symbol is C
     return false; // Default case.
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Evaluates the condition chosen in the feature. Returns false if an entity is missing.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {boolean} : True if the condition holds.
+ */
 function checkValidity(context is Context, id is Id, definition is map) returns boolean
 {
 
+    // Returns the expression value directly.
     if (definition.evalType == EvaluationType.BOOL_EXPRESSION)
     {
         return definition.boolExpression;
@@ -145,6 +193,7 @@ function checkValidity(context is Context, id is Id, definition is map) returns 
 
     var isValid = false;
 
+    // Measures the entities and compares them by evaluation type.
     if (definition.evalType == EvaluationType.VOLUME)
     {
         const volumeA = evVolume(context, { "entities" : definition.entityA });
@@ -201,6 +250,18 @@ function checkValidity(context is Context, id is Id, definition is map) returns 
     return isValid;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Records whether the condition currently holds in the hidden isValid parameter.
+ *
+ * @param oldDefinition {map} : The previous definition.
+ * @param definition {map} : The feature definition.
+ * @param isCreating {boolean} : Whether the feature is being created.
+ * @param specifiedParameters {map} : Parameters the user has set.
+ *
+ * @return {map} : The updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);

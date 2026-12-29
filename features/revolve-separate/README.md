@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [revolve-separate.fs](revolve-separate.fs) | 67 | [Revolve Separate (Pascoe)](https://cad.onshape.com/documents/5c1a3df120488d41badd96ab/w/5f6780c698b05b958f3e08b8/e/01232e8420360c384f6a94c0) |
+| [revolve-separate.fs](revolve-separate.fs) | 74 | [Revolve Separate (Pascoe)](https://cad.onshape.com/documents/5c1a3df120488d41badd96ab/w/5f6780c698b05b958f3e08b8/e/01232e8420360c384f6a94c0) |
 
 Tags: [editing_logic](../../tags/editing_logic.md) · [part_properties](../../tags/part_properties.md) · [revolve](../../tags/revolve.md)
 

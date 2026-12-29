@@ -8,9 +8,10 @@
 
 FeatureScript 1420;
 import(path : "onshape/std/geometry.fs", version : "1420.0");
+// Imports an icon.
 icon::import(path : "0f7d915f0f44e8d20f1d5c8a", version : "13c3d9a6798c22ebfbb4437e");
 
-// CADSharp
+// CADSharp.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
 annotation {
@@ -39,6 +40,7 @@ export const booleanGroups = defineFeature(function(context is Context, id is Id
         cadsharpUrlPredicate(definition);
     }
     {
+        // Unions the parts of each group. A group that fails is skipped.
         for (var i = 0; i < size(definition.groups); i += 1)
         {
             try silent

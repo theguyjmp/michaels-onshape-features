@@ -6,17 +6,28 @@
 
 FeatureScript 2399;
 import(path : "onshape/std/common.fs", version : "2399.0");
+// Imports the frame attribute functions.
 import(path : "onshape/std/frameAttributes.fs", version : "2105.0");
 
+// Imports an icon.
 icon::import(path : "2d40f24a0d8d273369d7a89f", version : "273f344e863d8356cf5efa6c");
+// Imports functions for this feature studio.
 import(path : "c7c08274a0d273b9a5f5b47d/3bc427217b140370d222e3c6/f5c0f1a094e248af44b52910", version : "e0f8b228a335c29a22ea4719");
+// Imports the CADSharp logo and link functions.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
 export import(path : "c7c08274a0d273b9a5f5b47d/f7e4452612f025982491f803/0abb9be049d15f1839c40841", version : "565659f4f2db5ea5d7aeee26");
 
+// Ids of the Onshape properties that are set as custom properties.
 const NOT_REVISION_MANAGED_ID = "57f3fb8efa3416c06701d61d";
 const UNIT_OF_MEASURE_ID = "57f3fb8efa3416c06701d623";
 
+/**
+ * Enum for whether a value is written or read.
+ *
+ * @value SET : Set.
+ * @value GET : Get.
+ */
 export enum ActionEnum
 {
     annotation { "Name" : "Set" }
@@ -25,6 +36,15 @@ export enum ActionEnum
     GET,
 }
 
+/**
+ * Enum for the kind of data the feature works on.
+ *
+ * @value PROPERTY : Property.
+ * @value ATTRIBUTE : Attribute.
+ * @value FRAME_CUTLIST_ATTRIBUTE : Frame cutlist attribute.
+ * @value IDENTITY : Identity.
+ * @value TRANSIENT_ID : Transient id.
+ */
 export enum OperationEnum
 {
     annotation { "Name" : "Property" }
@@ -39,6 +59,18 @@ export enum OperationEnum
     TRANSIENT_ID,
 }
 
+/**
+ * Enum for the column of the frame cut list.
+ *
+ * @value Item : Item.
+ * @value Qty : Qty.
+ * @value Standard : Standard.
+ * @value Description : Description.
+ * @value Length : Length.
+ * @value Angle1 : Angle 1.
+ * @value Angle2 : Angle 2.
+ * @value Custom : Custom.
+ */
 export enum FrameCutlistEnum
 {
     annotation { "Name" : "Item" }
@@ -59,6 +91,27 @@ export enum FrameCutlistEnum
     Custom
 }
 
+/**
+ * Enum for the unit of measure property.
+ *
+ * @value Centimeter : Centimeter.
+ * @value Foot : Foot.
+ * @value Inch : Inch.
+ * @value Meter : Meter.
+ * @value Millimeter : Millimeter.
+ * @value Yard : Yard.
+ * @value Gram : Gram.
+ * @value Kilogram : Kilogram.
+ * @value Ounce : Ounce.
+ * @value Pound : Pound.
+ * @value Liter : Liter.
+ * @value Gallon : Gallon.
+ * @value Each : Each.
+ * @value FluidOunce : Fluid ounce.
+ * @value Milliliter : Milliliter.
+ * @value Centiliter : Centiliter.
+ * @value Package : Package.
+ */
 export enum MyUnitOfMeasure
 {
     annotation { "Name" : "Centimeter" }
@@ -97,6 +150,17 @@ export enum MyUnitOfMeasure
     Package,
 }
 
+/**
+ * Enum for the unit of the material density.
+ *
+ * @value G_CM : g / cm ^ 3.
+ * @value KG_CM : kg / cm ^ 3.
+ * @value KG_M : kg / m ^ 3.
+ * @value LB_IN : lb / in ^ 3.
+ * @value LB_FT : lb / ft ^ 3.
+ * @value OZ_IN : oz / in ^ 3.
+ * @value OZ_FT : oz / ft ^ 3.
+ */
 export enum DensityUnits
 {
     annotation { "Name" : "g / cm ^ 3" }
@@ -115,6 +179,7 @@ export enum DensityUnits
     OZ_FT
 }
 
+// Density unit for each option.
 const DENSITY_CONSTANTS =
 {
         DensityUnits.G_CM : gram / centimeter ^ 3,
@@ -126,6 +191,7 @@ const DENSITY_CONSTANTS =
         DensityUnits.OZ_IN : ounce / inch ^ 3
     };
 
+// Property text for each unit of measure.
 const UNIT_OF_MEASURE_CONSTANTS = {
         MyUnitOfMeasure.Centimeter : "Centimeter",
         MyUnitOfMeasure.Foot : "Foot",
@@ -147,6 +213,14 @@ const UNIT_OF_MEASURE_CONSTANTS = {
     };
 
 
+/**
+ * Enum for the unit of the mass override.
+ *
+ * @value gram : Gram.
+ * @value kilogram : Kilogram.
+ * @value ounce : Ounce.
+ * @value pound : Pound.
+ */
 export enum MassUnitsEnum
 {
     annotation { "Name" : "Gram" }
@@ -159,7 +233,7 @@ export enum MassUnitsEnum
     pound,
 }
 
-// Imported from query finder
+// Imported from query finder.
 // export enum Property
 // {
 //     NAME,
@@ -179,6 +253,7 @@ export enum MassUnitsEnum
 //     REVISION,
 // }
 
+// Suffixes that keep the query finder parameters of each operation apart.
 export const suffixProperty = "Property";
 export const suffixAttribute = "Attribute";
 export const suffixFrameCutlistAttribute = "CutlistFrameAttribute";
@@ -196,6 +271,7 @@ annotation {
 export const property = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Feature name parameters.
         annotation { "Name" : "Feature name" }
         definition.editFeatureName is boolean;
 
@@ -211,12 +287,14 @@ export const property = defineFeature(function(context is Context, id is Id, def
             }
         }
 
+        // Action and operation parameters.
         annotation { "Name" : "Action", "UIHint" : UIHint.HORIZONTAL_ENUM, "Default" : ActionEnum.SET }
         definition.action is ActionEnum;
 
         annotation { "Name" : "Operation", "UIHint" : [UIHint.REMEMBER_PREVIOUS_VALUE, UIHint.SHOW_LABEL] }
         definition.operation is OperationEnum;
 
+        // Property parameters.
         if (definition.operation == OperationEnum.PROPERTY)
         {
             annotation { "Name" : "Entities", "Filter" : (EntityType.BODY || EntityType.FACE) && AllowMeshGeometry.YES }
@@ -249,6 +327,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                 isButton(definition.refresh);
             }
         }
+        // Attribute parameters.
         else if (definition.operation == OperationEnum.ATTRIBUTE)
         {
             annotation {
@@ -292,6 +371,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                 definition.aVariableName is string;
             }
         }
+        // Frame cutlist attribute parameters.
         else if (definition.operation == OperationEnum.FRAME_CUTLIST_ATTRIBUTE)
         {
             annotation {
@@ -341,6 +421,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                 definition.fVariableName is string;
             }
         }
+        // Identity parameters.
         else if (definition.operation == OperationEnum.IDENTITY)
         {
             if (definition.action == ActionEnum.SET)
@@ -369,6 +450,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                 definition.iSpace is string;
             }
         }
+        // Transient id parameters.
         else if (definition.operation == OperationEnum.TRANSIENT_ID)
         {
             if (definition.action == ActionEnum.SET)
@@ -402,9 +484,11 @@ export const property = defineFeature(function(context is Context, id is Id, def
             }
         }
 
+        // Link to CADSharp.
         cadsharpUrlPredicate(definition);
     }
     {
+        // Adds the query finder results to the selected entities.
         definition.entities = qUnion([definition.entities, QFinderFunction(context, definition, suffixProperty)]);
         definition.aEntity = qUnion([definition.aEntity, QFinderFunction(context, definition, suffixAttribute)]);
         definition.iEntity = qUnion([definition.iEntity, QFinderFunction(context, definition, suffixIdentity)]);
@@ -413,6 +497,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
         const isGet = definition.action == ActionEnum.GET;
         const isProperty = definition.operation == OperationEnum.PROPERTY;
 
+        // Sets or gets the property.
         if (definition.operation == OperationEnum.PROPERTY)
         {
             if (!isGet)
@@ -431,10 +516,12 @@ export const property = defineFeature(function(context is Context, id is Id, def
             }
             else
             {
+                // The value was read by the editing logic, so it only needs to be stored.
                 reportFeatureInfo(context, id, "WARNING:  Get PROPERTY is not live and only updates when you click the refresh button!");
                 setVariable(context, definition.variableName, definition.propertyData);
             }
         }
+        // Sets or gets the attribute.
         else if (definition.operation == OperationEnum.ATTRIBUTE)
         {
             if (!isGet)
@@ -445,12 +532,14 @@ export const property = defineFeature(function(context is Context, id is Id, def
                     definition.aEntity = definition.aEntity->qOwnerBody();
                 }
 
+                // Sets the attribute on the entities.
                 setAttribute(context, {
                             "entities" : definition.aEntity,
                             "name" : definition.aName,
                             "attribute" : definition.aValue
                         });
 
+                // Colors the entities.
                 if (definition.aColorEntity)
                 {
                     const hex = hexToRGB(definition.aHexadecimal);
@@ -466,6 +555,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
             {
                 var attribute = undefined;
 
+                // Reads the attribute and stores it in a variable.
                 try
                 {
                     attribute = getAttribute(context, {
@@ -492,6 +582,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                 }
             }
         }
+        // Sets or gets a cell of the frame cut list.
         else if (definition.operation == OperationEnum.FRAME_CUTLIST_ATTRIBUTE)
         {
             if (!isGet)
@@ -502,6 +593,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                     definition.fEntity = definition.fEntity->qOwnerBody();
                 }
 
+                // The cut list is an attribute on the composite part that contains the frame member.
                 const frameComposite = qCompositePartsContaining(definition.fEntity);
 
                 if (isQueryEmpty(context, frameComposite))
@@ -510,6 +602,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                 }
                 else
                 {
+                    // Writes the value into the matching row of the cut list.
                     var cutlist = getAttribute(context, {
                             "entity" : frameComposite,
                             "name" : FRAME_ATTRIBUTE_CUTLIST_NAME
@@ -519,6 +612,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
 
                     setCutlistAttribute(context, frameComposite, cutlist as CutlistAttribute);
 
+                    // Colors the frame member.
                     if (definition.fColorEntity)
                     {
                         const hex = hexToRGB(definition.fHexadecimal);
@@ -543,6 +637,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                 }
                 else
                 {
+                    // Reads the value from the matching row of the cut list.
                     try silent
                     {
                         const cutlist = getAttribute(context, {
@@ -554,6 +649,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                     }
                 }
 
+                // Stores the value in a variable.
                 if (attribute == undefined)
                 {
                     attribute = "No attribute found.";
@@ -572,6 +668,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                 }
             }
         }
+        // Sets the identity of an entity.
         else if (definition.operation == OperationEnum.IDENTITY)
         {
             if (!isGet)
@@ -595,6 +692,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
                 // reportFeatureInfo(context, id, "In FeatureScript, use qNamed(\"yourIdentity\") to retreive the part with the identity you set. ");
             }
         }
+        // Gets the transient ids of the entities.
         else if (definition.operation == OperationEnum.TRANSIENT_ID)
         {
             if (!isGet)
@@ -616,6 +714,7 @@ export const property = defineFeature(function(context is Context, id is Id, def
             }
         }
 
+        // Builds the name shown in the feature list.
         const operationName = switch (definition.operation) {
                     OperationEnum.PROPERTY : "- Property",
                     OperationEnum.ATTRIBUTE : "- Attribute",
@@ -641,10 +740,18 @@ export const property = defineFeature(function(context is Context, id is Id, def
                 });
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets each enabled property on the selected entities.
+ *
+ * @param definition {map} : Feature definition with the entities and the property inputs.
+ */
 function setPropertiesFunction(context is Context, id is Id, definition is map)
 {
     reportFeatureInfo(context, id, "TIP:  Right click on an input to convert to expression.  This will let you use variables.");
 
+    // Each property is only set when its checkbox is on.
     if (definition.nameBool)
     {
         setProperty(context, {
@@ -774,7 +881,7 @@ function setPropertiesFunction(context is Context, id is Id, definition is map)
                 });
     }
 
-    // Read only..
+    // Read only.
     // if (definition.revisionBool)
     // {
     //     setProperty(context, {
@@ -826,8 +933,16 @@ function setPropertiesFunction(context is Context, id is Id, definition is map)
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds a checkbox and value inputs for each property that can be set.
+ *
+ * @param definition {map} : Feature definition.
+ */
 export predicate SetPropertyPredicate(definition)
 {
+    // Name parameters.
     annotation { "Name" : "Name" }
     definition.nameBool is boolean;
 
@@ -840,6 +955,7 @@ export predicate SetPropertyPredicate(definition)
         }
     }
 
+    // Material parameters.
     annotation { "Name" : "Material" }
     definition.materialBool is boolean;
 
@@ -858,6 +974,7 @@ export predicate SetPropertyPredicate(definition)
         }
     }
 
+    // Appearance parameters.
     annotation { "Name" : "Appearance" }
     definition.appearanceBool is boolean;
 
@@ -873,6 +990,7 @@ export predicate SetPropertyPredicate(definition)
         }
     }
 
+    // Description and part number parameters.
     annotation { "Name" : "Description" }
     definition.descriptionBool is boolean;
 
@@ -897,6 +1015,7 @@ export predicate SetPropertyPredicate(definition)
         }
     }
 
+    // Vendor, project and product line parameters.
     annotation { "Name" : "Vendor" }
     definition.vendorBool is boolean;
 
@@ -933,6 +1052,7 @@ export predicate SetPropertyPredicate(definition)
         }
     }
 
+    // Title parameters.
     annotation { "Name" : "Title 1" }
     definition.title1Bool is boolean;
 
@@ -969,6 +1089,7 @@ export predicate SetPropertyPredicate(definition)
         }
     }
 
+    // Mass, BOM and revision management parameters.
     annotation { "Name" : "Mass Override" }
     definition.massOverrideBool is boolean;
 
@@ -1008,7 +1129,7 @@ export predicate SetPropertyPredicate(definition)
         }
     }
 
-    // Read only..
+    // Read only.
     // annotation { "Name" : "Revision" }
     // definition.revisionBool is boolean;
 
@@ -1021,6 +1142,7 @@ export predicate SetPropertyPredicate(definition)
     //     }
     // }
 
+    // Unit of measure parameters.
     annotation { "Name" : "Unit of Measure" }
     definition.unitOfMeasureBool is boolean;
 
@@ -1033,6 +1155,7 @@ export predicate SetPropertyPredicate(definition)
         }
     }
 
+    // Custom property parameters.
     annotation { "Name" : "Custom 1" }
     definition.custom1Bool is boolean;
 
@@ -1079,7 +1202,15 @@ export predicate SetPropertyPredicate(definition)
     }
 }
 
-// Resolve the cutlist column key from the enum, or the user-typed string when "Custom" is selected.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the cut list column key, which is the typed name when the attribute is custom.
+ *
+ * @param definition {map} : Feature definition with the keys cutlistAttribute and customCutlistAttribute.
+ *
+ * @return {string} : Returns the column key.
+ */
 function resolveCutlistColumnName(definition is map) returns string
 {
     if (definition.cutlistAttribute == FrameCutlistEnum.Custom)
@@ -1089,11 +1220,23 @@ function resolveCutlistColumnName(definition is map) returns string
     return enumToCutlistColumnName[definition.cutlistAttribute];
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the cut list cell of the row that contains an entity.
+ *
+ * @param cutlist {map} : Cut list attribute with a table of rows.
+ * @param query {query} : Entity to find in the rows.
+ * @param columnName {string} : Column key of the cell.
+ *
+ * @return {string} : Returns the cell value, or undefined if no row matches.
+ */
 function getValueFromCutlist(context, cutlist, query is Query, columnName is string)
 {
     const rows = cutlist.table.rows;
     const rowCount = size(rows);
 
+    // Loops through the rows to find the one containing the entity.
     for (var i = 0; i < rowCount; i += 1)
     {
         const row = rows[i];
@@ -1106,10 +1249,23 @@ function getValueFromCutlist(context, cutlist, query is Query, columnName is str
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the cut list with a new value in the row that contains an entity. Throws if no row matches.
+ *
+ * @param cutlist {map} : Cut list attribute with a table of rows.
+ * @param query {query} : Entity to find in the rows.
+ * @param columnName {string} : Column key of the cell.
+ * @param newValue {string} : Value to write.
+ *
+ * @return {map} : Returns the updated cut list.
+ */
 function setValueInCutlist(context, cutlist, query is Query, columnName is string, newValue)
 {
     const rowCount = size(cutlist.table.rows);
 
+    // Loops through the rows and writes to the first one containing the entity.
     for (var i = 0; i < rowCount; i += 1)
     {
         if (!isQueryEmpty(context, qIntersection([query, cutlist.table.rows[i].entities])))
@@ -1123,6 +1279,7 @@ function setValueInCutlist(context, cutlist, query is Query, columnName is strin
 }
 
 
+// Cut list column key for each option.
 const enumToCutlistColumnName =
 {
         FrameCutlistEnum.Item : "Item",
@@ -1136,6 +1293,14 @@ const enumToCutlistColumnName =
 
 
 // By lana from Onshape.
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the parts of an id joined with periods.
+ *
+ * @return {string} : Returns the joined string.
+ */
 function toIdentity(id is Id) returns string
 {
     var out is string = id[0];
@@ -1146,9 +1311,19 @@ function toIdentity(id is Id) returns string
     return out;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the defaults and visibility of the query finder parameters of every operation.
+ *
+ * @param definition {map} : Definition after the edit.
+ * @param oldDefinition {map} : Definition before the edit.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 function setQFinderDefaults(context is Context, definition is map, oldDefinition is map)
 {
-    // property
+    // Property.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showFilterEntities" : true,
@@ -1245,11 +1420,25 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the query finder parameters, reads the current value for a get action and fills the identity value.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters set by the user.
+ * @param clickedButton {string} : Id of the button that was clicked.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map, clickedButton is string) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
     definition = setQFinderDefaults(context, definition, oldDefinition);
 
+    // A get action reads the value while the dialog is edited.
     if (definition.action == ActionEnum.GET)
     {
         if (definition.operation == OperationEnum.PROPERTY)
@@ -1265,6 +1454,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
 
             definition.propertyData = getProperty(context, propertyDef);
 
+            // Prints the value of one fixed custom property.
             try
             {
                 var test = getProperty(context, {

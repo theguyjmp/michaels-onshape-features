@@ -12,9 +12,18 @@ import(path : "onshape/std/geometry.fs", version : "1521.0");
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
+// Imports an icon.
 icon::import(path : "21abc3b4b8f40d72983d8e63", version : "2aa7774e97bb1ea00dfb15a1");
+// Imports the measuring function used by the reference entry methods.
 export import(path : "c7c08274a0d273b9a5f5b47d/0e2196c32b0b5b68264fb055/f0868abba1da15c8f6e98137", version : "e4fb18949b9851941fef2cd4");
 
+/**
+ * Enum for how the hole and shelf positions are entered.
+ *
+ * @value MANUAL : Manual.
+ * @value REFERENCE : Reference.
+ * @value EQUAL : Equal.
+ */
 export enum entryMethod
 {
     annotation { "Name" : "Manual" }
@@ -35,6 +44,7 @@ annotation {
 export const Shelves = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Hole parameters.
         annotation { "Group Name" : "Hole Settings", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Hole diameter" }
@@ -50,6 +60,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
             isLength(definition.fromBack, { (inch) : [0, 2, 1e5] } as LengthBoundSpec);
         }
 
+        // Shelf parameters.
         annotation { "Group Name" : "Shelf Settings", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Shelf thickness" }
@@ -80,16 +91,19 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
         // annotation { "Name" : "Collapse groups" }
         // definition.collapse is boolean;
 
+        // Shelf group list parameters.
         annotation { "Name" : "Instances", "Item name" : "Shelves & holes", "Item label template" : "Shelves & holes", "UIHint" : UIHint.COLLAPSE_ARRAY_ITEMS }
         definition.groups is array;
         for (var group in definition.groups)
         {
+            // Selection parameters.
             annotation { "Name" : "Side faces (Left then right)", "Filter" : EntityType.FACE, "MaxNumberOfPicks" : 2 }
             group.sideFaces is Query;
 
             annotation { "Name" : "Merge scope", "Filter" : EntityType.BODY, "MaxNumberOfPicks" : 2 }
             group.mergeScope is Query;
 
+            // Entry method parameters.
             annotation { "Name" : "Entry method", "UIHint" : UIHint.HORIZONTAL_ENUM }
             group.entryMethod is entryMethod;
 
@@ -122,6 +136,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                 }
             }
 
+            // Manual spacing parameters.
             if (group.entryMethod == entryMethod.MANUAL)
             {
                 annotation { "Name" : "Hole spacing" }
@@ -132,6 +147,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
 
             }
 
+            // Quantity and pin parameters.
             if (group.entryMethod != entryMethod.EQUAL)
             {
                 annotation { "Name" : "Hole quantity" }
@@ -144,6 +160,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                 isInteger(group.shelfSpacing, { (unitless) : [1, 3, 5000] } as IntegerBoundSpec);
             }
 
+            // Shelf quantity and spacing override parameters.
             annotation { "Name" : "Shelf quantity" }
             isInteger(group.shelfQty, { (unitless) : [1, 3, 5000] } as IntegerBoundSpec);
 
@@ -157,12 +174,14 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
             }
         }
 
+        // Link to CADSharp.
         cadsharpUrlPredicate(definition);
     }
     {
 
         const nosingDepth = definition.nosing ? definition.nosingDepth : 0 * inch;
 
+        // Creates a vertical line that gives the patterns their direction.
         var bodiesToDelete;
         const verticalLine = opFitSpline(context, id + "fitSpline1", {
                     "points" : [
@@ -174,6 +193,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
 
         bodiesToDelete = verticalEdge;
 
+        // Loops through each shelf group. A group that fails is skipped.
         for (var i = 0; i < size(definition.groups); i += 1)
         {
             try
@@ -181,6 +201,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
 
                 const sideFaces = evaluateQuery(context, definition.groups[i].sideFaces);
 
+                // Measures the box of the side faces in the plane of the first one.
                 const evalPlane = evFaceTangentPlane(context, {
                             "face" : sideFaces[0],
                             "parameter" : vector(0.5, 0.5)
@@ -198,12 +219,14 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                 const bboxY = bbox.maxCorner[1] - bbox.minCorner[1];
                 const bboxZ = bbox.maxCorner[2] - bbox.minCorner[2];
 
+                // Hole and shelf positions, which depend on the entry method.
                 var holeSpacing;
                 var distanceFromBottom;
                 var holeQty;
                 var firstShelf;
                 var shelfSpacing;
 
+                // Takes the values as entered.
                 if (definition.groups[i].entryMethod == entryMethod.MANUAL)
                 {
                     holeSpacing = definition.groups[i].spacing;
@@ -212,6 +235,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                     firstShelf = definition.groups[i].firstShelf - 1;
                     shelfSpacing = definition.groups[i].shelfSpacing;
                 }
+                // Measures the distance between the references and from the lower one to the bottom of the side face.
                 if (definition.groups[i].entryMethod == entryMethod.REFERENCE || definition.groups[i].entryMethod == entryMethod.EQUAL)
                 {
                     var distanceBetween = measuringFunctionPascoe(id, context, i, definition.groups[i].referenceEntities, true);
@@ -228,6 +252,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                                     "side1" : bottomPlane
                                 }).distance; // measuringFunctionPascoe(id, context, i, qUnion([bottomReference, bottomEdge]), true);
 
+                    // Spaces the holes evenly between the two references.
                     if (definition.groups[i].entryMethod == entryMethod.REFERENCE)
                     {
                         holeSpacing = distanceBetween / (definition.groups[i].holeQtyBetweenReferences - 1);
@@ -236,6 +261,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                         firstShelf = definition.groups[i].firstShelf - 1;
                         shelfSpacing = definition.groups[i].shelfSpacing;
                     }
+                    // Spaces the shelves equally between the two references.
                     if (definition.groups[i].entryMethod == entryMethod.EQUAL)
                     {
                         var nosingDifference = definition.nosing ? definition.nosingHeight - definition.shelfThickness : 0 * inch;
@@ -248,6 +274,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                         firstShelf = definition.groups[i].holesBelow;
                         holeQty = (shelfSpacing / holeSpacing) * (definition.groups[i].shelfQty - 1) + 1 + definition.groups[i].holesBelow + definition.groups[i].holesAbove;
 
+                        // Places a single shelf in the middle with its own hole spacing.
                         if (definition.groups[i].overrideHoleSpacing && definition.groups[i].shelfQty == 1)
                         {
                             holeSpacing = definition.groups[i].equalSingleHoleSpacing;
@@ -264,6 +291,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
 
                 }
 
+                // Sketches the two pin holes, the shelf profile and the optional nosing profile.
                 const sketchEntities = newSketchOnPlane(context, id + i + "sketch1", {
                             "sketchPlane" : evalPlane
                         });
@@ -296,10 +324,12 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                 }
 
                 skSolve(sketchEntities);
+                // The smallest sketch regions are the holes and the rest form the shelf.
                 const sketchItems = qCreatedBy(id + i + "sketch1", EntityType.FACE);
                 var sketchedCircles = qSmallest(sketchItems);
                 var sketchedRectangle = qSubtraction(sketchItems, sketchedCircles);
 
+                // Extrudes the hole pins into both sides.
                 opExtrude(context, id + i + "extrude1", {
                             "entities" : sketchedCircles,
                             "direction" : -evalPlane.normal,
@@ -309,6 +339,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                             "startDepth" : bboxZ + definition.depth
                         });
 
+                // Extrudes the shelf across the opening, leaving the side clearance.
                 opExtrude(context, id + i + "extrude2", {
                             "entities" : sketchedRectangle,
                             "direction" : evalPlane.normal,
@@ -318,18 +349,21 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                             "startDepth" : -definition.sideClearance
                         });
 
+                // Cuts the holes into the merge scope.
                 opBoolean(context, id + i + "boolean1", {
                             "tools" : qCreatedBy(id + i + "extrude1", EntityType.BODY),
                             "targets" : definition.groups[i].mergeScope,
                             "operationType" : BooleanOperationType.SUBTRACTION
                         });
 
+                // Sets the appearance of the shelf.
                 setProperty(context, {
                             "entities" : qCreatedBy(id + i + "extrude2", EntityType.BODY),
                             "propertyType" : PropertyType.APPEARANCE,
                             "value" : color(1, 1, 1)
                         });
 
+                // Gets the hole faces to pattern.
                 const holeFaces = qCreatedBy(id + i + "boolean1", EntityType.FACE);
 
                 var transforms = [];
@@ -343,6 +377,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                     instanceNames = append(instanceNames, "face" ~ k);
                 }
 
+                // Patterns the holes and the shelf upwards.
                 linearPattern(context, id + i + "linearPattern1", {
                             "patternType" : PatternType.FACE,
                             "faces" : holeFaces,
@@ -361,6 +396,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
                             "instanceCount" : definition.groups[i].shelfQty
                         });
 
+                // Marks the sketch edges for deletion.
                 bodiesToDelete = qUnion([bodiesToDelete, qCreatedBy(id + i + "sketch1", EntityType.EDGE)]);
 
             }
@@ -369,6 +405,7 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
             }
         }
 
+        // Deletes the helper geometry.
         opDeleteBodies(context, id + "deleteBodies1", {
                     "entities" : bodiesToDelete
                 });
@@ -376,6 +413,18 @@ export const Shelves = defineFeature(function(context is Context, id is Id, defi
     });
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Fills each empty merge scope with the owner bodies of the side faces.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters set by the user.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function autoSection(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
@@ -387,6 +436,7 @@ export function autoSection(context is Context, id is Id, oldDefinition is map, 
             // if (oldDefinition == {}) // Only do anything on preselection /////////////////
             // return definition;
 
+            // Only fills groups that have no merge scope yet.
             if (size(evaluateQuery(context, definition.groups[i].mergeScope)) == 0)
             {
 

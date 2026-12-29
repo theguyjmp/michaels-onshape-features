@@ -4,6 +4,7 @@ FeatureScript 2985;
 // See the LICENSE tab for the license text.
 // Copyright (c) 2013-Present Onshape Inc.
 
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2985.0");
 
 import(path : "onshape/std/booleanoperationtype.gen.fs", version : "2985.0");
@@ -16,11 +17,21 @@ import(path : "onshape/std/frameUtils.fs", version : "2985.0");
 import(path : "onshape/std/manipulator.fs", version : "2985.0");
 
 
+// Imports the feature icon.
 icon::import(path : "965d3cfe9a2f779cccfc788b", version : "914eff3ad630a20a4291337c");
+// Imports the query finder functions.
 export import(path : "c7c08274a0d273b9a5f5b47d/428044aea156e30f43a38edf/0abb9be049d15f1839c40841", version : "222ae82e6f1a0410eb2aa619");
+// Imports the standard frame trim feature.
 FT::import(path : "onshape/std/frameTrim.fs", version : "2985.0"); // import(path : "12312312345abcabcabcdeff/e853166c6cf3ffcdc59d62fb/0097cdbf0e6bb877a03bb6a9", version : "0a6de7a36e7187ec3b9e58c1");
 
-/** @internal */
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Enum for how frames are trimmed.
+ *
+ * @value FACE : Trim against faces or bodies.
+ * @value GROUP : Ordered trim of frame groups.
+ */
 export enum FrameTrimType
 {
     annotation { "Name" : "Face" }
@@ -29,6 +40,12 @@ export enum FrameTrimType
     GROUP
 }
 
+/**
+ * Enum for the type of trim tool.
+ *
+ * @value BODY : Trim with bodies.
+ * @value FACE : Trim with faces.
+ */
 export enum BodyTrimType
 {
     annotation { "Name" : "Body" }
@@ -38,6 +55,14 @@ export enum BodyTrimType
 }
 
 // By Konst.
+
+/**
+ * Enum for which tool faces are offset.
+ *
+ * @value INCLUDE : Offset only the selected faces.
+ * @value EXCLUDE : Offset all faces except the selected ones.
+ * @value EXLUDE_PLANE_PARALLEL : Offset all faces except those parallel to the selected plane.
+ */
 export enum ToolFaceMode
 {
     annotation { "Name" : "Include" }
@@ -54,9 +79,7 @@ export const DISABLE = "disableQueryFinder";
 export const SUFFIX_TARGETS = "targets";
 export const SUFFIX_TOOL = "tool";
 export const SUFFIX_BODY_TOOLS = "bodyTools";
-/**
- * Trim frames against faces, or perform an ordered trim of frame groups.
- */
+// Trim frames against faces, or perform an ordered trim of frame groups.
 annotation {
         "Feature Type Name" : "Frame trim+",
         "Icon" : icon::BLOB_DATA,
@@ -66,9 +89,11 @@ annotation {
 export const frameTrimPlus = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Query finder switch.
         annotation { "Name" : "Dissable query finders", "Default" : false, "UIHint" : [UIHint.ALWAYS_HIDDEN, UIHint.UNCONFIGURABLE] }
         definition[DISABLE] is boolean;
 
+        // Trim tool type.
         annotation { "Name" : "Trim Type", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.bodyTrimType is BodyTrimType;
 
@@ -80,6 +105,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
                 }
         definition.trimType is FrameTrimType;
 
+        // Frame groups for an ordered trim.
         if (definition.trimType == FrameTrimType.GROUP)
         {
             annotation {
@@ -105,6 +131,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
         }
         else
         {
+            // Frames to trim.
             annotation {
                         "Name" : "Parts or composite frames to trim",
                         "Filter" : (EntityType.BODY && BodyType.SOLID) || BodyType.COMPOSITE,
@@ -115,6 +142,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
             if (!definition[DISABLE])
                 QFinderPredicate(definition, SUFFIX_TARGETS, "Targets");
 
+            // Face tool options.
             if (definition.bodyTrimType == BodyTrimType.FACE)
             {
                 annotation {
@@ -152,6 +180,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
                 annotation { "Name" : "Keep both sides" }
                 definition.keepBothSides is boolean;
             }
+            // Body tool options.
             else if (definition.bodyTrimType == BodyTrimType.BODY)
             {
                 annotation { "Name" : "Bodies or composites to trim to", "Filter" : EntityType.BODY ||
@@ -194,6 +223,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
                 // end
             }
 
+            // General options.
             annotation { "Name" : "Keep tools", "Default" : true }
             definition.keepTools is boolean;
 
@@ -211,9 +241,11 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
         }
     }
     {
+        // Does nothing while suppressed.
         if (definition.suppressed)
             return;
 
+        // Adds the query finder results to the selections.
         if (!definition[DISABLE])
         {
             definition.targets = qUnion([definition.targets, QFinderFunction(context, definition, SUFFIX_TARGETS)]);
@@ -271,6 +303,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
         // end
 
 
+        // Replaces composite targets with the bodies they contain.
         const compositeTargets = qBodyType(definition.targets, BodyType.COMPOSITE);
         if (!isQueryEmpty(context, compositeTargets))
         {
@@ -279,6 +312,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
             definition.targets = qUnion([definition.targets, bodiesInComposite]);
         }
 
+        // Collects the targets.
         const allTargets = evaluateQuery(context, definition.targets);
         var targetsToKeep = qNothing();
         var validTargets = evaluateQuery(context, definition.targets);
@@ -291,25 +325,27 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
             }
             catch (e)
             {
-                // Skip this frame if attribute data cannot be retrieved (e.g., missing cap faces)
+                // Skip this frame if attribute data cannot be retrieved (e.g., missing cap faces).
                 reportFeatureInfo(context, id, "WARNING: Skipping frame due to missing or invalid end cap attributes.");
             }
         }
 
         // Re-evaluate targets only for those that passed attribute check.
         definition.targets = targetsToKeep;
-        // TrackingTargets is now built from the filtered list of targetsToKeep
+        // TrackingTargets is now built from the filtered list of targetsToKeep.
         const trackingTargets = mapArray(evaluateQuery(context, definition.targets), function(target)
             {
                 return qUnion(target, startTracking(context, target));
             });
 
+        // Runs the trim.
         switch (definition.trimType)
             {
                     FrameTrimType.GROUP : groupTrim(context, id, definition),
                     FrameTrimType.FACE : faceTrim(context, id, definition)
                 };
 
+        // Deletes the tool copies, and the tools when they are not kept.
         const toDelete = qUnion(qCreatedBy(id + "copyToolsToOffset", EntityType.BODY), definition.keepTools ? qNothing() : definition.originalBodyTools);
         if (!isQueryEmpty(context, toDelete))
         {
@@ -318,6 +354,7 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
                     });
         }
 
+        // Offsets the imprinted faces of the targets back.
         if (definition.bodyTrimType == BodyTrimType.BODY && definition.offsetToolFaces)
         {
             const targetFacesToOffset = evaluateQuery(context, definition.toolFacesToOffsetBack /*->qOwnedByBody(definition.targets)*/)->qUnion();
@@ -336,16 +373,30 @@ export const frameTrimPlus = defineFeature(function(context is Context, id is Id
             flipTrim : false
         });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Performs the ordered trim of frame groups.
+ *
+ * @param definition {map} : The feature definition.
+ */
 function groupTrim(context is Context, id is Id, definition is map)
 {
 
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Subtracts the body tools from the targets and reapplies the frame attributes to the results.
+ *
+ * @param definition {map} : The feature definition. Uses bodyTrimType, targets and bodyTools.
+ */
 function faceTrim(context is Context, id is Id, definition is map)
 {
     if (definition.bodyTrimType == BodyTrimType.BODY)
     {
-        // Get the list of targets and attributes from the context (filtered in main function)
+        // Get the list of targets and attributes from the context (filtered in main function).
         const allTargets = evaluateQuery(context, definition.targets);
         // Recapture attributes and tracking targets from the context for use in the loop.
         var beamEndAttributes = [];
@@ -407,16 +458,26 @@ function faceTrim(context is Context, id is Id, definition is map)
     }
 }
 
-// Helper to handle the attribute logic for a boolean operation without deletion.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Reapplies frame attributes to the bodies left of one trimmed frame, without deleting the originals.
+ * Sliver bodies are deleted if that option is on.
+ *
+ * @param trackedTarget {query} : Tracking query of the trimmed frame.
+ * @param trimId {Id} : The id of the boolean operation.
+ * @param beamEndAttributes {map} : The end attribute data recorded before trimming.
+ * @param definition {map} : The feature definition. Uses deleteSliverFaces.
+ */
 function handleOneBooleanResult(context is Context, id is Id, trackedTarget is Query, trimId is Id, beamEndAttributes is map, definition is map)
 {
-    // Evaluate the tracked target to get all resulting bodies (which may be one or more segments)
+    // Evaluate the tracked target to get all resulting bodies (which may be one or more segments).
     const allResultingBodies = evaluateQuery(context, trackedTarget);
     const sliverId = getUnstableIncrementingId(id + "sliverDelete");
     // Iterate over all resulting segments and apply attributes.
     for (var body in allResultingBodies)
     {
-        // Find faces on this resulting body that were created by the boolean operation (trimId)
+        // Find faces on this resulting body that were created by the boolean operation (trimId).
         const createdFaces = qIntersection([qOwnedByBody(body, EntityType.FACE), qCreatedBy(trimId, EntityType.FACE)]);
         // Reapply attributes to the faces of this body.
         reapplyAttributes(context, id, definition, body, createdFaces, beamEndAttributes);
@@ -451,7 +512,15 @@ function handleOneBooleanResult(context is Context, id is Id, trackedTarget is Q
     }
 }
 
-// Custom function to safely set frame attributes with a fallback heuristic.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets a frame topology attribute, falling back to reapplyNearest if that fails.
+ *
+ * @param faces {query} : The faces to attribute.
+ * @param attributes {FrameTopologyAttribute} : The attribute to set.
+ * @param beamAttributes {map} : The end attribute data.
+ */
 function trySetFrameTopologyAttribute(context is Context, id is Id, faces is Query, attributes is FrameTopologyAttribute, beamAttributes is map)
 {
     // 1. Try the standard set attribute operation silently.
@@ -469,14 +538,15 @@ function trySetFrameTopologyAttribute(context is Context, id is Id, faces is Que
     reapplyNearest(context, id, createdUnattributedFacesQuery, createdUnattributedFacesQuery, beamAttributes);
 }
 
-// =================================================================================
-// COPIED FRAME ATTRIBUTE AND UTILITY LOGIC FROM ORIGINAL FEATURE
-// =================================================================================
+// Copied frame attribute and utility logic from original feature {
 
 /**
- * @internal
- * Removes all frame topology attributes from the faces of the provided bodies.
- * This is used to gracefully handle frames that fail the attribute reapplication process.
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the faces of the bodies that carry frame attributes, to strip them.
+ * Used to gracefully handle frames that fail the attribute reapplication process.
+ *
+ * @param bodies {query} : The bodies.
  */
 function stripAllFrameAttributes(context is Context, bodies is Query)
 {
@@ -485,13 +555,28 @@ function stripAllFrameAttributes(context is Context, bodies is Query)
                 qOwnedByBody(bodies, EntityType.FACE),
                 qFrameAllFaces(bodies)
             ]);
-    // If any attributed faces are found, remove their attributes
+// If any attributed faces are found, remove their attributes.
     // if (!isQueryEmpty(context, allAttributedFaces))
     // {
     //     removeFrameTopologyAttribute(context, allAttributedFaces);
     // }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Records the start and end cap attributes and bounding boxes of a frame.
+ * Fails if a cap face is missing.
+ *
+ * @param target {query} : The frame body.
+ *
+ * @return {{
+ *              @field startAttribute {FrameTopologyAttribute} : Attribute of the start cap.
+ *              @field endAttribute {FrameTopologyAttribute} : Attribute of the end cap.
+ *              @field startBB {Box3d} : Box of the start faces.
+ *              @field endBB {Box3d} : Box of the end faces.
+ * }}
+ */
 function getBeamEndAttributeData(context is Context, target is Query) returns map
 {
     const startFaces = evaluateQuery(context, qFrameStartFace(target));
@@ -520,6 +605,16 @@ function getBeamEndAttributeData(context is Context, target is Query) returns ma
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Restores the start and end cap attributes on the faces a trim created.
+ *
+ * @param definition {map} : The feature definition.
+ * @param beam {query} : The trimmed frame body.
+ * @param createdFacesQuery {query} : The faces created by the trim.
+ * @param beamAttributes {map} : The end attribute data.
+ */
 function reapplyAttributes(context is Context, id is Id, definition is map, beam is Query, createdFacesQuery is Query, beamAttributes is map)
 {
     // Only reapply attributes to created faces.
@@ -558,9 +653,9 @@ function reapplyAttributes(context is Context, id is Id, definition is map, beam
 
     if (hasStartFaces != hasEndFaces)
     {
-        // This means one and only one side exists so reapply the missing
-        // one of these reapplyMissing calls will early exit
-        // the other will apply the 'opposite' attributes to all new faces
+        // This means one and only one side exists so reapply the missing one.
+        // One of these reapplyMissing calls will early exit,
+        // the other will apply the 'opposite' attributes to all new faces.
         // NB: create new queries because attribution may have changed model state.
         const startFaceQuery = qFrameStartFace(beam);
         const endFaceQuery = qFrameEndFace(beam);
@@ -589,7 +684,7 @@ function reapplyAttributes(context is Context, id is Id, definition is map, beam
     if (!hasStartFaces && !hasEndFaces)
     {
         // There is no preexisting cap information to work from at either end.
-        // the final heuristic is to reapply the attributes based on proximity to previously attributed faces.
+        // The final heuristic is to reapply the attributes based on proximity to previously attributed faces.
         const allAttributedFacesQuery = qFrameAllFaces(beam);
         const allUnattributedFacesQuery = qSubtraction(qOwnedByBody(beam, EntityType.FACE), allAttributedFacesQuery);
         const createdUnattributedFacesQuery = qSubtraction(createdFacesQuery, allAttributedFacesQuery);
@@ -597,6 +692,16 @@ function reapplyAttributes(context is Context, id is Id, definition is map, beam
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Flood fills an attribute from a seed face across the adjacent candidate faces.
+ *
+ * @param seedFace {query} : The face to start from.
+ * @param candidateFaces {query} : The faces the flood may cover.
+ * @param attributesToReapply {FrameTopologyAttribute} : The attribute to set.
+ * @param beamAttributes {map} : The end attribute data.
+ */
 function reapplyFlood(context is Context, id is Id, seedFace is Query, candidateFaces is Query, attributesToReapply is FrameTopologyAttribute, beamAttributes is map)
 {
     const clusteredFaces = qUnion(clusterByAdjacency(context, seedFace, [], candidateFaces));
@@ -607,6 +712,17 @@ function reapplyFlood(context is Context, id is Id, seedFace is Query, candidate
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Applies an end attribute to the created faces if no face carries it yet.
+ *
+ * @param beam {query} : The trimmed frame body.
+ * @param attributedFaces {query} : Faces already carrying the attribute.
+ * @param createdFaces {query} : The faces to attribute.
+ * @param attributesToReapply {FrameTopologyAttribute} : The attribute to set.
+ * @param beamAttributes {map} : The end attribute data.
+ */
 function reapplyMissing(context is Context, id is Id, beam is Query, attributedFaces is Query, createdFaces is Query, attributesToReapply is FrameTopologyAttribute, beamAttributes is map)
 {
     // Early exit if attributed faces exist.
@@ -615,16 +731,27 @@ function reapplyMissing(context is Context, id is Id, beam is Query, attributedF
         return;
     }
 
-    // NB: All faces created by this operation as needing re-attribution.
+    // NB: All faces created by this operation are treated as needing re-attribution.
     // Use the custom setter with fallback.
     trySetFrameTopologyAttribute(context, id, createdFaces, attributesToReapply, beamAttributes);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Collects the candidate faces connected to a seed face by a depth first search.
+ *
+ * @param seedFace {query} : The face to start from.
+ * @param clusterFaces {array} : Faces already visited.
+ * @param candidateFaces {query} : The faces that may be collected.
+ *
+ * @return {array} : Array of face queries reached from the seed, not including the seed.
+ */
 function clusterByAdjacency(context is Context, seedFace is Query, clusterFaces is array, candidateFaces is Query) returns array
 {
-    // Gather all faces adjacent to seedFace
-    // Only consider the faces in the candidateFaces set
-    // Remove faces already in the cluster (no backtracking)
+    // Gather all faces adjacent to seedFace.
+    // Only consider the faces in the candidateFaces set.
+    // Remove faces already in the cluster (no backtracking).
     var childFacesQuery = qAdjacent(seedFace, AdjacencyType.EDGE, EntityType.FACE);
     childFacesQuery = qIntersection(childFacesQuery, candidateFaces);
     childFacesQuery = qSubtraction(childFacesQuery, qUnion(clusterFaces));
@@ -634,7 +761,7 @@ function clusterByAdjacency(context is Context, seedFace is Query, clusterFaces 
     var returnedFaces = childFaces;
     for (var childFace in childFaces)
     {
-        // recursive call (depth first search)
+        // Recursive call (depth first search).
         const childClusterFaces = clusterByAdjacency(context, childFace, clusterFaces, candidateFaces);
         // Prevent backtracking.
         clusterFaces = concatenateArrays([clusterFaces, childClusterFaces]);
@@ -644,9 +771,19 @@ function clusterByAdjacency(context is Context, seedFace is Query, clusterFaces 
     return returnedFaces;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Groups the new faces into one or two connected clusters and gives each the end attribute that is closest.
+ *
+ * @param createdFacesQuery {query} : The created faces without attributes.
+ * @param candidateFaceQuery {query} : The faces a cluster may cover.
+ * @param beamAttributes {map} : The end attribute data.
+ */
 function reapplyNearest(context is Context, id is Id, createdFacesQuery is Query, candidateFaceQuery is Query, beamAttributes is map)
 {
     verify(!isQueryEmpty(context, createdFacesQuery), ErrorStringEnum.FRAME_CANDIDATE_FACES);
+    // Grows the first cluster.
     const allCreatedFaces = evaluateQuery(context, createdFacesQuery);
     const firstFace = allCreatedFaces[0];
     const firstCluster = append(clusterByAdjacency(context, firstFace, [firstFace], candidateFaceQuery), firstFace);
@@ -690,6 +827,20 @@ function reapplyNearest(context is Context, id is Id, createdFacesQuery is Query
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Chooses the end attribute whose original bounding box is closest to some faces.
+ *
+ * @param faceQuery {query} : The faces.
+ * @param beamAttributes {map} : The end attribute data.
+ *
+ * @return {{
+ *              @field distance {length} : Distance to the chosen end, or undefined.
+ *              @field attribute {FrameTopologyAttribute} : The chosen attribute.
+ *              @field other {FrameTopologyAttribute} : The attribute of the other end.
+ * }}
+ */
 function getCloserAttribute(context is Context, faceQuery is Query, beamAttributes is map) returns map
 {
     const minDistanceToStart = getMinDistanceToBBExtents(context, faceQuery, beamAttributes.startBB);
@@ -707,8 +858,8 @@ function getCloserAttribute(context is Context, faceQuery is Query, beamAttribut
     }
     else
     {
-        // Handles undefined and minDistanceToEnd cases
-        // if the min distances are undefined, then there is insufficient information so either choice is valid
+        // Handles undefined and minDistanceToEnd cases.
+        // If the min distances are undefined, then there is insufficient information so either choice is valid.
         return {
                 "distance" : minDistanceToEnd,
                 "attribute" : beamAttributes.endAttribute,
@@ -719,6 +870,16 @@ function getCloserAttribute(context is Context, faceQuery is Query, beamAttribut
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the smaller of the distances from some faces to the two extreme corners of a box.
+ *
+ * @param faceQuery {query} : The faces.
+ * @param bb {Box3d} : The box.
+ *
+ * @return {length} : The distance, or undefined if it cannot be evaluated.
+ */
 function getMinDistanceToBBExtents(context is Context, faceQuery is Query, bb is Box3d)
 {
     try silent
@@ -736,11 +897,19 @@ function getMinDistanceToBBExtents(context is Context, faceQuery is Query, bb is
     return undefined;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Fails if a start cap face of a frame is adjacent to an end cap face.
+ *
+ * @param createdFaces {query} : Not used.
+ * @param beam {query} : The frame body.
+ */
 function validateBeamAttributes(context is Context, createdFaces is Query, beam is Query)
 {
     // A well-formed beam cannot have end caps adjacent to one another.
-    // a "lengthwise split" would create a face that touches both start and end cap faces.
-    // an incorrect floodfill would also do it.
+    // A "lengthwise split" would create a face that touches both start and end cap faces.
+    // An incorrect floodfill would also do it.
     // This forces a bad frametrim to error immediately which is easier to find and fix.
     try
     {
@@ -758,12 +927,18 @@ function validateBeamAttributes(context is Context, createdFaces is Query, beam 
     }
 }
 
-// =================================================================================
-// END OF COPIED FRAME ATTRIBUTE AND UTILITY LOGIC FROM ORIGINAL FEATURE
-// =================================================================================
+// Copied frame attribute and utility logic from original feature }
+
 
 /**
- * @internal
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the flip option when the flip manipulator is used.
+ *
+ * @param definition {map} : The feature definition.
+ * @param newManipulators {map} : The changed manipulators.
+ *
+ * @return {map} : The updated definition.
  */
 export function frameTrimManipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
@@ -779,6 +954,18 @@ export function frameTrimManipulatorChange(context is Context, definition is map
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the defaults and visibility of the three query finders.
+ *
+ * @param oldDefinition {map} : The previous definition.
+ * @param definition {map} : The feature definition.
+ * @param isCreating {boolean} : Whether the feature is being created.
+ * @param specifiedParameters {map} : Parameters the user has set.
+ *
+ * @return {map} : The updated definition.
+ */
 export function thisEditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     if (!definition[DISABLE])
@@ -871,3 +1058,4 @@ export function thisEditLogic(context is Context, id is Id, oldDefinition is map
 
     return definition;
 }
+

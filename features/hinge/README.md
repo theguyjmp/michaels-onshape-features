@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [hinges.fs](hinges.fs) | 405 | [Hinges (Pascoe)](https://cad.onshape.com/documents/03470f19b529ac9e890a8900/w/f7e8c4b43fecdda07128fd9b/e/121f29b83f989f063a26143b) |
+| [hinges.fs](hinges.fs) | 458 | [Hinges (Pascoe)](https://cad.onshape.com/documents/03470f19b529ac9e890a8900/w/f7e8c4b43fecdda07128fd9b/e/121f29b83f989f063a26143b) |
 
 Tags: [booleans](../../tags/booleans.md) · [curvature_tangency](../../tags/curvature_tangency.md) · [editing_logic](../../tags/editing_logic.md) · [imported_data](../../tags/imported_data.md) · [measuring](../../tags/measuring.md) · [patterns](../../tags/patterns.md) · [transforms](../../tags/transforms.md)
 

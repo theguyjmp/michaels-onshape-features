@@ -12,9 +12,11 @@ import(path : "onshape/std/geometry.fs", version : "1605.0");
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
+// Imports the feature's icon.
 icon::import(path : "2b5dace4796ab224d32d528e", version : "296e72da315ade26112b660f");
 // icon::import(path : "f411903cd26b998e927296aa", version : "8c738b9f1b9ddab6a8fc205f");
 
+// Imports functions for this feature studio.
 export import(path : "c7c08274a0d273b9a5f5b47d/4004933772e36896e90f39bc/f0868abba1da15c8f6e98137", version : "f8c4144ba783d32765d1f0c7");
 export import(path : "c7c08274a0d273b9a5f5b47d/9cc283975b51cc46c93878d1/dac5baeb73168dedecff52b9", version : "44ded57474bda15f5b3c3fbd");
 
@@ -31,6 +33,7 @@ annotation {
 export const slides = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Cabinet parameters.
         annotation { "Name" : "Inside (Left)", "Filter" : EntityType.FACE, "MaxNumberOfPicks" : 1 }
         definition.cabinetSideLeft is Query;
 
@@ -40,6 +43,7 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
         annotation { "Name" : "Bottom entity", "Filter" : EntityType.FACE || EntityType.VERTEX || EntityType.EDGE, "MaxNumberOfPicks" : 1 }
         definition.boundaryBottom is Query;
 
+        // Slide parameters.
         annotation { "Group Name" : "Select slide", "Collapsed By Default" : false }
         {
             annotation { "Name" : "Same studio", "Default" : false }
@@ -69,8 +73,6 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
             }
         }
 
-        //_______________________________________________________________________
-        //
         annotation { "Group Name" : "Suppress by logic", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Suppress by logic (1 or 0)" }
@@ -82,8 +84,8 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
             annotation { "Name" : "Status", "Default" : "Status: Unsuppressed", "UIHint" : [UIHint.READ_ONLY, UIHint.DISPLAY_SHORT] }
             definition.status is string;
         }
-        //_______________________________________________________________________
         
+        // CADSharp link parameters.
         cadsharpUrlPredicate(definition);
     }
     {
@@ -91,6 +93,7 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
         {
             var transformPlanesArray = [];
 
+            // Builds the placement plane from the left face and the bottom entity.
             const face = definition.cabinetSideLeft;
             var topPlane = evFaceTangentPlane(context, {
                     "face" : face,
@@ -105,6 +108,7 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
                             "side1" : definition.boundaryBottom
                         }).distance;
 
+            // Finds the mirror plane halfway between the two sides.
             const halfWidth = measuringFunctionPascoe(id, context, 1, qUnion([definition.cabinetSideLeft, definition.cabinetSideRight]), false) / 2;
             topPlane = plane(planeToWorld3D(topPlane) * vector(0 * inch, -topStartDistance, 0 * inch), topPlane.normal, topPlane.x);
             var mirrorPlane = plane(planeToWorld3D(topPlane) * vector(0 * inch, 0 * inch, halfWidth), topPlane.normal, topPlane.x);
@@ -115,6 +119,7 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
 
             transformPlanesArray = append(transformPlanesArray, p1);
 
+            // Derives the slide parts onto the placement plane.
             var toDelete = 0;
             const otherStudioOrigin = coordSystem(WORLD_ORIGIN, XY_PLANE.x, -XZ_PLANE.normal);
 
@@ -138,6 +143,7 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
             // Mirror
             var mirroredParts = qNothing();
 
+            // Copies the parts, then mirrors the originals to the other side.
             // Copy parts.
             opPattern(context, id + "patternCopy", {
                         "entities" : parts,
@@ -156,6 +162,7 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
             parts = qUnion([parts, mirroredParts]);
 
 
+            // Subtracts the slides from all other solid parts.
             opBoolean(context, id + "boolean1", {
                         "tools" : parts,
                         "targets" : qSubtraction(qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), parts), // qOwnerBody(face),
@@ -163,6 +170,7 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
                         "keepTools" : true
                     });
 
+            // Deletes the derived bodies that are not solids.
             if (toDelete != 0 && !definition.sameStudioBoolean)
             {
                 try silent
@@ -176,9 +184,22 @@ export const slides = defineFeature(function(context is Context, id is Id, defin
 
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Applies the CADSharp URL editing logic and updates the suppression status text.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters the user has specified.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
+
     definition.status = suppressByLogicFunctionPascoe(id, context, definition).status;
 
     return definition;

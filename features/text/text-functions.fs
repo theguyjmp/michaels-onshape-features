@@ -7,9 +7,10 @@
 
 
 FeatureScript 2260;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2260.0");
 
-// CADSharp
+// Imports CADSharp functions.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
 // export import(path : "c7c08274a0d273b9a5f5b47d/16aa9873224c4a0cc2412bfd/6b9d1a8ad65ac54fe2125581", version : "b1c9eb4800a01f8a29c6c12a");
@@ -17,8 +18,18 @@ export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01d
 import(path : "c7c08274a0d273b9a5f5b47d/f89b4047602171084b43cd13/af743c73c677355164494e79", version : "41b9668ee979c27b9ac0cb92");
 export import(path : "12312312345abcabcabcdeff/8e6d551b2d41cf932b1681f6/ec739638f0a117a475a744af", version : "312fee4ee687399466575a10");
 
+// Imports the font setting icon.
 icon::import(path : "8842c738c4b2ed64b2c83a97", version : "2370ac0bd968616284b5a4ef");
 
+/**
+ * Enum for how the text combines with existing geometry.
+ *
+ * @value NEW : Create new bodies.
+ * @value ADD : Add to the merge scope.
+ * @value SUBTRACT : Subtract from the merge scope.
+ * @value INTERSECT : Intersect with the merge scope.
+ * @value SPLIT : Split the faces of the merge scope.
+ */
 export enum BooleanScopeLocal
 {
     annotation { "Name" : "New" }
@@ -33,6 +44,14 @@ export enum BooleanScopeLocal
     SPLIT
 }
 
+/**
+ * Enum for the type of body created.
+ *
+ * @value SKETCH : Sketch.
+ * @value WIRE : Wire.
+ * @value SURFACE : Surface.
+ * @value SOLID : Solid.
+ */
 export enum BodyOptions
 {
     annotation { "Name" : "Sketch" }
@@ -45,6 +64,22 @@ export enum BodyOptions
     SOLID,
 }
 
+/**
+ * Enum for the font of the text.
+ *
+ * @value OpenSans : Open Sans.
+ * @value AllertaStencil : Allerta Stencil.
+ * @value Arimo : Arimo.
+ * @value DroidSansMono : Droid Sans Mono.
+ * @value NotoSans : Noto Sans.
+ * @value NotoSansCJKjp : Noto Sans CJK Japanese.
+ * @value NotoSansCJKkr : Noto Sans CJK Korean.
+ * @value NotoSansCJKsc : Noto Sans CJK Simplified Chinese.
+ * @value NotoSansCJKtc : Noto Sans CJK Traditional Chinese.
+ * @value NotoSerif : Noto Serif.
+ * @value RobotoSlab : Roboto Slab.
+ * @value Tinos : Tinos.
+ */
 export enum FontEnumLocal
 {
     annotation { "Name" : "OpenSans" }
@@ -165,8 +200,14 @@ export enum FontEnumLocal
 //   "z": undefined
 // };
 
+/**
+ * Adds the main parameters of the text feature.
+ *
+ * @param definition {map} : The feature definition.
+ */
 export predicate TextMainPredicatePascoe(definition)
 {
+    // Boolean and body type parameters.
     annotation { "Name" : "Boolean enum", "Default" : BooleanScopeLocal.NEW, "UIHint" : [UIHint.HORIZONTAL_ENUM, UIHint.REMEMBER_PREVIOUS_VALUE] }
     definition.booleanEnum is BooleanScopeLocal;
 
@@ -176,6 +217,7 @@ export predicate TextMainPredicatePascoe(definition)
         definition.bodyOption is BodyOptions;
     }
 
+    // Text and placement parameters.
     annotation { "Name" : "Text (abc)", "Default" : "Words" }
     definition.text is string;
 
@@ -188,6 +230,7 @@ export predicate TextMainPredicatePascoe(definition)
         definition.mergeScope is Query;
     }
 
+    // Depth parameters.
     if (definition.booleanEnum != BooleanScopeLocal.SPLIT)
     {
         annotation { "Name" : "Depth", "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
@@ -198,10 +241,16 @@ export predicate TextMainPredicatePascoe(definition)
     }
 }
 
+/**
+ * Adds the font settings parameters of the text feature.
+ *
+ * @param definition {map} : The feature definition.
+ */
 export predicate TextSettingsPredicatePascoe(definition)
 {
     annotation { "Group Name" : "Font Settings", "Collapsed By Default" : true }
     {
+        // Font parameters.
         annotation { "Name" : "Text height", "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
         isLength(definition.textHeight, LENGTH_BOUNDS);
 
@@ -214,6 +263,7 @@ export predicate TextSettingsPredicatePascoe(definition)
         annotation { "Name" : "Italic", "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
         definition.italic is boolean;
 
+        // Mirror parameters.
         annotation { "Name" : "Mirror horizontal", "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
         definition.mirrorHorizontal is boolean;
 
@@ -221,10 +271,29 @@ export predicate TextSettingsPredicatePascoe(definition)
         definition.mirrorVertical is boolean;
     }
 
+    // Adds the CADSharp link.
     cadsharpUrlPredicate(definition);
 }
 
 
+/**
+ * Creates text on a face, plane or mate connector as a sketch, wires, surfaces or solids,
+ * or uses it to add, subtract, intersect or split the merge scope.
+ *
+ * @param booleanScope {BooleanScopeLocal} : How the text combines with existing geometry.
+ * @param bodyOption {BodyOptions} : The body type for new geometry.
+ * @param text {string} : The text.
+ * @param location {query} : Face or mate connector to place the text on. A Plane also works.
+ * @param mergeScope {query} : Bodies or faces to merge with or split.
+ * @param depth {ValueWithUnits} : Thickness of the solid.
+ * @param oppositeDirection {boolean} : Thicken the other way.
+ * @param textHeight {ValueWithUnits} : Height of the text.
+ * @param font {FontEnumLocal} : The font.
+ * @param bold {boolean} : Bold text.
+ * @param italic {boolean} : Italic text.
+ * @param mirrorHorizontal {boolean} : Mirror the text horizontally.
+ * @param mirrorVertical {boolean} : Mirror the text vertically.
+ */
 export function TextFunctionPascoe(
     context is Context,
     id is Id,
@@ -242,6 +311,7 @@ export function TextFunctionPascoe(
     mirrorHorizontal is boolean,
     mirrorVertical is boolean)
 {
+    // Collects the parameters into a definition map.
     var definition = {};
     definition.booleanEnum = booleanScope;
     definition.bodyOption = bodyOption;
@@ -257,6 +327,7 @@ export function TextFunctionPascoe(
     definition.mirrorHorizontal = mirrorHorizontal;
     definition.mirrorVertical = mirrorVertical;
 
+    // Finds the plane of the location.
     var evalPlane = qNothing();
 
     if (definition.location is Plane)
@@ -277,6 +348,7 @@ export function TextFunctionPascoe(
                     })->plane();
     }
 
+    // Sketches the text.
     const sketch1 = newSketchOnPlane(context, id + "sketch1", {
                 "sketchPlane" : evalPlane
             });
@@ -292,10 +364,12 @@ export function TextFunctionPascoe(
 
     skSolve(sketch1);
 
+    // Queries for cleanup and the sketch geometry.
     var toDelete = qNothing();
     var toBoolean = qNothing();
     var sketchEdges = qCreatedBy(id + "sketch1", EntityType.EDGE);
 
+    // Uses half the longest edge and half the text height to center the text on the plane.
     const longestEdge = evaluateQuery(context, qLargest(sketchEdges))[0];
     const halfLength = evLength(context, {
                     "entities" : longestEdge
@@ -308,7 +382,7 @@ export function TextFunctionPascoe(
     var toThicken = qNothing();
     var tools = qNothing();
 
-    // If not sketch
+    // Extracts surfaces from the sketch regions, unless only a sketch is wanted.
     if (!(definition.booleanEnum == BooleanScopeLocal.NEW && definition.bodyOption == BodyOptions.SKETCH))
     {
         opExtractSurface(context, id + "extractFace", {
@@ -324,6 +398,7 @@ export function TextFunctionPascoe(
         toDelete = qUnion([toDelete, constructionEdges]);
     }
 
+    // Moves the sketch and surfaces into place.
     opTransform(context, id + "transform1", {
                 "bodies" : qUnion([surface, qCreatedBy(id + "sketch1", EntityType.BODY)]),
                 "transform" : t
@@ -332,9 +407,11 @@ export function TextFunctionPascoe(
     toThicken = qCreatedBy(id + "extractFace", EntityType.FACE);
     tools = qCreatedBy(id + "extractFace", EntityType.BODY);
 
+    // Applies the feature pattern transform.
     const remainingTransform = getRemainderPatternTransform(context, { "references" : tools });
     transformResultIfNecessary(context, id, remainingTransform);
 
+    // Splits the faces of the merge scope with the text outlines.
     if (definition.booleanEnum == BooleanScopeLocal.SPLIT)
     {
         addDebugEntities(context, toThicken, DebugColor.GREEN);
@@ -357,6 +434,7 @@ export function TextFunctionPascoe(
     }
     else
     {
+        // Chooses what to delete for each body type.
         const isSolidType = definition.booleanEnum != BooleanScopeLocal.NEW || (definition.booleanEnum == BooleanScopeLocal.NEW && definition.bodyOption == BodyOptions.SOLID);
 
         if (definition.booleanEnum == BooleanScopeLocal.NEW)
@@ -401,10 +479,12 @@ export function TextFunctionPascoe(
             toDelete = qUnion([toDelete, tools]);
         }
 
+        // Works out the thickness on each side.
         const direction = definition.oppositeDirection ? -1 : 1;
         const thickness1 = definition.booleanEnum == BooleanScopeLocal.NEW || definition.booleanEnum == BooleanScopeLocal.ADD || definition.booleanEnum == BooleanScopeLocal.ADD ? definition.depth : 0 * inch;
         const thickness2 = definition.booleanEnum == BooleanScopeLocal.SUBTRACT || definition.booleanEnum == BooleanScopeLocal.INTERSECT ? definition.depth : 0 * inch;
 
+        // Thickens the faces into solids and applies the boolean.
         if (isSolidType)
         {
             opThicken(context, id + "thicken1", {
@@ -437,6 +517,7 @@ export function TextFunctionPascoe(
         }
     }
 
+    // Deletes the temporary geometry.
     if (!isQueryEmpty(context, toDelete))
     {
         opDeleteBodies(context, id + "deleteBodies1", {
@@ -446,7 +527,18 @@ export function TextFunctionPascoe(
 }
 
 
-// A font name, with extension ".ttf" or ".otf". To change font weight, replace "-Regular" with "-Bold", "-Italic", or "-BoldItalic".
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the font file name, with the extension ".ttf".
+ * The weight suffix "-Regular" is replaced with "-Bold", "-Italic" or "-BoldItalic" as selected.
+ *
+ * @param fontName {FontEnumLocal} : The font.
+ * @param bold {boolean} : Bold weight.
+ * @param italic {boolean} : Italic style.
+ *
+ * @return {string} : The font file name.
+ */
 function handleFont(fontName is FontEnumLocal, bold is boolean, italic is boolean)
 {
     var weight = "-Regular";
@@ -473,6 +565,15 @@ function handleFont(fontName is FontEnumLocal, bold is boolean, italic is boolea
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether the selected location is a face.
+ *
+ * @param definition {map} : The feature definition. Uses location.
+ *
+ * @return {boolean} : True if the location is a face.
+ */
 function isFace(context, definition)
 {
     var isFace = false;
@@ -486,6 +587,18 @@ function isFace(context, definition)
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Fills the merge scope with the selected face when splitting and no scope is chosen.
+ *
+ * @param oldDefinition {map} : The previous definition.
+ * @param definition {map} : The feature definition.
+ * @param isCreating {boolean} : Whether the feature is being created.
+ * @param specifiedParameters {map} : Parameters the user has set.
+ *
+ * @return {map} : The updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);

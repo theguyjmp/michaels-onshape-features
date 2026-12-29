@@ -7,6 +7,7 @@
 
 
 FeatureScript 2695;
+// Imports the Onshape standard library and the shared extrude functions.
 import(path : "onshape/std/geometry.fs", version : "2695.0");
 export import(path : "onshape/std/extrudeCommon.fs", version : "2695.0");
 
@@ -37,6 +38,7 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
         annotation { "Name" : "Opposite direction", "UIHint" : UIHint.OPPOSITE_DIRECTION }
         definition.oppositeDirection is boolean;
 
+        // End bound parameters.
         extrudeBoundParametersPredicate(definition);
 
         if (definition.endBound == BoundingType.BLIND || definition.endBound == BoundingType.THROUGH_ALL)
@@ -48,6 +50,7 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
         annotation { "Name" : "Second end position", "UIHint" : UIHint.FIRST_IN_ROW }
         definition.hasSecondDirection is boolean;
 
+        // Second direction parameters.
         annotation { "Group Name" : "Second end position", "Driving Parameter" : "hasSecondDirection", "Collapsed By Default" : false }
         {
             if (definition.hasSecondDirection)
@@ -62,6 +65,7 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
             }
         }
 
+        // Offset parameters.
         annotation { "Name" : "Offset Width" }
         isLength(definition.offsetWidth, { (inch) : [-1e5, 1, 1e5] } as LengthBoundSpec);
 
@@ -71,6 +75,7 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
         cadsharpUrlPredicate(definition);
     }
     {
+        // Extrudes every selected face and offsets the sides of the result.
         var evalFaces = evaluateQuery(context, definition.face);
         // var queryAdjacentFaces;
         var qtyFaces = size(evalFaces);
@@ -85,6 +90,7 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
                     "parameter" : vector(0.5, 0.5)
                 });
 
+            // Flips the extrude direction when subtracting.
             var extrudeOpposite = definition.oppositeDirection != (definition.operationType == OperationType.SUBTRACT);
 
             extrude(context, id + i + "extrude", {
@@ -111,6 +117,7 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
                         "secondDirectionOffsetOppositeDirection" : definition.secondDirectionOffsetOppositeDirection
                     });
 
+            // Offsets the side faces next to the first face parallel to the selection.
             var ownerBody = qOwnerBody(evalFaces[i]);
             var extrudedBody = qCreatedBy(id + i + "extrude", EntityType.BODY);
             var extrudedFaces = qCreatedBy(id + i + "extrude", EntityType.FACE);
@@ -132,6 +139,7 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
 
 
 
+        // Combines the extrusions with the original parts based on the operation type.
         if (definition.operationType == OperationType.ADD)
         {
             opBoolean(context, id + "boolean1", {
@@ -162,7 +170,14 @@ export const islandExtrude = defineFeature(function(context is Context, id is Id
     });
 
 
-// Required to create a horizontal tab menu.
+/**
+ * Enum for the operation type. Required to create a horizontal tab menu.
+ *
+ * @value NEW : New.
+ * @value ADD : Add.
+ * @value SUBTRACT : Subtract.
+ * @value INTERSECT : Intersect.
+ */
 export enum OperationType
 {
     annotation { "Name" : "New" }

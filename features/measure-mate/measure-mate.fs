@@ -7,12 +7,20 @@
 
 
 FeatureScript 2075;
+// Imports the standard library, shared functions and an icon.
 import(path : "onshape/std/common.fs", version : "2892.0");
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 icon::import(path : "da45549353d87dc4ec3c3d5e", version : "d9e1b34aab30b4f4d59af050");
 
+// Converts an angle in radians to a number of degrees.
 const radToDeg = radian / degree;
 
+/**
+ * Enum for the kind of measurement.
+ *
+ * @value DISTANCE : Distance.
+ * @value ANGLE : Angle.
+ */
 export enum MeasureType
 {
     annotation { "Name" : "Distance" }
@@ -21,6 +29,16 @@ export enum MeasureType
     ANGLE,
 }
 
+/**
+ * Enum for the axis or plane of the mate connector to measure from.
+ *
+ * @value XAXIS : X-axis.
+ * @value YAXIS : Y-axis.
+ * @value ZAXIS : Z-axis.
+ * @value XYPLANE : XY plane.
+ * @value XZPLANE : XZ plane.
+ * @value YZPLANE : YZ plane.
+ */
 export enum MeasureAxis
 {
     annotation { "Name" : "X-axis" }
@@ -37,6 +55,14 @@ export enum MeasureAxis
     YZPLANE,
 }
 
+/**
+ * Enum for the mate connector plane the angle is projected onto.
+ *
+ * @value None : None.
+ * @value XYPLANE : XY plane.
+ * @value XZPLANE : XZ plane.
+ * @value YZPLANE : YZ plane.
+ */
 export enum PlaneProjection
 {
     annotation { "Name" : "None" }
@@ -49,6 +75,12 @@ export enum PlaneProjection
     YZPLANE,
 }
 
+/**
+ * Enum for the angle the auto flip keeps.
+ *
+ * @value SMALLEST : Always use smallest.
+ * @value LARGEST : Always use largest.
+ */
 export enum AutoFlipOptions
 {
     annotation { "Name" : "Always use smallest" }
@@ -57,6 +89,12 @@ export enum AutoFlipOptions
     LARGEST,
 }
 
+/**
+ * Enum for the kind of distance.
+ *
+ * @value MIN : Minimum.
+ * @value MAX : Maximum.
+ */
 export enum DistanceType
 {
     annotation { "Name" : "Minimum" }
@@ -65,6 +103,12 @@ export enum DistanceType
     MAX,
 }
 
+/**
+ * Enum for where the distance measurement starts.
+ *
+ * @value ORIGIN : From mate origin.
+ * @value INFINITY : Extend to infinity.
+ */
 export enum MeasureStartLocation
 {
     annotation { "Name" : "From mate origin" }
@@ -97,6 +141,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
                         (foot) : 1,
                         (yard) : 1 } as LengthBoundSpec);
 
+        // Measurement and selection parameters.
         annotation { "Name" : "Measure type", "UIHint" : UIHint.HORIZONTAL_ENUM } // , "UIHint" : UIHint.ALWAYS_HIDDEN }
         definition.measureType is MeasureType;
 
@@ -109,6 +154,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
         annotation { "Name" : "Entities", "Filter" : EntityType.EDGE || EntityType.FACE || EntityType.VERTEX || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
         definition.entities is Query;
 
+        // Parameters of the chosen measure type.
         if (definition.measureType == MeasureType.ANGLE)
         {
             annotation { "Name" : "Allow helper point", "UIHint" : UIHint.ALWAYS_HIDDEN }
@@ -144,6 +190,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             }
         }
 
+        // Measure from parameters.
         annotation { "Group Name" : "Measure from", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Measure from", "UIHint" : UIHint.SHOW_LABEL }
@@ -172,6 +219,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
 
         if (definition.measureType == MeasureType.ANGLE)
         {
+            // Angle flip and clocking parameters.
             annotation { "Group Name" : "Flip", "Collapsed By Default" : true }
             {
                 annotation { "Name" : "Flip angle" }
@@ -203,6 +251,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             }
         }
 
+        // Rounding parameters.
         annotation { "Name" : "Round to precision", "Default" : true }
         definition.roundToPrecision is boolean;
 
@@ -215,6 +264,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             }
         }
         
+        // Adds the CADSharp link to the dialog.
         cadsharpUrlPredicate(definition);
     }
     {
@@ -222,7 +272,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
         if (!match(definition.name, '[a-zA-Z_][a-zA-Z_0-9]*').hasMatch)
             throw regenError(ErrorStringEnum.VARIABLE_NAME_INVALID);
 
-        // General size.
+        // Finds the overall size of the model, used to size the debug graphics.
         const bbox = evBox3d(context, {
                     "topology" : qEverything(),
                     "tight" : true
@@ -233,6 +283,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
                         "side1" : bbox.minCorner
                     }).distance;
                     
+        // Finds what kind of entity is selected.
         const targetIsFace = !isQueryEmpty(context, qEntityFilter(definition.entities, EntityType.FACE));
         const targetIsMate = !isQueryEmpty(context, qBodyType(definition.entities, BodyType.MATE_CONNECTOR));
         const targetIsVertex = !isQueryEmpty(context, qEntityFilter(definition.entities, EntityType.VERTEX));
@@ -240,7 +291,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
         var vectorToMeasure;
         var vectorToMeasureOrigin;
         
-        // If entity is an edge
+        // Finds the direction to measure from an edge, face or mate connector.
         if (!isQueryEmpty(context, qEntityFilter(definition.entities, EntityType.EDGE)))
         {
             var line = evLine(context, {
@@ -249,6 +300,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
 
             vectorToMeasure = line.direction;
 
+            // Points the edge direction away from the end closest to the helper point.
             if (!isQueryEmpty(context, definition.helperPoint))
             {
                 const lines = evEdgeTangentLines(context, {
@@ -301,7 +353,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             vectorToMeasureOrigin = mateCsys.origin;
         }
 
-        // Prep
+        // Gets the coordinate system to measure from.
         const measureCsys = evMateConnector(context, {
                     "mateConnector" : definition.mateConnector
                 });
@@ -317,7 +369,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
         var debugPlane;
         var arcPlane;
 
-        // Measure from.
+        // Sets the reference axis or plane, debug points and measurement start.
         if (definition.measureFromAxis == MeasureAxis.XAXIS)
         {
             measureAxisVector = measureCsys.xAxis;
@@ -364,18 +416,18 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             measureDistanceStart = definition.measureStart == MeasureStartLocation.ORIGIN ? measureCsys.origin : debugPlane;
         }
 
-        // Handle measure types.
+        // Calculates the angle or the distance.
         if (definition.measureType == MeasureType.ANGLE)
         {
             arcPlane = debugPlane;
 
-            // Project to plane.
+            // Projects to the chosen plane.
             if (definition.planeProjection == PlaneProjection.None)
             {
                 measuredAngle = angleBetween(vectorToMeasure, measureAxisVector);
                 arcPlane = ThreePointPlane(vectorToMeasureOrigin, measureCsys.origin, debugPoint2);
 
-                // Adjust if measuring from two axis at a time.
+                // Adjusts the angle when measuring from a plane, which is measured from its normal.
                 if (definition.measureFromAxis == MeasureAxis.XYPLANE || definition.measureFromAxis == MeasureAxis.XZPLANE || definition.measureFromAxis == MeasureAxis.YZPLANE)
                 {
                     measuredAngle = measuredAngle - 90 * degree;
@@ -400,13 +452,13 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
                 arcPlane = debugPlane;
             }
 
-            // Adjust again if measurerd entity is a face or mate connector.
+            // Adjusts again if the measured entity is a face or mate connector.
             if (targetIsFace || targetIsMate)
             {
                 measuredAngle = 90 * degree - measuredAngle;
             }
 
-            // Flip angle.
+            // Flips the angle automatically or on request.
             var isFlipped = false;
 
             if (definition.autoFlip)
@@ -432,7 +484,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
                 isFlipped = !isFlipped;
             }
 
-            // Clocking
+            // Applies clocking.
             if (definition.autoSwitchClocking && measuredAngle > definition.autoSwitchAngle)
             {
                 measuredAngle = measuredAngle - (360 * degree);
@@ -475,7 +527,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             // // debug(context, arcEndPoint, DebugColor.RED);
 
 
-            // Debug color.
+            // Highlights the selection, drawn several times to make it stand out.
             for (var i = 0; i < 5; i += 1)
             {
                 addDebugEntities(context, definition.entities, DebugColor.RED);
@@ -486,18 +538,19 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
                 }
             }
 
+            // Rounds the angle and reports it.
             if (definition.roundToPrecision)
             {
-                // Notification
+                // Reports the rounded angle.
                 reportFeatureInfo(context, id, roundToPrecision(measuredAngle.value * radToDeg, definition.precision) ~ " degree");
 
-                // Variable
+                // Stores the rounded angle.
                 measuredAngle = roundToPrecision((measuredAngle.value * radToDeg), definition.precision);
                 measuredAngle = measuredAngle * degree;
             }
             else
             {
-                // Notification
+                // Reports the angle without rounding.
                 reportFeatureInfo(context, id, (measuredAngle.value * radToDeg) ~ " degrees");
             }
 
@@ -505,6 +558,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
         }
         else if (definition.measureType == MeasureType.DISTANCE)
         {
+            // Measures the maximum distance only when not extending to infinity.
             var maximum;
 
             if (definition.measureStart != MeasureStartLocation.INFINITY)
@@ -525,7 +579,7 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
             var debugPoint0 = distance.sides[0].point;
             var debugPoint1 = distance.sides[1].point;
 
-            // Debug color.
+            // Highlights the selection and draws the measured distance.
             for (var i = 0; i < 5; i += 1)
             {
                 addDebugEntities(context, definition.entities, DebugColor.RED);
@@ -546,13 +600,14 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
                 }
             }
             
+            // Makes the distance negative when the entity is behind the mate connector.
             const sign = isQueryEmpty(context, (qInFrontOfPlane(definition.entities, plane(measureCsys)))) ? -1 : 1;
             
-            // Variable
+            // Rounds the signed distance for the variable.
             variableValue = sign * HandleRoundingWithUnits(context, id, definition, definition.invisibleLength, distance.distance, definition.precision, true);
         }
 
-        // Debug color.
+        // Shows the reference plane with a temporary rectangle.
         var debugEntities;
 
         if (definition.measureFromAxis == MeasureAxis.XYPLANE || definition.measureFromAxis == MeasureAxis.XZPLANE || definition.measureFromAxis == MeasureAxis.YZPLANE)
@@ -587,13 +642,24 @@ export const measureMate = defineFeature(function(context is Context, id is Id, 
                     });
         }
 
-        // Variable
+        // Sets the variable.
         setVariable(context, definition.name, variableValue);
 
         // Name the feature with the variable name.
         setFeatureComputedParameter(context, id, { "name" : "measure_mate", "value" : variableValue });
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a plane through three points, with its origin at the second point.
+ *
+ * @param pointA {Vector} : First point.
+ * @param pointB {Vector} : Second point and origin of the plane.
+ * @param pointC {Vector} : Third point, the plane X axis points from the second point to it.
+ *
+ * @return {Plane} : Plane through the three points.
+ */
 function ThreePointPlane(pointA, pointB, pointC)
 {
     const vectorAB = vector(pointB[0] - pointA[0], pointB[1] - pointA[1], pointB[2] - pointA[2]);
@@ -606,10 +672,23 @@ function ThreePointPlane(pointA, pointB, pointC)
 }
 
 
+/**
+ * Rounds a length in the chosen unit and optionally reports it on the feature.
+ * The unrounded length is returned only when reporting with rounding switched off.
+ *
+ * @param definitiotn {map} : Feature definition, reads roundToPrecision.
+ * @param hiddenUnitLength {length} : A length of one unit, which selects the unit.
+ * @param lengthToRound {length} : The length to round.
+ * @param precision {number} : Number of decimal places.
+ * @param reportInfo {boolean} : Report the value as feature info.
+ *
+ * @return {length} : The rounded or original length.
+ */
 export function HandleRoundingWithUnits(context, id, definitiotn, hiddenUnitLength, lengthToRound, precision, reportInfo is boolean)
 {
     const units = hiddenUnitLength;
 
+    // Finds the unit and its label from the hidden length.
     const unitMultiplyer = switch (units) {
                 (inch) : inch,
                 (meter) : meter,
@@ -628,12 +707,14 @@ export function HandleRoundingWithUnits(context, id, definitiotn, hiddenUnitLeng
                 (yard) : "yard",
             };
 
+    // Rounds the value in that unit.
     const unitlessValue = lengthToRound / unitMultiplyer;
     const roundedUnitlessValue = roundToPrecision(unitlessValue, precision);
     const roundedValueWithUnits = roundedUnitlessValue * unitMultiplyer;
 
     var toReturn = roundedValueWithUnits;
 
+    // Reports the value.
     if (reportInfo)
     {
         if (definitiotn.roundToPrecision)
@@ -651,10 +732,23 @@ export function HandleRoundingWithUnits(context, id, definitiotn, hiddenUnitLeng
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Keeps the projection, helper point and measure from parameters consistent with each other.
+ *
+ * @param oldDefinition {map} : Definition before the change.
+ * @param definition {map} : Definition after the change.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters set by the user.
+ *
+ * @return {map} : The updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
     
+    // Clears the projection when the reference changes or is a plane.
     if (oldDefinition.measureFromAxis != definition.measureFromAxis)
     {
         definition.planeProjection = PlaneProjection.None;
@@ -665,6 +759,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         definition.planeProjection = PlaneProjection.None;
     }
 
+    // Offers a helper point only for edges.
     if (oldDefinition.entities != definition.entities)
     {
         if (!isQueryEmpty(context, qEntityFilter(definition.entities, EntityType.EDGE)))
@@ -678,6 +773,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         }
     }
 
+    // Picks a default reference for the new measure type.
     if (oldDefinition.measureType != definition.measureType)
     {
         if (definition.measureType == MeasureType.DISTANCE)

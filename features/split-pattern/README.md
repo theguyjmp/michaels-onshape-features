@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [split-pattern-beta.fs](split-pattern-beta.fs) | 356 | [Split Pattern (BETA) (Pascoe)](https://cad.onshape.com/documents/9846e66282d17a77d8f6cd98/w/ac0267666f82d3a23e68eb6e/e/7019d5fbd170ce48304242f3) |
+| [split-pattern-beta.fs](split-pattern-beta.fs) | 378 | [Split Pattern (BETA) (Pascoe)](https://cad.onshape.com/documents/9846e66282d17a77d8f6cd98/w/ac0267666f82d3a23e68eb6e/e/7019d5fbd170ce48304242f3) |
 
 Tags: [array_parameters](../../tags/array_parameters.md) · [curvature_tangency](../../tags/curvature_tangency.md) · [measuring](../../tags/measuring.md) · [splitting](../../tags/splitting.md)
 

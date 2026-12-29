@@ -7,16 +7,17 @@
 
 
 FeatureScript 1349;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1349.0");
 
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
-icon::import(path : "df90f5aeb3090a82986a8715", version : "f5e052facb765917b1b4276f"); // To add an icon, click the import button above. Select your file, it must be an svg file. Then place "IconNamespace::" in front of the import.
+icon::import(path : "df90f5aeb3090a82986a8715", version : "f5e052facb765917b1b4276f"); // Imports the icon. To add one, click the import button above, select an svg file, then place "IconNamespace::" in front of the import.
 
 annotation {
         "Feature Type Name" : "Topographinator",
-        "Icon" : icon::BLOB_DATA, // To add an icon, you need " "Icon" : icon::BLOB_DATA"
+        "Icon" : icon::BLOB_DATA, // To add an icon, you need " "Icon" : icon::BLOB_DATA".
         "Manipulator Change Function" : "topographinatorManipulatorChange",
         "Feature Type Description" : "<br> <b>Summary</b> <br> Extrudes offset layers similar to a topographic map.",
         "Description Image" : cadsharpLogo::BLOB_DATA,
@@ -25,6 +26,7 @@ annotation {
 export const topographinator = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Face and thickness parameters.
         annotation { "Name" : "Layer Type", "UIHint" : "HORIZONTAL_ENUM" } // Required to create a horizontal tab menu.
         definition.layerType is LayerType;
         annotation { "Name" : "Select Face", "Filter" : EntityType.FACE, "MaxNumberOfPicks" : 1 }
@@ -41,6 +43,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
             isInteger(definition.setOffsetPercentage, { (unitless) : [1, 30, 99] } as IntegerBoundSpec); // Minimum 1, starts at 30, max is 99.
         }
 
+        // Output parameters.
         annotation { "Name" : "Invert" }
         definition.invert is boolean;
         annotation { "Name" : "Split part into layers", "Default" : false }
@@ -64,6 +67,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
 
         if (definition.layerType == LayerType.MANUAL_LAYERS) // Places all items within the "if" inside a horizontal tab menu.
         {
+            // Stacks one extrusion per ring of faces, working outward from the picked face.
             var extrudePlane1 is Plane = evFaceTangentPlane(context, { // Required for manipulator.
                     "face" : definition.center,
                     "parameter" : vector(0.5, 0.5)
@@ -83,7 +87,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
                 usedFaces = qUnion([usedFaces, adjacentFace]);
                 // Use the adjacent face as the seed face to find the next adjacent face.
                 seedFace = adjacentFace;
-                //  When there aren't any more adjacent faces left, end the loop. I thought I could just say "if (adjacentFace == qNothing())", but it wasn't working, so i hacked it this way.
+                //  When there aren't any more adjacent faces left, end the loop. I thought I could just say "if (adjacentFace == qNothing())", but it wasn't working, so I hacked it this way.
                 var count = size(evaluateQuery(context, adjacentFace));
                 if (count != 0)
                 {
@@ -100,6 +104,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
             var bodies = qNothing();
             var depth;
 
+            // Extrudes each face to its layer height and merges the results.
             for (var i = 0; i < faceCount; i += 1)
             {
                 depth = definition.invert ? layerThickness * (i + 1) : layerThickness * (faceCount - i);
@@ -122,11 +127,11 @@ export const topographinator = defineFeature(function(context is Context, id is 
 
             if (!definition.splitPart == false) // If the splitPart check box is checked, run the following "for" loop.
             {
-                for (var i = 0; i < faceCount; i += 1) // "for" is a loop. If the variable created "i" is less than the size of the array "size(faces)", the the loop will continue untill "i" is equal to the "size(faces).
+                for (var i = 0; i < faceCount; i += 1) // Creates a splitting plane at each layer height.
                 {
                     var depth = definition.layerThickness * (i + 1); // Multiplies the depth by the current loop count +1.
 
-                    opPlane(context, id + "plane1" + i, { // Plane created based on evaluated plane and definition.offset. Adds i to the id each loop. Creates a surface using bottomFace. Remember to add a name "extractSurface" for later use.
+                    opPlane(context, id + "plane1" + i, { // Creates a plane offset from the picked face. Adds i to the id each loop.
                                 "plane" : plane(extrudePlane1.origin + extrudePlane1.normal * depth, extrudePlane1.normal, extrudePlane1.x)
                             });
                 }
@@ -135,19 +140,19 @@ export const topographinator = defineFeature(function(context is Context, id is 
             // var part = qCreatedBy(id + "extrude", EntityType.BODY); //Creates a variable and finds the part created by "extrude".
             if (!definition.splitPart == false) // If the splitPart check box is checked, run the following "for" loop.
             {
-                for (var i = 0; i < faceCount; i += 1) // "for" is a loop. If the variable created "i" is less than the size of the array "size(faces)", the the loop will continue untill "i" is equal to the "size(faces).
+                for (var i = 0; i < faceCount; i += 1) // Splits the part at each plane.
                 {
-                    var splitPlanes = qCreatedBy(id + "plane1" + i, EntityType.BODY); // Finds created planes. +i changes the id each loop so that if finds all of the planes created in the previous loop.
+                    var splitPlanes = qCreatedBy(id + "plane1" + i, EntityType.BODY); // Finds the created plane. Adding i to the id finds each plane from the previous loop.
 
-                    opSplitPart(context, id + "splitPart1" + i, { // Adds i to the id each loop. Remember to add a name "extractSurface" for later use.
+                    opSplitPart(context, id + "splitPart1" + i, { // Adds i to the id each loop.
                                 "targets" : parts,
                                 "tool" : splitPlanes
                             });
                 }
 
-                for (var i = 0; i < faceCount; i += 1) // "for" is a loop. If the variable created "i" is less than the size of the array "size(faces)", the the loop will continue untill "i" is equal to the "size(faces).
+                for (var i = 0; i < faceCount; i += 1) // Deletes the splitting planes.
                 {
-                    var splitPlanes = qCreatedBy(id + "plane1" + i, EntityType.BODY); // Finds created planes. +i changes the id each loop so that if finds all of the planes created in the previous loop.
+                    var splitPlanes = qCreatedBy(id + "plane1" + i, EntityType.BODY); // Finds the created plane. Adding i to the id finds each plane from the previous loop.
 
                     opDeleteBodies(context, id + "deleteBodies1" + i, {
                                 "entities" : qCreatedBy(id + "plane1" + i, EntityType.BODY)
@@ -165,11 +170,12 @@ export const topographinator = defineFeature(function(context is Context, id is 
             var centroid = evApproximateCentroid(context, { // Finds the centroid of the selected face.
                     "entities" : definition.center
                 });
-            var edge = qLoopEdges(definition.center); // Findes edge that belongs to selected face.
+            var edge = qLoopEdges(definition.center); // Finds the edges that belong to the selected face.
             var evalPlane is Plane = evPlane(context, { // Finds the plane that the selected face is on. Gets the plane object for the plane query.
                     "face" : definition.center
                 });
 
+            // Uses the guide point as the center if one is chosen, otherwise the centroid.
             var centroid2d;
             if (definition.centerPointBoolean == true)
             {
@@ -183,6 +189,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
                 centroid2d = worldToPlane(evalPlane, centroid);
             }
 
+            // Sketches the center point behind the face.
             var sketch = newSketchOnPlane(context, id + "sketch1", { "sketchPlane" : plane(evalPlane.origin + evalPlane.normal * -1 * inch, evalPlane.normal, evalPlane.x) }); // Creates a sketch on a plane.
             var point = skPoint(sketch, "point1", { "position" : centroid2d });
 
@@ -190,6 +197,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
 
             var evalPoint = qSketchFilter(qCreatedBy(id + "sketch1", EntityType.BODY), SketchObject.YES); // Finds the point on the sketch, as a query so that it can be used in a loft.
 
+            // Lofts from the face to the center point.
             opLoft(context, id + "loft1", {
                         "profileSubqueries" : [definition.center, evalPoint], // Loft selection, edge and point.
                         "bodyType" : ToolBodyType.SOLID // Sets the loft type to surface or solid.
@@ -197,38 +205,40 @@ export const topographinator = defineFeature(function(context is Context, id is 
 
             var loftedPart = qCreatedBy(id + "loft1", EntityType.BODY);
 
-            for (var i = 0; i < correctedLayerQuantity; i += 1) // "for" is a loop. If the variable created "i" is less than the size of the array "size(faces)", the the loop will continue untill "i" is equal to the "size(faces).
+            for (var i = 0; i < correctedLayerQuantity; i += 1) // Creates a plane at each layer depth.
             {
                 var depth = 1 / correctedLayerQuantity * (i + 1) * offsetPercentage; // Multiplies the depth by the current loop count +1.
 
-                opPlane(context, id + "plane2" + i, { // Plane created based on evaluated plane and definition.offset. Adds i to the id each loop. Creates a surface using bottomFace. Remember to add a name "extractSurface" for later use.
+                opPlane(context, id + "plane2" + i, { // Creates a plane below the picked face. Adds i to the id each loop.
                             "plane" : plane(evalPlane.origin + evalPlane.normal * -depth * inch, evalPlane.normal, evalPlane.x)
                         });
             }
 
-            for (var i = 0; i < correctedLayerQuantity; i += 1) // "for" is a loop. If the variable created "i" is less than the size of the array "size(faces)", the the loop will continue untill "i" is equal to the "size(faces).
+            for (var i = 0; i < correctedLayerQuantity; i += 1) // Splits the loft at each plane.
             {
-                var splitPlanes2 = qCreatedBy(id + "plane2" + i, EntityType.BODY); // Finds created planes. +i changes the id each loop so that if finds all of the planes created in the previous loop.
+                var splitPlanes2 = qCreatedBy(id + "plane2" + i, EntityType.BODY); // Finds the created plane. Adding i to the id finds each plane from the previous loop.
 
-                opSplitPart(context, id + "splitPart2" + i, { // Adds i to the id each loop. Remember to add a name "extractSurface" for later use.
+                opSplitPart(context, id + "splitPart2" + i, { // Adds i to the id each loop.
                             "targets" : loftedPart,
                             "tool" : splitPlanes2
                         });
             }
 
             var splitParts = qCreatedBy(id + "loft1", EntityType.BODY);
-            var evalSplitParts = evaluateQuery(context, splitParts); // The original oporation must be queried, not the splitting operation.
+            var evalSplitParts = evaluateQuery(context, splitParts); // The original operation must be queried, not the splitting operation.
 
             var splitFaces = qCreatedBy(id + "splitPart2", EntityType.FACE);
 
+            // Finds the faces and plane made by the splits, and the base face of the loft.
             var evalSplitPlanes2 = evaluateQuery(context, qCreatedBy(id + "plane2", EntityType.BODY));
             var splitPlane = evalSplitPlanes2[0];
 
             var bottomFace = qCoincidesWithPlane(qCreatedBy(id + "loft1", EntityType.FACE), evalPlane);
 
+            // Extrudes one face of each layer down to the base.
             for (var i = 0; i < correctedLayerQuantity; i += 1)
             {
-                // the faces for each body is found. qIntersection only keeps the items found in both queries. "extrudeFace" is evaluated and returns 2 faces for each part, evalExtrudeFace[0] is used so that only one of the faces is selected for the extrude.
+                // The faces for each body are found. qIntersection only keeps the items found in both queries. "extrudeFace" is evaluated and returns 2 faces for each part, evalExtrudeFace[0] is used so that only one of the faces is selected for the extrude.
                 var splitPartFaces = qOwnedByBody(evalSplitParts[i + 1], EntityType.FACE);
                 var extrudeFace = qIntersection(splitFaces, splitPartFaces);
                 var evalExtrudeFace = evaluateQuery(context, extrudeFace);
@@ -247,6 +257,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
                         });
             }
 
+            // Extrudes the original shape and merges it with the layers.
             opExtrude(context, id + "extrudeOriginalShape", {
                         "entities" : bottomFace,
                         "direction" : evalPlane.normal,
@@ -260,6 +271,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
                         "operationType" : BooleanOperationType.UNION
                     });
 
+            // Finds the step faces of the merged layers, which are not parallel to the face normal.
             var facesFromExtrude = qCreatedBy(id + "extrudeFace", EntityType.FACE);
             var normalFromExtrude = qFacesParallelToDirection(facesFromExtrude, evalPlane.normal);
             var facesToExtrude1 = qSubtraction(facesFromExtrude, normalFromExtrude);
@@ -275,6 +287,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
             var evalAllFacesToExtrude = evaluateQuery(context, allFacesToExtrude);
             // debug(context, allFacesToExtrude, DebugColor.RED);
 
+            // Extrudes each step face to its final layer height.
             for (var i = 1; i < correctedLayerQuantity; i += 1)
             {
 
@@ -291,6 +304,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
                         });
             }
 
+            // Extrudes the outer and center layers.
             opExtrude(context, id + "extrudeOriginalShape2", {
                         "entities" : facesToExtrude2,
                         "direction" : evalPlane.normal,
@@ -312,16 +326,17 @@ export const topographinator = defineFeature(function(context is Context, id is 
 
             if (!definition.splitPart == false) // If the splitPart check box is checked, run the following "for" loop.
             {
-                for (var i = 0; i < correctedLayerQuantity; i += 1) // "for" is a loop. If the variable created "i" is less than the size of the array "size(faces)", the the loop will continue untill "i" is equal to the "size(faces).
+                for (var i = 0; i < correctedLayerQuantity; i += 1) // Creates a splitting plane at each layer height.
                 {
                     var depth = definition.layerThickness * (i + 1); // Multiplies the depth by the current loop count +1.
 
-                    opPlane(context, id + "plane3" + i, { // Plane created based on evaluated plane and definition.offset. Adds i to the id each loop. Creates a surface using bottomFace. Remember to add a name "extractSurface" for later use.
+                    opPlane(context, id + "plane3" + i, { // Creates a plane offset from the picked face. Adds i to the id each loop.
                                 "plane" : plane(evalPlane.origin + evalPlane.normal * depth, evalPlane.normal, evalPlane.x)
                             });
                 }
             }
 
+            // Merges the layers, offsetting faces slightly if the first union fails.
             const partsToSplit = qUnion([
                         qCreatedBy(id + "extrudeFace2", EntityType.BODY),
                         qCreatedBy(id + "extrudeOriginalShape2", EntityType.BODY),
@@ -357,19 +372,19 @@ export const topographinator = defineFeature(function(context is Context, id is 
 
             if (!definition.splitPart == false) // If the splitPart check box is checked, run the following "for" loop.
             {
-                for (var i = 0; i < correctedLayerQuantity; i += 1) // "for" is a loop. If the variable created "i" is less than the size of the array "size(faces)", the the loop will continue untill "i" is equal to the "size(faces).
+                for (var i = 0; i < correctedLayerQuantity; i += 1) // Splits the merged part at each plane.
                 {
-                    var splitPlanes2 = qCreatedBy(id + "plane3" + i, EntityType.BODY); // Finds created planes. +i changes the id each loop so that if finds all of the planes created in the previous loop.
+                    var splitPlanes2 = qCreatedBy(id + "plane3" + i, EntityType.BODY); // Finds the created plane. Adding i to the id finds each plane from the previous loop.
 
-                    opSplitPart(context, id + "splitPart3" + i, { // Adds i to the id each loop. Remember to add a name "extractSurface" for later use.
+                    opSplitPart(context, id + "splitPart3" + i, { // Adds i to the id each loop.
                                 "targets" : partsToSplit,
                                 "tool" : splitPlanes2
                             });
                 }
 
-                for (var i = 0; i < correctedLayerQuantity; i += 1) // "for" is a loop. If the variable created "i" is less than the size of the array "size(faces)", the the loop will continue untill "i" is equal to the "size(faces).
+                for (var i = 0; i < correctedLayerQuantity; i += 1) // Deletes the splitting planes.
                 {
-                    var splitPlanes = qCreatedBy(id + "plane3" + i, EntityType.BODY); // Finds created planes. +i changes the id each loop so that if finds all of the planes created in the previous loop.
+                    var splitPlanes = qCreatedBy(id + "plane3" + i, EntityType.BODY); // Finds the created plane. Adding i to the id finds each plane from the previous loop.
 
                     opDeleteBodies(context, id + "deleteBodies2" + i, {
                                 "entities" : qCreatedBy(id + "plane3" + i, EntityType.BODY)
@@ -382,6 +397,7 @@ export const topographinator = defineFeature(function(context is Context, id is 
 
                     });
 
+            // Deletes the construction bodies and planes.
             opDeleteBodies(context, id + "deleteBodies4", {
                         "entities" : qUnion([loftedPart, extrudedParts2])
                     });
@@ -393,6 +409,17 @@ export const topographinator = defineFeature(function(context is Context, id is 
     }, {});
 
 // Required for manipulator.
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the depth and invert values from the manipulator.
+ *
+ * @param definition {map} : Current definition.
+ * @param newManipulators {map} : Manipulators after the drag.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function topographinatorManipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
     var newDepth is ValueWithUnits = newManipulators["myManipulator"].offset;
@@ -401,6 +428,12 @@ export function topographinatorManipulatorChange(context is Context, definition 
     return definition;
 }
 
+/**
+ * Enum for how the layers are generated.
+ *
+ * @value AUTO_LAYERS : Auto layers.
+ * @value MANUAL_LAYERS : Manual layers.
+ */
 export enum LayerType // Required to create a horizontal tab menu.
 {
     annotation { "Name" : "Auto Layers" }

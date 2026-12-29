@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [thickness-analysis.fs](thickness-analysis.fs) | 647 | [Thickness analysis (Pascoe)](https://cad.onshape.com/documents/55e98155dca4ba4e8049a18d/w/dbf02fb86aafef13f08be126/e/c1fcec00ad4e3a44bd7f5a8c) |
+| [thickness-analysis.fs](thickness-analysis.fs) | 709 | [Thickness analysis (Pascoe)](https://cad.onshape.com/documents/55e98155dca4ba4e8049a18d/w/dbf02fb86aafef13f08be126/e/c1fcec00ad4e3a44bd7f5a8c) |
 
 Tags: [curvature_tangency](../../tags/curvature_tangency.md) · [curves_splines](../../tags/curves_splines.md) · [debug_preview](../../tags/debug_preview.md) · [editing_logic](../../tags/editing_logic.md) · [error_messages](../../tags/error_messages.md) · [manipulators](../../tags/manipulators.md) · [measuring](../../tags/measuring.md) · [part_properties](../../tags/part_properties.md) · [robust_queries](../../tags/robust_queries.md) · [splitting](../../tags/splitting.md) · [string_formatting](../../tags/string_formatting.md) · [surfaces](../../tags/surfaces.md) · [variables](../../tags/variables.md)
 

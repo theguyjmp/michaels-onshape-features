@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [sweep-separate.fs](sweep-separate.fs) | 129 | [Sweep Separate (Pascoe)](https://cad.onshape.com/documents/85185b4d4f5b3e85f3094895/w/771f77c2109cca907aca7278/e/022ba3acd4e8110f81a0f2a3) |
+| [sweep-separate.fs](sweep-separate.fs) | 143 | [Sweep Separate (Pascoe)](https://cad.onshape.com/documents/85185b4d4f5b3e85f3094895/w/771f77c2109cca907aca7278/e/022ba3acd4e8110f81a0f2a3) |
 
 Tags: [editing_logic](../../tags/editing_logic.md) · [part_properties](../../tags/part_properties.md) · [sweep](../../tags/sweep.md)
 

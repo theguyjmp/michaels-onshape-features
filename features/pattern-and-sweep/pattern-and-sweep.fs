@@ -7,8 +7,11 @@
 
 
 FeatureScript 1378;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1378.0");
+// Imports an icon.
 icon::import(path : "e99d4ff6bc37dba049095aa5", version : "758ffe98ffe44ac7d5198c8c");
+// Imports functions for this feature studio.
 export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f", version : "dc78e9b85c9f16ea9e131d3f");
 
 annotation { 
@@ -28,6 +31,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
         annotation { "Name" : "Mode", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.mode is Mode;
 
+        // Profile parameters.
         annotation { "Name" : "Same studio profile", "Default" : true }
         definition.sameStudio is boolean;
         if (definition.sameStudio == true)
@@ -35,7 +39,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Profile to sweep", "Filter" : EntityType.FACE }
             definition.profile is Query;
 
-            // When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to make a create a connector. See below:
+            // When selecting mate connectors, I prefer having the default option to pick an existing mate connector, then a button to create a connector. See below:
             annotation { "Name" : "Profile origin mate", "Filter" : BodyType.MATE_CONNECTOR || BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
             definition.profileOrigin is Query;
         }
@@ -62,7 +66,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
         }
 
         // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
-        // to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
+        // To have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }.
 
         annotation { "Name" : "Flip primary axis", "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
         definition.oppositeDirectionMateAxis is boolean;
@@ -72,6 +76,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
 
         if (definition.mode == Mode.AROUND_FACES)
         {
+            // Path parameters.
             annotation { "Name" : "Path faces", "Filter" : EntityType.FACE }
             definition.face is Query;
 
@@ -98,6 +103,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
             }
         }
 
+        // Result parameters.
         annotation { "Name" : "Delete paths" }
         definition.deletePathTools is boolean;
 
@@ -116,20 +122,20 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
             definition.reverseTools is boolean;
         }
         
+        // CADSharp link.
         cadsharpUrlPredicate(definition);
     }
     {
 
-        //___________________________________________________________________________________________________________
-        //
-        //                                              Prepare other studio profiles
-        //___________________________________________________________________________________________________________
+        // Prepare other studio profiles.
 
         var otherStudioProfile;
         var otherStudioProfileOrigin = WORLD_COORD_SYSTEM;
 
+        // Brings in the profile when it comes from another part studio.
         if (definition.sameStudio == false)
         {
+            // Instantiates the other part studio and takes its faces.
             const instantiator = newInstantiator(id + "inst", {});
             var queries = [];
 
@@ -142,6 +148,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
 
             otherStudioProfile = qOwnedByBody(q[0], EntityType.FACE);
 
+            // Finds the chosen origin point on the profile bounding box.
             if (definition.otherStudioOrigin == otherStudioOrigin.PART)
             {
                 const evalPlane = evPlane(context, {
@@ -157,6 +164,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                 var x;
                 var y;
 
+                // Picks the box corner that matches the placement.
                 if (definition.otherOriginPlacement == otherOriginPlacement.BOTTOM_LEFT)
                 {
                     x = profileBox.minCorner[0];
@@ -180,12 +188,14 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
 
                 // Reference Tim: https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
 
+                // Builds the origin coordinate system at the chosen point.
                 var profileOrigin = toWorld(localCsys, vector(x, y, 0 * inch));
                 const profileOriginPlane = plane(profileOrigin, evalPlane.normal, evalPlane.x);
                 otherStudioProfileOrigin = coordSystem(profileOriginPlane);
 
             }
 
+            // Applies the offsets to the instantiated part.
             opTransform(context, id + "transform1", {
                         "bodies" : q[0],
                         "transform" : transform(vector(definition.offsetWidth, definition.offsetDepth, 0 * inch))
@@ -194,17 +204,16 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
         }
 
 
-        //___________________________________________________________________________________________________________
-        //
-        //                                                  Flip & rotate buttons
-        //___________________________________________________________________________________________________________
+        // Flip & rotate buttons.
 
         // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 
+        // Takes the origin from the mate connector or the other studio, then applies the flip.
         const c2 = definition.sameStudio == true ? evMateConnector(context, { "mateConnector" : definition.profileOrigin }) : otherStudioProfileOrigin;
         var xAxis = c2.xAxis;
         var zAxis = definition.oppositeDirectionMateAxis ? -c2.zAxis : c2.zAxis;
 
+        // Rotates the x axis to the selected secondary axis.
         if (definition.secondaryAxisType == AxisType.PLUS_Y)
         {
             xAxis = cross(zAxis, xAxis);
@@ -220,10 +229,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
 
         const originPlane = plane(c2.origin, zAxis, xAxis);
 
-        //___________________________________________________________________________________________________________
-        //
-        //                                          Evaluate paths & prepare for transforms
-        //___________________________________________________________________________________________________________
+        // Evaluate paths & prepare for transforms.
 
         var pathFaces = evaluateQuery(context, definition.face);
 
@@ -232,6 +238,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
         var transforms = [];
         var instanceNames = [];
 
+        // Uses the edge loop of each selected face as a path.
         if (definition.mode == Mode.AROUND_FACES)
         {
             var count = -1;
@@ -243,6 +250,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                 var sketchEntityLogic = evaluateQuery(context, qSketchFilter(pathFaces[count], SketchObject.YES));
                 // debug(context, size(sketchEntityLogic), DebugColor.RED);
 
+                // Tracks the excluded edges of a sketch face so they can still be removed.
                 if (size(sketchEntityLogic) == 1)
                 {
                     var trackingQs = [];
@@ -262,6 +270,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                         );
                 }
 
+                // Builds a plane at the middle of the first edge, normal to the path, for the profile to move to.
                 var evalLoopedEdges = evaluateQuery(context, loopedEdges);
                 var tangentPlane = evFaceTangentPlaneAtEdge(context, {
                         "edge" : evalLoopedEdges[0],
@@ -283,6 +292,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                 instanceNames = append(instanceNames, "face" ~ count);
             }
         }
+        // Otherwise uses the selected curves and start mate connector of each sweep.
         else
         {
             try
@@ -303,11 +313,9 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
             }
         }
 
-        //___________________________________________________________________________________________________________
-        //
-        //                                                  Prepare profiles
-        //___________________________________________________________________________________________________________
+        // Prepare profiles.
 
+        // Fills a surface from the edge loop of each profile face.
         const profileDefinition = definition.sameStudio == true ? definition.profile : otherStudioProfile;
         var evalProfile = evaluateQuery(context, profileDefinition);
         var profileCount = -1;
@@ -329,25 +337,21 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
             surfacesToDelete = profileCount == 0 ? currentSurface : qUnion([surfacesToDelete, currentSurface]);
         }
 
-        //___________________________________________________________________________________________________________
-        //
-        //                                  Patterns profile to each selected path
-        //___________________________________________________________________________________________________________
+        // Patterns profile to each selected path.
 
+        // Copies the profile to the start of each path.
         opPattern(context, id + "pattern1", {
                     "entities" : surfaceProfiles,
                     "transforms" : transforms,
                     "instanceNames" : instanceNames
                 });
 
-        //___________________________________________________________________________________________________________
-        //
-        //                                            Sweeps profiles
-        //___________________________________________________________________________________________________________
+        // Sweeps profiles.
 
         var queryParts;
         var count2 = -1;
         
+        // Loops through each path and sweeps its profile.
         for (var edges in transforms)
         {
             count2 = count2 + 1;
@@ -355,6 +359,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
             // Finds each patterned instance. instanceNames is an array.
             var profileFace = qPatternInstances(id + "pattern1", instanceNames[count2], EntityType.FACE);
 
+            // Sweeps inside try so that one failed path does not stop the others.
             try
             {
                 opSweep(context, id + "sweep1" + count2, {
@@ -366,15 +371,14 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                 queryParts = count2 == 0 ? sweptParts : qUnion([queryParts, sweptParts]);
             }
 
+            // Marks the copied profile for deletion.
             var patternedSurfaces = qPatternInstances(id + "pattern1", instanceNames[count2], EntityType.FACE);
             surfacesToDelete = qUnion([surfacesToDelete, patternedSurfaces]);
         }
 
-        //___________________________________________________________________________________________________________
-        //
-        //                                               Creation methods
-        //___________________________________________________________________________________________________________
+        // Creation methods.
 
+        // Unions the swept parts with the merge scope.
         if (definition.creationMethod == creationMethod.ADD)
         {
             opBoolean(context, id, {
@@ -383,6 +387,7 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                     });
         }
 
+        // Subtracts the swept parts, or swaps tools and targets.
         if (definition.creationMethod == creationMethod.REMOVE)
         {
             var tools = definition.reverseTools ? definition.mergeParts : queryParts;
@@ -395,11 +400,9 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                     });
         }
 
-        //___________________________________________________________________________________________________________
-        //
-        //                                                  Color parts
-        //___________________________________________________________________________________________________________
+        // Color parts.
 
+        // Colors new parts white.
         if (definition.creationMethod == creationMethod.NEW)
         {
             setProperty(context, {
@@ -409,11 +412,9 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                     });
         }
 
-        //___________________________________________________________________________________________________________
-        //
-        //                                                  Delete parts
-        //___________________________________________________________________________________________________________
+        // Delete parts.
 
+        // Deletes the temporary surfaces, plus the instantiated parts and paths if needed.
         var partsToDelete = surfacesToDelete;
 
         if (definition.sameStudio == false)
@@ -432,31 +433,47 @@ export const patternSweep = defineFeature(function(context is Context, id is Id,
                 });
     });
 
+/**
+ * Enum for the origin system of a profile from another Part Studio.
+ *
+ * @value PART : Part origin, placed on a corner of the profile bounding box.
+ * @value WORLD : World origin.
+ */
 export enum otherStudioOrigin
 {
     annotation { "Name" : "Part origin" }
     PART,
-
     annotation { "Name" : "World origin" }
     WORLD,
 }
 
+/**
+ * Enum for the origin location on a profile from another Part Studio.
+ *
+ * @value BOTTOM_LEFT : Bottom left corner.
+ * @value TOP_LEFT : Top left corner.
+ * @value TOP_RIGHT : Top right corner.
+ * @value BOTTOM_RIGHT : Bottom right corner.
+ */
 export enum otherOriginPlacement
 {
     annotation { "Name" : "Bottom Left" }
     BOTTOM_LEFT,
-
     annotation { "Name" : "Top Left" }
     TOP_LEFT,
-
     annotation { "Name" : "Top Right" }
     TOP_RIGHT,
-
     annotation { "Name" : "Bottom Right" }
     BOTTOM_RIGHT,
 }
 
-// Required to create a horizontal tab menu.
+/**
+ * Enum for the creation method. Required to create a horizontal tab menu.
+ *
+ * @value NEW : Creates new parts.
+ * @value ADD : Adds to the merge scope.
+ * @value REMOVE : Removes from the merge scope.
+ */
 export enum creationMethod
 {
     annotation { "Name" : "New" }
@@ -472,6 +489,12 @@ export enum creationMethod
     // INTERSECT,
 }
 
+/**
+ * Enum for the path selection mode.
+ *
+ * @value AROUND_FACES : Sweeps around the edges of the selected faces.
+ * @value ALONG_EDGE : Sweeps along the selected curves.
+ */
 export enum Mode
 {
     annotation { "Name" : "Around faces" }
@@ -482,6 +505,14 @@ export enum Mode
 }
 
 // Required for flip & rotate buttons
+/**
+ * Required enum for the flip and rotate buttons, sets the secondary axis direction.
+ *
+ * @value PLUS_X : Positive X.
+ * @value PLUS_Y : Positive Y.
+ * @value MINUS_X : Negative X.
+ * @value MINUS_Y : Negative Y.
+ */
 export enum AxisType
 {
     annotation { "Name" : "+X" }

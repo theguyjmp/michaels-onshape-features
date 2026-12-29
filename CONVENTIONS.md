@@ -1,6 +1,6 @@
 # Comment conventions
 
-The model is [features/intersect-views](features/intersect-views/). Every file follows it. `node tools/build.mjs --check` tests the parts a script can test.
+The model is [features/intersect-views](features/intersect-views/). Every file follows it exactly. Onshape's doc comment parser is picky and has bugs, and this format works around them: use only the shapes below, down to the spaces. `node tools/build.mjs --check` tests the parts a script can test.
 
 **Comments may change. Code may not.** Each file's code has a fingerprint in `features.json`, and the check fails if it differs from Onshape.
 
@@ -35,7 +35,14 @@ A returned map lists its fields:
  * }}
 ```
 
-A map parameter with known keys may use the same `{{ @field ... }}` form.
+`@field` is indented 14 spaces after the `*`. Only `@return` uses `{{ }}`. A map parameter is one line: name its keys in the sentence.
+
+Exact rules:
+
+- Tags allowed: `@param`, `@return`, `@field`, `@value`. No others.
+- One line per tag, never wrapped. The type is one word: `{query}`, `{map}`, `{string}`, `{boolean}`, `{array}`, `{number}`, `{length}`, or a FeatureScript type such as `{Plane}` or `{Vector}`. Always ` : ` with a space on both sides.
+- No `{`, `}` or `@` inside the text.
+- `/**` only for these headers. Everything else uses `//`.
 
 Enums list every value:
 
@@ -58,7 +65,7 @@ Enums list every value:
 - Say why when the reason is not obvious.
 - In a feature's `precondition`, one per parameter group: `// Options parameters.`
 - Above imports: `// Imports an icon.`, `// Imports functions for this feature studio.`
-- Large groups of declarations may sit between `// Enums {` and `// Enums }`.
+- Large groups of declarations may sit between `// Enums {` and `// Enums }`. No ruled banners (`// =====`, `//_____`).
 
 ## Never change
 

@@ -1,18 +1,23 @@
 FeatureScript 2433;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2433.0");
 
+// Imports the feature icon.
 icon::import(path : "7fff4d05dd2e2b0727b3ccd4", version : "aa76da6f9525c8d447e247f0");
 
 
+// Imports the fraction conversion functions.
 export import(path : "c7c08274a0d273b9a5f5b47d/086a62a637585e5a5d42d2c8/0f412781b1b19b04fbb0b9aa", version : "fdb8c450034239844d28efcb");
 
 annotation { "Feature Type Name" : "Decimal to fraction", "Feature Type Description" : "", "Icon" : icon::BLOB_DATA }
 export const decimalToFraction = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Variable parameter.
         annotation { "Name" : "Variable name" }
         definition.variableName is string;
 
+        // Conversion parameters.
         annotation { "Name" : "Length" }
         isLength(definition.length, LENGTH_BOUNDS);
 
@@ -25,6 +30,7 @@ export const decimalToFraction = defineFeature(function(context is Context, id i
         definition.roundDirection is RoundingDirection;
     }
     {
+        // Converts the length to a fraction and stores it in the variable.
         const s = decimalToFractionalInches(definition.length, definition.rounding, definition.roundDirection);
 
         setVariable(context, definition.variableName, s);

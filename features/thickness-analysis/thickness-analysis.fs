@@ -8,6 +8,7 @@
 
 FeatureScript 1777;
 // import(path : "onshape/std/geometry.fs", version : "1777.0");
+// Imports the Onshape standard library.
 import(path : "onshape/std/common.fs", version : "2144.0");
 
 // CADSharp
@@ -17,11 +18,10 @@ export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01d
 import(path : "12312312345abcabcabcdeff/83a2fdeb51f4c56bc122ab48/ec739638f0a117a475a744af", version : "155a377406ed42a609656207");
 
 
+// Imports the feature's icon and description image.
 icon::import(path : "e66b0a1615744cd1af8c0b36", version : "b335b4ca077e9b3b6a9f05cf");
 descriptionImage::import(path : "4f701fa14613db1206d2c091", version : "0dbe5e5ce9cf5c18d16a47cf");
 
-//______________________________________________________________________________________________________________________________________
-//
 // In order to use the following functions in your own custom feature:
 //
 // thicknessAnalysisPascoe()
@@ -32,8 +32,14 @@ descriptionImage::import(path : "4f701fa14613db1206d2c091", version : "0dbe5e5ce
 // PLACE THIS IMPORT AT THE BEGINING OF YOUR OWN CUSTOM FEATURE:
 //
 // import(path : "55e98155dca4ba4e8049a18d/264916e1790d6b19b353dda6/c1fcec00ad4e3a44bd7f5a8c", version : "364ad9f0f694974f4028c05c");
-//______________________________________________________________________________________________________________________________________
 
+/**
+ * Enum for the color gradient of the analysis.
+ *
+ * @value STANDARD : Standard.
+ * @value BLUE_GREEN : Blue to Green.
+ * @value GRAYSCALE : Grayscale.
+ */
 export enum Colors
 {
     annotation { "Name" : "Standard" }
@@ -44,6 +50,12 @@ export enum Colors
     GRAYSCALE,
 }
 
+/**
+ * Enum for the faces that receive the analysis.
+ *
+ * @value ORIGINAL_FACE : Use original faces.
+ * @value NEW_SURFACE : Create new surfaces.
+ */
 export enum Method
 {
     annotation { "Name" : "Use original faces" }
@@ -52,6 +64,13 @@ export enum Method
     NEW_SURFACE
 }
 
+/**
+ * Enum for the side to analyze.
+ *
+ * @value SIDE_A : Side A.
+ * @value SIDE_B : Side B.
+ * @value BOTH_SIDES : Both sides.
+ */
 export enum Sides
 {
     annotation { "Name" : "Side A" }
@@ -62,6 +81,12 @@ export enum Sides
     BOTH_SIDES,
 }
 
+/**
+ * Enum for the annotation status.
+ *
+ * @value EDIT : Edit.
+ * @value SAVED : Saved.
+ */
 export enum Annotation_status
 {
     annotation { "Name" : "Edit" }
@@ -70,6 +95,15 @@ export enum Annotation_status
     SAVED
 }
 
+/**
+ * Enum for the category of a measured distance.
+ *
+ * @value SMALLEST : The smallest measured distance.
+ * @value LARGEST : The largest measured distance.
+ * @value BELOW_LIMIT : Below the minimum limit.
+ * @value ABOVE_LIMIT : Above the maximum limit.
+ * @value NEUTRAL : None of the other categories.
+ */
 export enum Category
 {
     SMALLEST,
@@ -79,6 +113,7 @@ export enum Category
     NEUTRAL
 }
 
+// Three rgb colors for each color gradient.
 const ColorsConst =
 {
         STANDARD : [[255, 70, 70], [140, 255, 100], [20, 120, 255]],
@@ -95,7 +130,7 @@ annotation { "Feature Type Name" : "Thickness analysis",
 export const thicknessAnalysis = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
-        // Get work space units work around. Reference kevin_o_toole_1
+        // Workaround to get the workspace units. Reference kevin_o_toole_1
         // https://forum.onshape.com/discussion/comment/43969#Comment_43969
         annotation { "Name" : "Invisible length", "UIHint" : UIHint.ALWAYS_HIDDEN }
         isLength(definition.units, {
@@ -110,9 +145,11 @@ export const thicknessAnalysis = defineFeature(function(context is Context, id i
         annotation { "Name" : "Node index", "UIHint" : UIHint.ALWAYS_HIDDEN }
         isInteger(definition.nodeIndex, { (unitless) : [0, 0, 1000000] } as IntegerBoundSpec);
 
+        // Method parameters.
         annotation { "Name" : "Method", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.method is Method;
 
+        // Analysis, color and limit parameters.
         annotation { "Group Name" : "Parameters", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Analyze", "UIHint" : UIHint.SHOW_LABEL }
@@ -149,12 +186,14 @@ export const thicknessAnalysis = defineFeature(function(context is Context, id i
             definition.showMeasuringNodes is boolean;
         }
 
+        // Face parameters.
         annotation { "Name" : "Side A", "Filter" : EntityType.FACE }
         definition.sideA is Query;
 
         annotation { "Name" : "Side B", "Filter" : EntityType.FACE }
         definition.sideB is Query;
 
+        // Grid parameters.
         annotation { "Name" : "U count" }
         isInteger(definition.uCount, { (unitless) : [0, 10, 10000] } as IntegerBoundSpec);
 
@@ -164,11 +203,13 @@ export const thicknessAnalysis = defineFeature(function(context is Context, id i
         annotation { "Name" : "analyze thickness", "Default" : true }
         definition.analyzeThickness is boolean;
 
+        // CADSharp link parameters.
         cadsharpUrlPredicate(definition);
     }
     {
         if (definition.analyzeThickness)
         {
+            // Measures the thickness and colors the faces.
             const analyzeThickness = thicknessAnalysisPascoe(
                 id,
                 context,
@@ -207,27 +248,26 @@ export const thicknessAnalysis = defineFeature(function(context is Context, id i
  *
  * @param sideA {query} : A query to be analyzed.
  * @param sideB {query} : A query to be analyzed.
- * @param uCount {number} : Number of curvses in the u direction.
- * @param vCount {number} : Number of curvses in the v direction.
+ * @param uCount {number} : Number of curves in the u direction.
+ * @param vCount {number} : Number of curves in the v direction.
  * @param createSurfaces {boolean} : Create an offset surface instead of using the original faces.
- * @param splitFaces {boolean} : Splilt the faces of sideA and sideB.
+ * @param splitFaces {boolean} : Split the faces of sideA and sideB.
  * @param minValueBool {boolean} : Use a minimum limit.
  * @param minValue {length} : Minimum value to not exceed.
  * @param maxValueBool {boolean} : Use a maximum limit.
  * @param maxValue {length} : Maximum value to not exceed.
  * @param rangeWarningBool {boolean} : Throw a feature warning if max or min value is exceeded.
- * @param sideToAnalyze {enum} : Choose which side to analyze. Example: Sides.SIDE_A
+ * @param sideToAnalyze {enum} : Choose which side to analyze. Example: Sides.SIDE_A.
  * @param nodeIndex {number} : (Optional) Current selected node.
  * @param units {length} : (Optional) Hidden length parameter for getting document units.
  * @param showMeasuringNodes {boolean} : (Optional) Show or hide measuring nodes. Note these will affect performance.
- * @param colorArray {array} : Color gradient array. [[rgb1],[rgb2],[rgb3]].
+ * @param colorArray {array} : Color gradient array of three rgb arrays.
  *
  * @return {{
  *              @field smallestDistance {length} : The smallest measured distance.
  *              @field largestDistance {length} : The largest measured distance.
- *              @field faceMap {Map} : A map containing face, distance, color, and category.
+ *              @field faceMap {map} : A map containing face, distance, color, and category.
  * }}
- *
  */
 export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCount, createSurfaces, splitFaces, minValueBool, minValue, maxValueBool, maxValue, rangeWarningBool, sideToAnalyze, nodeIndex, units, showMeasuringNodes, colorArray)
 {
@@ -239,6 +279,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
     var nodeMessage = "";
     var limitExceeded = false;
 
+    // Loops through side A and side B.
     for (var i = 0; i < 2; i += 1)
     {
         var analyzeSide = true;
@@ -258,6 +299,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
             const qOtherSide = i == 0 ? sideB : sideA;
 
             var face = qThisSide;
+            // Copies the faces if new surfaces are requested.
             if (createSurfaces)
             {
                 opExtractSurface(context, id + i + "extractFace", {
@@ -281,6 +323,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
             nodes.normals = [];
             nodes.x = [];
 
+            // Splits each face into a grid and measures every cell.
             for (var k = 0; k < size(evFaces); k += 1)
             {
                 const grid = faceGridPascoe(id + i + k, context, evFaces[k], uCount, vCount, true, false);
@@ -297,6 +340,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
 
                     const distance = evD.distance * meter;
 
+                    // Stores a measuring node at the center of the cell.
                     if (showMeasuringNodes)
                     {
                         const facePlane = evFaceTangentPlane(context, {
@@ -353,6 +397,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
                         nodes.x = append(nodes.x, facePlane.x);
                     }
 
+                    // Builds the message and flags exceeded limits.
                     if (rangeWarningBool)
                     {
                         if ((minValueBool && distance < minValue) || (maxValueBool && distance > maxValue))
@@ -377,6 +422,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
                         message = nodeMessage;
                     }
 
+                    // Records the distance and updates the extremes.
                     faceMap.face = append(faceMap.face, evFaces[m]);
                     faceMap.distance = append(faceMap.distance, distance);
                     smallestDistance = distance < smallestDistance ? distance : smallestDistance;
@@ -386,6 +432,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
                 }
             }
 
+            // Adds a manipulator point at every measuring node.
             if (showMeasuringNodes)
             {
                 const pointManip = pointsManipulator({
@@ -400,6 +447,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
         }
     }
 
+    // Reports the message as a warning or as information.
     if (limitExceeded && rangeWarningBool)
     {
         reportFeatureWarning(context, id, message);
@@ -409,6 +457,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
         reportFeatureInfo(context, id, message);
     }
 
+    // Categorizes and colors every measured face.
     for (var i = 0; i < size(faceMap.face); i += 1)
     {
         // Category check.
@@ -426,6 +475,7 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
             debug(context, faceMap.face[i], DebugColor.CYAN);
         }
 
+        // Faces outside the limits are red below the minimum and blue above the maximum.
         if (minValueBool && faceMap.distance[i] < minValue)
         {
             category = Category.BELOW_LIMIT;
@@ -469,19 +519,19 @@ export function thicknessAnalysisPascoe(id, context, sideA, sideB, uCount, vCoun
  * Creates a grid of curves on a given face. Splits the given face, (optional).
  *
  * @param face {query} : A single face to be used.
- * @param uCount {number} : Number of curvses in the u direction.
- * @param vCount {number} : Number of curvses in the v direction.
- * @param splitFace {boolean} : Splilt the face into a grid.
+ * @param uCount {number} : Number of curves in the u direction.
+ * @param vCount {number} : Number of curves in the v direction.
+ * @param splitFace {boolean} : Split the face into a grid.
  * @param keepCurves {boolean} : Keeps the curves that are generated.
  *
  * @return {{
  *              @field faces {query} : Faces split by the grid curves.
  *              @field qCurves {query} : A query of curves in a grid pattern.
  * }}
- *
  */
 export function faceGridPascoe(id, context, face, uCount is number, vCount is number, splitFace is boolean, keepCurves is boolean)
 {
+    // Tracks the face so the split faces can be returned.
     const trackFace = startTracking(context, face);
     const evFaceEdges = evaluateQuery(context, qAdjacent(face, AdjacencyType.VERTEX, EntityType.EDGE));
     var toReturn = {};
@@ -489,6 +539,7 @@ export function faceGridPascoe(id, context, face, uCount is number, vCount is nu
     var tools = qNothing();
     toReturn.qCurves = qNothing();
 
+    // Creates iso curves in both directions of the face.
     for (var i = 0; i < 2; i += 1)
     {
         var curveNames = [];
@@ -515,7 +566,7 @@ export function faceGridPascoe(id, context, face, uCount is number, vCount is nu
             toDelete = qUnion([toDelete, qCreatedBy(faceCurveId, EntityType.BODY)]);
         }
 
-        // Depricated
+    // Deprecated
         // Now we can split the face directly with a curve.
 
         // if (splitFace)
@@ -561,6 +612,7 @@ export function faceGridPascoe(id, context, face, uCount is number, vCount is nu
         //             "keepToolSurfaces" : false
         //         });
 
+        // Splits the face with the grid curves.
         opSplitFace(context, id + "splitFace", {
                     "faceTargets" : face,
                     "edgeTools" : toReturn.qCurves,
@@ -569,6 +621,7 @@ export function faceGridPascoe(id, context, face, uCount is number, vCount is nu
                 });
     }
 
+    // Deletes the curves unless they are kept.
     if (!isQueryEmpty(context, toDelete))
     {
         opDeleteBodies(context, id + "deleteBodies1", {
@@ -582,6 +635,7 @@ export function faceGridPascoe(id, context, face, uCount is number, vCount is nu
 }
 
 // Reference: https://stackoverflow.com/questions/30143082/how-to-get-color-value-from-gradient-by-percentage-with-javascript
+
 /**
  * Creates a color map of red, green, and blue based on a fraction from 0 to 1 and the three base colors. Gradient effect will be produced if this is placed in a for loop with fadeFraction values ranging from 0 to 1.
  *
@@ -595,7 +649,6 @@ export function faceGridPascoe(id, context, face, uCount is number, vCount is nu
  *              @field green {number} : A number value for Color 0 to 1.
  *              @field blue {number} : A number value for Color 0 to 1.
  * }}
- *
  */
 export function colorGradientPascoe(fadeFraction, rgbColor1, rgbColor2, rgbColor3)
 {
@@ -617,6 +670,7 @@ export function colorGradientPascoe(fadeFraction, rgbColor1, rgbColor2, rgbColor
         }
     }
 
+    // Interpolates each color channel.
     var diffRed = color2.red - color1.red;
     var diffGreen = color2.green - color1.green;
     var diffBlue = color2.blue - color1.blue;
@@ -630,6 +684,16 @@ export function colorGradientPascoe(fadeFraction, rgbColor1, rgbColor2, rgbColor
     return gradient;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Selects the measuring node picked with the point manipulator.
+ *
+ * @param definition {map} : Feature definition.
+ * @param newManipulators {map} : Changed manipulators by manipulator id.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function manipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
     if (definition.showMeasuringNodes)
@@ -642,5 +706,3 @@ export function manipulatorChange(context is Context, definition is map, newMani
         return definition;
     }
 }
-
-

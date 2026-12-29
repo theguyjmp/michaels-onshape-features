@@ -49,7 +49,7 @@ export enum FeatureBool
  *
  * @param originalPlane {Plane} : Original plane that is to be re-aligned.
  * @param referencePlane {Plane} : Reference plane that original will be aligned with.
- * @param alignmentAxis {string} : "x" or "y" will determine with axis the new plane is aligned with.
+ * @param alignmentAxis {string} : "x" or "y" will determine which axis the new plane is aligned with.
  *
  * @return {Plane} : Returns a plane that is aligned with the selected axis of the reference plane.
  */
@@ -108,7 +108,7 @@ export function boundingPlanes(context is Context, qFaces)
                 "tight" : true
             });
 
-    // Stores the vertices of teh box corners in the toReturn map.
+    // Stores the vertices of the box corners in the toReturn map.
     toReturn.topRight = bbox.maxCorner;
     toReturn.bottomLeft = bbox.minCorner;
     toReturn.topLeft = vector(toReturn.bottomLeft[0], toReturn.topRight[1], toReturn.topRight[2]);
@@ -167,8 +167,10 @@ export function centerFacesPlane(context is Context, qFaces)
  * @param startPoint {Vector} : Vector for the start point of the line.
  * @param endPoint {Vector} : Vector for the end point of the line.
  * @param lineThickness {length} : A value with units for the line thickness.
+ * @param spacing {length} : The length used to work out how many dashes fit along the line.
  * @param debugColor {DebugColor} : Select the color of line.
  * @param keepSurfacesBool {boolean} : Keep the lines as surfaces.
+ * @param hideDashedLines {boolean} : Do not show the dashed lines.
  *
  * @return {{
  *              @field surfaces {query} : Surfaces representing dashed lines.
@@ -196,8 +198,8 @@ export function dashedLine(context is Context, id is Id, opId, sketchPlane, star
 
     const dirPlane = plane(startPoint, sketchPlane.normal, splineDir);
 
-    // Extrurdes the spline in both directions tangent to sketchPlane.
-    // To be replaced with ruled surface in the future for cureved dashed lines.
+    // Extrudes the spline in both directions tangent to sketchPlane.
+    // To be replaced with ruled surface in the future for curved dashed lines.
     const extrudeId = id + opId + "extrudeDash";
     opExtrude(context, extrudeId, {
                 "entities" : spline,
@@ -355,7 +357,7 @@ export function maxBoundary(context is Context, topology)
                 "tight" : false
             });
 
-    // Extract the x and y dimensions fromm the box.
+    // Extracts the x and y dimensions from the box.
     // Reference Tim: https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
     // Thanks Tim!
     const x = frontBox.maxCorner[0] - frontBox.minCorner[0];
@@ -384,7 +386,7 @@ export function sortGroups3rdAngle(context is Context, groups, qAll)
     // Ensures that the coord system is far enough to the bottom left of all of the selected entities.
     const maxBoundary = maxBoundary(context, qAll);
 
-    // Verteces to measure to in order to determine the orientation of the current group within the following loop.
+    // Vertices to measure to in order to determine the orientation of the current group within the following loop.
     var measureVerteces = {};
     measureVerteces.front = plane(planeToWorld(evalPlane, vector(-maxBoundary, -maxBoundary)), evalPlane.normal, evalPlane.x).origin;
     measureVerteces.right = plane(planeToWorld(evalPlane, vector(maxBoundary, 0 * inch)), evalPlane.normal, evalPlane.x).origin;
@@ -510,6 +512,7 @@ export function errorReport(context is Context, id is Id, viewMap)
  * Loops the dashedLine function multiple times.
  *
  * @param viewMap {map} : A map containing relevant info for each view.
+ * @param hideDashedLines {boolean} : Do not show the dashed lines.
  *
  * @return {query} : Items to delete.
  */
@@ -573,14 +576,15 @@ export function loopDashedLines(context is Context, id is Id, viewMap, hideDashe
  *
  * @param viewMap {map} : A map containing relevant info for each view.
  * @param refOriginsBool {boolean} : Override reference origins.
- * @param refSurfaceBool {boolean} : Keep reference surfaces after they are transformed.
+ * @param refSurfacesBool {boolean} : Keep reference surfaces after they are transformed.
  * @param hideRefOriginBool {boolean} : Do not create reference mate connectors.
+ * @param hideOriginsNoFront {boolean} : Still create the front view mate connector when reference origins are hidden.
  *
  * @return {{
- *          @field partsToIntersect {query} : A query of parts to intersect.
- *          @field toDelete {query} : A query of items to delete.
+ *              @field partsToIntersect {query} : A query of parts to intersect.
+ *              @field toDelete {query} : A query of items to delete.
  * }}
- **/
+ */
 export function partsToIntersect(context is Context, id is Id, viewMap, refOriginsBool, refSurfacesBool, hideRefOriginBool, hideOriginsNoFront)
 {
     // Calculates the extrude depth for intersections.

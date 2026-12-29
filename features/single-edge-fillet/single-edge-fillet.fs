@@ -6,6 +6,7 @@
 //_______________________________________________________________________________________________________________________________________________
 
 FeatureScript 2796;
+// Imports the standard library, an icon and shared functions.
 import(path : "onshape/std/common.fs", version : "2796.0");
 icon::import(path : "ca97d4dc71afe943d7681118", version : "d43e099940f321c3ee2ce770");
 export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f", version : "dc78e9b85c9f16ea9e131d3f");
@@ -14,6 +15,7 @@ annotation { "Feature Type Name" : "Single edge fillet", "Feature Type Descripti
 export const singleEdgeFillet = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Edge and radius parameters.
         annotation { "Name" : "Edges", "Filter" : EntityType.EDGE }
         definition.edges is Query;
 
@@ -23,15 +25,18 @@ export const singleEdgeFillet = defineFeature(function(context is Context, id is
         annotation { "Name" : "End radius", "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
         isLength(definition.endRadius, { (inch) : [-10000, 0.1, 10000] } as LengthBoundSpec);
 
+        // Direction parameters.
         annotation { "Name" : "Reverse direction" }
         definition.reverseDirection is boolean;
 
         annotation { "Name" : "Reference vertex", "Filter" : EntityType.VERTEX, "MaxNumberOfPicks" : 1 }
         definition.referenceVertex is Query;
 
+        // Adds the CADSharp link to the dialog.
         cadsharpUrlPredicate(definition);
     }
     {
+        // Stops when no edges are selected.
         const edges = evaluateQuery(context, definition.edges);
         const qty = size(edges);
 
@@ -40,6 +45,7 @@ export const singleEdgeFillet = defineFeature(function(context is Context, id is
 
         var vertexSettings = [];
 
+        // Creates a radius setting for both end vertices of every edge.
         for (var i = 0; i < qty; i += 1)
         {
             const thisEdge = edges[i];
@@ -47,6 +53,7 @@ export const singleEdgeFillet = defineFeature(function(context is Context, id is
             var startParam = 0;
             var endParam = 1;
 
+            // Starts each edge at its end closest to the reference vertex.
             if (!isQueryEmpty(context, definition.referenceVertex))
             {
                 const edgeCurvatures = evEdgeCurvatures(context, {
@@ -82,6 +89,7 @@ export const singleEdgeFillet = defineFeature(function(context is Context, id is
             if (size(verts) != 2)
                 continue;
 
+            // Assigns the radius of each end.
             var startR = definition.startRadius;
             var endR = definition.endRadius;
 
@@ -106,6 +114,7 @@ export const singleEdgeFillet = defineFeature(function(context is Context, id is
             vertexSettings = append(vertexSettings, vs1);
         }
 
+        // Fillets all edges with their variable radii.
         opFillet(context, id + "fillet1", {
                     "entities" : definition.edges,
                     // base radius (used if variable data missing – can just use start)

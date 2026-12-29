@@ -205,8 +205,18 @@ export const intersectViews = defineFeature(function(context is Context, id is I
         }
     });
 
-// Updates the array names for the user.
-// Sorts pre-selected queries if there are any.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the sub feature array names for the user and sorts pre-selected queries if there are any.
+ *
+ * @param oldDefinition {map} : The definition before the change.
+ * @param definition {map} : The definition after the change.
+ * @param isCreating {boolean} : True when the feature is being created.
+ * @param specifiedParameters {map} : The parameters the user has set.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);

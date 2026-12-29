@@ -6,20 +6,29 @@
 //_________________________________________________________________________________________________________________________
 
 FeatureScript 1847;
+// Imports the standard libraries and enums used by the dialog.
 import(path : "onshape/std/geometry.fs", version : "1847.0");
 import(path : "onshape/std/feature.fs", version : "1847.0");
 export import(path : "onshape/std/filletcrosssection.gen.fs", version : "1847.0");
 export import(path : "onshape/std/chamfertype.gen.fs", version : "1847.0");
 import(path : "onshape/std/valueBounds.fs", version : "1847.0");
 
+// Imports an icon.
 icon::import(path : "87a52fbbeb14b16930eb25df", version : "58cafb9b6e4d066a1da26742");
 
+/**
+ * Enum for the type of blend. Only fillet is wired up in this feature.
+ *
+ * @value Fillet : Fillet.
+ * @value Chamfer : Chamfer.
+ */
 export enum featureType
 {
     Fillet,
     Chamfer
 }
 
+// Bounds for the fillet radius.
 export const QF_LENGTH_BOUNDS =
 {
             (meter) : [0, 0.025, 500],
@@ -30,6 +39,7 @@ export const QF_LENGTH_BOUNDS =
             (yard) : 0.025
         } as LengthBoundSpec;
 
+// Bounds for the minimum and maximum edge lengths.
 export const MIN_LENGTH_BOUNDS =
 {
             (meter) : [0, 0.025, 500],
@@ -41,6 +51,14 @@ export const MIN_LENGTH_BOUNDS =
         } as LengthBoundSpec;
 
 
+/**
+ * Enum for the kind of geometry a selection starts from.
+ *
+ * @value EDGE : Edge.
+ * @value FACE : Face.
+ * @value FEATURE : Feature.
+ * @value BODY : Body.
+ */
 export enum selectionType
 {
     annotation { "Name" : "Edge" }
@@ -53,6 +71,13 @@ export enum selectionType
     BODY
 }
 
+/**
+ * Enum for how a selection combines with the running selection.
+ *
+ * @value ADD : Add.
+ * @value SUBTRACT : Subtract.
+ * @value INTERSECT : Intersect.
+ */
 export enum inclusionType
 {
     annotation { "Name" : "Add" }
@@ -63,6 +88,15 @@ export enum inclusionType
     INTERSECT
 }
 
+/**
+ * Enum for how an edge selection is expanded.
+ *
+ * @value MATCHING : Matching.
+ * @value TANGENT : Tangent connected.
+ * @value LOOP : Loop or chain connected.
+ * @value PARALLEL : Parallel.
+ * @value NONE : None.
+ */
 export enum edgeSelection
 {
     annotation { "Name" : "Matching" }
@@ -77,6 +111,18 @@ export enum edgeSelection
     NONE,
 }
 
+/**
+ * Enum for how a face selection is expanded.
+ *
+ * @value MATCHING : Matching.
+ * @value PROTRUSION : Protrusion.
+ * @value POCKET : Pocket.
+ * @value HOLE : Hole.
+ * @value TANGENT : Tangent connected.
+ * @value BOUNDED : Bounded faces.
+ * @value PARALLEL : Parallel.
+ * @value NONE : None.
+ */
 export enum faceSelection
 {
     annotation { "Name" : "Matching" }
@@ -98,6 +144,14 @@ export enum faceSelection
 
 }
 
+/**
+ * Enum for which edges of the selected bodies are used.
+ *
+ * @value ALL : All.
+ * @value CONVEXITY : Convexity.
+ * @value DIRECTION : Direction.
+ * @value LENGTH : Edge length.
+ */
 export enum bodySelection
 {
     annotation { "Name" : "All" }
@@ -110,6 +164,7 @@ export enum bodySelection
     LENGTH,
 }
 
+// Bounds for the chamfer angle, used only by the commented out chamfer options.
 const CHAMFER_ANGLE_BOUNDS =
 {
             (degree) : [0.1, 45, 179.9],
@@ -124,9 +179,11 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         // annotation { "Name" : "Feature type", "UIHint" : "HORIZONTAL_ENUM" }
         // definition.featureType is featureType;
 
+        // Pause parameter, which previews the selection without filleting.
         annotation { "Name" : "Pause regeneration", "Default" : false }
         definition.pause is boolean;
 
+        // Selection parameters, one array item per selection step.
         annotation {
                     "Name" : "Build a selection",
                     "Item name" : "Selection",
@@ -135,7 +192,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         definition.seeds is array;
         for (var seed in definition.seeds)
         {
-            annotation { "Name" : "Name", "Default" : "Selection ##" } // Hidden name to combign itemName and prefix.
+            annotation { "Name" : "Name", "Default" : "Selection ##" } // Hidden name to combine itemName and prefix.
             seed.name is string;
 
             annotation { "Name" : "Boolean type", "UIHint" : "HORIZONTAL_ENUM", "UIHint" : "SHOW_LABEL" }
@@ -144,6 +201,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
             annotation { "Name" : "Selection seed type", "UIHint" : "HORIZONTAL_ENUM", "UIHint" : "SHOW_LABEL" }
             seed.selType is selectionType;
 
+            // Edge seed parameters.
             if (seed.selType == selectionType.EDGE)
             {
                 annotation { "Name" : "Selection method", "Default" : edgeSelection.NONE }
@@ -177,6 +235,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
 
 
             }
+            // Face seed parameters.
             else if (seed.selType == selectionType.FACE)
             {
                 annotation { "Name" : "Selection method", "Default" : faceSelection.MATCHING }
@@ -204,6 +263,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 // }
 
             }
+            // Body seed parameters.
             else if (seed.selType == selectionType.BODY)
             {
                 annotation { "Name" : "Selection method", "Default" : bodySelection.ALL }
@@ -243,6 +303,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                     isLength(seed.maxLength, MIN_LENGTH_BOUNDS);
                 }
             }
+            // Feature seed parameters.
             else if (seed.selType == selectionType.FEATURE)
             {
                 annotation { "Name" : "Parent features" }
@@ -256,6 +317,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
 
             }
 
+            // Selection behaviour parameters.
             annotation { "Name" : "Keep selection static", "Description" : "Keeps edges within a single fillet operations." }
             seed.keepStatic is boolean;
 
@@ -269,9 +331,10 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         // TODO add "Clean up selection" param group////
         // MIN LENGTH and MIN GAP (but not touching)
         // (maybe make the gap a function of definition.radius)
-        // maybe have a simple "similarity index" which wraps a lot of comparrisons into one thing, like length, curve type, and curvature at a few points.
+        // maybe have a simple "similarity index" which wraps a lot of comparisons into one thing, like length, curve type, and curvature at a few points.
         // if (definition.featureType == featureType.Fillet)
         // {
+        // Fillet profile parameters.
         annotation { "Name" : "Cross section" }
         definition.section is FilletCrossSection;
         annotation { "Name" : "Radius", "UIHint" : "REMEMBER_PREVIOUS_VALUE" }
@@ -334,6 +397,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         //     }
         // }
 
+        // Operation parameters.
         annotation { "Name" : "Tangent propagation", "Default" : true }
         definition.tangentPropagation is boolean;
 
@@ -383,7 +447,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         var convexEdges;
         var featureEdges;
 
-        // Pre loop vars.
+        // Pre loop variables.
         var ownerBody;
         var ownerEdges;
         var ownerFaces;
@@ -392,8 +456,8 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         var direction;
         var directionTol;
         var directionEdges;
-        var underMin; /* body edges are too short */
-        var overMax; /* body edges are too long */
+        var underMin; // Body edges that are too short.
+        var overMax; // Body edges that are too long.
         var seeds;
         var edges;
         var edgesArray;
@@ -445,14 +509,14 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
             featureEdges = qNothing();
 
             // Process user selections.
-            seeds = definition.seeds[i]; /* finds one "Add Selection" instance with all UI selections therein (map). Now "seeds.[anything]" already has "i" included*/
+            seeds = definition.seeds[i]; // Finds one "Add Selection" instance with all of its UI selections (map).
             bodies = seeds.bodies;
             bodiesArray = evaluateQuery(context, bodies);
             features = seeds.features;
-            select = seeds.inclType; /*ADD, SUBTRACT, or INTERSECT*/
-            edgeSel = seeds.edgeSelection; /* egde slection type */
-            faceSel = seeds.faceSelection; /* face slection type */
-            bodySel = seeds.bodySelection; /* body slection type */
+            select = seeds.inclType; // ADD, SUBTRACT, or INTERSECT.
+            edgeSel = seeds.edgeSelection; // Edge selection type.
+            faceSel = seeds.faceSelection; // Face selection type.
+            bodySel = seeds.bodySelection; // Body selection type.
             direction = extractDirection(context, seeds.direction);
             directionTol = seeds.directionTol;
             loopFaces = seeds.edgeLoop;
@@ -462,11 +526,12 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
             // Edge selection operations.
             if (seeds.selType == selectionType.EDGE)
             {
-                edges = seeds.edges; /* filter the query for all edges selected in one selection box (query) */
-                edgesArray = evaluateQuery(context, edges); /* eval the edge query to get an array of individual edges (array) */
+                edges = seeds.edges; // Query of all edges selected in one selection box.
+                edgesArray = evaluateQuery(context, edges); // Array of the individual edges.
                 ownerBody = qOwnerBody(edges);
                 ownerEdges = qOwnedByBody(ownerBody, EntityType.EDGE);
 
+                // Expands the edges by the chosen selection method.
                 if (edgeSel == edgeSelection.TANGENT)
                 {
                     tangentConEdges = qTangentConnectedEdges(edges);
@@ -486,9 +551,10 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
             }
             // Face selection operations.
             if (seeds.selType == selectionType.FACE)
-                faces = seeds.faces; /* filter the query for all faces selected in one selection box (query) */
+                faces = seeds.faces; // Query of all faces selected in one selection box.
             selectedFaces = faces;
             {
+                // Expands the faces by the chosen selection method.
                 if (faceSel == faceSelection.MATCHING)
                 {
                     matchingFaces = qMatching(faces);
@@ -499,6 +565,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 }
                 else if (faceSel == faceSelection.BOUNDED)
                 {
+                    // Finds the faces enclosed by the bounding entities, starting from each bounded face.
                     for (var face in evaluateQuery(context, boundedFace))
                     {
                         bounded = qUnion([bounded, qFaceOrEdgeBoundedFaces(qUnion([face, bounding]))]);
@@ -525,6 +592,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 }
                 else if (faceSel == faceSelection.PROTRUSION)
                 {
+                    // Finds protrusion, pocket or hole faces from the seed faces.
                     protrusion = qConvexConnectedFaces(faces);
                 }
                 else if (faceSel == faceSelection.POCKET)
@@ -554,6 +622,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 // Find concave and convex edges.
                 if (bodySel == bodySelection.CONVEXITY)
                 {
+                    // Keeps the convex edges.
                     if (seeds.convex)
                     {
                         convexEdges = [];
@@ -568,6 +637,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                         }
                         convexEdges = qUnion(convexEdges);
                     }
+                    // Keeps the concave edges.
                     if (seeds.concave)
                     {
 
@@ -588,6 +658,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 }
                 else if (bodySel == bodySelection.DIRECTION)
                 {
+                    // Keeps the straight edges that run along the chosen direction, either way.
                     directionEdges = [];
                     for (var edge in bodyEdgesArray)
                     {
@@ -606,6 +677,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                 else if (bodySel == bodySelection.LENGTH)
                 {
 
+                    // Removes the edges that fall outside the length limits.
                     bodyEdgesArray = [];
                     underMin = [];
                     overMax = [];
@@ -646,7 +718,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                     bodyEdges = qSubtraction(bodyEdges, qUnion([underMin, overMax]));
                 }
             }
-            // Feature seletion operations.
+            // Feature selection operations.
             if (seeds.selType == selectionType.FEATURE)
             {
                 featureEdges = qCreatedBy(features, EntityType.EDGE);
@@ -705,6 +777,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         var exclusions = qUnion([qEdgeTopologyFilter(runningQuery, EdgeTopology.LAMINAR), tangentEdges]);
         var finalQuery = qSubtraction(runningQuery, exclusions);
 
+        // Highlights the selection when paused, otherwise fillets it.
         if (definition.pause)
         {
             debug(context, finalQuery, DebugColor.YELLOW);
@@ -713,6 +786,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         }
         else
         {
+            // Fillets everything at once, unless cycling.
             if (!definition.cycle)
             {
                 // if (definition.featureType == featureType.Fillet)
@@ -748,6 +822,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
             {
                 if (!isQueryEmpty(context, finalQuery))
                 {
+                    // Counts successes and failures for the final report.
                     var filletCount = 0;
                     var failedCount = 0;
                     const initialQuery = makeRobustQuery(context, finalQuery);
@@ -767,7 +842,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
 
                     var qOverflow = qNothing();
 
-                    // Creates a seperate fillet operation for each tangent connected edge.
+                    // Creates a separate fillet operation for each tangent connected edge.
                     for (var i = 0; size(evaluateQuery(context, finalQuery)) > 0; i += 1)
                     {
                         // Infinite loop fail safe.
@@ -777,6 +852,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                             continue;
                         }
 
+                        // Picks the edges for this operation, starting from the first edge left.
                         const evQuery = evaluateQuery(context, finalQuery);
                         const tProp = !isQueryEmpty(context, qIntersection([evQuery[0], qOverflow])) ? true : definition.tangentPropagation;
                         const thisInfoMap = getQueryInfo(context, infoArray, elementMap, evQuery[0]);
@@ -790,6 +866,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                         }
                         finalQuery = qSubtraction(finalQuery, thisQuery);
 
+                        // Skips over failed fillets so the remaining edges are still tried.
                         try silent
                         {
                             // if (definition.featureType == featureType.Fillet)
@@ -806,7 +883,7 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
                                         "allowEdgeOverflow" : definition.overflow
                                     });
 
-                            if (thisInfoMap.filletRemaining) // If fillet remaining was selected, add edges created by the fillet to the fillet query
+                            if (thisInfoMap.filletRemaining) // If fillet remaining was selected, adds edges created by the fillet to the fillet query.
                             {
                                 const thisOverflow = qCreatedBy(id + i + "fillet2", EntityType.EDGE);
                                 qOverflow = qUnion([qOverflow, thisOverflow]);
@@ -849,10 +926,27 @@ export const multiFillet = defineFeature(function(context is Context, id is Id, 
         }
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the selection settings that apply to an edge.
+ * Flags from every selection step that contains the edge are combined, and the query of the last match is used.
+ *
+ * @param infoArray {array} : One map per selection step, with the keys query, filletRemaining and keepStatic.
+ * @param elementMap {map} : Default map with the same keys, returned when no step contains the edge.
+ * @param edge {query} : The edge to look up.
+ *
+ * @return {{
+ *              @field query {query} : Edges of the matching selection step.
+ *              @field filletRemaining {boolean} : Also fillet the edges this fillet creates.
+ *              @field keepStatic {boolean} : Fillet the whole selection step in one operation.
+ * }}
+ */
 function getQueryInfo(context, infoArray, elementMap, edge)
 {
     var toReturn = elementMap;
 
+    // Loops through the selection steps looking for the edge.
     for (var m = 0; m < size(infoArray); m += 1)
     {
         const thisInfo = !isQueryEmpty(context, qIntersection([edge, infoArray[m].query]));

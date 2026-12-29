@@ -7,6 +7,7 @@
 
 
 FeatureScript 1420;
+// Imports the standard library and an icon.
 import(path : "onshape/std/geometry.fs", version : "1420.0");
 icon::import(path : "0a90f250e585a5d9e96d9f3b", version : "228b65b343f92ad25e2effca");
 
@@ -14,15 +15,18 @@ annotation { "Feature Type Name" : "Split Joints BETA", "Icon" : icon::BLOB_DATA
 export const myFeature = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Body type parameter.
         annotation { "Name" : "Body Type", "UIHint" : "HORIZONTAL_ENUM" } // Required to create a horizontal tab menu.
         definition.bodyType is Type;
 
+        // Parameters for closed rectangular frames.
         if (definition.bodyType == Type.CLOSED_FRAME)
         {
             annotation { "Name" : "Parts to split", "Filter" : EntityType.BODY }
             definition.parts is Query;
         }
 
+        // Parameters for open frames.
         if (definition.bodyType == Type.OPEN)
         {
             annotation { "Name" : "Top Face", "Filter" : EntityType.FACE }
@@ -35,6 +39,7 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
 
         const parts = evaluateQuery(context, definition.parts);
 
+        // Builds a pair of diagonal cutting surfaces for every part.
         if (definition.bodyType == Type.CLOSED_FRAME)
         {
             var partLoopCount = -1;
@@ -51,6 +56,7 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
                 // debug(context, bbox, cSys);
                 // debug(context, bbox, DebugColor.RED);
 
+                // Measures the bounding box sizes and corner points of the part.
                 var bboxX = bbox.maxCorner[0] - bbox.minCorner[0];
                 var bboxY = bbox.maxCorner[1] - bbox.minCorner[1];
                 var bboxZ = bbox.maxCorner[2] - bbox.minCorner[2];
@@ -73,7 +79,7 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
                 // debug(context, point7, DebugColor.RED);
                 // debug(context, point8, DebugColor.YELLOW);
 
-                // Direction of frame & eval plane
+                // Picks the sketch plane and corners from the thinnest direction of the part.
                 var evalPlane;
                 var bboxPoints = [];
                 var smallestWidth;
@@ -101,6 +107,7 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
                     thickness = bboxZ;
                 }
 
+                // Calculates the diagonal offset at each corner.
                 var secondPointXYDirection = [1, 1, -1, -1];
                 var sectondPointZDirection = [1, -1, -1, 1];
                 var secondPoints = [];
@@ -111,6 +118,7 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
                     secondPoints = append(secondPoints, secondPoint);
                 }
 
+                // Sketches a diagonal line at each corner.
                 var sketchDiagonals = newSketchOnPlane(context, id + partLoopCount + "sketchDiagonals", {
                         "sketchPlane" : evalPlane
                     });
@@ -124,6 +132,7 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
                 }
                 skSolve(sketchDiagonals);
 
+                // Extrudes the diagonals into two splitting surfaces, one per pair of lines.
                 var cutLines = qCreatedBy(id + partLoopCount + "sketchDiagonals", EntityType.EDGE);
                 var cutLinesEval = evaluateQuery(context, cutLines);
                 var cutLinePairs = [qUnion([cutLinesEval[0], cutLinesEval[1]]), qUnion([cutLinesEval[2], cutLinesEval[3]])];
@@ -146,6 +155,7 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
 
                 }
 
+                // Deletes the sketched lines.
                 opDeleteBodies(context, id + i + "deleteBodies1", {
                             "entities" : cutLines
                         });
@@ -155,6 +165,7 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
             }
 
 
+            // Splits each part with both of its tools.
             for (var i = 0; i < size(parts); i += 1)
             {
 
@@ -181,6 +192,7 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
 
         }
 
+        // Open frames only highlight the edges of the picked face.
         if (definition.bodyType == Type.OPEN)
         {
             var edges = qAdjacent(definition.face, AdjacencyType.EDGE, EntityType.EDGE);
@@ -192,6 +204,12 @@ export const myFeature = defineFeature(function(context is Context, id is Id, de
 
     });
 
+/**
+ * Enum for the body type.
+ *
+ * @value CLOSED_FRAME : Closed Rectangular.
+ * @value OPEN : Open.
+ */
 export enum Type // Required to create a horizontal tab menu.
 {
     annotation { "Name" : "Closed Rectangular" }

@@ -1,4 +1,5 @@
 FeatureScript 1576;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1576.0");
 
 // annotation { "Feature Type Name" : "Profile function" }
@@ -63,6 +64,31 @@ import(path : "onshape/std/geometry.fs", version : "1576.0");
     //         [XY_PLANE, YZ_PLANE, XZ_PLANE]);
     // });
 
+/**
+ * Creates copies of a profile on each target plane, using a mate connector or part studio origin as the reference.
+ * The profile comes from the same part studio or is brought in from another one.
+ *
+ * @param sameStudioBoolean {boolean} : If true, the profile is selected in this part studio.
+ * @param sameStudioProfile {query} : Profile faces in this part studio.
+ * @param sameStudioProfileOriginMate {query} : Mate connector used as the origin of the same studio profile.
+ * @param otherStudioProfileDef {PartStudioData} : Part studio that holds the profile.
+ * @param otherStudioOrigin {OTHER_STUDIO_ORIGIN} : Whether the origin is taken from the part or the world.
+ * @param otherOriginPlacement {OTHER_ORIGIN_PLACEMENT} : Point of the part bounding box used as the origin.
+ * @param otherStudioOffsetX {length} : Offset of the other studio profile along x.
+ * @param otherStudioOffsetY {length} : Offset of the other studio profile along y.
+ * @param oppositeDirectionMateAxis {boolean} : If true, flips the z axis of the origin.
+ * @param secondaryAxisType {AxisType} : Rotation of the x axis about the z axis.
+ * @param transformToPlanesArray {array} : Planes that each receive a copy of the profile.
+ * @param opID {number} : Appended to the id to keep the operation ids unique.
+ * @param configurationsMap {map} : Configuration of the other part studio.
+ * @param domesticId : Appended to the instantiate and transform ids to keep them unique.
+ *
+ * @return {{
+ *              @field profiles {map} : Copied faces, keyed "profile0", "profile1" and so on.
+ *              @field originPlane {Plane} : Reference plane the copies were moved from.
+ *              @field toDelete {query} : Temporary surfaces and copies to delete later.
+ * }}
+ */
 export function profileFunctionPascoe(id is Id, context is Context,
     sameStudioBoolean,
     sameStudioProfile,
@@ -79,18 +105,18 @@ export function profileFunctionPascoe(id is Id, context is Context,
     configurationsMap,
     domesticId)
 {
+    // Collects the patterned profile of each target plane.
     var profiles = {};
 
-    //___________________________________________________________________________________________________________
-    //
-    //                                         Prepare other studio profiles
-    //___________________________________________________________________________________________________________
+    // Prepare other studio profiles.
 
     var otherStudioProfile;
     var otherStudioProfileOrigin = WORLD_COORD_SYSTEM;
 
+    // Brings in the profile when it comes from another part studio.
     if (!sameStudioBoolean)
     {
+        // Instantiates the other part studio and takes its faces.
         const instantiator = newInstantiator(id + opID + ("inst"~domesticId), {});
         var queries = [];
         // debug(context, configurationsMap, DebugColor.RED);
@@ -101,6 +127,7 @@ export function profileFunctionPascoe(id is Id, context is Context,
 
         otherStudioProfile = qOwnedByBody(q[0], EntityType.FACE);
 
+        // Finds the chosen origin point on the profile bounding box.
         if (otherStudioOrigin == OTHER_STUDIO_ORIGIN.PART)
         {
             const evalPlane = evPlane(context, {
@@ -117,6 +144,7 @@ export function profileFunctionPascoe(id is Id, context is Context,
             var y;
             var transformVector;
             
+            // Picks the box corner that matches the placement.
             if (otherOriginPlacement == OTHER_ORIGIN_PLACEMENT.BOTTOM_LEFT)
             {
                 x = profileBox.minCorner[0];
@@ -140,6 +168,7 @@ export function profileFunctionPascoe(id is Id, context is Context,
             
             transformVector = vector(x, y, 0 * inch);
             
+            // Uses the centroid instead of a corner for the center placement.
             if (otherOriginPlacement == OTHER_ORIGIN_PLACEMENT.CENTER)
             {
                 transformVector = evApproximateCentroid(context, {
@@ -149,12 +178,14 @@ export function profileFunctionPascoe(id is Id, context is Context,
 
             // Reference Tim: https://cad.onshape.com/documents/f5cd9f4b2ec8e9eea7266f1e/v/7b36726274b62ee2f6b6f979/e/4626b80fb148952bd0b75c92
 
+            // Builds the origin coordinate system at the chosen point.
             var profileOrigin = toWorld(localCsys, transformVector);
             const profileOriginPlane = plane(profileOrigin, evalPlane.normal, evalPlane.x);
             otherStudioProfileOrigin = coordSystem(profileOriginPlane);
 
         }
 
+        // Applies the offsets to the instantiated part.
         opTransform(context, id + opID + ("transform1"~domesticId), {
                     "bodies" : q[0],
                     "transform" : transform(vector(otherStudioOffsetX, otherStudioOffsetY, 0 * inch))
@@ -163,17 +194,16 @@ export function profileFunctionPascoe(id is Id, context is Context,
     }
 
 
-    //___________________________________________________________________________________________________________
-    //
-    //                                           Flip & rotate buttons
-    //___________________________________________________________________________________________________________
+    // Flip & rotate buttons.
 
     // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 
+    // Takes the origin from the mate connector or the other studio, then applies the flip.
     const c2 = sameStudioBoolean ? evMateConnector(context, { "mateConnector" : sameStudioProfileOriginMate }) : otherStudioProfileOrigin;
     var xAxis = c2.xAxis;
     var zAxis = oppositeDirectionMateAxis ? -c2.zAxis : c2.zAxis;
 
+    // Rotates the x axis to the selected secondary axis.
     if (secondaryAxisType == AxisType.PLUS_Y)
     {
         xAxis = cross(zAxis, xAxis);
@@ -189,11 +219,9 @@ export function profileFunctionPascoe(id is Id, context is Context,
 
     const originPlane = plane(c2.origin, zAxis, xAxis);
 
-    //___________________________________________________________________________________________________________
-    //
-    //                                               Prepare profiles
-    //___________________________________________________________________________________________________________
+    // Prepare profiles.
 
+    // Fills a surface from the edge loop of each profile face.
     const profileDefinition = sameStudioBoolean ? sameStudioProfile : otherStudioProfile;
     const evalProfile = evaluateQuery(context, profileDefinition);
     var profileCount = -1;
@@ -216,6 +244,7 @@ export function profileFunctionPascoe(id is Id, context is Context,
 
     }
 
+    // Creates a transform from the origin plane to each target plane.
     var transformMap = [];
     var transformIdMap = [];
 
@@ -225,6 +254,7 @@ export function profileFunctionPascoe(id is Id, context is Context,
         transformIdMap = append(transformIdMap, "profile1" ~ i);
     }
 
+    // Copies the profile surfaces to every target.
     opPattern(context, id + opID + "pattern1", {
                 "entities" : surfaceProfile,
                 "transforms" : transformMap,
@@ -232,7 +262,7 @@ export function profileFunctionPascoe(id is Id, context is Context,
             });
 
 
-
+    // Stores the faces of each copy and marks them for deletion.
     for (var i = 0; i < size(transformToPlanesArray); i += 1)
     {
         const thisProfile = qPatternInstances(id + opID + "pattern1", "profile1" ~ i, EntityType.FACE);
@@ -242,6 +272,7 @@ export function profileFunctionPascoe(id is Id, context is Context,
         surfacesToDelete = qUnion([surfacesToDelete, thisProfile]);
     }
     
+    // Returns the copies, origin plane and temporary geometry.
     var mapToReturn = {};
     mapToReturn.profiles = profiles;
     mapToReturn.originPlane = originPlane;
@@ -250,6 +281,12 @@ export function profileFunctionPascoe(id is Id, context is Context,
     return mapToReturn;
 }
 
+/**
+ * Enum for the origin used by entities from another Part Studio.
+ *
+ * @value PART : Part origin.
+ * @value WORLD : World origin.
+ */
 export enum OTHER_STUDIO_ORIGIN
 {
     annotation { "Name" : "Part origin" }
@@ -258,6 +295,15 @@ export enum OTHER_STUDIO_ORIGIN
     WORLD,
 }
 
+/**
+ * Enum for where the origin sits on the other studio entities.
+ *
+ * @value CENTER : Center.
+ * @value BOTTOM_LEFT : Bottom left.
+ * @value TOP_LEFT : Top left.
+ * @value TOP_RIGHT : Top right.
+ * @value BOTTOM_RIGHT : Bottom right.
+ */
 export enum OTHER_ORIGIN_PLACEMENT
 {
     annotation { "Name" : "Center" }
@@ -273,10 +319,14 @@ export enum OTHER_ORIGIN_PLACEMENT
 }
 
 
-
-
-
-// Required for flip & rotate buttons
+/**
+ * Enum for the secondary axis direction. Required for the flip and rotate buttons.
+ *
+ * @value PLUS_X : Positive x.
+ * @value PLUS_Y : Positive y.
+ * @value MINUS_X : Negative x.
+ * @value MINUS_Y : Negative y.
+ */
 enum AxisType
 {
     annotation { "Name" : "+X" }
@@ -288,6 +338,3 @@ enum AxisType
     annotation { "Name" : "-Y" }
     MINUS_Y
 }
-
-
-

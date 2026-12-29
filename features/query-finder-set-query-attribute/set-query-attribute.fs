@@ -5,14 +5,19 @@
 //_______________________________________________________________________________________________________________________________________________
 
 FeatureScript 2752;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2752.0");
+// Imports functions from another document.
 import(path : "12312312345abcabcabcdeff/afa81c655d65bb0d854a644e/2f3802712bd8620b3f97f4d3", version : "ee929dd8cd86f24173699e19");
 
+// Imports an icon.
 icon::import(path : "8b742bc8b3f914a72f5e5169", version : "ee52e4419c1a1de8124276f3");
 
+// Imports Query Finder and helper functions.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 export import(path : "c7c08274a0d273b9a5f5b47d/428044aea156e30f43a38edf/0abb9be049d15f1839c40841", version : "222ae82e6f1a0410eb2aa619");
 
+// Sets the parameter suffix of the Query Finder group.
 export const suffix = "CADSharp";
 
 annotation {
@@ -24,12 +29,14 @@ annotation {
 export const setQueryFeature = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Name and description parameters.
         annotation { "Name" : "Name", "Default" : "mySelection" }
         definition.name is string;
 
         annotation { "Name" : "Description", "Default" : "" }
         definition.description is string;
 
+        // Selection parameters.
         annotation { "Name" : "Convert to Query Variable" }
         definition.convertToQueryVariable is boolean;
 
@@ -50,6 +57,7 @@ export const setQueryFeature = defineFeature(function(context is Context, id is 
         definition.entities = qSubtraction(definition.entities, mateVertices);
         definition.entities = qUnion([definition.entities, mateBodies]);
 
+        // Combines the picked entities with the Query Finder results.
         var entities = qUnion([definition.entities, QFinderFunction(context, definition, suffix)]);
 
         entities = makeRobustQuery(context, entities);
@@ -58,6 +66,7 @@ export const setQueryFeature = defineFeature(function(context is Context, id is 
         //             "references" : entities
         //         });
 
+        // Tags the entities with an attribute of the given name.
         if (!isQueryEmpty(context, entities))
         {
             setAttribute(context, {
@@ -68,6 +77,7 @@ export const setQueryFeature = defineFeature(function(context is Context, id is 
         }
 
 
+        // Stores a query variable, or a plain variable holding the name.
         if (definition.convertToQueryVariable)
         {
             setQueryVariable(context, definition.name, definition.description, entities);
@@ -77,6 +87,7 @@ export const setQueryFeature = defineFeature(function(context is Context, id is 
             setVariable(context, definition.name, definition.name, definition.description);
         }
 
+        // Sets the value used in the feature name.
         setFeatureComputedParameter(context, id, {
                     "name" : definition.name,
                     "value" : "name"
@@ -85,10 +96,23 @@ export const setQueryFeature = defineFeature(function(context is Context, id is 
         // transformResultIfNecessary(context, id, remainingTransform);
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Editing logic that fills in the URL fields and sets up the Query Finder.
+ *
+ * @param oldDefinition {map} : Definition before the change.
+ * @param definition {map} : Current definition.
+ * @param isCreating {boolean} : True while the feature is first being created.
+ * @param specifiedParameters {map} : Parameters the user has set.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function myEditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
 
+    // Allows every entity type in the Query Finder.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : false,
                 "showFilterEntities" : true,

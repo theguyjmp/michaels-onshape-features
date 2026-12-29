@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [decimal-to-fraction.fs](decimal-to-fraction.fs) | 32 | [Decimal to fraction (Pascoe)](https://cad.onshape.com/documents/0ac50e48c2cd6af90faa62a8/w/256a5d01d7e4265ac46fedad/e/8ca961a643d61fe25f484317) |
+| [decimal-to-fraction.fs](decimal-to-fraction.fs) | 38 | [Decimal to fraction (Pascoe)](https://cad.onshape.com/documents/0ac50e48c2cd6af90faa62a8/w/256a5d01d7e4265ac46fedad/e/8ca961a643d61fe25f484317) |
 
 Tags: [variables](../../tags/variables.md)
 

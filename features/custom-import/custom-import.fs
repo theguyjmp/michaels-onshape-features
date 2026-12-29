@@ -1,6 +1,8 @@
 FeatureScript 2473;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2473.0");
 
+// Imports an icon.
 icon::import(path : "7ed009833e4e80c947cb2c3b", version : "3996ac1d54d5e1829540f1fd");
 
 
@@ -8,9 +10,11 @@ annotation { "Feature Type Name" : "Custom import", "Feature Type Description" :
 export const customImport = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // File parameters.
         annotation { "Name" : "CAD Part File" }
         definition.file is CADImportData;
 
+        // Import option parameters.
         annotation { "Name" : "Allow faulty parts", "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE, "Default" : true }
         definition.allowFaultyParts is boolean;
 
@@ -30,6 +34,7 @@ export const customImport = defineFeature(function(context is Context, id is Id,
         definition.createComposite is boolean;
     }
     {
+        // Imports the CAD file with the chosen options.
         opImportForeign(context, id + "importForeign1", {
                     "blobData" : definition.file,
                     "flatten" : definition.flatten,

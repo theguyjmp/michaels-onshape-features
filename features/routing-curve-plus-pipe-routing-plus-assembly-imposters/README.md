@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [routing-curve-plus.fs](routing-curve-plus.fs) | 2418 | [Routing Curve+ (Pascoe)](https://cad.onshape.com/documents/d5e20cc1f2c6827b8def7012/w/818f50ab4ec097c71f9ee13d/e/415f5cc04f32594f08347396) |
+| [routing-curve-plus.fs](routing-curve-plus.fs) | 3119 | [Routing Curve+ (Pascoe)](https://cad.onshape.com/documents/d5e20cc1f2c6827b8def7012/w/818f50ab4ec097c71f9ee13d/e/415f5cc04f32594f08347396) |
 
 Tags: [array_parameters](../../tags/array_parameters.md) · [computed_parameters](../../tags/computed_parameters.md) · [curvature_tangency](../../tags/curvature_tangency.md) · [curves_splines](../../tags/curves_splines.md) · [debug_preview](../../tags/debug_preview.md) · [dialog_buttons](../../tags/dialog_buttons.md) · [editing_logic](../../tags/editing_logic.md) · [error_messages](../../tags/error_messages.md) · [feature_name_template](../../tags/feature_name_template.md) · [imported_data](../../tags/imported_data.md) · [manipulators](../../tags/manipulators.md) · [mate_connectors](../../tags/mate_connectors.md) · [measuring](../../tags/measuring.md) · [paths](../../tags/paths.md)
 

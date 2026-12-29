@@ -18,20 +18,29 @@
 // import(path : "onshape/std/common.fs", version : "2399.0");
 
 FeatureScript 2679;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2679.0");
 
+// Imports frame attributes and utilities.
 import(path : "onshape/std/frameAttributes.fs", version : "2399.0");
 import(path : "onshape/std/frameUtils.fs", version : "2399.0");
 
 
-// CADSharp
+// Imports CADSharp functions for this feature studio.
 export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f", version : "dc78e9b85c9f16ea9e131d3f");
 
+// Imports the description image.
 descImage::import(path : "3af3ed78a4ee4edb77e44430", version : "9a9c2da67284d992da4de1df");
 
 // Custom table.
 export import(path : "4ea9bff59924d93da0beb03e", version : "888bf1ff647090965ac6acf0");
 
+/**
+ * Enum for how the table data is entered.
+ *
+ * @value FROM_CSV : Read from a CSV file.
+ * @value MANUAL_ENTRY : Typed into the feature dialog.
+ */
 export enum CreationType
 {
     annotation { "Name" : "From CSV" }
@@ -40,6 +49,12 @@ export enum CreationType
     MANUAL_ENTRY
 }
 
+/**
+ * Enum for the direction in which variables are read from the table.
+ *
+ * @value COLUMN : Names and values are in columns.
+ * @value ROW : Names and values are in rows.
+ */
 export enum TableReadDirection
 {
     annotation { "Name" : "Column" }
@@ -48,6 +63,21 @@ export enum TableReadDirection
     ROW
 }
 
+/**
+ * Enum for the table column being edited.
+ *
+ * @value ONE : Column 1.
+ * @value TWO : Column 2.
+ * @value THREE : Column 3.
+ * @value FOUR : Column 4.
+ * @value FIVE : Column 5.
+ * @value SIX : Column 6.
+ * @value SEVEN : Column 7.
+ * @value EIGHT : Column 8.
+ * @value NINE : Column 9.
+ * @value TEN : Column 10.
+ * @value ELEVEN : Column 11.
+ */
 export enum TableColumnEnum
 {
     annotation { "Name" : "1" }
@@ -85,6 +115,7 @@ annotation {
 export const tablePascoe = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Table parameters.
         annotation { "Name" : "Table name", "Default" : "Table 1" }
         definition.tableName is string;
 
@@ -100,6 +131,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
             }
         }
 
+        // Variable parameters.
         annotation { "Name" : "Create variables", "Default" : false }
         definition.createVariables is boolean;
 
@@ -125,6 +157,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
             }
         }
 
+        // Data source parameters.
         annotation { "Name" : "Creation type", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.creationType is CreationType;
 
@@ -136,6 +169,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
 
         if (definition.creationType == CreationType.MANUAL_ENTRY)
         {
+            // Manual entry parameters.
             annotation { "Name" : "Export to Excel" }
             definition.exportExcel is boolean;
 
@@ -155,6 +189,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
             annotation { "Name" : "Column", "UIHint" : UIHint.HORIZONTAL_ENUM }
             definition.column is TableColumnEnum;
 
+            // Row parameters. Each column has its own array and only the selected column is shown.
             if (definition.column == TableColumnEnum.ONE)
             {
                 annotation { "Name" : "Rows", "Item name" : "row", "Item label template" : "#name1" }
@@ -454,9 +489,11 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
             }
         }
 
+        // CADSharp link.
         cadsharpUrlPredicate(definition);
     }
     {
+        // Reads the table data from the chosen source.
         var tableData = [];
 
         if (definition.creationType == CreationType.FROM_CSV) // CSV entry.
@@ -469,16 +506,19 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
         {
             tableData = createTableDataArray(definition);
 
+            // Tells the user how to convert the exported JSON to Excel.
             if (definition.exportExcel)
             {
                 reportFeatureInfo(context, id, "Convert JSON to Excel here:ㅤㅤwtools.io/convert-json-to-excelㅤㅤ");
             }
         }
 
+        // Creates the composite part that carries the cut list table.
         if (definition.cutlistTableForDrawing)
             doOneCutlist(context, id, definition, tableData);
 
 
+        // Stores the table name and data in a variable.
         const tableNumber = getTableNumber(context);
 
         var tableVar = {};
@@ -489,8 +529,10 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
 
 
 
+        // Creates a variable from each name and value pair.
         if (definition.createVariables)
         {
+            // Converts a sample array string and draws it with debug.
             var s = stringToValue("[4 meter, -5 meter]");
             debug(context, s, DebugColor.RED);
 
@@ -502,6 +544,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                 {
                     const thisRow = rows[i];
 
+                    // Retries with a leading underscore if the name is not a valid variable name.
                     try silent
                     {
                         setVariable(context, thisRow[definition.variableName - 1], stringToValue(thisRow[definition.variableValue - 1]));
@@ -512,6 +555,7 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
                     }
                 }
             }
+            // Row direction: measures the table size. No variables are created yet.
             else
             {
                 var maxColumns = 0;
@@ -556,8 +600,19 @@ export const tablePascoe = defineFeature(function(context is Context, id is Id, 
             columnOverrides : []
         });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Converts a table cell string to a boolean or a value with units where possible.
+ * Supports mm, in, ft, m and deg. Text that cannot be converted is returned as it is.
+ *
+ * @param s {string} : Text of the cell.
+ *
+ * @return {ValueWithUnits} : The converted value, a boolean, or the text.
+ */
 function stringToValue(s)
 {
+    // Converts true and false text to booleans.
     if (s == "true" || s == "True" || s == "TRUE")
     {
         s = true;
@@ -583,6 +638,7 @@ function stringToValue(s)
         s = replace(s, "   ", " ");
     }
 
+    // Converts text with a unit suffix to a value with units.
     try silent
     {
         s = replace(s, " mm", "")->stringToNumber() * millimeter;
@@ -618,6 +674,7 @@ function stringToValue(s)
         s = replace(s, " deg", "")->stringToNumber() * degree;
     }
 
+    // Converts quoted bracket or brace text to a number.
     try silent
     {
         s = replace(s, "\"[", "")->stringToNumber();
@@ -646,12 +703,22 @@ function stringToValue(s)
 //   return zip(arrays);
 // }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a two dimensional array of table values from the row parameters of each column.
+ *
+ * @param definition {map} : Feature definition holding the row arrays.
+ *
+ * @return {array} : Rows of the table, each an array of cell values.
+ */
 function createTableDataArray(definition)
 {
     var tableData = [];
     var maxColumnLength = 0;
     var furthestColumnRight = 0;
 
+    // Finds the longest column and the furthest column that has rows.
     for (var k = 1; k < 12; k += 1)
     {
         var column = definition["rows" ~ k];
@@ -669,9 +736,11 @@ function createTableDataArray(definition)
             furthestColumnRight = thisColumn;
     }
 
+    // Creates an empty table of that size.
     const columnQty = furthestColumnRight + 1;
     tableData = makeArray(maxColumnLength, makeArray(columnQty - 1, ""));
 
+    // Fills each cell with the text value or the expression.
     for (var i = 0; i < columnQty; i += 1)
     {
         var column = definition["rows" ~ i];
@@ -688,7 +757,7 @@ function createTableDataArray(definition)
             else
                 value = column[k]["expression" ~ i]->toString();
 
-            // Element position is adjusted by -1 becasue we are counting from 1 not 0 in the precondition.
+            // The element position is adjusted by -1 because the precondition counts from 1, not 0.
             tableData[k][i - 1] = value;
         }
     }
@@ -750,8 +819,17 @@ function createTableDataArray(definition)
 //   copyTextToClipboard(csv);
 // }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the sketch surface and closed composite part that hold the cut list table of a drawing.
+ *
+ * @param definition {map} : Feature definition.
+ * @param tableData {array} : Rows of the table.
+ */
 function doOneCutlist(context is Context, id is Id, definition is map, tableData is array)
 {
+    // Builds the table rows and columns and places a sketch for this table number.
     const rows = tableRows(tableData);
     const columns = tableColumns(tableData);
     const textHeight = 2;
@@ -763,6 +841,7 @@ function doOneCutlist(context is Context, id is Id, definition is map, tableData
             "sketchPlane" : sketchPlane
         });
 
+    // Sketches the table name as text, or a triangle for the simplified part.
     if (!definition.simplified)
     {
         skText(sketch1, "text1", {
@@ -783,6 +862,7 @@ function doOneCutlist(context is Context, id is Id, definition is map, tableData
 
     skSolve(sketch1);
 
+    // Turns the sketch regions into surfaces.
     var sketchEntities = qSketchRegion(id + "sketch1", true);
 
     opExtractSurface(context, id + 1 + "extractFace", {
@@ -791,6 +871,7 @@ function doOneCutlist(context is Context, id is Id, definition is map, tableData
 
     var surfaces = qCreatedBy(id + 1 + "extractFace", EntityType.BODY);
 
+    // Creates the composite part with the table attribute and removes the sketch edges.
     createClosedComposite(context, definition, id, surfaces, { "rows" : rows, "columns" : columns });
 
     opDeleteBodies(context, id + "deleteBodies1", {
@@ -798,12 +879,30 @@ function doOneCutlist(context is Context, id is Id, definition is map, tableData
             });
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a string wrapped in double quotes.
+ *
+ * @param word {string} : Text to quote.
+ *
+ * @return {string} : The quoted text.
+ */
 function stringQuotes(word is string)
 {
     var newWord = "\"" ~ word ~ "\"";
     return newWord;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the table name, or a numbered default when the name is empty.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {string} : The table name.
+ */
 function getTableName(context, definition)
 {
     const tableNumber = getTableNumber(context);
@@ -813,16 +912,28 @@ function getTableName(context, definition)
 }
 
 
-// ========== Finalize ===========
+// Finalize {
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a closed composite part and attaches a cut list table to it.
+ *
+ * @param definition {map} : Feature definition.
+ * @param compositePartId : A unique id for the composite part operation.
+ * @param frames {query} : Bodies to put in the composite part.
+ * @param tableData {map} : Map with the keys rows and columns.
+ */
 function createClosedComposite(context is Context, definition, compositePartId is Id, frames is Query, tableData is map)
 {
-    // Create open composite containing the frames.
+    // Creates a closed composite part containing the bodies and attaches the table attribute.
     opCreateCompositePart(context, compositePartId, { "bodies" : frames, "closed" : true });
     const compositePartQuery = qCreatedBy(compositePartId, EntityType.BODY)->qCompositePartTypeFilter(CompositePartType.CLOSED);
     const bodyQuery = qCreatedBy(compositePartId, EntityType.BODY);
     const attribute = cutlistAttribute(compositePartId, table("Cutlist", tableData.columns, tableData.rows, compositePartQuery));
     setCutlistAttribute(context, bodyQuery, attribute);
 
+    // Sets the part color and name.
     setProperty(context, {
                 "entities" : bodyQuery,
                 "propertyType" : PropertyType.APPEARANCE,
@@ -837,7 +948,7 @@ function createClosedComposite(context is Context, definition, compositePartId i
                 "value" : "[Table data] - " ~ tableName
             });
 
-    // Set the part to "Not revision managed" and "Exclude from BOM"
+    // Sets the part to "Not revision managed" and "Exclude from BOM".
 
     setProperty(context, {
                 "entities" : bodyQuery,
@@ -853,10 +964,23 @@ function createClosedComposite(context is Context, definition, compositePartId i
             });
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the CADSharp link, default table name and export text when the feature dialog changes.
+ *
+ * @param oldDefinition {map} : Definition before the change.
+ * @param definition {map} : Current definition.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters that the user has set.
+ *
+ * @return {map} : The updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
 
+    // Numbers the default table name.
     if (isCreating && definition.tableName == "Table 1")
     {
         const tableNumber = getTableNumber(context);
@@ -864,6 +988,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         definition.tableName = "Table " ~ tableNumber;
     }
 
+    // Builds the export text with every string value quoted.
     if (definition.exportExcel)
     {
         try
@@ -943,4 +1068,4 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
     return definition;
 }
 
-
+// Finalize }

@@ -9,6 +9,7 @@
 FeatureScript 1549;
 import(path : "onshape/std/geometry.fs", version : "1549.0");
 
+// Imports functions for this feature studio.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
 // Reference: measure value by Konstantin Shiriazdanov, Thanks Konstantin!
@@ -20,9 +21,10 @@ export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01d
 // Custom library function by Alex Kempen.
 import(path : "4c21d0c3c89c0a81aadfdac6/636ff98c3710f0d81fcecbf8/3732a1478a38cc5723a9801f", version : "17c016200f841487aca7f892");
 
+// Imports the feature's icon.
 icon::import(path : "6bd3f12c5960af60fdf0d0eb", version : "18208f20c7ececed5fa3bd94");
 
-/** Measure the distance between two sets of entities and set the result to a variable */
+// Measure the distance between two sets of entities and set the result to a variable.
 annotation { "Feature Type Name" : "Measure",
         "UIHint" : "NO_PREVIEW_PROVIDED",
         "Icon" : icon::BLOB_DATA,
@@ -32,6 +34,7 @@ annotation { "Feature Type Name" : "Measure",
 export const measure = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Settings parameters.
         annotation { "Group Name" : "Settings", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Prefix", "Default" : "" }
@@ -57,6 +60,7 @@ export const measure = defineFeature(function(context is Context, id is Id, defi
                             (yard) : 1 } as LengthBoundSpec);
         }
 
+        // Measurement parameters.
         annotation {
                     "Name" : "Measurements",
                     "Item name" : "Measurement",
@@ -76,6 +80,7 @@ export const measure = defineFeature(function(context is Context, id is Id, defi
 
         }
         
+        // CADSharp link parameters.
         cadsharpUrlPredicate(definition);
     }
     {
@@ -100,6 +105,23 @@ export const measure = defineFeature(function(context is Context, id is Id, defi
         }
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Measures one edge, or the distance between two entities, and stores it in a variable.
+ * The distance is 0 if the measurement fails.
+ *
+ * @param g {number} : Index of the measurement.
+ * @param lengthEntities {query} : One edge or two entities to measure.
+ * @param initialLengthOffset {length} : Offset added to the distance.
+ * @param prefixName {string} : Prefix of the variable name, may be empty.
+ * @param rounding {boolean} : Rounds the distance if true.
+ * @param lengthUnit {length} : One unit of the workspace length units.
+ * @param roundingPrecision {number} : Multiple to round to.
+ * @param itemName {string} : Name of the measurement.
+ *
+ * @return {map} : Returns a map whose distanceName holds the distance and unit as text.
+ */
 function measureEntity(id is Id, context is Context,
 g,
 lengthEntities,
@@ -166,6 +188,7 @@ itemName)
                 entity1 = plane1;
             }
 
+            // Measures between the two entities and draws a line between the closest points.
             measure = evDistance(context, {
                         "side0" : entity0,
                         "side1" : entity1
@@ -205,6 +228,7 @@ itemName)
 
     var unitlessResult = distance / resultUnit;
 
+    // Rounds in the workspace units.
     if (rounding)
     {
         distance = round(unitlessResult, roundingPrecision) * resultUnit;
@@ -242,6 +266,7 @@ itemName)
 
     // Export variables
 
+    // Stores the distance, with the prefix in the name if there is one.
     if (prefixName != "")
     {
         setVariable(context, prefixName ~ "_" ~ itemName, distance);
@@ -254,6 +279,7 @@ itemName)
     }
 
 
+    // Deletes the temporary lines.
     for (var i = 0; i < size(toDelete); i += 1)
     {
         opDeleteBodies(context, id + g + "deleteBodies1" + i, {
@@ -267,6 +293,19 @@ itemName)
     return measureEntityMap;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Editing logic function for the measure feature.
+ * Writes each measured distance into the name of its array item.
+ *
+ * @param oldDefinition {map} : Previous feature definition.
+ * @param definition {map} : Feature definition.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters set by the user.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function measureLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
@@ -284,6 +323,7 @@ export function measureLogic(context is Context, id is Id, oldDefinition is map,
         }
     }
 
+    // Measures every item and updates its name.
     var groups = {};
     var g = -1;
 

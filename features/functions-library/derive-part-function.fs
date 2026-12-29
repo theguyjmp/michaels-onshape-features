@@ -1,4 +1,5 @@
 FeatureScript 1618;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1618.0");
 
 // annotation { "Feature Type Name" : "Derive part function" }
@@ -57,6 +58,26 @@ import(path : "onshape/std/geometry.fs", version : "1618.0");
 //             1);
 //     });
 
+/**
+ * Copies a part to each of a list of planes, from this Part Studio or derived from another one.
+ *
+ * @param sameStudioBoolean {boolean} : True patterns a part of this studio, false derives from another studio.
+ * @param sameStudioProfile {query} : The part in this studio.
+ * @param sameStudioProfileOriginMate {query} : The mate connector used as the origin of that part.
+ * @param otherStudioOriginMate {CoordSystem} : The origin used for the derived part.
+ * @param otherStudioProfileDef {PartStudioData} : The Part Studio to derive from.
+ * @param otherStudioConfigMap {map} : The configuration of the derived studio.
+ * @param otherStudioOffsetX {length} : The X offset of the origin.
+ * @param otherStudioOffsetY {length} : The Y offset of the origin.
+ * @param otherStudioOffsetZ {length} : The Z offset of the origin.
+ * @param oppositeDirectionMateAxis {boolean} : True flips the primary axis.
+ * @param secondaryAxisType {AxisType} : Turns the secondary axis in steps of 90 degrees.
+ * @param transformToPlanesArray {array} : Array of target planes, one copy per plane.
+ * @param angle {ValueWithUnits} : An extra rotation about the primary axis.
+ * @param opID {number} : Added to the id so the function can be called more than once.
+ *
+ * @return {query} : The bodies created.
+ */
 export function deriveFunctionPascoe(id is Id, context is Context,
     sameStudioBoolean,
     sameStudioProfile,
@@ -75,10 +96,7 @@ export function deriveFunctionPascoe(id is Id, context is Context,
 {
     var parts;
 
-    //___________________________________________________________________________________________________________
-    //
-    //                                           Flip & rotate buttons
-    //___________________________________________________________________________________________________________
+    // Flip & rotate buttons.
 
     // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 
@@ -99,13 +117,13 @@ export function deriveFunctionPascoe(id is Id, context is Context,
         axisAngle = angle + 270 * degree;
     }
 
+    // Applies the offset and rotation to the origin.
     var originPlane = plane(c2.origin - vector(otherStudioOffsetX, otherStudioOffsetY, otherStudioOffsetZ), zAxis, c2.xAxis);
     
     originPlane = rotationAround(line(originPlane.origin, toWorld(c2, vector(0 * inch, 0 * inch, 1 * inch))), axisAngle) * originPlane;
 
-    //__________________________________________________________________________________________________________
 
-
+    // Derives the other studio once per plane, or patterns the part of this studio.
     if (!sameStudioBoolean)
     {
         const instantiator = newInstantiator(id + opID + "inst", {});
@@ -145,10 +163,15 @@ export function deriveFunctionPascoe(id is Id, context is Context,
 }
 
 
-
-
-
 // Required for flip & rotate buttons
+/**
+ * Enum for the secondary axis direction. Required for the flip and rotate buttons.
+ *
+ * @value PLUS_X : Positive x.
+ * @value PLUS_Y : Positive y.
+ * @value MINUS_X : Negative x.
+ * @value MINUS_Y : Negative y.
+ */
 enum AxisType
 {
     annotation { "Name" : "+X" }
@@ -160,5 +183,3 @@ enum AxisType
     annotation { "Name" : "-Y" }
     MINUS_Y
 }
-
-

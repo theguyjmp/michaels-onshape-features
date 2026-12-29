@@ -7,18 +7,33 @@
 
 
 FeatureScript 1576;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2368.0");
 
-// CADSharp
+// Imports the CADSharp link functions and logo.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
 // Reference TransformCopy by Onshape: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 // Reference capture manipulator values by Ilya Baran: https://forum.onshape.com/discussion/16670/manipulator-change-and-editing-logic-working-together#6
 // Reference Freeform Spline by Evan Reese: https://cad.onshape.com/documents/cd51f29c6937305f86a9df95/v/434140acea902a64b822f76d/e/27d79de4b4e2ddcdba150ebe
 
+// Imports an icon.
 icon::import(path : "06239fd3b497cd26c89d1569", version : "f9c5c8c5f7ffb70e1c5fdde4");
 
-// Color menu.
+/**
+ * Enum for the color menu.
+ *
+ * @value WHITE : White.
+ * @value GREY : Grey.
+ * @value BLACK : Black.
+ * @value RED : Red.
+ * @value ORANGE : Orange.
+ * @value YELLOW : Yellow.
+ * @value GREEN : Green.
+ * @value CYAN : Cyan.
+ * @value BLUE : Blue.
+ * @value PURPLE : Purple.
+ */
 export enum ColorSelect
 {
     annotation { "Name" : "White" }
@@ -43,7 +58,7 @@ export enum ColorSelect
     PURPLE
 }
 
-// Colors
+// RGB values from 0 to 255 for each menu color.
 export const COLOR =
 {
         ColorSelect.BLACK : [1, 1, 1],
@@ -59,7 +74,15 @@ export const COLOR =
     };
 
 
-// Shape menu.
+/**
+ * Enum for the shape menu.
+ *
+ * @value LINE : Only the drawn path.
+ * @value CIRCLE : Sweeps a circle along the path.
+ * @value SQUARE : Sweeps a square along the path.
+ * @value SPHERES : Places spheres along the path.
+ * @value CUSTOM : Sweeps a selected profile along the path.
+ */
 export enum Shape
 {
     annotation { "Name" : "Line" }
@@ -74,7 +97,12 @@ export enum Shape
     CUSTOM
 }
 
-// Mode menu.
+/**
+ * Enum for the drawing mode menu.
+ *
+ * @value SPLINE : One spline through the sampled points.
+ * @value POLYLINE : Straight segments between the sampled points.
+ */
 export enum Mode
 {
     annotation { "Name" : "Spline" }
@@ -83,7 +111,12 @@ export enum Mode
     POLYLINE
 }
 
-// Other studio origin system menu.
+/**
+ * Enum for the origin system of a profile from another Part Studio.
+ *
+ * @value PART : Part origin, placed on a corner of the profile bounding box.
+ * @value WORLD : World origin.
+ */
 export enum otherStudioOrigin
 {
     annotation { "Name" : "Part origin" }
@@ -92,7 +125,14 @@ export enum otherStudioOrigin
     WORLD,
 }
 
-// Other studio origin location menu.
+/**
+ * Enum for the origin location on a profile from another Part Studio.
+ *
+ * @value BOTTOM_LEFT : Bottom left corner.
+ * @value TOP_LEFT : Top left corner.
+ * @value TOP_RIGHT : Top right corner.
+ * @value BOTTOM_RIGHT : Bottom right corner.
+ */
 export enum otherOriginPlacement
 {
     annotation { "Name" : "Bottom Left" }
@@ -105,7 +145,14 @@ export enum otherOriginPlacement
     BOTTOM_RIGHT,
 }
 
-// Required enum for flip & rotate buttons
+/**
+ * Required enum for the flip and rotate buttons, sets the secondary axis direction.
+ *
+ * @value PLUS_X : Positive X.
+ * @value PLUS_Y : Positive Y.
+ * @value MINUS_X : Negative X.
+ * @value MINUS_Y : Negative Y.
+ */
 export enum AxisType
 {
     annotation { "Name" : "+X" }
@@ -127,6 +174,7 @@ annotation { "Feature Type Name" : "Draw",
 export const draw = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Drawing parameters.
         annotation { "Name" : "Mode", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.mode is Mode;
 
@@ -139,6 +187,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
         annotation { "Name" : "Starting vertex", "Filter" : EntityType.VERTEX, "MaxNumberOfPicks" : 1 }
         definition.startEntity is Query;
 
+        // Stores the drawn points and the current position of the manipulator.
         annotation { "Name" : "vertexArray", "UIHint" : UIHint.ALWAYS_HIDDEN, "Default" : "[]" }
         isAnything(definition.vertexArray);
 
@@ -151,6 +200,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
         annotation { "Name" : "z" }
         isLength(definition.dz, { (inch) : [-1e5, 0, 1e5] } as LengthBoundSpec);
 
+        // Settings parameters.
         annotation { "Group Name" : "Settings", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Shape", "Default" : Shape.LINE, "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
@@ -159,7 +209,6 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
             annotation { "Name" : "Color", "Default" : ColorSelect.RED, "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
             definition.color is ColorSelect;
 
-            //__________________________________________________________________________
             // Derive parameters.
 
             if (definition.shape == Shape.CUSTOM)
@@ -207,7 +256,6 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                 definition.secondaryAxisType is AxisType;
             }
 
-            //__________________________________________________________________________
 
             if (definition.shape != Shape.CUSTOM && definition.shape != Shape.LINE)
             {
@@ -240,9 +288,11 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
             definition.keepVertices is boolean;
         }
 
+        // CADSharp link parameters.
         cadsharpUrlPredicate(definition);
     }
     {
+        // Adds a size manipulator for shapes that have a size, and a triad manipulator to draw with.
         var manipulatorMap = {};
 
         if (definition.shape != Shape.CUSTOM && definition.shape != Shape.LINE)
@@ -261,6 +311,8 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
 
         addManipulators(context, id, manipulatorMap);
 
+        // Keeps only the drawn points that are at least the sample resolution apart in X, Y or Z.
+        // The first point is the starting vertex when one is selected.
         var sampledVertexArray = [];
         var sampleCount = 0;
 
@@ -302,13 +354,16 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
         var transformProfile;
         var surfacesToDelete;
 
+        // Repeats the first point at the end to close the loop.
         if (definition.closedLoop)
         {
             sampledVertexArray = append(sampledVertexArray, sampledVertexArray[0]);
         }
 
+        // Builds the path, except for spheres which are handled separately below.
         if (definition.shape != Shape.SPHERES)
         {
+            // Fits one spline through all the points.
             if (definition.mode == Mode.SPLINE)
             {
                 opFitSpline(context, id + "fitSpline1", {
@@ -324,6 +379,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
 
                 startingPlane = plane(startPoint[0].origin, startPoint[0].direction);
             }
+            // Fits a straight segment between each pair of points and joins them into one wire.
             else
             {
                 var lines = qNothing();
@@ -363,9 +419,11 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                 path = qCreatedBy(id + "opExtractWires1", EntityType.EDGE);
             }
 
+            // Creates the profile and sweeps it, unless only the line is wanted.
             if (definition.shape != Shape.LINE)
             {
 
+                // Sketches a circle or square at the start of the path.
                 if (definition.shape != Shape.CUSTOM)
                 {
                     var sketch1 = newSketchOnPlane(context, id + "sketch1", {
@@ -399,14 +457,12 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                 if (definition.shape == Shape.CUSTOM)
                 {
 
-                    //___________________________________________________________________________________________________________
-                    //
-                    //                                         Prepare other studio profiles
-                    //___________________________________________________________________________________________________________
+                    // Prepare other studio profiles.
 
                     var otherStudioProfile;
                     var otherStudioProfileOrigin = WORLD_COORD_SYSTEM;
 
+                    // Brings in the profile from another Part Studio.
                     if (!definition.sameStudio)
                     {
                         const instantiator = newInstantiator(id + "inst", {});
@@ -419,6 +475,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
 
                         otherStudioProfile = qOwnedByBody(q[0], EntityType.FACE);
 
+                        // Finds the chosen bounding box corner to use as the profile origin.
                         if (definition.otherStudioOrigin == otherStudioOrigin.PART)
                         {
                             const evalPlane = evPlane(context, {
@@ -463,19 +520,18 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
 
                         }
 
+                        // Moves the derived profile by the offsets.
                         opTransform(context, id + "transform1", {
                                     "bodies" : q[0],
                                     "transform" : transform(vector(definition.offsetWidth, definition.offsetDepth, 0 * inch))
                                 });
 
                     }
-                    //___________________________________________________________________________________________________________
-                    //
-                    //                                           Flip & rotate buttons
-                    //___________________________________________________________________________________________________________
+                    // Flip & rotate buttons.
 
                     // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 
+                    // Builds the profile origin plane from the flip and secondary axis choices.
                     const c2 = definition.sameStudio == true ? evMateConnector(context, { "mateConnector" : definition.profileOrigin }) : otherStudioProfileOrigin;
                     var xAxis = c2.xAxis;
                     var zAxis = definition.oppositeDirectionMateAxis ? -c2.zAxis : c2.zAxis;
@@ -495,16 +551,14 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
 
                     const originPlane = plane(c2.origin, zAxis, xAxis);
 
-                    //___________________________________________________________________________________________________________
-                    //
-                    //                                               Prepare profiles
-                    //___________________________________________________________________________________________________________
+                    // Prepare profiles.
 
                     const profileDefinition = definition.sameStudio == true ? definition.profile : otherStudioProfile;
                     const evalProfile = evaluateQuery(context, profileDefinition);
                     var profileCount = -1;
                     var surfaceProfile;
 
+                    // Copies each profile face into a surface.
                     for (var profiles in evalProfile)
                     {
                         profileCount = profileCount + 1;
@@ -521,6 +575,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
 
                     }
 
+                    // Moves the profile surfaces to the start of the path.
                     transformProfile = transform(originPlane, startingPlane);
 
                     opPattern(context, id + "pattern1", {
@@ -534,15 +589,13 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                     surfacesToDelete = qUnion([surfacesToDelete, profile]);
                 }
 
-                //___________________________________________________________________________________________________________
-                //
-                //                                              Sweep profiles
-                //___________________________________________________________________________________________________________
+                // Sweep profiles.
 
                 try
                 {
                     var part = 0;
 
+                    // Sweeps the profile, or lofts each profile face to the end point of the path.
                     if (!definition.loft)
                     {
                         opSweep(context, id + "sweep1", {
@@ -576,6 +629,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                         }
                     }
 
+                    // Colors the result.
                     var colorUser = COLOR[definition.color];
                     const r = 1 / 256 * colorUser[0];
                     const g = 1 / 256 * colorUser[1];
@@ -588,6 +642,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                             });
                 }
 
+                // Deletes the sketch or surface profiles and the path.
                 opDeleteBodies(context, id + "deleteBodies2", {
                             "entities" : qUnion([surfacesToDelete, path])
                         });
@@ -595,6 +650,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
         }
         else if (definition.shape == Shape.SPHERES) // Spheres
         {
+            // Fits a spline through the points.
             opFitSpline(context, id + "fitSpline1", {
                         "points" : sampledVertexArray
                     });
@@ -608,6 +664,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
 
             startingPlane = plane(startPoint[0].origin, startPoint[0].direction);
 
+            // Finds evenly spaced positions along the path.
             const pathLength = evLength(context, {
                         "entities" : path
                     });
@@ -626,6 +683,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                         "parameters" : parameters
                     });
 
+            // Creates one sphere at the start and patterns it to each position.
             opSphere(context, id + "sphere", {
                         "radius" : definition.size,
                         "center" : startingPlane.origin
@@ -655,6 +713,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
             var tools = qUnion([sphere, patternedSpheres]);
             // const targets = qSubtraction(qAllSolidBodies(), tools);
 
+            // Groups the spheres into a closed composite part, then colors and names it.
             opCreateCompositePart(context, id + "compositePart1", {
                         "bodies" : tools,
                         "closed" : true
@@ -680,6 +739,7 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
                     });
         }
 
+        // Creates a point at each sampled vertex.
         if (definition.keepVertices)
         {
 
@@ -695,8 +755,19 @@ export const draw = defineFeature(function(context is Context, id is Id, definit
 
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the position and size from the manipulators, and records a point while drawing is on.
+ *
+ * @param output {map} : The feature definition to update.
+ * @param input {map} : The manipulators that changed, by name.
+ *
+ * @return {map} : The updated definition.
+ */
 export function manipulatorFunction(context is Context, output is map, input is map) returns map
 {
+    // Moves to the dragged position and adds it to the drawn points.
     if (input["translateManipulator"] is map)
     {
         const offset = input["translateManipulator"].offset;
@@ -723,10 +794,23 @@ export function manipulatorFunction(context is Context, output is map, input is 
     return output;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Moves to a newly selected starting vertex, handles the reset button and runs the CADSharp URL editing logic.
+ *
+ * @param oldDefinition {map} : The definition before the change.
+ * @param definition {map} : The new definition.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : The parameters the user has set.
+ *
+ * @return {map} : The updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     var vert = vector(definition.dx, definition.dy, definition.dz);
 
+    // Moves to the new starting vertex.
     if (oldDefinition.startEntity != definition.startEntity)
     {
         if (!isQueryEmpty(context, definition.startEntity))
@@ -741,6 +825,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         }
     }
 
+    // Clears the drawing on reset.
     if (oldDefinition.reset != definition.reset && definition.reset)
     {
         definition.startEntity = qNothing();

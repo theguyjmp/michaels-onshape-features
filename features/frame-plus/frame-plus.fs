@@ -4,8 +4,10 @@ FeatureScript 2075;
 // See the LICENSE tab for the license text.
 // Copyright (c) 2013-Present Onshape Inc.
 
+// Imports an icon.
 icon::import(path : "83d85820322cedc1f4e5ffad", version : "6cea2c0ac5ec7a013cf4dfe3");
 
+// Imports functions from the Onshape standard library.
 import(path : "onshape/std/attributes.fs", version : "2075.0");
 import(path : "onshape/std/booleanoperationtype.gen.fs", version : "2075.0");
 import(path : "onshape/std/bridgingCurve.fs", version : "2075.0");
@@ -28,24 +30,23 @@ import(path : "onshape/std/transform.fs", version : "2075.0");
 import(path : "onshape/std/valueBounds.fs", version : "2075.0");
 import(path : "onshape/std/vector.fs", version : "2075.0");
 
+// Exports the frame utilities for features that import this one.
 export import(path : "onshape/std/frameUtils.fs", version : "2075.0");
 
-/** @internal */
+// Bounds of the hidden nine point profile index.
 export const FRAME_NINE_POINT_COUNT =
 {
             (unitless) : [0, 4, 100]
         }
     as IntegerBoundSpec;
 
-/** @internal */
+// Index of the center point of the nine points.
 export const FRAME_NINE_POINT_CENTER_INDEX = 4;
 
 // In `extendFrames` we pad our frame extrusion length to help avoid non-manifold cases in boolean operations.
 const EXTEND_FRAMES_PAD_LENGTH = .1 * millimeter;
 
-/**
- * Create frames from a profile and set of path selections.
- */
+// Creates frames from a profile and set of path selections.
 annotation {
         "Feature Type Name" : "Frame+",
         "Icon" : icon::BLOB_DATA,
@@ -56,6 +57,7 @@ annotation {
 export const framePlus = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Profile and path parameters.
         annotation {
                     "Default Purpose" : "ONSHAPE_WELDMENT_PROFILE",
                     "Name" : "Sketch profile",
@@ -72,6 +74,7 @@ export const framePlus = defineFeature(function(context is Context, id is Id, de
                 }
         definition.selections is Query;
 
+        // Orientation and segment parameters.
         annotation { "Name" : "Start orientation" }
         definition.startOrientationBool is boolean;
 
@@ -96,6 +99,7 @@ export const framePlus = defineFeature(function(context is Context, id is Id, de
                 }
         definition.mirrorProfile is boolean;
 
+        // Corner parameters.
         annotation { "Name" : "Default corner type", "UIHint" : UIHint.SHOW_LABEL }
         definition.defaultCornerType is FrameCornerType;
 
@@ -141,6 +145,7 @@ export const framePlus = defineFeature(function(context is Context, id is Id, de
             }
         }
 
+        // Trim parameters.
         annotation {
                     "Name" : "Limit frame ends",
                     "Default" : false
@@ -171,7 +176,7 @@ export const framePlus = defineFeature(function(context is Context, id is Id, de
             }
         }
         annotation { "Name" : "Index", "UIHint" : UIHint.ALWAYS_HIDDEN }
-        isInteger(definition.index, FRAME_NINE_POINT_COUNT); // for points manipulator
+        isInteger(definition.index, FRAME_NINE_POINT_COUNT); // For the points manipulator.
     }
     {
         doFrame(context, id, definition);
@@ -186,7 +191,17 @@ export const framePlus = defineFeature(function(context is Context, id is Id, de
             mergeTangentSegments : true
         });
 
-/** @internal */
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Gives a newly added corner override the default corner settings.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function frameEditLogicFunction(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean) returns map
 {
     if (oldDefinition.cornerOverrides != undefined)
@@ -196,9 +211,19 @@ export function frameEditLogicFunction(context is Context, id is Id, oldDefiniti
     return definition;
 }
 
-/** @internal */
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Writes the angle, profile point and corner flip manipulator values to the definition.
+ *
+ * @param definition {map} : Feature definition.
+ * @param newManipulators {map} : Manipulators that were changed.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function frameManipulators(context is Context, definition is map, newManipulators is map) returns map
 {
+    // Reads the angle and point manipulators. Each is skipped if it was not the one changed.
     try silent
     {
         var newAngle is ValueWithUnits = newManipulators["angleManipulator"].angle;
@@ -208,6 +233,7 @@ export function frameManipulators(context is Context, definition is map, newMani
     {
         definition.index = newManipulators["points"].index;
     }
+    // Reads the flip manipulator of each corner override.
     for (var i = 0; i < size(definition.cornerOverrides); i += 1)
     {
         if (newManipulators["flip" ~ i] != undefined)
@@ -218,7 +244,15 @@ export function frameManipulators(context is Context, definition is map, newMani
     return definition;
 }
 
-/** @internal */
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the profile and topology attributes of a frame segment.
+ *
+ * @param frame {query} : Frame segment body.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param frameData {map} : Swept faces, swept edges, start face and end face of the segment.
+ */
 export function setFrameAttributes(context is Context, frame is Query, profileData is map, frameData is map)
 {
     setFrameProfileAttribute(context, frame, profileData.profileAttribute);
@@ -231,13 +265,30 @@ export function setFrameAttributes(context is Context, frame is Query, profileDa
     setFrameTopologyAttribute(context, frameData.endFace, frameTopologyAttributeForCapFace(false, false, false));
 }
 
-/** @internal */
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Marks the start and end faces of a frame as its terminus faces.
+ *
+ * @param startFace {query} : Face at the start of the frame.
+ * @param endFace {query} : Face at the end of the frame.
+ */
 export function setFrameTerminusAttributes(context is Context, startFace is Query, endFace is Query)
 {
     setFrameTopologyAttribute(context, startFace, frameTopologyAttributeForCapFace(true, true, false));
     setFrameTopologyAttribute(context, endFace, frameTopologyAttributeForCapFace(false, true, false));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the corner type and flip of a newly added corner override to the defaults.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 function handleNewCornerOverride(context is Context, oldDefinition is map, definition is map) returns map
 {
     // On joint override creation, set the starting value to the global default.
@@ -256,23 +307,43 @@ function handleNewCornerOverride(context is Context, oldDefinition is map, defin
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the frames, trims them, groups tangent segments and deletes the helper bodies.
+ *
+ * @param definition {map} : Feature definition.
+ */
 function doFrame(context is Context, id is Id, definition is map)
 {
+    // Loads the profile and collects the bodies to delete later.
     var bodiesToDelete = new box([]);
     const profileData = getProfile(context, id, definition, bodiesToDelete);
 
+    // Sweeps the frames, using the older method for older feature versions.
     const sweepData = (isAtVersionOrLater(context, FeatureScriptVersionNumber.V1742_STABLE_FRAME_SWEEP))
         ? sweepFrames(context, id, definition, profileData, bodiesToDelete)
         : sweepFrames_PRE_V1742(context, id, definition, profileData, bodiesToDelete);
 
+    // Adds manipulators, trims, groups and cleans up.
     addManipulators(context, id, sweepData.manipulators);
     trimFrame(context, id, definition, sweepData.trimEnds, sweepData.sweepBodies, bodiesToDelete);
     createComposites(context, id, definition.mergeTangentSegments, sweepData.compositeGroups, profileData);
     cleanUpBodies(context, id, bodiesToDelete);
+    // Applies the remaining pattern transform when the feature is patterned.
     const remainingTransform = getRemainderPatternTransform(context, { "references" : definition.selections });
     transformResultIfNecessary(context, id, remainingTransform);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Groups each set of tangent segments into a closed composite part.
+ *
+ * @param mergeSegments {boolean} : True if tangent segments are to be merged.
+ * @param compositeGroups {array} : Maps of segment bodies and their terminus bodies.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ */
 function createComposites(context is Context, id is Id, mergeSegments is boolean, compositeGroups is array, profileData is map)
 {
     if (!mergeSegments)
@@ -312,8 +383,21 @@ function createComposites(context is Context, id is Id, mergeSegments is boolean
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Builds the sweep paths and sweeps the frames so that they stay stable while paths are edited.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param definition {map} : Feature definition.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {map} : Returns the trim ends, manipulators, sweep bodies and composite groups.
+ */
 function sweepFrames(context is Context, topLevelId is Id, definition is map, profileData is map, bodiesToDelete is box) returns map
 {
+    // Gets the corner overrides and sweep paths.
     verify(!isQueryEmpty(context, definition.selections), ErrorStringEnum.FRAME_SELECT_PATH, { "faultyParameters" : ["selections"] });
     const cornerOverrides = gatherCornerOverrides(context, definition.cornerOverrides);
     const selectionData = createPathsFromSelections(context, topLevelId, definition.selections, bodiesToDelete);
@@ -326,6 +410,7 @@ function sweepFrames(context is Context, topLevelId is Id, definition is map, pr
     // This guarantees the point and angle manipulator show even in the event of failure.
     // The user thus always has a way to undo the fail state.
     addManipulators(context, topLevelId, frameManipulators);
+    // Sweeps each path.
     const sweepData = doStablePaths(context, topLevelId, definition, profileData, cornerOverrides, selectionData.paths, selectionData.stableEdges, bodiesToDelete);
 
     return {
@@ -336,6 +421,18 @@ function sweepFrames(context is Context, topLevelId is Id, definition is map, pr
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the angle and point manipulators on the first selected edge.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param definition {map} : Feature definition.
+ * @param manipulatorEdge {query} : Edge that carries the manipulators.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ *
+ * @return {map} : Returns the angle and points manipulators.
+ */
 function createStableFrameManipulators(context is Context, topLevelId is Id, definition is map, manipulatorEdge is Query, profileData is map) returns map
 {
     // Desired behavior is to set the frames manipulator at the middle of the first user-selected swept segment.
@@ -351,6 +448,21 @@ function createStableFrameManipulators(context is Context, topLevelId is Id, def
         : createFrameManipulators(context, topLevelId, definition, manipulatorStart, profileData);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sweeps every path and gathers the results.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param definition {map} : Feature definition.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ * @param paths {array} : Paths to sweep.
+ * @param stableEdges {array} : First selected edge of each path.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {map} : Returns the trim ends, manipulators, sweep bodies and composite groups.
+ */
 function doStablePaths(context is Context, topLevelId is Id, definition is map, profileData is map, cornerOverrides is array,
     paths is array, stableEdges is array, bodiesToDelete is box) returns map
 {
@@ -360,6 +472,7 @@ function doStablePaths(context is Context, topLevelId is Id, definition is map, 
     var allTrimEnds = [];
     var allSweepBodies = [];
     var allCompositeGroups = [];
+    // Loops through the paths.
     for (var pathIndex = 0; pathIndex < size(paths); pathIndex += 1)
     {
         const path = paths[pathIndex];
@@ -380,6 +493,22 @@ function doStablePaths(context is Context, topLevelId is Id, definition is map, 
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sweeps one path, starting from its stable edge.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param pathId {Id} : Id for the operations of this path.
+ * @param definition {map} : Feature definition.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ * @param path {Path} : Path to sweep.
+ * @param stableEdge {map} : First selected edge of the path and its index.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {map} : Returns the trim ends, manipulators, sweep bodies and composite groups.
+ */
 function doStablePath(context is Context, topLevelId is Id, pathId is Id, definition is map, profileData is map,
     cornerOverrides is array, path is Path, stableEdge is map, bodiesToDelete is box) returns map
 {
@@ -388,8 +517,8 @@ function doStablePath(context is Context, topLevelId is Id, pathId is Id, defini
     // This is needed to prevent BEL-179102 (downstream trim fails after editing upstream frames).
     // To achieve this, each frame is "stabilized" around the first selected edge.
 
-    // Case 1: path is closed
-    // rotate path till stable edge becomes 1st element of the path then sweep as normal.
+    // Case 1: path is closed.
+    // Rotate path till stable edge becomes 1st element of the path then sweep as normal.
     if (path.closed)
     {
         const currentIndex = stableEdge.pathIndex;
@@ -399,8 +528,8 @@ function doStablePath(context is Context, topLevelId is Id, pathId is Id, defini
         return doOneStablePath(context, topLevelId, definition, pathId, profileData, cornerOverrides, path, bodiesToDelete);
     }
 
-    // Case 2: stableEdge is first segment of path
-    // sweep as normal.
+    // Case 2: stableEdge is first segment of path.
+    // Sweep as normal.
     if (path.edges[0] == stableEdge.edge)
     {
         return doOneStablePath(context, topLevelId, definition, pathId, profileData, cornerOverrides, path, bodiesToDelete);
@@ -410,6 +539,21 @@ function doStablePath(context is Context, topLevelId is Id, pathId is Id, defini
     return doSplitPath(context, topLevelId, pathId, definition, profileData, cornerOverrides, path, stableEdge, bodiesToDelete);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sweeps a path from its first edge, sets its attributes and creates its corners.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param definition {map} : Feature definition.
+ * @param pathId {Id} : Id for the operations of this path.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ * @param path {Path} : Path to sweep.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {map} : Returns the trim ends, manipulators, sweep bodies and composite groups.
+ */
 function doOneStablePath(context is Context, topLevelId is Id, definition is map, pathId is Id, profileData is map, cornerOverrides is array, path is Path, bodiesToDelete is box) returns map
 {
     const createSweepId = getDisambiguatedIncrementingId(context, pathId);
@@ -427,6 +571,16 @@ function doOneStablePath(context is Context, topLevelId is Id, definition is map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Groups the segments that meet at tangent corners.
+ *
+ * @param sweepData {array} : Sweep result of each segment in path order.
+ * @param cornerData {array} : Data of each corner in path order.
+ *
+ * @return {array} : Returns maps of segment bodies and their terminus bodies.
+ */
 function groupTangentSegments(context, sweepData is array, cornerData is array) returns array
 {
     const numCorners = size(cornerData);
@@ -434,7 +588,7 @@ function groupTangentSegments(context, sweepData is array, cornerData is array) 
     const isClosed = (numCorners == numSegments);
 
     // Create lookup for checking if a beam is ungrouped.
-    // the value doesnt matter - only key existence is used.
+    // The value does not matter. Only key existence is used.
     var ungroupedSegment = {};
     for (var index = 0; index < numSegments; index += 1)
     {
@@ -444,9 +598,9 @@ function groupTangentSegments(context, sweepData is array, cornerData is array) 
     var allGroups = [];
     while (size(ungroupedSegment) > 0)
     {
-        // this algorithm starts at and index and explores segments "before" (lower index) and "after" (higher index)
+        // This algorithm starts at an index and explores segments before (lower index) and after (higher index)
         // to find the extents of the composite segment group.
-        // it also tracks the starting and ending indexes of the composite beam for later attribution.
+        // It also tracks the starting and ending indexes of the composite beam for later attribution.
         const startBeamIndex = getFirstKey(ungroupedSegment);
         var compositeSegments = [];
         var startTerminus;
@@ -512,12 +666,13 @@ function groupTangentSegments(context, sweepData is array, cornerData is array) 
             }
             else
             {
-                // already a part of this composite segment (in event of closed path)
+                // Already a part of this composite segment (in event of closed path).
                 break;
             }
         }
         endTerminus = beamIndex;
 
+        // Stores the bodies of the group and its two ends.
         const compositeBodies = mapArray(compositeSegments, function(index)
             {
                 return sweepData[index].body;
@@ -532,7 +687,15 @@ function groupTangentSegments(context, sweepData is array, cornerData is array) 
     return allGroups;
 }
 
-// This function retrieves the first available key in a map.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the first key of a map.
+ *
+ * @param keys {map} : Map to read.
+ *
+ * @return {number} : Returns the first key, or undefined if the map is empty.
+ */
 function getFirstKey(keys is map)
 {
     for (var k, _ in keys)
@@ -542,19 +705,36 @@ function getFirstKey(keys is map)
     return undefined;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sweeps an open path forward and backward from a stable edge in the middle of it.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param pathId {Id} : Id for the operations of this path.
+ * @param definition {map} : Feature definition.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ * @param path {Path} : Path to sweep.
+ * @param stableEdge {map} : First selected edge of the path and its index.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {map} : Returns the trim ends, manipulators, sweep bodies and composite groups.
+ */
 function doSplitPath(context is Context, topLevelId is Id, pathId is Id, definition is map, profileData is map, cornerOverrides is array, path is Path, stableEdge is map, bodiesToDelete is box) returns map
 {
-    // 1. The path is split in to a frontPath and a backPath, both starting at the stable edge start.
-    // frontPath is subpath [stableEdge.pathIndex, last segment of path)
-    // backPath is subpath [0, stableEdge.pathIndex)
-    // 2. sweep frontPath as normal
-    // 3. sweep backPath in reverse from first face of frontPath
-    // 4. fix up attribution so frame appears as if it was a swept from start to finish segment.
+    // 1. The path is split into a frontPath and a backPath, both starting at the stable edge start.
+    // frontPath is subpath [stableEdge.pathIndex, last segment of path).
+    // backPath is subpath [0, stableEdge.pathIndex).
+    // 2. Sweep frontPath as normal.
+    // 3. Sweep backPath in reverse from first face of frontPath.
+    // 4. Fix up attribution so frame appears as if it was swept from start to finish segment.
     const splitPaths = splitPathAtEdge(path, stableEdge);
     const createSweepId = getDisambiguatedIncrementingId(context, pathId);
 
     const frontPathData = sweepOnePath(context, topLevelId, createSweepId, definition, profileData, cornerOverrides, splitPaths.frontPath, bodiesToDelete);
 
+    // Sets the attributes of the forward segments.
     for (var sweepData in frontPathData.sweepData)
     {
         const frameData = getFrameData(context, sweepData.id, sweepData);
@@ -583,7 +763,7 @@ function doSplitPath(context is Context, topLevelId is Id, pathId is Id, definit
     // The last face of the last element of the backpath is the 'start' of the frame.
     setFrameTerminusAttributes(context, last(backPathSweepData.sweepData).endFace, last(frontPathData.sweepData).endFace);
 
-    // The createCorners function requires the 'previous face' so insert it at the front of the array here.
+    // The createCorners function requires the 'previous face', so insert it at the front of the array here.
     const tempBackSweepData = concatenateArrays([
                 [{ "endFace" : frontPathData.sweepData[0].startFace }],
                 backPathSweepData.sweepData]);
@@ -608,6 +788,21 @@ function doSplitPath(context is Context, topLevelId is Id, pathId is Id, definit
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sweeps every edge of a path in order and adds the closing corner of a closed path.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param createSweepId {function} : Returns the sweep id of an edge.
+ * @param definition {map} : Feature definition.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ * @param path {Path} : Path to sweep.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {map} : Returns the sweep data, corner data and manipulators.
+ */
 function sweepOnePath(context is Context, topLevelId is Id, createSweepId is function, definition is map, profileData is map, cornerOverrides is array, path is Path, bodiesToDelete is box) returns map
 {
     // Sweep start edge.
@@ -625,6 +820,7 @@ function sweepOnePath(context is Context, topLevelId is Id, createSweepId is fun
     var manipulators = continuingData.manipulators;
     var cornerData = continuingData.cornerData;
 
+    // Adds the corner between the last and first segments.
     if (path.closed)
     {
         const closedLoopCornerData = handleCornerForClosedLoop(context, definition, cornerOverrides, sweepData, path, size(path.edges) - 1);
@@ -639,6 +835,23 @@ function sweepOnePath(context is Context, topLevelId is Id, createSweepId is fun
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sweeps a chain of edges, each from the end face of the segment before it.
+ *
+ * @param definition {map} : Feature definition.
+ * @param createSweepId {function} : Returns the sweep id of an edge.
+ * @param edges {array} : Edges to sweep.
+ * @param flips {array} : Direction flag of each edge.
+ * @param previousEdgeEnd {Line} : Tangent line at the end of the previous edge.
+ * @param previousFace {query} : End face of the previous segment.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {map} : Returns the sweep data, corner data, manipulators and sweep bodies.
+ */
 function sweepContinuingPath(context is Context, definition is map, createSweepId is function, edges is array, flips is array,
     previousEdgeEnd is Line, previousFace is Query, cornerOverrides is array, profileData is map, bodiesToDelete is box) returns map
 {
@@ -649,6 +862,7 @@ function sweepContinuingPath(context is Context, definition is map, createSweepI
     var manipulators = {};
     var sweepBodies = [];
 
+    // Loops through the edges.
     for (var index = 0; index < size(edges); index += 1)
     {
         const edge = edges[index];
@@ -657,7 +871,7 @@ function sweepContinuingPath(context is Context, definition is map, createSweepI
         const currentEdgeData = sweepContinuingEdge(context, definition, createSweepId(edge), edge, edgeStart, previousEdgeEnd, previousFace, cornerOverrides, profileData, bodiesToDelete);
         previousEdgeEnd = evaluatePathEdge(context, edge, flipped, 1);
         previousFace = currentEdgeData.sweepData.endFace;
-        // aggregation
+        // Gathers the results.
         sweepData = append(sweepData, currentEdgeData.sweepData);
         cornerData = append(cornerData, currentEdgeData.cornerData);
         manipulators = updateManipulators(manipulators, currentEdgeData.cornerData.manipulator);
@@ -673,11 +887,25 @@ function sweepContinuingPath(context is Context, definition is map, createSweepI
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sweeps the profile along the first edge of a path.
+ *
+ * @param definition {map} : Feature definition.
+ * @param edgeId {Id} : Id for the operations of this edge.
+ * @param edgePath {Path} : Path whose first edge is swept.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {map} : Returns the sweep id, start face, end face and body.
+ */
 function sweepStartingEdge(context is Context, definition is map, edgeId is Id, edgePath is Path, profileData is map, bodiesToDelete is box) returns map
 {
     const edge = edgePath.edges[0]; // By definition the starting edge has index 0.
     const edgeLine = evaluatePathEdge(context, edge, edgePath.flipped[0], 0);
 
+    // Uses the plane at the edge start, or the start orientation mate connector.
     var planeAtEdgeStart = getPlaneAtLineStart(edgeLine);
 
     if (definition.startOrientationBool)
@@ -691,6 +919,7 @@ function sweepStartingEdge(context is Context, definition is map, edgeId is Id, 
         planeAtEdgeStart = plane(startCsys);
     }
 
+    // Places a copy of the profile at the start of the edge.
     const profilePlane = getProfilePlane(profileData, definition);
     const mirrorAndAngleTransform = getMirrorAndAngleTransform(definition.mirrorProfile, edgeLine, planeAtEdgeStart, definition.angle);
     const profileTransform = mirrorAndAngleTransform * transform(profilePlane, planeAtEdgeStart);
@@ -702,14 +931,33 @@ function sweepStartingEdge(context is Context, definition is map, edgeId is Id, 
                 "instanceNames" : ["1"]
             });
 
+    // Sweeps the profile copy.
     cleanUpAtEndOfFeature(bodiesToDelete, qCreatedBy(profileId, EntityType.BODY));
     const sweepId = edgeId + "sweep";
     const sweepData = sweepOneEdge(context, sweepId, qCreatedBy(profileId, EntityType.FACE), edge);
     return sweepData;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sweeps one edge using a copy of the previous end face as the profile.
+ *
+ * @param definition {map} : Feature definition.
+ * @param edgeId {Id} : Id for the operations of this edge.
+ * @param edge {query} : Edge to sweep.
+ * @param edgeStart {Line} : Tangent line at the start of the edge.
+ * @param previousEdgeEnd {Line} : Tangent line at the end of the previous edge.
+ * @param previousFace {query} : End face of the previous segment.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {map} : Returns the sweep data and corner data.
+ */
 function sweepContinuingEdge(context, definition, edgeId, edge is Query, edgeStart is Line, previousEdgeEnd is Line, previousFace, cornerOverrides is array, profileData is map, bodiesToDelete is box)
 {
+    // Copies the previous end face and moves it to the start of this edge.
     opExtractSurface(context, edgeId + "extract", { "faces" : previousFace });
     const extractedBody = qCreatedBy(edgeId + "extract", EntityType.BODY);
     cleanUpAtEndOfFeature(bodiesToDelete, extractedBody);
@@ -722,6 +970,7 @@ function sweepContinuingEdge(context, definition, edgeId, edge is Query, edgeSta
                 "transform" : sweepProfileTransform
             });
     cleanUpAtEndOfFeature(bodiesToDelete, qCreatedBy(profileId, EntityType.BODY));
+    // Gets the corner data and sweeps the face.
     const faceToSweep = qOwnedByBody(extractedBody, EntityType.FACE);
     const cornerData = getCurrentCornerData(context, previousEdgeEnd, edgeStart, cornerOverrides, definition, faceToSweep, previousFace);
     const sweepId = edgeId + "sweep";
@@ -732,12 +981,22 @@ function sweepContinuingEdge(context, definition, edgeId, edge is Query, edgeSta
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Splits an open path at an edge into a front path and a reversed back path.
+ *
+ * @param path {Path} : Open path to split.
+ * @param stableEdge {map} : Edge to split at, with its path index.
+ *
+ * @return {map} : Returns the front path and back path.
+ */
 function splitPathAtEdge(path is Path, stableEdge is map) returns map
 {
-    // Split the path path in to two paths.
+    // Split the path into two paths.
     // This creates two paths that both start at the start point of the path edge.
-    // backPath: path.edges[0, splitIndex)
-    // frontPath: path.edges[splitIndex, N)
+    // backPath: edges from the first up to the split index.
+    // frontPath: edges from the split index to the last.
     // backPath is then reversed.
     const pathLength = size(path.edges);
     verify(pathLength > 0, "Can't split a zero length path");
@@ -762,11 +1021,23 @@ function splitPathAtEdge(path is Path, stableEdge is map) returns map
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the angle manipulator and the profile points manipulator.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param definition {map} : Feature definition.
+ * @param manipulatorLine {Line} : Tangent line that places the manipulators.
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ *
+ * @return {map} : Returns the angle and points manipulators.
+ */
 function createFrameManipulators(context is Context, topLevelId is Id, definition is map, manipulatorLine is Line, profileData is map) returns map
 {
     var manipulatorPlane = getPlaneAtLineStart(manipulatorLine);
 
-    // The manipulator plane "x" is the base of the manipulator widget so we dont want to "rotate" the manipulator plane.
+    // The manipulator plane "x" is the base of the manipulator widget so we do not want to "rotate" the manipulator plane.
     // We also want to keep the "y" axis in the same direction after the flip so that the "drag" behaves properly.
     // To achieve both requirements with a mirrored profile we reverse both the X and Z axis.
     if (definition.mirrorProfile)
@@ -774,6 +1045,7 @@ function createFrameManipulators(context is Context, topLevelId is Id, definitio
         manipulatorPlane = plane(manipulatorPlane.origin, -manipulatorPlane.normal, -manipulatorPlane.x);
     }
 
+    // Creates the angle manipulator and the points manipulator.
     const angleManipulator = angularManipulator({
                 "primaryParameterId" : "angle",
                 "axisOrigin" : manipulatorPlane.origin,
@@ -789,6 +1061,16 @@ function createFrameManipulators(context is Context, topLevelId is Id, definitio
     return { "angleManipulator" : angleManipulator, "points" : pointsManipulator };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the profile plane with its origin moved to the selected profile point.
+ *
+ * @param profileData {map} : Profile body, plane, attribute and manipulator data.
+ * @param definition {map} : Feature definition.
+ *
+ * @return {Plane} : Returns the profile plane.
+ */
 function getProfilePlane(profileData is map, definition is map) returns Plane
 {
     const profilePlaneOrigin = profileData.pointsManipulatorData.center + profileData.pointsManipulatorData.offset[definition.index];
@@ -796,6 +1078,17 @@ function getProfilePlane(profileData is map, definition is map) returns Plane
     return profilePlaneInWorld;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the tangent line of a path edge in the direction of the path.
+ *
+ * @param edge {query} : Edge to evaluate.
+ * @param isFlipped {boolean} : True if the path runs against the edge.
+ * @param parameter {number} : Position along the path edge, from 0 to 1.
+ *
+ * @return {Line} : Returns the tangent line.
+ */
 function evaluatePathEdge(context is Context, edge is Query, isFlipped is boolean, parameter is number) returns Line
 {
     parameter = isFlipped ? 1 - parameter : parameter;
@@ -818,6 +1111,17 @@ function evaluatePathEdge(context is Context, edge is Query, isFlipped is boolea
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the tangent line of the edge at an index of a path.
+ *
+ * @param path {Path} : Path to evaluate.
+ * @param edgeIndex {number} : Index of the edge.
+ * @param parameter {number} : Position along the edge, from 0 to 1.
+ *
+ * @return {Line} : Returns the tangent line.
+ */
 function evaluatePathEdgeFromIndex(context is Context, path is Path, edgeIndex is number, parameter is number) returns Line
 {
     const edge = path.edges[edgeIndex];
@@ -826,6 +1130,18 @@ function evaluatePathEdgeFromIndex(context is Context, path is Path, edgeIndex i
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the transform that rotates and optionally mirrors the profile about the path.
+ *
+ * @param mirrorProfile {boolean} : True to mirror the profile.
+ * @param edgeLine {Line} : Tangent line at the edge start.
+ * @param planeAtEdgeStart {Plane} : Profile plane at the edge start.
+ * @param angle {angle} : Rotation of the profile.
+ *
+ * @return {Transform} : Returns the transform.
+ */
 function getMirrorAndAngleTransform(mirrorProfile is boolean, edgeLine is Line, planeAtEdgeStart is Plane, angle is ValueWithUnits) returns Transform
 {
     if (mirrorProfile)
@@ -841,6 +1157,17 @@ function getMirrorAndAngleTransform(mirrorProfile is boolean, edgeLine is Line, 
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sweeps a face along an edge.
+ *
+ * @param sweepId {Id} : Id of the sweep.
+ * @param face {query} : Profile face.
+ * @param edge {query} : Path edge.
+ *
+ * @return {map} : Returns the sweep id, start face, end face and body.
+ */
 function sweepOneEdge(context is Context, sweepId is Id, face is Query, edge is Query) returns map
 {
     try silent
@@ -852,6 +1179,7 @@ function sweepOneEdge(context is Context, sweepId is Id, face is Query, edge is 
         throw regenError(ErrorStringEnum.FRAME_SWEEP_FAILED, edge);
     }
 
+    // Gets the cap faces of the sweep.
     const startFaceQuery = qCapEntity(sweepId, CapType.START, EntityType.FACE);
     const endFaceQuery = qCapEntity(sweepId, CapType.END, EntityType.FACE);
     verify(!isQueryEmpty(context, startFaceQuery) && !isQueryEmpty(context, endFaceQuery),
@@ -867,6 +1195,19 @@ function sweepOneEdge(context is Context, sweepId is Id, face is Query, edge is 
     return sweepData;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the data of the closing corner when an edge is the last of a closed path.
+ *
+ * @param definition {map} : Feature definition.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ * @param sweepData {array} : Sweep result of each segment.
+ * @param edgePath {Path} : Swept path.
+ * @param edgeIndex {number} : Index of the edge.
+ *
+ * @return {map} : Returns the corner data, or an empty map.
+ */
 function handleCornerForClosedLoop(context is Context, definition is map, cornerOverrides is array, sweepData is array,
     edgePath is Path, edgeIndex is number) returns map
 {
@@ -880,6 +1221,19 @@ function handleCornerForClosedLoop(context is Context, definition is map, corner
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the data of the corner between the last and first edges of a path.
+ *
+ * @param definition {map} : Feature definition.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ * @param sweepData {array} : Sweep result of each segment.
+ * @param edgePath {Path} : Swept path.
+ * @param edgeIndex {number} : Index of the last edge.
+ *
+ * @return {map} : Returns the corner data.
+ */
 function createAdditionalCornerForClosedLoop(context is Context, definition is map, cornerOverrides is array,
     sweepData is array, edgePath is Path, edgeIndex is number) returns map
 {
@@ -889,6 +1243,16 @@ function createAdditionalCornerForClosedLoop(context is Context, definition is m
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Merges new manipulators into a map of manipulators.
+ *
+ * @param manipulators {map} : Manipulators gathered so far.
+ * @param currentManipulators {map} : Manipulators to add, which may be undefined.
+ *
+ * @return {map} : Returns the merged map.
+ */
 function updateManipulators(manipulators is map, currentManipulators) returns map
 {
     if (currentManipulators != undefined)
@@ -901,6 +1265,16 @@ function updateManipulators(manipulators is map, currentManipulators) returns ma
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Appends corner data to an array unless the data is empty.
+ *
+ * @param cornerData {array} : Corner data gathered so far.
+ * @param currentCornerData {map} : Corner data to add.
+ *
+ * @return {array} : Returns the array.
+ */
 function updateCornerData(cornerData is array, currentCornerData is map) returns array
 {
     if (currentCornerData != {})
@@ -913,13 +1287,27 @@ function updateCornerData(cornerData is array, currentCornerData is map) returns
     }
 }
 
-// Bodies added to the `bodiesToDelete` box will be deleted at the very end of the frame feature.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds bodies to the box of bodies that are deleted at the very end of the frame feature.
+ *
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ * @param bodies {query} : Bodies to delete.
+ */
 function cleanUpAtEndOfFeature(bodiesToDelete is box, bodies is Query)
 {
     bodiesToDelete[] = append(bodiesToDelete[], bodies);
 }
 
-// Called at end of feature to clean up the collected helper bodies.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Deletes the collected helper bodies at the end of the feature.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ */
 function cleanUpBodies(context is Context, topLevelId is Id, bodiesToDelete is box)
 {
     if (bodiesToDelete[] != [])
@@ -928,6 +1316,17 @@ function cleanUpBodies(context is Context, topLevelId is Id, bodiesToDelete is b
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Trims the frames to the selected planes and bodies when trimming is on.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param definition {map} : Feature definition.
+ * @param trimEnds {array} : Open end faces of the frames.
+ * @param sweepBodies {array} : Swept frame bodies.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ */
 function trimFrame(context is Context, topLevelId is Id, definition is map, trimEnds is array, sweepBodies is array,
     bodiesToDelete is box)
 {
@@ -940,8 +1339,20 @@ function trimFrame(context is Context, topLevelId is Id, definition is map, trim
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the collisions between the frame ends and the trim tools and sorts them by frame and end.
+ *
+ * @param definition {map} : Feature definition.
+ * @param trimEnds {array} : Open end faces of the frames.
+ * @param sweepBodies {array} : Swept frame bodies.
+ *
+ * @return {map} : Returns the cap faces with their trim planes, the frames with their trim bodies and the cap faces to extend.
+ */
 function preprocessForTrim(context is Context, id is Id, definition is map, trimEnds is array, sweepBodies is array) returns map
 {
+    // Finds and groups the collisions.
     const collisions = getTrimCandidates(context, definition.trimPlanes, definition.trimBodies, trimEnds, sweepBodies);
     const collisionData = isAtVersionOrLater(context, FeatureScriptVersionNumber.V2057_FRAME_TRIM_GROUP_BY_TRANSIENT_QUERY)
         ? groupCollisionResults(context, collisions)
@@ -952,11 +1363,12 @@ function preprocessForTrim(context is Context, id is Id, definition is map, trim
 
     var capFaceToTrimPlane = {};
     var frameToTrimFrameData = {};
+    // Sorts the tools of each frame by the end they trim.
     for (var entry in framesToBodies)
     {
         const target = entry.key;
         const tools = entry.value;
-        // get trimmable ends of frames, where a cap face is "trimmable" if it is an open end of a frame (not at a corner)
+        // Gets the trimmable ends of frames. A cap face is trimmable if it is an open end of a frame (not at a corner).
         const capFaces = getTrimmableCapFaces(context, target, trimEnds);
         const toolsPerSide = groupToolsPerSide(context, capFaces, tools);
 
@@ -989,7 +1401,7 @@ function preprocessForTrim(context is Context, id is Id, definition is map, trim
         }
 
         // The "target" body queries are dependent on cap faces which may get replaced as part of the plane trim.
-        // Operations ahead of a boolean trim would not invalidate a transient bodyId (face extension uses opMoveFace, and trimToPlane uses opReplaceFace)
+        // Operations ahead of a boolean trim would not invalidate a transient bodyId (face extension uses opMoveFace, and trimToPlane uses opReplaceFace),
         // but the most robust solution is a robust query.
         const robustTarget = makeRobustQuery(context, target);
         frameToTrimFrameData[robustTarget] = {
@@ -1005,6 +1417,15 @@ function preprocessForTrim(context is Context, id is Id, definition is map, trim
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Groups collisions by cap face and by frame body.
+ *
+ * @param collisions {array} : Collisions between frames and tools.
+ *
+ * @return {map} : Returns the tools of each cap face and the tools of each frame.
+ */
 function groupCollisionResults(context is Context, collisions is array) returns map
 {
     var capFaceToToolBodies = {};
@@ -1012,7 +1433,7 @@ function groupCollisionResults(context is Context, collisions is array) returns 
 
     for (var collision in collisions)
     {
-        // if capFaces are trimmed, we will extend their beam end to improve trimming
+        // If cap faces are trimmed, we will extend their beam end to improve trimming.
         if (isFrameCapFace(context, collision.target))
         {
             capFaceToToolBodies = insertIntoMapOfArrays(capFaceToToolBodies, collision.target, collision.toolBody);
@@ -1021,8 +1442,8 @@ function groupCollisionResults(context is Context, collisions is array) returns 
         // Collect only collisions with overlapping volume and ignore adjacency or containment collisions.
         if (collision["type"] == ClashType.INTERFERE)
         {
-            // Many of these collision records are between frame segment swept faces and tool bodies (and faces)
-            // Downstream trim processing only requires a map between frame segment bodies and colliding tools
+            // Many of these collision records are between frame segment swept faces and tool bodies (and faces).
+            // Downstream trim processing only requires a map between frame segment bodies and colliding tools.
             // Evaluating the query to get a transient query to the frame segment substantially reduces the number of
             // collision pairs to be subsequently sorted.
             const frameSegmentBodyQuery = qOwnerBody(collision.targetBody);
@@ -1042,9 +1463,18 @@ function groupCollisionResults(context is Context, collisions is array) returns 
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Trims cap faces to their planes by replacing them.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param capFaceToTrimPlane {map} : Map of cap faces to planar trim faces.
+ */
 function trimFramesByPlanes(context is Context, topLevelId is Id, capFaceToTrimPlane is map)
 {
     const trimId = getUnstableIncrementingId(topLevelId + "planeTrim");
+    // Loops through the cap faces.
     for (var entry in capFaceToTrimPlane)
     {
         const trimPlane = evPlane(context, { "face" : entry.value });
@@ -1066,21 +1496,30 @@ function trimFramesByPlanes(context is Context, topLevelId is Id, capFaceToTrimP
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Trims both ends of each frame with its trim bodies.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param frameToTrimData {map} : Map of frames to their start and end trim bodies.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ */
 function trimFramesByBodies(context is Context, topLevelId is Id, frameToTrimData is map, bodiesToDelete is box)
 {
     // A note on the trim and tracking logic.
     // A boolean subtraction operation may produce multiple bodies.
     // Parasolid arbitrarily calls one of these bodies the 'old body'. The 'new' bodies receive new ids.
-    // If there are attributes on the 'old body' they are preserved, but lost on any 'new bodies'.
+    // If there are attributes on the 'old body' they are preserved, but lost on any 'new bodies',
     // so we can not use the original target as the body to preserve.
     // The strategy we employ is:
-    // get the attributes we will lose during the trim
-    // track the beam end that is not being trimmed
-    // perform the trim
-    // find the body that owns the tracked preserved face
-    // delete the other bodies
-    // reapply the trimmed attributes to any newly created faces.
-    // our trims may change the beam detid so we have to pass back the 'new' target.
+    // Get the attributes we will lose during the trim.
+    // Track the beam end that is not being trimmed.
+    // Perform the trim.
+    // Find the body that owns the tracked preserved face.
+    // Delete the other bodies.
+    // Reapply the trimmed attributes to any newly created faces.
+    // Our trims may change the beam detid so we have to pass back the 'new' target.
     const trimId = getUnstableIncrementingId(topLevelId + "trimFrame");
     for (var entry in frameToTrimData)
     {
@@ -1094,6 +1533,20 @@ function trimFramesByBodies(context is Context, topLevelId is Id, frameToTrimDat
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Trims one end of a frame, keeping the body that holds the other end.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param trimId {Id} : Id of the boolean operation.
+ * @param target {query} : Frame segment body.
+ * @param tools {query} : Bodies to subtract.
+ * @param isStart {boolean} : True to trim the start, false to trim the end.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {query} : Returns the remaining frame body.
+ */
 function doOneEndTrim(context is Context, topLevelId is Id, trimId is Id, target is Query, tools is Query,
     isStart is boolean, bodiesToDelete is box) returns Query
 {
@@ -1108,9 +1561,10 @@ function doOneEndTrim(context is Context, topLevelId is Id, trimId is Id, target
         return target;
     }
 
-    // qUnion handles cases where trimmed end is not entirely removed (coped joints, partial trim, etc)
+    // qUnion handles cases where the trimmed end is not entirely removed (coped joints, partial trim, etc.).
     const trackedTarget = qUnion(target, startTracking(context, target));
 
+    // Picks the face that is cut and the face that is kept.
     var keptFaceQuery;
     var cutFaceQuery;
     if (isStart)
@@ -1129,6 +1583,7 @@ function doOneEndTrim(context is Context, topLevelId is Id, trimId is Id, target
     const keptFace = evaluateQuery(context, keptFaceQuery);
 
     verify(keptFace != [], ErrorStringEnum.FRAME_TRIM_FAILED, { "entities" : target });
+    // Trims, then keeps the body of the preserved face and marks the rest for deletion.
     doTrim(context, topLevelId, trimId, target, tools);
     const keptBody = qOwnerBody(keptFace[0]);
     const leftOverBodies = evaluateQuery(context, qSubtraction(trackedTarget, keptBody));
@@ -1137,6 +1592,16 @@ function doOneEndTrim(context is Context, topLevelId is Id, trimId is Id, target
     return keptBody;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Subtracts the tools from a frame and keeps the tools.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param trimId {Id} : Id of the boolean operation.
+ * @param target {query} : Frame segment body.
+ * @param tools {query} : Bodies to subtract.
+ */
 function doTrim(context is Context, topLevelId is Id, trimId is Id, target is Query, tools is Query)
 {
     callSubfeatureAndProcessStatus(topLevelId, opBoolean, context, trimId, {
@@ -1151,6 +1616,14 @@ function doTrim(context is Context, topLevelId is Id, trimId is Id, target is Qu
             });
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Gives the new faces of a trimmed frame the cap attribute if a start or end face was removed.
+ *
+ * @param bodyToPreserve {query} : Trimmed frame body.
+ * @param attributesToReapply {FrameTopologyAttribute} : Attribute of the face that was cut.
+ */
 function reapplyAttributes(context is Context, bodyToPreserve is Query, attributesToReapply is FrameTopologyAttribute)
 {
     // Only reapply attributes to newly created faces if the trim operation removed ALL the original start or end faces.
@@ -1165,6 +1638,17 @@ function reapplyAttributes(context is Context, bodyToPreserve is Query, attribut
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the collisions of the frames with the trim planes and trim bodies.
+ *
+ * @param trimPlanes {query} : Planes and planar faces to trim to.
+ * @param trimBodies {query} : Parts to trim to.
+ * @param targets {query} : Frame bodies to check against.
+ *
+ * @return {array} : Returns an array of collisions.
+ */
 function computeCollisionsAgainstTools(context is Context, trimPlanes is Query, trimBodies is Query, targets is Query) returns array
 {
     // Treat planes as infinite planes.
@@ -1182,6 +1666,16 @@ function computeCollisionsAgainstTools(context is Context, trimPlanes is Query, 
     return collisions;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the collisions between tool bodies and frames.
+ *
+ * @param tools {query} : Tool bodies.
+ * @param targets {query} : Frame bodies to check against.
+ *
+ * @return {array} : Returns collisions with type, target, target body and tool body.
+ */
 function getTopologyCollisions(context is Context, tools is Query, targets is Query) returns array
 {
     var collisions = [];
@@ -1194,6 +1688,7 @@ function getTopologyCollisions(context is Context, tools is Query, targets is Qu
                 });
     }
 
+    // Keeps only the fields that are used later.
     const outputCollisions = mapArray(collisions, function(collision)
         {
             return {
@@ -1206,11 +1701,22 @@ function getTopologyCollisions(context is Context, tools is Query, targets is Qu
     return outputCollisions;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the collisions of planar faces, treated as infinite planes, or of their bodies if the plane misses.
+ *
+ * @param faceToolQuery {query} : Planar faces.
+ * @param targets {query} : Frame bodies to check against.
+ *
+ * @return {array} : Returns an array of collisions.
+ */
 function getPlanarFaceCollisions(context is Context, faceToolQuery is Query, targets is Query) returns array
 {
     const faces = evaluateQuery(context, faceToolQuery);
     var faceGeometryCollisions = [];
     var faceOwnerBodies = [];
+    // Collects the bodies of faces whose plane hits nothing.
     for (var face in faces)
     {
         const collision = getOneGeometryCollision(context, face, targets);
@@ -1226,6 +1732,16 @@ function getPlanarFaceCollisions(context is Context, faceToolQuery is Query, tar
     return planarFaceCollisions;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the collisions of construction planes, treated as infinite planes.
+ *
+ * @param planeTools {query} : Construction planes.
+ * @param targets {query} : Frame bodies to check against.
+ *
+ * @return {array} : Returns an array of collisions.
+ */
 function getGeometryCollisions(context is Context, planeTools is Query, targets is Query) returns array
 {
     const planes = evaluateQuery(context, planeTools);
@@ -1238,6 +1754,16 @@ function getGeometryCollisions(context is Context, planeTools is Query, targets 
     return collisions;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a collision for each frame face that one infinite plane intersects.
+ *
+ * @param planeQuery {query} : Planar face that defines the plane.
+ * @param targets {query} : Frame bodies to check against.
+ *
+ * @return {array} : Returns an array of collisions.
+ */
 function getOneGeometryCollision(context is Context, planeQuery is Query, targets is Query) returns array
 {
     const splitPlane = evPlane(context, { "face" : planeQuery });
@@ -1258,6 +1784,16 @@ function getOneGeometryCollision(context is Context, planeQuery is Query, target
     return collisions;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sorts entities by whether they are closer to the start face or the end face of a frame.
+ *
+ * @param capFaces {map} : Start and end cap faces.
+ * @param toolBodiesQuery {query} : Entities to sort.
+ *
+ * @return {map} : Returns a start query and an end query.
+ */
 function groupEntitiesBySide(context is Context, capFaces is map, toolBodiesQuery is Query) returns map
 {
     var startEntities = [];
@@ -1288,6 +1824,16 @@ function groupEntitiesBySide(context is Context, capFaces is map, toolBodiesQuer
     return { "start" : qUnion(startEntities), "end" : qUnion(endEntities) };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the start and end faces of a frame that are open ends.
+ *
+ * @param frame {query} : Frame segment body.
+ * @param trimEnds {array} : Open end faces of the frames.
+ *
+ * @return {map} : Returns the start and end faces, each undefined if not open.
+ */
 function getTrimmableCapFaces(context is Context, frame is Query, trimEnds is array) returns map
 {
     const startQ = qFrameStartFace(frame);
@@ -1302,7 +1848,13 @@ function getTrimmableCapFaces(context is Context, frame is Query, trimEnds is ar
             "end" : end == [] ? undefined : end[0] };
 }
 
-// Extend frames for better booleans/trims.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Extends frames for better booleans and trims by offsetting cap faces past their trim tools.
+ *
+ * @param capFaceToToolBodies {map} : Map of cap faces to their tool bodies.
+ */
 function extendFrames(context is Context, id is Id, capFaceToToolBodies is map)
 {
     const offsetId = getUnstableIncrementingId(id + "extendFrame");
@@ -1330,6 +1882,15 @@ function extendFrames(context is Context, id is Id, capFaceToToolBodies is map)
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether the trim faces lie on more than one plane.
+ *
+ * @param toolPlanes {array} : Planar faces.
+ *
+ * @return {boolean} : Returns true if any face is not coplanar with the first.
+ */
 function foundMultiplePlanes(context is Context, toolPlanes is array) returns boolean
 {
     const inputPlane = evPlane(context, { "face" : toolPlanes[0] });
@@ -1348,6 +1909,15 @@ function foundMultiplePlanes(context is Context, toolPlanes is array) returns bo
     return false;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Adds the vertex position to each corner override.
+ *
+ * @param definitionOverrides {array} : Corner overrides from the definition.
+ *
+ * @return {array} : Returns the overrides with positions.
+ */
 function gatherCornerOverrides(context is Context, definitionOverrides is array) returns array
 {
     var cornerOverrides = [];
@@ -1361,19 +1931,36 @@ function gatherCornerOverrides(context is Context, definitionOverrides is array)
     return cornerOverrides;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the data needed to create the corner between two segments.
+ *
+ * @param prevEdgeEnd {map} : Tangent line at the end of the previous edge.
+ * @param edgeStart {map} : Tangent line at the start of the next edge.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ * @param definition {map} : Feature definition.
+ * @param face {query} : Start face of the next segment.
+ * @param prevFace {query} : End face of the previous segment.
+ *
+ * @return {map} : Returns the corner data.
+ */
 function getCurrentCornerData(context is Context, prevEdgeEnd is map, edgeStart is map, cornerOverrides is array,
     definition is map, face is Query, prevFace is Query) returns map
 {
+    // Uses the override at this vertex, or the default corner type.
     const position = prevEdgeEnd.origin;
     const cornerOverride = cornerOverrideFound(position, cornerOverrides);
     var cornerType = cornerOverride.found ? cornerOverride.cornerType : definition.defaultCornerType;
     const angle = angleBetween(prevEdgeEnd.direction, edgeStart.direction);
 
+    // Parallel edges make a tangent corner.
     if (abs(sin(angle)) <= TOLERANCE.zeroLength)
     {
         cornerType = FrameCornerType.TANGENT;
     }
 
+    // Gets the data for the corner type.
     if (isButtCorner(cornerType))
     {
         return getButtCornerData(context, definition, prevEdgeEnd, edgeStart, cornerOverride, face, prevFace, cornerType);
@@ -1392,12 +1979,24 @@ function getCurrentCornerData(context is Context, prevEdgeEnd is map, edgeStart 
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns how far each segment is extended at a butt corner.
+ *
+ * @param faceBox {Box3d} : Box of the next segment face.
+ * @param previousFaceBox {Box3d} : Box of the previous segment face.
+ * @param isCoped {boolean} : True for a coped butt corner.
+ * @param isFlipped {boolean} : True if the corner is flipped.
+ *
+ * @return {map} : Returns the distance and previous distance.
+ */
 function getButtPlaneOffsets(faceBox is Box3d, previousFaceBox is Box3d, isCoped is boolean, isFlipped is boolean) returns map
 {
     var offset = {};
     if (isCoped)
     {
-        // for coped, we extend both prev and next beams to their max extents and then trim later
+        // For coped, we extend both previous and next beams to their max extents and then trim later.
         offset.distance = faceBox.maxCorner[0];
         offset.prevDistance = previousFaceBox.maxCorner[0];
     }
@@ -1418,6 +2017,16 @@ function getButtPlaneOffsets(faceBox is Box3d, previousFaceBox is Box3d, isCoped
     return offset;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the second plane with its normal turned to the same side as the first.
+ *
+ * @param plane1 {Plane} : Reference plane.
+ * @param plane2 {Plane} : Plane to flip.
+ *
+ * @return {Plane} : Returns the second plane.
+ */
 function flipPlaneIfNeeded(plane1 is Plane, plane2 is Plane) returns Plane
 {
     if (dot(plane1.normal, plane2.normal) < -TOLERANCE.zeroLength)
@@ -1427,6 +2036,17 @@ function flipPlaneIfNeeded(plane1 is Plane, plane2 is Plane) returns Plane
     return plane2;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the butt, coped butt or miter corner between each pair of segments.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param createCornerId {function} : Returns a new corner id.
+ * @param sweepData {array} : Sweep result of each segment.
+ * @param cornerData {array} : Data of each corner.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ */
 function createCorners(context is Context, topLevelId is Id, createCornerId is function, sweepData is array, cornerData is array, bodiesToDelete is box)
 {
     for (var i = 0; i < size(cornerData); i += 1)
@@ -1454,6 +2074,16 @@ function createCorners(context is Context, topLevelId is Id, createCornerId is f
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the corner override at a position.
+ *
+ * @param position {Vector} : Corner position.
+ * @param cornerOverrides {array} : Corner overrides with their vertex positions.
+ *
+ * @return {map} : Returns whether it was found, with its corner type, flip and index.
+ */
 function cornerOverrideFound(position is Vector, cornerOverrides is array) returns map
 {
     for (var index = 0; index < size(cornerOverrides); index += 1)
@@ -1472,11 +2102,23 @@ function cornerOverrideFound(position is Vector, cornerOverrides is array) retur
     return { "found" : false };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates edges between consecutive selected vertices.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param selections {query} : Selected path entities.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {query} : Returns the new edges.
+ */
 function createEdgesFromSelectedVertices(context is Context, topLevelId is Id, selections is Query, bodiesToDelete is box) returns Query
 {
     const idSpline = topLevelId + "spline";
     const allVertexQueries = evaluateQuery(context, qEntityFilter(selections, EntityType.VERTEX));
 
+    // Fits a line between each pair of vertices.
     for (var i = 0; i < size(allVertexQueries) - 1; i += 1)
     {
         const idOneSpline = idSpline + unstableIdComponent(i);
@@ -1494,22 +2136,33 @@ function createEdgesFromSelectedVertices(context is Context, topLevelId is Id, s
     return qCreatedBy(idSpline, EntityType.EDGE);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Builds the sweep paths from the selected edges, faces, wire bodies and vertices.
+ *
+ * @param selections {query} : Selected path entities.
+ * @param bodiesToDelete {box} : Collects the helper bodies to delete at the end of the feature.
+ *
+ * @return {map} : Returns the paths, the first selected edge of each and the manipulator edge.
+ */
 function createPathsFromSelections(context is Context, id is Id, selections is Query, bodiesToDelete is box) returns map
 {
     const edgesFromVertexesQ = createEdgesFromSelectedVertices(context, id, selections, bodiesToDelete);
     const edgesFromFacesQ = qEntityFilter(qAdjacent(qEntityFilter(selections, EntityType.FACE), AdjacencyType.EDGE), EntityType.EDGE);
 
     const allEdgesQ = qUnion([
-                // edges
+                // Edges.
                 qEntityFilter(selections, EntityType.EDGE),
-                // faces
+                // Faces.
                 edgesFromFacesQ,
-                // bodies
+                // Wire bodies.
                 qOwnedByBody(qBodyType(qEntityFilter(selections, EntityType.BODY), BodyType.WIRE), EntityType.EDGE),
-                // Constructed edges from vertexes.
+                // Constructed edges from vertices.
                 edgesFromVertexesQ
             ]);
 
+    // Builds and checks the paths.
     const allEdges = evaluateQuery(context, allEdgesQ);
     const paths = constructPaths(context, allEdgesQ, {});
     verify(pathsAreValid(paths), ErrorStringEnum.FRAME_BAD_PATH);
@@ -1522,17 +2175,33 @@ function createPathsFromSelections(context is Context, id is Id, selections is Q
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Instantiates the selected profile sketch and extracts its outer region as a single planar surface.
+ *
+ * @param definition {map} : The feature definition.
+ * @param bodiesToDelete {box} : Box collecting bodies to delete when the feature ends.
+ *
+ * @return {{
+ *              @field profileBody {query} : The extracted profile surface.
+ *              @field profilePlane {Plane} : Plane of the profile face.
+ *              @field pointsManipulatorData {map} : Alignment point offsets.
+ *              @field profileAttribute {map} : Frame profile attribute used for cutlists.
+ * }}
+ */
 function getProfile(context is Context, id is Id, definition is map, bodiesToDelete is box) returns map
 {
     const profileId = id + "sketch";
     const instantiator = newInstantiator(profileId);
 
-    // Selections from element libraries pass in qEverything(EntityType.BODY), which needs to be filtered
+    // Selections from element libraries pass in qEverything(EntityType.BODY), which needs to be filtered.
     // Sketch selections outside element libraries should be unaffected.
     verify(definition.profileSketch.partQuery != undefined, ErrorStringEnum.FRAME_SELECT_PROFILE, {
                 "faultyParameters" : ["profileSketch"] });
     definition.profileSketch.partQuery = definition.profileSketch.partQuery->qSketchFilter(SketchObject.YES);
 
+    // Instantiates the profile sketch.
     try silent
     {
         addInstance(instantiator, definition.profileSketch, {});
@@ -1544,6 +2213,7 @@ function getProfile(context is Context, id is Id, definition is map, bodiesToDel
     instantiate(context, instantiator);
     cleanUpAtEndOfFeature(bodiesToDelete, qCreatedBy(profileId, EntityType.BODY));
 
+    // Gets any custom alignment points and checks that the sketch has a region.
     const customPointsQuery = getCustomFrameAlignmentPoints(context, profileId);
     const customPoints = evaluateQuery(context, customPointsQuery);
 
@@ -1562,6 +2232,7 @@ function getProfile(context is Context, id is Id, definition is map, bodiesToDel
             ]);
 
 
+    // Extracts the outer faces as one surface.
     const surfaceId = id + "profileSurface";
     opExtractSurface(context, surfaceId, {
                 "faces" : outerFaces,
@@ -1575,6 +2246,7 @@ function getProfile(context is Context, id is Id, definition is map, bodiesToDel
     const profileBody = surfaces[0];
     cleanUpAtEndOfFeature(bodiesToDelete, profileBody);
 
+    // Checks that the profile is a single face.
     const profileFace = qOwnedByBody(profileBody, EntityType.FACE);
     if (size(evaluateQuery(context, profileFace)) != 1)
     {
@@ -1584,6 +2256,7 @@ function getProfile(context is Context, id is Id, definition is map, bodiesToDel
         throw regenError("Frame profile is not planar", profileBody);
     }
 
+    // Collects the data used to sweep the frame.
     var faceData = {};
     faceData.profileBody = profileBody;
     faceData.profilePlane = evPlane(context, { "face" : qOwnedByBody(profileBody, EntityType.FACE) });
@@ -1597,6 +2270,20 @@ function getProfile(context is Context, id is Id, definition is map, bodiesToDel
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the alignment point offsets of a profile.
+ *
+ * @param faceData {map} : Map with the profileBody and profilePlane.
+ * @param customPoints {array} : Array of custom alignment vertex queries.
+ *
+ * @return {{
+ *              @field center {Vector} : Center of the bounding box in the profile plane.
+ *              @field halfExtents {Vector} : Half of the bounding box size.
+ *              @field offset {array} : Nine standard offsets followed by the custom point offsets.
+ * }}
+ */
 function getPointsManipulatorData(context, faceData is map, customPoints is array) returns map
 {
     const bb = evBox3d(context, {
@@ -1620,6 +2307,7 @@ function getPointsManipulatorData(context, faceData is map, customPoints is arra
     standardOffsets[1] = -standardOffsets[7];
     standardOffsets[0] = -standardOffsets[8];
 
+    // Converts the custom points into plane coordinates.
     const customOffsets = mapArray(customPoints, function(pointQuery)
         {
             const pointWCS = evVertexPoint(context, { "vertex" : pointQuery });
@@ -1633,35 +2321,64 @@ function getPointsManipulatorData(context, faceData is map, customPoints is arra
         };
 }
 
-// Creates a plane with the Z-axis along the line's direction.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a plane with the Z axis along the line's direction.
+ *
+ * @param edgeLine {Line} : Line at the start of an edge.
+ *
+ * @return {Plane} : Returns a plane at the line origin.
+ */
 function getPlaneAtLineStart(edgeLine is Line)
 {
     const xDir = getXDirFromHeuristic(edgeLine);
     return plane(edgeLine.origin, edgeLine.direction, cross(xDir, edgeLine.direction));
 }
 
-// For consistency we use a heuristic to select the X-axis.
-// When the path has no Z-component, use global Z. Otherwise use global Y.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a consistent X axis direction for a line using a heuristic.
+ * Returns global Y when the line direction has a Z component, otherwise global Z.
+ *
+ * @param edgeLine {Line} : Line at the start of an edge.
+ *
+ * @return {Vector} : Returns the direction.
+ */
 function getXDirFromHeuristic(edgeLine is Line) returns Vector
 {
     return (abs(edgeLine.direction[2]) > TOLERANCE.computational) ? Y_DIRECTION : Z_DIRECTION;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the points manipulator used to choose the profile alignment point.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param index {number} : Index of the current alignment point.
+ * @param profileData {map} : Data of the frame profile.
+ * @param manipulatorPlane {Plane} : Plane the points are placed on.
+ * @param rotationAngle {angle} : Profile rotation angle.
+ *
+ * @return {Manipulator} : Returns the points manipulator.
+ */
 function createPointsManipulator(context is Context, topLevelId is Id, index is number, profileData is map, manipulatorPlane is Plane, rotationAngle is ValueWithUnits)
 {
-    // offset is defined from center point (index 4)
-    // For every point, compute the offset as if the current index is the center
-    // ex: if current index == 2, the offset to index 7 will be found by treating index 2 as zero.
-    // For offset 7 when current index is 2: (-offset2 + offset7)
-    // To confirm observe: offset 2 when current index is 2 works out to -offset 2 + offset 2 == 0.
+    // Offsets are defined from the center point (index 4).
+    // For every point, computes the offset as if the current index is the center.
+    // Example: if the current index is 2, the offset to index 7 is found by treating index 2 as zero.
+    // For offset 7 when the current index is 2: (-offset2 + offset7).
+    // To confirm, observe: offset 2 when the current index is 2 works out to -offset2 + offset2 == 0.
 
     const manipulatorPlaneX = manipulatorPlane.x;
     const manipulatorPlaneY = cross(manipulatorPlane.normal, manipulatorPlane.x);
     const rotation = rotationMatrix3d(manipulatorPlane.normal, rotationAngle);
 
-    // if user changes profile or deletes a custom tagged alignment point this will silently reset to center
-    // ideally this would warn the user but because reference parameter changes are hard to reliably detect in editing logic
-    // the decision to silently fail is better than to warn or fail in a way the user doesn't understand how to fix.
+    // If the user changes the profile or deletes a custom tagged alignment point, this silently resets to center.
+    // Ideally this would warn the user, but because reference parameter changes are hard to reliably detect in editing logic,
+    // failing silently is better than warning or failing in a way the user does not understand how to fix.
     if (index >= size(profileData.pointsManipulatorData.offset))
     {
         index = FRAME_NINE_POINT_CENTER_INDEX;
@@ -1677,6 +2394,13 @@ function createPointsManipulator(context is Context, topLevelId is Id, index is 
     return pointsManipulator({ "points" : points, "index" : index });
 }
 
+/**
+ * Maps each value in an array to its index.
+ *
+ * @param container {array} : Array of values.
+ *
+ * @return {map} : Returns a map from value to index.
+ */
 function getValueToIndexMap(container is array) returns map
 {
     var index = 0;
@@ -1689,6 +2413,15 @@ function getValueToIndexMap(container is array) returns map
     return indexMap;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Checks each path for having no edges, or being a closed path of one edge.
+ *
+ * @param paths {array} : Array of paths.
+ *
+ * @return {boolean} : Returns false if an invalid path is found.
+ */
 function pathsAreValid(paths is array) returns boolean
 {
     for (var path in paths)
@@ -1702,10 +2435,22 @@ function pathsAreValid(paths is array) returns boolean
     return true;
 }
 
-// constructPaths creates contiguous paths and sets arbitrary edge direction.
-// For simplifying downstream logic we enforce the following convention:
-// The first selected segment of any path will be unflipped.
-// NB: The first selected segment may or may not be the first segment of the path.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Flips paths so the first selected segment of each path is unflipped.
+ * constructPaths creates contiguous paths and sets an arbitrary edge direction, so this convention
+ * simplifies downstream logic.
+ * NB: The first selected segment may or may not be the first segment of the path.
+ *
+ * @param paths {array} : Array of paths.
+ * @param allEdges {array} : Array of edge queries in selection order.
+ *
+ * @return {{
+ *              @field correctedPaths {array} : The corrected paths.
+ *              @field firstSelectedEdges {array} : The first selected edge and its path index, for each path.
+ * }}
+ */
 function enforceFirstSelectedEdgeUnflipped(paths is array, allEdges is array) returns map
 {
     var correctedPaths = [];
@@ -1723,8 +2468,22 @@ function enforceFirstSelectedEdgeUnflipped(paths is array, allEdges is array) re
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Flips one path if its first selected edge is flipped.
+ *
+ * @param path {Path} : Path to correct.
+ * @param edgeSelectionToIndexMap {map} : Map from edge query to selection index.
+ *
+ * @return {{
+ *              @field path {Path} : The corrected path.
+ *              @field firstSelectedEdge {map} : The edge and its pathIndex.
+ * }}
+ */
 function correctOnePath(path is Path, edgeSelectionToIndexMap is map) returns map
 {
+    // Finds the edge that was selected first.
     var lowestSelectionIndex = inf;
     var edgeIndexInPath = undefined;
     const numEdges = size(path.edges);
@@ -1738,6 +2497,7 @@ function correctOnePath(path is Path, edgeSelectionToIndexMap is map) returns ma
             edgeIndexInPath = edgeIndex;
         }
     }
+    // Reverses the path if that edge is flipped.
     if (path.flipped[edgeIndexInPath])
     {
         path = reverse(path);
@@ -1752,6 +2512,16 @@ function correctOnePath(path is Path, edgeSelectionToIndexMap is map) returns ma
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Groups trim tool bodies by the end of the beam they trim.
+ *
+ * @param capFaces {map} : Map with optional "start" and "end" cap faces.
+ * @param tools {array} : Array of tool body queries.
+ *
+ * @return {map} : Returns a map with "start" and "end" tool queries.
+ */
 function groupToolsPerSide(context is Context, capFaces is map, tools is array) returns map
 {
     const toolBodiesQuery = qUnion(tools);
@@ -1777,22 +2547,34 @@ function groupToolsPerSide(context is Context, capFaces is map, tools is array) 
     return toolsPerSide;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Finds the collisions of the trim tools with the end beams and rejects trims of internal faces or beams.
+ *
+ * @param trimPlanes {query} : Planar trim tools.
+ * @param trimBodies {query} : Body trim tools.
+ * @param trimEnds {array} : Array of cap face queries that may be trimmed.
+ * @param sweepBodies {array} : Array of swept beam queries.
+ *
+ * @return {array} : Returns the collisions with the end beams.
+ */
 function getTrimCandidates(context is Context, trimPlanes is Query, trimBodies is Query, trimEnds is array, sweepBodies is array) returns array
 {
     // First get end piece collisions.
     const trimEndBodies = qOwnerBody(qUnion(trimEnds));
     const collisions = computeCollisionsAgainstTools(context, trimPlanes, trimBodies, trimEndBodies);
 
-    // for frames of size>1, only the starting face of the starting beam and the end face of the end beam are eligible.
-    // so we make sure our collisions dont clip any 'inner faces' (any face that isnt the start or end face)
+    // For frames of more than one segment, only the starting face of the starting beam and the end face of the end beam are eligible,
+    // so this checks that the collisions do not clip any inner faces (any face that is not the start or end face).
     for (var collision in collisions)
     {
         verify(!isInternalCapFace(context, collision.target), ErrorStringEnum.FRAME_NO_INTERNAL_TRIM, {
                     "entities" : collision.target });
     }
 
-    // for size >= 3, we must also check that our trims aren't also trimming inner beams
-    // check inner collisions and error if found.
+    // For three or more segments, also checks that the trims are not trimming inner beams.
+    // Checks inner collisions and errors if found.
     const innerBeams = qSubtraction(qUnion(sweepBodies), trimEndBodies);
     const innerBeamCollisions = computeCollisionsAgainstTools(context, trimPlanes, trimBodies, innerBeams);
 
@@ -1808,6 +2590,18 @@ function getTrimCandidates(context is Context, trimPlanes is Query, trimBodies i
     return collisions;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Trims one side of a coped butt corner with the other beam.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param cornerId {Id} : Id of the corner.
+ * @param corner {map} : Corner data.
+ * @param prevFace {query} : Cap face of the previous beam.
+ * @param face {query} : Cap face of the next beam.
+ * @param bodiesToDelete {box} : Box collecting bodies to delete when the feature ends.
+ */
 function copeButtCorner(context is Context, topLevelId is Id, cornerId is Id, corner is map, prevFace is Query,
     face is Query, bodiesToDelete is box)
 {
@@ -1818,6 +2612,19 @@ function copeButtCorner(context is Context, topLevelId is Id, cornerId is Id, co
     const newTarget = doOneEndTrim(context, topLevelId, cornerId, targetBody, toolBody, isStart, bodiesToDelete);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a miter corner by replacing both cap faces with the miter plane.
+ *
+ * @param corner {map} : Corner data.
+ * @param cornerId {Id} : Id of the corner.
+ * @param prevFace {query} : Cap face of the previous beam.
+ * @param prevFacePlane {Plane} : Plane of the previous cap face.
+ * @param face {query} : Cap face of the next beam.
+ * @param facePlane {Plane} : Plane of the next cap face.
+ * @param bodiesToDelete {box} : Box collecting bodies to delete when the feature ends.
+ */
 function createMiterCorner(context is Context, corner is map, cornerId is Id, prevFace is Query, prevFacePlane is Plane,
     face is Query, facePlane is Plane, bodiesToDelete is box)
 {
@@ -1826,6 +2633,19 @@ function createMiterCorner(context is Context, corner is map, cornerId is Id, pr
     createOneCorner(context, cornerId, prevFace, firstMiterPlane, face, secondMiterPlane, bodiesToDelete);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a butt corner by replacing both cap faces with the butt planes.
+ *
+ * @param corner {map} : Corner data.
+ * @param cornerId {Id} : Id of the corner.
+ * @param prevFace {query} : Cap face of the previous beam.
+ * @param prevFacePlane {Plane} : Plane of the previous cap face.
+ * @param face {query} : Cap face of the next beam.
+ * @param facePlane {Plane} : Plane of the next cap face.
+ * @param bodiesToDelete {box} : Box collecting bodies to delete when the feature ends.
+ */
 function createButtCorner(context is Context, corner is map, cornerId is Id, prevFace is Query, prevFacePlane is Plane,
     face is Query, facePlane is Plane, bodiesToDelete is box)
 {
@@ -1834,6 +2654,18 @@ function createButtCorner(context is Context, corner is map, cornerId is Id, pre
     createOneCorner(context, cornerId, prevFace, firstButtPlane, face, secondButtPlane, bodiesToDelete);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a plane for each side of a corner and replaces the cap faces with them.
+ *
+ * @param cornerId {Id} : Id of the corner.
+ * @param prevFace {query} : Cap face of the previous beam.
+ * @param firstPlane {Plane} : New plane for the previous cap face.
+ * @param face {query} : Cap face of the next beam.
+ * @param secondPlane {Plane} : New plane for the next cap face.
+ * @param bodiesToDelete {box} : Box collecting bodies to delete when the feature ends.
+ */
 function createOneCorner(context is Context, cornerId is Id, prevFace is Query, firstPlane is Plane,
     face is Query, secondPlane is Plane, bodiesToDelete is box)
 {
@@ -1853,6 +2685,17 @@ function createOneCorner(context is Context, cornerId is Id, prevFace is Query, 
     cleanUpAtEndOfFeature(bodiesToDelete, qUnion([qCreatedBy(idPlane), qCreatedBy(idPrevPlane)]));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the data of a miter corner.
+ *
+ * @param prevEdgeEnd {map} : Line at the end of the previous edge.
+ * @param edgeStart {map} : Line at the start of the next edge.
+ * @param position {Vector} : Corner position, not used.
+ *
+ * @return {map} : Returns the corner type and miter plane.
+ */
 function getMiterCornerData(prevEdgeEnd is map, edgeStart is map, position is Vector) returns map
 {
     const corner = {
@@ -1862,6 +2705,21 @@ function getMiterCornerData(prevEdgeEnd is map, edgeStart is map, position is Ve
     return corner;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Calculates the butt planes and flip manipulator of a butt or coped butt corner.
+ *
+ * @param definition {map} : The feature definition.
+ * @param prevEdgeEnd {map} : Line at the end of the previous edge.
+ * @param edgeStart {map} : Line at the start of the next edge.
+ * @param cornerOverride {map} : Override settings for this corner.
+ * @param face {query} : Cap face of the next beam.
+ * @param prevFace {query} : Cap face of the previous beam.
+ * @param buttCornerType {FrameCornerType} : Butt or coped butt.
+ *
+ * @return {map} : Returns the corner type, flip state, butt planes and manipulator.
+ */
 function getButtCornerData(context is Context, definition is map, prevEdgeEnd is map, edgeStart is map,
     cornerOverride is map, face is Query, prevFace is Query, buttCornerType is FrameCornerType) returns map
 {
@@ -1870,11 +2728,13 @@ function getButtCornerData(context is Context, definition is map, prevEdgeEnd is
     const prevTargetNormal = cross(normal, edgeStart.direction);
     const targetNormal = cross(normal, prevEdgeEnd.direction);
 
+    // Creates the cap planes of both beams.
     var facePlane = plane(edgeStart.origin, -edgeStart.direction);
     var prevFacePlane = plane(prevEdgeEnd.origin, prevEdgeEnd.direction);
     facePlane.x = normalize(cross(normal, facePlane.normal));
     prevFacePlane.x = normalize(cross(prevFacePlane.normal, normal));
 
+    // Measures both cap faces.
     const faceBox = evBox3d(context, {
                 "topology" : face,
                 "tight" : true,
@@ -1887,12 +2747,14 @@ function getButtCornerData(context is Context, definition is map, prevEdgeEnd is
                 "cSys" : coordSystem(prevFacePlane)
             });
 
+    // Offsets the butt planes.
     const cornerFlip = cornerOverride.found ? cornerOverride.cornerButtFlip : definition.defaultButtFlip;
     const isCoped = buttCornerType == FrameCornerType.COPED_BUTT;
     const offset = getButtPlaneOffsets(faceBox, previousFaceBox, isCoped, cornerFlip);
     const prevButtPlane = plane(facePlane.origin + offset.distance * facePlane.x, prevTargetNormal);
     const buttPlane = plane(prevFacePlane.origin + offset.prevDistance * prevFacePlane.x, targetNormal);
 
+    // Adds a flip manipulator for an overridden corner.
     var manipulator = undefined;
     if (cornerOverride.found)
     {
@@ -1916,6 +2778,16 @@ function getButtCornerData(context is Context, definition is map, prevEdgeEnd is
     return corner;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the swept edges, swept faces and cap faces of a sweep.
+ *
+ * @param sweepId {Id} : Id of the sweep.
+ * @param sweepData {map} : Data of the sweep.
+ *
+ * @return {map} : Returns the frame data queries.
+ */
 function getFrameData(context is Context, sweepId is Id, sweepData is map) returns map
 {
     const frameData = {
@@ -1927,11 +2799,27 @@ function getFrameData(context is Context, sweepId is Id, sweepData is map) retur
     return frameData;
 }
 
+/**
+ * Returns whether a corner type is a butt or coped butt.
+ *
+ * @param cornerType {FrameCornerType} : Corner type.
+ *
+ * @return {boolean} : Returns true for butt corners.
+ */
 function isButtCorner(cornerType is FrameCornerType) returns boolean
 {
     return (cornerType == FrameCornerType.BUTT || cornerType == FrameCornerType.COPED_BUTT);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the bodies of all sweeps on a path.
+ *
+ * @param pathData {map} : Map with a sweepData array.
+ *
+ * @return {array} : Returns the body queries.
+ */
 function getSweepBodies(pathData is map) returns array
 {
     const bodies = mapArray(pathData.sweepData, function(sweepData)
@@ -1941,6 +2829,14 @@ function getSweepBodies(pathData is map) returns array
     return bodies;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the frame attributes on each sweep and the terminus attributes on the path ends.
+ *
+ * @param profileData {map} : Data of the frame profile.
+ * @param pathSweepData {array} : Sweep data of each segment in path order.
+ */
 function setAttributesOnPath(context is Context, profileData is map, pathSweepData is array)
 {
     for (var sweepData in pathSweepData)
@@ -1952,6 +2848,19 @@ function setAttributesOnPath(context is Context, profileData is map, pathSweepDa
 }
 
 // NB: Functions below are used in downversion frames operations only.
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sweeps the profile along the selected paths and creates the corners. Older versions of the sweep operation.
+ *
+ * @param topLevelId {Id} : Id of the feature.
+ * @param definition {map} : The feature definition.
+ * @param profileData {map} : Data of the frame profile.
+ * @param bodiesToDelete {box} : Box collecting bodies to delete when the feature ends.
+ *
+ * @return {map} : Returns trimEnds, manipulators, sweepBodies and compositeGroups.
+ */
 function sweepFrames_PRE_V1742(context is Context, topLevelId is Id, definition is map, profileData is map, bodiesToDelete is box) returns map
 {
     verify(!isQueryEmpty(context, definition.selections), ErrorStringEnum.FRAME_SELECT_PATH, { "faultyParameters" : ["selections"] });
@@ -1960,10 +2869,12 @@ function sweepFrames_PRE_V1742(context is Context, topLevelId is Id, definition 
     var sweepBodies = [];
     var manipulators = {};
 
+    // Creates paths from the selections.
     const cornerOverrides = gatherCornerOverrides(context, definition.cornerOverrides);
     const pathData = createPathsFromSelections(context, topLevelId, definition.selections, bodiesToDelete);
     const paths = pathData.paths;
 
+    // Sweeps each segment of each path.
     for (var pathIndex = 0; pathIndex < size(paths); pathIndex += 1)
     {
         const pathId = topLevelId + unstableIdComponent(pathIndex);
@@ -1999,16 +2910,16 @@ function sweepFrames_PRE_V1742(context is Context, topLevelId is Id, definition 
             setFrameAttributes(context, frameQ, profileData, frameData);
             pathFrameData = append(pathFrameData, frameData);
         }
-        // Only allow trimming of first segments's startFace and last segment's endFace
-        // for paths of only one segment, this will be both ends of that single beam
+        // Only allows trimming of the first segment's startFace and the last segment's endFace.
+        // For paths of only one segment, these are both ends of that single beam.
         const lastPathSegment = last(pathFrameData);
         setFrameTerminusAttributes(context, pathFrameData[0].startFace, lastPathSegment.endFace);
         trimEnds = concatenateArrays([trimEnds, [pathFrameData[0].startFace, lastPathSegment.endFace]]);
         const createCornerId = getIncrementingId(pathId);
         createCorners(context, topLevelId, createCornerId, pathSweepData, pathCornerData, bodiesToDelete);
     }
-    // Always attach the frame manipulator to the first edge of the first path
-    // this keeps the manipulator oriented correctly to the frame orientation (even though this orientation may change based on edge selection)
+    // Always attaches the frame manipulator to the first edge of the first path. This keeps the manipulator oriented
+    // correctly to the frame orientation (even though this orientation may change based on edge selection).
     const manipulatorEdge = paths[0].edges[0];
     const manipulatorFlipped = paths[0].flipped[0];
     const manipulatorLine = evaluatePathEdge(context, manipulatorEdge, manipulatorFlipped, 0.5);
@@ -2023,6 +2934,18 @@ function sweepFrames_PRE_V1742(context is Context, topLevelId is Id, definition 
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Places the profile at the start of a path.
+ *
+ * @param definition {map} : The feature definition.
+ * @param edgeId {Id} : Id of the edge.
+ * @param edgePath {Path} : Path being swept.
+ * @param profileData {map} : Data of the frame profile.
+ *
+ * @return {map} : Returns the edge, the face to sweep, and empty manipulators and corner data.
+ */
 function handleStartingEdge(context is Context, definition is map, edgeId is Id,
     edgePath is Path, profileData is map) returns map
 {
@@ -2031,6 +2954,7 @@ function handleStartingEdge(context is Context, definition is map, edgeId is Id,
     const edge = edgePath.edges[0];
     const edgeLine = evaluatePathEdge(context, edge, edgePath.flipped[0], 0);
     const planeAtEdgeStart = getPlaneAtLineStart(edgeLine);
+    // Aligns the profile to the start of the edge and applies the mirror and angle.
     const profilePlane = getProfilePlane(profileData, definition);
 
     const mirrorAndAngleTransform = getMirrorAndAngleTransform(definition.mirrorProfile, edgeLine, planeAtEdgeStart, definition.angle);
@@ -2049,6 +2973,21 @@ function handleStartingEdge(context is Context, definition is map, edgeId is Id,
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Moves the previous end face to the start of the next edge and gets the corner data.
+ *
+ * @param definition {map} : The feature definition.
+ * @param sweepData {array} : Sweep data of the previous segments.
+ * @param edgeId {Id} : Id of the edge.
+ * @param edgePath {Path} : Path being swept.
+ * @param edgeIndex {number} : Index of the edge in the path.
+ * @param cornerOverrides {array} : Corner override settings.
+ * @param bodiesToDelete {box} : Box collecting bodies to delete when the feature ends.
+ *
+ * @return {map} : Returns the edge, the face to sweep, manipulators and corner data.
+ */
 function handleContinuingEdge(context is Context, definition is map, sweepData is array, edgeId is Id,
     edgePath is Path, edgeIndex is number, cornerOverrides is array, bodiesToDelete is box) returns map
 {
@@ -2080,6 +3019,18 @@ function handleContinuingEdge(context is Context, definition is map, sweepData i
             });
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Groups trim collisions by cap face and by frame body. Used by older feature versions.
+ *
+ * @param collisions {array} : Array of collision maps.
+ *
+ * @return {{
+ *              @field capFaceToToolBodies {map} : Tool bodies for each collided cap face.
+ *              @field framesToBodies {map} : Tool bodies for each interfering frame body.
+ * }}
+ */
 function groupCollisionResults_PRE_2057(context is Context, collisions is array) returns map
 {
     var capFaceToToolBodies = {};
@@ -2087,7 +3038,7 @@ function groupCollisionResults_PRE_2057(context is Context, collisions is array)
 
     for (var collision in collisions)
     {
-        // if capFaces are trimmed, we will extend their beam end to improve trimming
+        // If cap faces are trimmed, their beam end will be extended to improve trimming.
         if (isFrameCapFace(context, collision.target))
         {
             capFaceToToolBodies = insertIntoMapOfArrays(capFaceToToolBodies, collision.target, collision.toolBody);

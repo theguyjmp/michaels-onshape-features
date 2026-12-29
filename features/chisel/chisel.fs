@@ -7,6 +7,7 @@
 
 
 FeatureScript 1576;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2368.0");
 
 // CADSharp
@@ -16,9 +17,14 @@ export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01d
 // Reference capture manipulator values by Ilya Baran: https://forum.onshape.com/discussion/16670/manipulator-change-and-editing-logic-working-together#6
 // Reference Freeform Spline by Evan Reese: https://cad.onshape.com/documents/cd51f29c6937305f86a9df95/v/434140acea902a64b822f76d/e/27d79de4b4e2ddcdba150ebe
 
+// Imports an icon.
 icon::import(path : "c0539ad227fa7550051e7656", version : "8ea7a84c19422f0480f579be");
 
-// Shape menu.
+/**
+ * Enum for the chisel tool shape.
+ *
+ * @value SPHERE : Sphere.
+ */
 export enum Shape
 {
     annotation { "Name" : "Sphere" }
@@ -27,7 +33,13 @@ export enum Shape
     // CUSTOM
 }
 
-// Mode menu.
+/**
+ * Enum for how dragging adds points to the chisel path.
+ *
+ * @value APPLY : Apply.
+ * @value OFF : Off.
+ * @value ALWAYS_ON : Always On.
+ */
 export enum Mode
 {
     annotation { "Name" : "Apply" }
@@ -39,6 +51,14 @@ export enum Mode
 }
 
 // Required enum for flip & rotate buttons
+/**
+ * Required enum for the flip and rotate buttons, sets the secondary axis direction.
+ *
+ * @value PLUS_X : Positive X.
+ * @value PLUS_Y : Positive Y.
+ * @value MINUS_X : Negative X.
+ * @value MINUS_Y : Negative Y.
+ */
 export enum AxisType
 {
     annotation { "Name" : "+X" }
@@ -60,6 +80,7 @@ annotation { "Feature Type Name" : "Chisel",
 export const chisel = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Mode and start parameters.
         annotation { "Name" : "Mode", "Default" : Mode.OFF, "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.mode is Mode;
 
@@ -69,6 +90,7 @@ export const chisel = defineFeature(function(context is Context, id is Id, defin
         annotation { "Name" : "Starting vertex", "Filter" : EntityType.VERTEX, "MaxNumberOfPicks" : 1 }
         definition.startEntity is Query;
 
+        // Hidden path points and manipulator position.
         annotation { "Name" : "vertexArray", "Default" : "[]", "UIHint" : UIHint.ALWAYS_HIDDEN }
         isAnything(definition.vertexArray);
 
@@ -81,15 +103,18 @@ export const chisel = defineFeature(function(context is Context, id is Id, defin
         annotation { "Name" : "z", "UIHint" : UIHint.ALWAYS_HIDDEN }
         isLength(definition.dz, { (inch) : [-1e5, 0, 1e5] } as LengthBoundSpec);
 
+        // Tool parameters.
         annotation { "Name" : "Size" }
         isLength(definition.size, { (inch) : [0, 2, 1e5] } as LengthBoundSpec);
 
         annotation { "Name" : "Sample Rate" }
         isLength(definition.sampleResolution, { (inch) : [0, 0.1, 1e5] } as LengthBoundSpec);
 
+        // Adds the CADSharp link to the dialog.
         cadsharpUrlPredicate(definition);
     }
     {
+        // Adds the size and translate manipulators.
         var manipulatorMap = {};
 
         manipulatorMap.sizeManipulator = linearManipulator({
@@ -108,8 +133,10 @@ export const chisel = defineFeature(function(context is Context, id is Id, defin
         var sampledVertexArray = [];
         var sampleCount = 0;
 
+        // Samples the path points, keeping those far enough from the last kept one.
         for (var i = 0; i < size(definition.vertexArray); i += 1)
         {
+            // The starting vertex, when picked, replaces the first point.
             if (i == 0)
             {
                 var vect = definition.vertexArray[i];
@@ -205,6 +232,7 @@ export const chisel = defineFeature(function(context is Context, id is Id, defin
         //     path = qCreatedBy(id + "opExtractWires1", EntityType.EDGE);
         // }
 
+        // Creates the sphere tool.
         opSphere(context, id + "sphere", {
                     "radius" : definition.size / 2,
                     "center" : vector(definition.dx, definition.dy, definition.dz)
@@ -213,6 +241,7 @@ export const chisel = defineFeature(function(context is Context, id is Id, defin
         const sphere = qCreatedBy(id + "sphere", EntityType.BODY);
 
         addDebugEntities(context, sphere, DebugColor.CYAN);
+        // Patterns the sphere to every sampled point.
         var transforms = [];
         var instanceNames = [];
 
@@ -231,6 +260,7 @@ export const chisel = defineFeature(function(context is Context, id is Id, defin
                     "instanceNames" : instanceNames
                 });
 
+        // Subtracts all spheres from the other solid bodies.
         const patternedSpheres = qCreatedBy(id + "pattern1", EntityType.BODY);
         const tools = qUnion([sphere, patternedSpheres]);
         const targets = qSubtraction(qAllSolidBodies(), tools);
@@ -242,10 +272,7 @@ export const chisel = defineFeature(function(context is Context, id is Id, defin
                 });
 
 
-        //___________________________________________________________________________________________________________
-        //
-        //                                              Sweep profiles
-        //___________________________________________________________________________________________________________
+        // Sweep profiles.
 
         // try
         // {
@@ -290,10 +317,18 @@ export const chisel = defineFeature(function(context is Context, id is Id, defin
         //         });
 
 
-
-
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Moves or resizes the tool from the manipulators, recording a path point in the always on mode.
+ *
+ * @param output {map} : Feature definition to update.
+ * @param input {map} : Changed manipulators.
+ *
+ * @return {map} : The updated definition.
+ */
 export function manipulatorFunction(context is Context, output is map, input is map) returns map
 {
     if (input["translateManipulator"] is map)
@@ -322,10 +357,23 @@ export function manipulatorFunction(context is Context, output is map, input is 
     return output;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Handles the starting vertex, the apply mode and the reset button.
+ *
+ * @param oldDefinition {map} : Definition before the change.
+ * @param definition {map} : Definition after the change.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters set by the user.
+ *
+ * @return {map} : The updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     var vert = vector(definition.dx, definition.dy, definition.dz);
 
+    // Moves the tool to a newly picked starting vertex.
     if (oldDefinition.startEntity != definition.startEntity)
     {
         if (!isQueryEmpty(context, definition.startEntity))
@@ -340,6 +388,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         }
     }
 
+    // Adds the current position to the path, then turns the mode off.
     if (oldDefinition.mode != definition.mode && definition.mode == Mode.APPLY)
     {
         var vert = vector(definition.dx, definition.dy, definition.dz);
@@ -347,6 +396,7 @@ export function editLogic(context is Context, id is Id, oldDefinition is map, de
         definition.mode = Mode.OFF;
     }
 
+    // Clears the path.
     if (oldDefinition.reset != definition.reset && definition.reset)
     {
         definition.startEntity = qNothing();

@@ -7,11 +7,13 @@
 
 
 FeatureScript 1364;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1364.0");
 
-// CADSharp
+// Imports CADSharp functions for this feature studio.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
+// Imports an icon.
 icon::import(path : "64634530bfe7fcc9d95e307f", version : "6c97d5082d4d1d85a65e823e");
 
 // Drop down menu example.
@@ -40,12 +42,14 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
         annotation { "Name" : "Spiral Type" }
         definition.spiralType is SpiralType;
 
+        // Input method parameters, only for 3D spirals.
         if (definition.dimensions != Dimensions.DIMENSION2D)
         {
             annotation { "Name" : "Input Method" }
             definition.inputMethod is InputMethod;
         }
 
+        // Size parameters.
         annotation { "Name" : "Origin", "Filter" : BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
         definition.spiralOrigin is Query;
         annotation { "Name" : "Height" }
@@ -67,6 +71,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
             isLength(definition.outerDiameter, { (inch) : [0, 1, 1e5] } as LengthBoundSpec);
         }
 
+        // Spacing parameters.
         if (definition.spiralType == SpiralType.CONSTANT)
         {
             annotation { "Name" : "Gap Between Layers" }
@@ -79,6 +84,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
             isLength(definition.offsetCenter, { (inch) : [0, 0, 1e5] } as LengthBoundSpec);
         }
 
+        // Layer height parameters.
         annotation { "Name" : "Override Layer Height" }
         definition.overrideLayerHeight is boolean;
 
@@ -88,6 +94,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
             isLength(definition.layerHeight, { (inch) : [0, .125, 1e5] } as LengthBoundSpec);
         }
 
+        // End cap parameters.
         if (definition.dimensions == Dimensions.DIMENSION3D && definition.spiralBody == SpiralBody.SOLID)
         {
             annotation { "Name" : "Cap Top", "Default" : true }
@@ -96,6 +103,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
             definition.flattenBottom is boolean;
         }
 
+        // Spiral shape parameters.
         if (definition.spiralType == SpiralType.LOGARITHMIC)
         {
             annotation { "Name" : "Spiral Magnitude" }
@@ -105,16 +113,15 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
         annotation { "Name" : "Reverse Direction" }
         definition.reverseDirection is boolean;
 
+        // CADSharp link.
         cadsharpUrlPredicate(definition);
     }
 
     {
 
-        //__________________________________________________________________________________________________________
-        //
-        //                                          Variables & Manipulator
-        //__________________________________________________________________________________________________________
+        // Variables & Manipulator.
 
+        // Evaluates the origin mate connector and its plane.
         var spiralOrigin = evMateConnector(context, { "mateConnector" : definition.spiralOrigin });
         var evalPlane = plane(spiralOrigin);
 
@@ -134,10 +141,12 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                     });
         }
 
+        // Sets small overlap amounts.
         var overlapWidth = .0001;
         var overlapHeight = .0001;
         var overlapCap = .0001;
 
+        // Converts the lengths to plain numbers in inches.
         var gapBetweenLayersInches = definition.gapBetweenLayers / inch + overlapWidth;
         var innerCircleOffset = definition.gapBetweenLayers / inch;
         var offcetCenter = definition.offsetCenter / inch;
@@ -147,6 +156,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
         var layerHeightInches = definition.layerHeight / inch;
         var heightInches = definition.height / inch;
 
+        // Derives the layer widths, diameters and heights from the inputs.
         var autoLayerWidth = ((outerDiameterInches - innerDiameterInches) / 2) / definition.revolutions + gapBetweenLayersInches;
         var autoOuterDiameter = layerWidthInches * 2 + ((layerWidthInches + gapBetweenLayersInches) * definition.revolutions * 2);
         var autoInnerDiameter = layerWidthInches * 2 + innerCircleOffset + offcetCenter;
@@ -155,12 +165,14 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
         var transformHeight = layerHeight / 2 + overlapHeight;
         var pointHeight = heightInches - layerHeight;
 
+        // Surfaces and curves use the full height, with one pitch per revolution.
         if (definition.spiralBody == SpiralBody.SURFACE || definition.spiralBody == SpiralBody.CURVE)
         {
             layerHeight = heightInches / definition.revolutions;
             pointHeight = heightInches;
         }
 
+        // Finds the start and end radius and the spacing for the chosen input method.
         var point1x;
         var point2x;
         var transformCurve;
@@ -178,6 +190,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
             transformCurve = layerWidthInches + gapBetweenLayersInches;
         }
 
+        // Sets the start derivative, which bends a logarithmic spiral.
         var startDerivative;
 
         if (definition.spiralType == SpiralType.CONSTANT)
@@ -187,14 +200,12 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
 
         if (definition.spiralType == SpiralType.LOGARITHMIC)
         {
-            startDerivative = -toWorld(spiralOrigin, vector(0, 0, pointHeight) * inch) / 3 * definition.spiralMagnitude; // fitSpline fs divides total height by 3.
+            startDerivative = -toWorld(spiralOrigin, vector(0, 0, pointHeight) * inch) / 3 * definition.spiralMagnitude; // The fitSpline feature divides the total height by 3.
         }
 
-        //__________________________________________________________________________________________________________
-        //
-        //                                              Fit Splines
-        //__________________________________________________________________________________________________________
+        // Fit Splines.
 
+        // Creates the profile splines of the outer and inner spiral walls.
         opFitSpline(context, id + "fitSpline1", {
                     "points" : [
                         toWorld(spiralOrigin, vector(point1x + gapBetweenLayersInches, 0, pointHeight) * inch),
@@ -212,6 +223,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
 
                 });
 
+        // Creates a radial spline to sweep along the helix.
         opFitSpline(context, id + "fitSpline3", {
                     "points" : [
                         toWorld(spiralOrigin, vector(0, 0, 0) * inch),
@@ -219,6 +231,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                     ]
                 });
 
+        // Creates vertical splines used as translation directions.
         opFitSpline(context, id + "fitSplineTransformHeight", {
                     "points" : [
                         toWorld(spiralOrigin, vector(0, 0, 0) * inch),
@@ -233,6 +246,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                     ]
                 });
 
+        // Gets the queries of the new splines.
         var fitSpline1 = qCreatedBy(id + "fitSpline1", EntityType.EDGE);
         var fitSpline2 = qCreatedBy(id + "fitSpline2", EntityType.EDGE);
         var fitSpline3 = qCreatedBy(id + "fitSpline3", EntityType.EDGE);
@@ -242,11 +256,9 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
         var entities = qUnion([fitSpline1, fitSpline2]);
         var rotationLine = line(spiralOrigin.origin, spiralOrigin.zAxis);
 
-        //__________________________________________________________________________________________________________
-        //
-        //                                              Surfaces
-        //__________________________________________________________________________________________________________
+        // Surfaces.
 
+        // Revolves the wall splines into surfaces used to trim the sweep.
         opRevolve(context, id + "revolve1", {
                     "entities" : qUnion([fitSpline1, fitSpline2]),
                     "axis" : line(spiralOrigin.origin, spiralOrigin.zAxis),
@@ -255,6 +267,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
 
         var revolvedFaces = evaluateQuery(context, qCreatedBy(id + "revolve1", EntityType.FACE));
 
+        // Creates the helix and sweeps the radial spline along it.
         opHelix(context, id + "helix1", {
                     "direction" : spiralOrigin.zAxis,
                     "axisStart" : toWorld(spiralOrigin, vector(0, 0, 0) * inch),
@@ -270,6 +283,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                     "path" : qCreatedBy(id + "helix1", EntityType.EDGE)
                 });
 
+        // Trims the swept surface with the revolved faces.
         opSplitPart(context, id + "splitPart1", {
                     "targets" : qCreatedBy(id + "sweep1", EntityType.BODY),
                     "tool" : revolvedFaces[1]
@@ -280,6 +294,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                     "tool" : revolvedFaces[0]
                 });
 
+        // Copies the spiral surface down by half the layer height plus the overlap.
         var surfaces = evaluateQuery(context, qCreatedBy(id + "sweep1", EntityType.BODY));
 
         transform(context, id + "transformCopy1", {
@@ -290,27 +305,23 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                     "oppositeDirectionEntity" : false
                 });
 
-        //__________________________________________________________________________________________________________
-        //
-        //                                             3D Spiral Surface
-        //__________________________________________________________________________________________________________
+        // 3D Spiral Surface.
 
         if (definition.spiralBody == SpiralBody.SURFACE && definition.dimensions == Dimensions.DIMENSION3D)
         {
+            // Extracts the spiral face as a surface.
             const spiralFace = evaluateQuery(context, qCreatedBy(id + "sweep1", EntityType.FACE));
 
             opExtractSurface(context, id, { "faces" : spiralFace[1], "offset" : 0 * inch,
                         "useFacesAroundToTrimOffset" : false });
         }
 
-        //__________________________________________________________________________________________________________
-        //
-        //                                              3D Spiral Curve
-        //__________________________________________________________________________________________________________
+        // 3D Spiral Curve.
 
         if (definition.spiralBody == SpiralBody.CURVE && definition.dimensions == Dimensions.DIMENSION3D)
         {
 
+            // Creates a curve from an edge of the split surface.
             var spiralEdge = evaluateQuery(context, qCreatedBy(id + "splitPart2", EntityType.EDGE));
 
             opSplineThroughEdges(context, id + "splineThroughEdges1", {
@@ -318,24 +329,21 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                     });
         }
 
-        //______________________________________________________________________________________________________________________________
-
 
         if (definition.spiralBody == SpiralBody.SOLID || definition.dimensions == Dimensions.DIMENSION2D)
         {
 
-            //__________________________________________________________________________________________________________
-            //
-            //                                              Solid Body
-            //__________________________________________________________________________________________________________
+            // Solid Body.
 
 
+            // Lofts between the two spiral surfaces to make the solid.
             opLoft(context, id + "loft1", {
                         "profileSubqueries" : [surfaces[1], qCreatedBy(id + "transformCopy1", EntityType.BODY)]
                     });
             var partsToTransform = qCreatedBy(id + "loft1", EntityType.BODY);
             var faceToMove = evaluateQuery(context, qCreatedBy(id + "loft1", EntityType.FACE));
 
+            // Moves one face of the loft down when the size is set by layer width.
             if (definition.inputMethod == InputMethod.LAYER_WIDTHS)
             {
 
@@ -345,6 +353,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                         });
             }
 
+            // Offsets and moves faces by the overlap amounts for constant spirals sized by diameter.
             if (definition.inputMethod == InputMethod.START_FINISH_DIAMETER && definition.spiralType == SpiralType.CONSTANT)
             {
                 moveFace(context, id + "innerFaceOverlapAddition",
@@ -379,12 +388,10 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                         });
             }
 
-            //__________________________________________________________________________________________________________
-            //
-            //                                              Sketch Circles
-            //__________________________________________________________________________________________________________
+            // Sketch Circles.
 
 
+            // Creates a sketch with the inner and outer circles of the spiral.
             var edges = evaluateQuery(context, qCreatedBy(id + "loft1", EntityType.EDGE));
 
             var tangentDirection = evEdgeTangentLine(context, {
@@ -396,7 +403,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                     "sketchPlane" : evalPlane
                 });
 
-            //*******************FIX: CIRCLE NEEDS TO BE TANGENT WITH THE END OF THE HELIX, NOT PLACED DIRECTLY IN THE CENTER.**********************
+            // To fix: the circle needs to be tangent with the end of the helix, not placed directly in the center.
             skCircle(sketchEntities, "circle1", {
                         "center" : worldToPlane(evalPlane, spiralOrigin.origin),
                         "radius" : (point1x + innerCircleOffset) * inch
@@ -412,13 +419,11 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
             var innerCircle = sketchedCircles[0];
             var outerCircle = sketchedCircles[1];
 
-            //__________________________________________________________________________________________________________
-            //
-            //                                              Flatten Bottom
-            //__________________________________________________________________________________________________________
+            // Flatten Bottom.
 
             try
             {
+                // Extends the bottom face down and cuts it off flat.
                 if (definition.flattenBottom == true)
                 {
                     var flattenBottomFace = evaluateQuery(context, qCreatedBy(id + "loft1", EntityType.FACE));
@@ -449,6 +454,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                             });
                 }
 
+                // Offsets the inner face when the top is left open.
                 if (definition.cappedTop == false && definition.flattenBottom == true)
                 {
                     var moveInnerFace = evaluateQuery(context, qCreatedBy(id + "loft1", EntityType.FACE));
@@ -466,18 +472,18 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
 
             catch (error)
             {
+                // Turns off bottom flattening if any of these operations fail.
                 definition.flattenBottom = false;
             }
 
-            //__________________________________________________________________________________________________________
-            //
-            //                                                   2D Solid
-            //__________________________________________________________________________________________________________
+            // 2D Solid.
 
+            // Gets the faces left by the bottom cut to build the 2D shapes.
             const spiralFace2D = evaluateQuery(context, qCreatedBy(id + "booleanRemoveBottom", EntityType.FACE));
 
             if (definition.spiralBody == SpiralBody.SOLID && definition.dimensions == Dimensions.DIMENSION2D)
             {
+                // Extrudes the bottom face into a 2D solid.
                 extrude(context, id + "extrude2DSpiral", {
                             "entities" : spiralFace2D[0],
                             "endBound" : BoundingType.BLIND,
@@ -487,27 +493,23 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                 partsToTransform = qCreatedBy(id + "extrude2DSpiral", EntityType.BODY);
             }
 
-            //__________________________________________________________________________________________________________
-            //
-            //                                                  2D Surface
-            //__________________________________________________________________________________________________________
+            // 2D Surface.
 
             if (definition.spiralBody == SpiralBody.SURFACE && definition.dimensions == Dimensions.DIMENSION2D)
             {
 
+                // Extracts the bottom face as a 2D surface.
                 opExtractSurface(context, id + "extractSurface1", { "faces" : spiralFace2D[0], "offset" : 0 * inch,
                             "useFacesAroundToTrimOffset" : false });
 
                 partsToTransform = qCreatedBy(id + "extractSurface1", EntityType.BODY);
             }
 
-            //__________________________________________________________________________________________________________
-            //
-            //                                                   2D Curve
-            //__________________________________________________________________________________________________________
+            // 2D Curve.
 
             if (definition.spiralBody == SpiralBody.CURVE && definition.dimensions == Dimensions.DIMENSION2D)
             {
+                // Creates a curve from a loop edge of the bottom face.
                 var spiralEdge = evaluateQuery(context, qLoopEdges(spiralFace2D[0]));
 
                 opSplineThroughEdges(context, id + "splineThroughEdges2", {
@@ -517,13 +519,11 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
                 partsToTransform = qCreatedBy(id + "splineThroughEdges2", EntityType.BODY);
             }
 
-            //__________________________________________________________________________________________________________
-            //
-            //                                                  Capped Top
-            //__________________________________________________________________________________________________________
+            // Capped Top.
 
             if (definition.cappedTop == true)
             {
+                // Extrudes the inner circle and unions it with the spiral to cap the top.
                 opExtrude(context, id + "extrudeInnerCircle", {
                             "entities" : innerCircle,
                             "direction" : spiralOrigin.zAxis,
@@ -542,6 +542,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
 
             if (definition.cappedTop == true && definition.flattenBottom == false)
             {
+                // Hollows out the cap below the top layer when the bottom is not flattened.
                 opExtrude(context, id + "extrudeRemoveInnerCircle", {
                             "entities" : innerCircle,
                             "direction" : spiralOrigin.zAxis,
@@ -561,6 +562,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
             try
             {
 
+                // Offsets the inner face of the cap. Failures are ignored.
                 if (definition.cappedTop == true && definition.flattenBottom == true)
                 {
                     var moveInnerFace2 = evaluateQuery(context, qCreatedBy(id + "loft1", EntityType.FACE));
@@ -582,11 +584,9 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
             }
 
 
-            //__________________________________________________________________________________________________________
-            //
-            //                                              Finishing Department
-            //__________________________________________________________________________________________________________
+            // Finishing Department.
 
+            // Moves the finished spiral up by the layer height.
             transform(context, id + "transformFinalSpiral", {
                         "entities" : partsToTransform,
                         "transformType" : TransformType.TRANSLATION_ENTITY,
@@ -598,6 +598,7 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
         }
 
 
+        // Deletes the construction geometry.
         var itemsToDelete = qUnion([
                 fitSpline1,
                 fitSpline2,
@@ -622,16 +623,31 @@ export const Spiral = defineFeature(function(context is Context, id is Id, defin
 
     });
 
-// Required for manipulator.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the height when the manipulator is dragged.
+ *
+ * @param definition {map} : Current definition.
+ * @param newManipulators {map} : Manipulators keyed by name.
+ *
+ * @return {map} : The updated definition.
+ */
 export function SpiralManipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
+    // Takes the absolute dragged offset as the new height.
     var newDepth is ValueWithUnits = newManipulators["myManipulator"].offset;
     definition.height = abs(newDepth);
     // definition.invert = newDepth > 0;
     return definition;
 }
 
-// Required to create a horizontal tab menu.
+/**
+ * Enum for the spiral dimensions. Required to create a horizontal tab menu.
+ *
+ * @value DIMENSION3D : 3D.
+ * @value DIMENSION2D : 2D.
+ */
 export enum Dimensions
 {
     annotation { "Name" : "3D" }
@@ -640,6 +656,13 @@ export enum Dimensions
     DIMENSION2D
 }
 
+/**
+ * Enum for the type of body to create.
+ *
+ * @value SOLID : Solid.
+ * @value SURFACE : Surface.
+ * @value CURVE : Curve.
+ */
 export enum SpiralBody
 {
     annotation { "Name" : "Solid" }
@@ -650,6 +673,12 @@ export enum SpiralBody
     CURVE
 }
 
+/**
+ * Enum for the spiral type.
+ *
+ * @value CONSTANT : Constant gap between layers.
+ * @value LOGARITHMIC : Logarithmic, in beta.
+ */
 export enum SpiralType
 {
     annotation { "Name" : "Constant" }
@@ -658,6 +687,12 @@ export enum SpiralType
     LOGARITHMIC
 }
 
+/**
+ * Enum for how the spiral size is defined.
+ *
+ * @value LAYER_WIDTHS : By layer width.
+ * @value START_FINISH_DIAMETER : By inner and outer diameter.
+ */
 export enum InputMethod
 {
     annotation { "Name" : "By Layer Width" }
@@ -665,4 +700,3 @@ export enum InputMethod
     annotation { "Name" : "By Diameter" }
     START_FINISH_DIAMETER
 }
-

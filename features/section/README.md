@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [section.fs](section.fs) | 373 | [Section (Pascoe)](https://cad.onshape.com/documents/bdffe7bf48f3b4155e85d073/w/4aa864c3858500b61d8570f5/e/433e168b78be95d2d6e248ec) |
+| [section.fs](section.fs) | 436 | [Section (Pascoe)](https://cad.onshape.com/documents/bdffe7bf48f3b4155e85d073/w/4aa864c3858500b61d8570f5/e/433e168b78be95d2d6e248ec) |
 
 Tags: [booleans](../../tags/booleans.md) · [bounding_box](../../tags/bounding_box.md) · [debug_preview](../../tags/debug_preview.md) · [editing_logic](../../tags/editing_logic.md) · [error_messages](../../tags/error_messages.md) · [extrude](../../tags/extrude.md) · [manipulators](../../tags/manipulators.md) · [sketches](../../tags/sketches.md) · [splitting](../../tags/splitting.md)
 

@@ -9,6 +9,7 @@
 FeatureScript 2180;
 import(path : "onshape/std/common.fs", version : "2180.0");
 
+// Imports an icon.
 icon::import(path : "2674c1d0e69800714c7c6573", version : "d4ddaaaee58e26e19a7f3c56");
 
 // CADSharp
@@ -18,6 +19,16 @@ export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01d
 import(path : "c7c08274a0d273b9a5f5b47d/119d2395f2a061bfb69f36ad/9064c2e0210d7464ff67c66d", version : "d09cc7609a63197abf768549");
 
 
+/**
+ * Enum for what the imprint creates or changes.
+ *
+ * @value NEW : New.
+ * @value ADD : Add.
+ * @value REMOVE : Sub.
+ * @value INTERSECT : Intersect.
+ * @value SPLIT : Split.
+ * @value SURFACE : Surface.
+ */
 export enum ScopeType
 {
     annotation { "Name" : "New" }
@@ -34,6 +45,13 @@ export enum ScopeType
     SURFACE
 }
 
+/**
+ * Enum for the settings tab that is shown.
+ *
+ * @value SIZE : Scale.
+ * @value LOCATION : Move.
+ * @value OTHER : Other.
+ */
 export enum SettingsMenu
 {
     annotation { "Name" : "Scale" }
@@ -44,6 +62,12 @@ export enum SettingsMenu
     OTHER,
 }
 
+/**
+ * Enum for the sketch dimension that the size sets.
+ *
+ * @value WIDTH : Width.
+ * @value HEIGHT : Height.
+ */
 export enum SizeOrientation
 {
     annotation { "Name" : "Width" }
@@ -52,6 +76,13 @@ export enum SizeOrientation
     HEIGHT,
 }
 
+/**
+ * Enum for how the sketch is turned into geometry.
+ *
+ * @value EXTRUDE_UP_TO_PART : Extrude up to part.
+ * @value EXTRUDE_UP_TO_FACE : Extrude up to face.
+ * @value THICKEN_FROM_FACE : Thicken from face.
+ */
 export enum Method
 {
     annotation { "Name" : "Extrude up to part" }
@@ -62,6 +93,19 @@ export enum Method
     THICKEN_FROM_FACE,
 }
 
+/**
+ * Enum for the point of the sketch bounding box that is placed on the target.
+ *
+ * @value TOP_LEFT : Top left.
+ * @value TOP_CENTER : Top center.
+ * @value TOP_RIGHT : Top right.
+ * @value MID_LEFT : Middle left.
+ * @value CENTER : Center.
+ * @value MID_RIGHT : Middle right.
+ * @value BOTTOM_LEFT : Bottom left.
+ * @value BOTTOM_CENTER : Bottom center.
+ * @value BOTTOM_RIGHT : Bottom right.
+ */
 export enum Position
 {
     annotation { "Name" : "Top left" }
@@ -94,9 +138,11 @@ annotation {
 export const imprint = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Hidden parameter that records whether the target is a face.
         annotation { "Name" : "isFace", "UIHint" : [UIHint.ALWAYS_HIDDEN, UIHint.UNCONFIGURABLE] }
         definition.isFace is boolean;
 
+        // Scope and target parameters.
         annotation { "Name" : "Scope", "UIHint" : [UIHint.HORIZONTAL_ENUM, UIHint.REMEMBER_PREVIOUS_VALUE] }
         definition.scopeType is ScopeType;
 
@@ -109,6 +155,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             definition.referenceFace is Query;
         }
 
+        // Sketch profile parameters.
         annotation {
                     "Default Purpose" : "ONSHAPE_WELDMENT_PROFILE",
                     "Name" : "Sketch profile",
@@ -123,6 +170,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             annotation { "Name" : "Settings", "UIHint" : UIHint.HORIZONTAL_ENUM }
             definition.settingsMenu is SettingsMenu;
 
+            // Size parameters.
             if (definition.settingsMenu == SettingsMenu.SIZE)
             {
                 if (definition.isFace)
@@ -154,6 +202,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                     isLength(definition.depth, { (inch) : [-10000, 0.1, 10000] } as LengthBoundSpec);
                 }
             }
+            // Location parameters.
             else if (definition.settingsMenu == SettingsMenu.LOCATION)
             {
                 annotation { "Name" : "Sketch reference", "Default" : Position.CENTER, "UIHint" : [UIHint.SHOW_LABEL, UIHint.REMEMBER_PREVIOUS_VALUE] }
@@ -183,6 +232,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                 annotation { "Name" : "Reference direction", "Filter" : QueryFilterCompound.ALLOWS_DIRECTION, "MaxNumberOfPicks" : 1 }
                 definition.referenceDirection is Query;
             }
+            // Method and appearance parameters.
             else if (definition.settingsMenu == SettingsMenu.OTHER)
             {
                 annotation { "Name" : "Method", "UIHint" : [UIHint.SHOW_LABEL, UIHint.REMEMBER_PREVIOUS_VALUE] }
@@ -202,6 +252,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             }
         }
 
+        // Link to CADSharp.
         cadsharpUrlPredicate(definition);
     }
     {
@@ -214,17 +265,19 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
 
         var toDelete = qNothing();
 
+        // Brings in the sketch profile.
         const getSketchQueryMap = GetSketchQuery(context, id, definition);
         var sketchQuery = getSketchQueryMap.sketchQuery;
         toDelete = qUnion([toDelete, getSketchQueryMap.toDelete, sketchQuery]);
 
+        // Gets the plane of the sketch and the default target plane.
         var fromPlane = evOwnerSketchPlane(context, {
                 "entity" : sketchQuery
             });
 
         var toPlane = XY_PLANE;
 
-        // Size
+        // Finds the size of the sketch.
         const bbox = evBox3d(context, {
                     "topology" : sketchQuery,
                     "cSys" : coordSystem(fromPlane),
@@ -246,6 +299,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
         var BCC = vector((BLC[0] + TRC[0]) / 2, BLC[1], TRC[2]);
         var BRC = vector(TRC[0], BLC[1], TRC[2]);
 
+        // Picks the sketch point that will be placed on the target.
         var selectedSketchOrigin = switch (definition.sketchReference) {
                 Position.TOP_LEFT : TLC,
                 Position.TOP_CENTER : TCC,
@@ -260,6 +314,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
 
         fromPlane = plane(selectedSketchOrigin, fromPlane.normal, fromPlane.x);
 
+        // Sizes the sketch to fit the face, leaving the offset on each side.
         if (definition.isFace && definition.autoSize)
         {
             const faceTanPlane = evFaceTangentPlane(context, {
@@ -289,6 +344,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             }
         }
 
+        // Calculates the scale factor from the chosen dimension.
         var scaleFactor = 1;
 
         if (definition.sizeOrientation == SizeOrientation.WIDTH)
@@ -300,7 +356,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             scaleFactor = definition.size / boxHeight;
         }
 
-        // Location
+        // Finds the target plane from the face position or the mate connector.
         if (definition.isFace)
         {
             toPlane = evFaceTangentPlane(context, {
@@ -315,7 +371,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                         })->plane();
         }
 
-        // Manipulator
+        // Creates manipulators for the X and Y offsets.
         const manip1 = linearManipulator({
                     "base" : planeToWorld(toPlane, vector(0 * inch, definition.dy)),
                     "direction" : toPlane.x,
@@ -328,7 +384,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                     "offset" : definition.dy
                 });
 
-        // Will not rotate with part. Using linear manip instead
+        // A triad manipulator will not rotate with the part, so linear manipulators are used instead.
         // const manip1 = triadManipulator({
         //             "base" : toPlane.origin,
         //             "offset" : vector(definition.x1, definition.y1, 0 * inch)
@@ -339,7 +395,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
         manipulatorDef.manip2 = manip2;
         addManipulators(context, id, manipulatorDef);
 
-        // Offsets
+        // Applies the offsets to the target plane.
         toPlane = plane(planeToWorld3D(toPlane) * vector(definition.dx, definition.dy, definition.dz), toPlane.normal, toPlane.x);
 
         // Move the toPlane away so that extrude upToFace and upToPart will work.
@@ -366,7 +422,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
 
         const normalPlaneOriginal = normalPlane;
 
-        // Rotation
+        // Applies the rotation and the reference direction.
         var angle = definition.rotation;
         var normalPlaneAngle = angle;
 
@@ -379,9 +435,11 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
         toPlane = rotationAround(line(toPlane.origin, toPlane.normal), angle) * toPlane;
         normalPlane = rotationAround(line(normalPlane.origin, normalPlane.normal), angle) * normalPlane;
 
+        // Keeps the plane on the target for the debug geometry.
         const debugProjectOrigin = toPlane.origin;
         const originalToPlane = toPlane;
 
+        // Creates the transforms for each copy of the sketch.
         const transformScaleDebugNormal = scaleNonuniformly(scaleFactor, scaleFactor, 1, coordSystem(normalPlane));
         const transformLocationDebugNormal = transform(fromPlane, normalPlane);
 
@@ -400,6 +458,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
 
         debug(context, boxWidth, DebugColor.RED);
 
+        // Copies the sketch to each of the positions.
         var patternId = "patternLogo";
 
         try
@@ -435,6 +494,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                     });
         }
 
+        // Gets each copy and marks it all for deletion.
         var patternedFaces = qPatternInstances(id + patternId, "sketchCopy", EntityType.FACE); // qCreatedBy(id + patternId, EntityType.FACE);
         const debugEdges = qPatternInstances(id + patternId, "sketchDebug", EntityType.EDGE);
         const normalPlanePatternedFaces = qPatternInstances(id + patternId, "normalPlaneSketch", EntityType.FACE);
@@ -445,11 +505,13 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
         var logoQuery;
         var toColor;
 
+        // A mate connector target extrudes up to the reference face.
         if (!definition.isFace)
         {
             definition.face = definition.referenceFace;
         }
 
+        // Sets the sign and amount of the depth for the scope.
         if ((definition.scopeType == ScopeType.REMOVE || definition.scopeType == ScopeType.INTERSECT) && definition.depth >= 0 * inch)
         {
             definition.depth = -definition.depth;
@@ -459,6 +521,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             definition.depth = .1 * inch;
         }
 
+        // Builds the extrude up to the face, offset by the depth.
         var def = {
             "entities" : normalPlanePatternedFaces,
             "direction" : -normalPlane.normal,
@@ -471,6 +534,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             "startTranslationalOffset" : definition.depth
         };
 
+        // A negative depth offsets the end bound instead of the start bound.
         if (definition.depth < 0 * inch)
         {
             def = {
@@ -488,6 +552,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
 
         var originalDef = def;
 
+        // Extrudes up to the whole part instead of the face.
         if (definition.method == Method.EXTRUDE_UP_TO_PART)
         {
             def.endBoundEntity = qOwnerBody(definition.face);
@@ -503,6 +568,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             var extrudeId = "defaultExtrude";
             var usedNormalPlane = false;
 
+            // Tries the copy facing the surface normal, then the copy facing the target plane, then a blind extrude.
             try silent
             {
                 opExtrude(context, id + extrudeId, def);
@@ -559,12 +625,14 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                 usedNormalPlane = false;
             }
 
+            // Gets the results of the extrude.
             logoQuery = qCreatedBy(id + extrudeId, EntityType.BODY);
             toColor = logoQuery;
             const extrudedFaces = qCreatedBy(id + extrudeId, EntityType.FACE);
             const capFaces = qCapEntity(id + extrudeId, CapType.END, EntityType.FACE);
             const capEdges = qCapEntity(id + extrudeId, CapType.END, EntityType.EDGE);
 
+            // Handles the scopes that color, split or extract before the boolean.
             if (definition.scopeType == ScopeType.ADD)
             {
                 toColor = qCreatedBy(id + extrudeId, EntityType.FACE);
@@ -573,6 +641,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             {
                 toDelete = qUnion([toDelete, logoQuery]);
 
+                // Splits the faces under the sketch with the debug edges.
                 const facesToSplit = findFacesToSplit(context, id, definition, toPlane, patternedFaces);
 
                 const tools = usedNormalPlane ? debugEdgesNormal : debugEdges;
@@ -586,11 +655,11 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                         });
 
 
-                // Find matching split faces as qSplit wasn't working here.
+                // Finds matching split faces, as qSplit was not working here.
                 const evalCapFaces = evaluateQuery(context, capFaces);
                 toColor = qNothing();
 
-                // Not working well for coloring split faces
+            // Not working well for coloring split faces.
                 // for (var i = 0; i < size(evalCapFaces); i += 1)
                 // {
                 //     const thisFace = evalCapFaces[i];
@@ -602,6 +671,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                 //     toColor = qUnion([toColor, closestFace]);
                 // }
             }
+            // Replaces the solid with a surface taken from its end faces.
             else if (definition.scopeType == ScopeType.SURFACE)
             {
                 toDelete = qUnion([toDelete, logoQuery]);
@@ -618,7 +688,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                 toColor = logoQuery;
             }
 
-            // Boolean
+            // Combines the result with the target body.
             if (definition.scopeType == ScopeType.ADD || definition.scopeType == ScopeType.REMOVE || definition.scopeType == ScopeType.INTERSECT)
             {
                 var booleanDef;
@@ -667,6 +737,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                 }
             }
 
+            // Groups and names the new bodies.
             if (definition.scopeType == ScopeType.NEW || definition.scopeType == ScopeType.SURFACE)
             {
                 opCreateCompositePart(context, id + "compositePartLogo", {
@@ -684,7 +755,7 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
                         });
             }
 
-            // Color
+            // Sets the appearance of the result.
             var thisColor = color(1, 1, 1);
 
             if (definition.colorResults)
@@ -729,19 +800,32 @@ export const imprint = defineFeature(function(context is Context, id is Id, defi
             addDebugPoint(context, normalPlaneOriginal.origin, DebugColor.CYAN);
         }
 
-        // Clean up.
+        // Deletes the helper geometry.
         opDeleteBodies(context, id + "deleteBodies1", {
                     "entities" : toDelete
                 });
 
+        // Reports the hint or failure message.
         if (!isUndefinedOrEmptyString(message))
         {
             reportFeatureInfo(context, id, message);
         }
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the faces of the target body that lie under the sketch faces.
+ *
+ * @param definition {map} : Feature definition, which supplies the target face.
+ * @param toPlane {Plane} : Target plane. Rays are cast against its normal.
+ * @param patternedFaces {query} : Sketch faces to cast rays from.
+ *
+ * @return {query} : Returns the faces that were hit.
+ */
 function findFacesToSplit(context, id, definition, toPlane, patternedFaces)
 {
+    // Surface parameters sampled on each sketch face.
     const checkLocations = [
             vector(0.0, 0.0),
             vector(0.0, 0.5),
@@ -757,6 +841,7 @@ function findFacesToSplit(context, id, definition, toPlane, patternedFaces)
     var toReturn = qNothing();
     const evFaces = evaluateQuery(context, patternedFaces);
 
+    // Casts a ray from each sample point and collects the faces hit.
     for (var i = 0; i < size(checkLocations); i += 1)
     {
         for (var k = 0; k < size(evFaces); k += 1)
@@ -782,12 +867,26 @@ function findFacesToSplit(context, id, definition, toPlane, patternedFaces)
 }
 
 // Borrowed from Neil's frame feature, Thanks Neil!
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Instantiates the sketch profile and returns its faces.
+ *
+ * @param definition {map} : Feature definition with the keys profileSketch and includeInnerFaces.
+ *
+ * @return {{
+ *              @field sketchQuery {query} : Faces of the sketch profile.
+ *              @field toDelete {query} : Vertices and edges of the sketch profile.
+ * }}
+ */
 function GetSketchQuery(context is Context, id is Id, definition is map)
 {
     var toReturn = {};
     toReturn.toDelete = qNothing();
     toReturn.sketchQuery = qNothing();
 
+    // Prepares the instantiator for the sketch.
     const profileId = id + "sketch";
     const instantiator = newInstantiator(profileId);
 
@@ -797,6 +896,7 @@ function GetSketchQuery(context is Context, id is Id, definition is map)
                 "faultyParameters" : ["profileSketch"] });
     definition.profileSketch.partQuery = definition.profileSketch.partQuery->qSketchFilter(SketchObject.YES);
 
+    // Adds and creates the sketch instance.
     try silent
     {
         addInstance(instantiator, definition.profileSketch, {});
@@ -807,6 +907,7 @@ function GetSketchQuery(context is Context, id is Id, definition is map)
     }
     instantiate(context, instantiator);
 
+    // Gets the sketch faces and the geometry to delete later.
     toReturn.sketchQuery = qCreatedBy(profileId, EntityType.FACE);
     toReturn.toDelete = qUnion([qCreatedBy(profileId, EntityType.VERTEX), qCreatedBy(profileId, EntityType.EDGE)]);
 
@@ -822,19 +923,25 @@ function GetSketchQuery(context is Context, id is Id, definition is map)
     return toReturn;
 }
 
-// Function to convert hex to RGB using splitIntoCharacters
+/**
+ * Returns the red, green and blue values of a hex color string.
+ *
+ * @param hex {string} : Six hex characters as RRGGBB, without the number sign.
+ *
+ * @return {array} : Returns three numbers from 0 to 255, or zeros if the length is not six.
+ */
 function hexToRGB(hex)
 {
-    // Remove the '#' symbol if present
+    // Remove the '#' symbol if present.
     // var hex = hexColor.replace("#", "");
 
     // Split the hex color string into an array of characters.
     const hexArray = splitIntoCharacters(hex);
 
-    // Ensure that the array has 6 characters (RRGGBB)
+    // Ensures that the array has 6 characters (RRGGBB).
     if (size(hexArray) != 6)
     {
-        // Handle invalid input here.
+        // Returns black for invalid input.
         return [0, 0, 0]; // Default to black or another appropriate value.
     }
 
@@ -853,6 +960,16 @@ function hexToRGB(hex)
     return [r, g, b];
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Writes the dragged manipulator offsets to the definition.
+ *
+ * @param definition {map} : Feature definition.
+ * @param newManipulators {map} : Manipulators that were changed.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function ManipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
     if (newManipulators["manip1"] is map)
@@ -864,6 +981,18 @@ export function ManipulatorChange(context is Context, definition is map, newMani
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Resets the offsets and detects the type of target when the target selection changes.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters set by the user.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function EditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
@@ -874,6 +1003,7 @@ export function EditLogic(context is Context, id is Id, oldDefinition is map, de
         definition.dy = 0 * inch;
         definition.dy = 0 * inch;
 
+        // An empty selection or a face counts as a face target.
         if (!isQueryEmpty(context, qEntityFilter(definition.face, EntityType.FACE)) || isQueryEmpty(context, definition.face))
         {
             definition.isFace = true;

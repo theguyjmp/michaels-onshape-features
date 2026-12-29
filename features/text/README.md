@@ -12,8 +12,8 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [text.fs](text.fs) | 54 | [Text (Pascoe)](https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/9ff6d6392c1eb87817012576) |
-| [text-functions.fs](text-functions.fs) | 505 | [Text Functions (Pascoe)](https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/b2fd066143872bf1cd73ced7) |
+| [text.fs](text.fs) | 58 | [Text (Pascoe)](https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/9ff6d6392c1eb87817012576) |
+| [text-functions.fs](text-functions.fs) | 618 | [Text Functions (Pascoe)](https://cad.onshape.com/documents/b1d09c5e0246be7b23c22292/w/6b512e106c2b29ad8439a31d/e/b2fd066143872bf1cd73ced7) |
 
 Tags: [curvature_tangency](../../tags/curvature_tangency.md) · [curves_splines](../../tags/curves_splines.md) · [debug_preview](../../tags/debug_preview.md) · [editing_logic](../../tags/editing_logic.md) · [function_library](../../tags/function_library.md) · [mate_connectors](../../tags/mate_connectors.md) · [measuring](../../tags/measuring.md) · [part_properties](../../tags/part_properties.md) · [sketches](../../tags/sketches.md) · [splitting](../../tags/splitting.md) · [surfaces](../../tags/surfaces.md) · [text](../../tags/text.md) · [transforms](../../tags/transforms.md)
 

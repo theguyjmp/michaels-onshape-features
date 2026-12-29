@@ -7,15 +7,20 @@
 
 
 FeatureScript 1847;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1847.0");
 
+// Imports an icon.
 icon::import(path : "8df84641116a406e7415a397", version : "1a6d707cb5ecf4badfd549d3");
+// Imports description image.
 descImage::import(path : "a78e15fc45b09cf35c3d11ac", version : "035c947d72841f5d909af7b7");
 
+// Imports functions for this feature studio.
 export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01def146a42f55baa7f", version : "dc78e9b85c9f16ea9e131d3f");
 export import(path : "905d9c769056ba52d974e529", version : "56f64372f8bad64f9a65cf25");
 export import(path : "c7c08274a0d273b9a5f5b47d/25bc950e6d6cf7a9a4eba62f/0abb9be049d15f1839c40841", version : "664b5281a81636b2d1fc8ff3");
 
+// Suffix for the query finder parameter ids.
 export const suffix = "CADSharp";
 
 // export enum BoxShape
@@ -34,6 +39,7 @@ annotation {
 export const alignedBoundingBox = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Input parameters.
         annotation { "Name" : "Input method", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.inputMethod is InputMethod;
 
@@ -45,6 +51,7 @@ export const alignedBoundingBox = defineFeature(function(context is Context, id 
 
         QFinderPredicate(definition, suffix);
 
+        // Calculation parameters.
         annotation { "Group Name" : "Calculations", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Calculate from", "UIHint" : UIHint.SHOW_LABEL }
@@ -78,6 +85,7 @@ export const alignedBoundingBox = defineFeature(function(context is Context, id 
             definition.showResultBox is boolean;
         }
 
+        // Offset parameters.
         annotation { "Name" : "Offsets" }
         definition.offsets is boolean;
 
@@ -90,18 +98,22 @@ export const alignedBoundingBox = defineFeature(function(context is Context, id 
             }
         }
 
+        // Output parameters.
         annotation { "Name" : "Intersection curves" }
         definition.intersectCurves is boolean;
 
         annotation { "Name" : "Keep box", "Default" : true }
         definition.keepBox is boolean;
 
+        // CADSharp link.
         cadsharpUrlPredicate(definition);
     }
     {
         definition.xyzOnly = false;
+        // Adds the entities found by the query finder to the selection.
         definition.entities = qUnion([definition.entities,  QFinderFunction(context, definition, suffix)]);
 
+        // Highlights the excluded entities.
         if (!isQueryEmpty(context, definition["exclude" ~ suffix]))
             addDebugEntities(context, definition["exclude" ~ suffix], DebugColor.RED);
 
@@ -111,6 +123,11 @@ export const alignedBoundingBox = defineFeature(function(context is Context, id 
         AlignedBoundingBoxFunction(context, id, definition);
     });
 
+/**
+ * Returns every vertex that is not construction geometry.
+ *
+ * @return {query} : Query of the vertices.
+ */
 export function qAllVertices()
 {
     var vertices = qEverything(EntityType.VERTEX);
@@ -118,6 +135,11 @@ export function qAllVertices()
     return vertices;
 }
 
+/**
+ * Returns every entity that belongs to a sketch.
+ *
+ * @return {query} : Query of the sketch entities.
+ */
 export function qAllSketches()
 {
     const allBodies = qEverything();
@@ -126,10 +148,23 @@ export function qAllSketches()
     return surfaces;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the definition when the feature is edited, including the query finder defaults and visibility.
+ *
+ * @param oldDefinition {map} : The definition before the change.
+ * @param definition {map} : The definition after the change.
+ * @param isCreating {boolean} : True when the feature is being created.
+ * @param specifiedParameters {map} : The parameters the user has set.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function myEditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
 
+    // Sets which query finder options are shown, and their defaults.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,

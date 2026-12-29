@@ -1,7 +1,14 @@
 FeatureScript 1758;
 import(path : "onshape/std/geometry.fs", version : "1758.0");
+// Imports the spline approximation functions.
 import(path : "c9843a93b580017fb7548abd", version : "ed828e6635619cc83ea58bec");
 
+/**
+ * Enum for the profile shape.
+ *
+ * @value RECTANGULAR : Rectangular.
+ * @value ELLIPSOIDE : Ellipsoid.
+ */
 export enum Shape
 {
     annotation { "Name" : "Rectangular" }
@@ -18,6 +25,7 @@ annotation {
 export const splitSweep = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Edge and spline approximation parameters.
         annotation { "Name" : "Edges", "Filter" : EntityType.EDGE }
         definition.edges is Query;
 
@@ -41,6 +49,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
             }
         }
 
+        // Offset and target parameters.
         annotation { "Name" : "Offset distance" }
         isLength(definition.distance, { (millimeter) : [-10000, 3, 10000] } as LengthBoundSpec);
 
@@ -63,6 +72,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
         definition.createFillet is boolean;
     }
     {
+        // Replaces the edges with an approximated spline if selected.
         const originalEdges = definition.edges;
         var toDelete = qNothing();
         
@@ -84,6 +94,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
         var targetFaces = qNothing();
         const closedLoop = isClosed(context, definition.edges);
 
+        // Copies the owner body to use as the target of the loft fillet.
         if (definition.createFillet)
         {
             opPattern(context, id + "pattern1", {
@@ -96,6 +107,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
             targetFaces = qCreatedBy(id + "pattern1", EntityType.FACE);
         }
 
+        // Creates a circle profile at the middle of the path and sweeps it.
         const line = evEdgeTangentLine(context, {
                     "edge" : evaluateQuery(context, definition.edges)[0],
                     "parameter" : .5,
@@ -130,6 +142,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
             return;
         }
 
+        // Gets the swept bodies, cap faces and target faces.
         tools = qCreatedBy(id + "sweep1", EntityType.BODY);
         var startCap = qCapEntity(id + "sweep1", CapType.START, EntityType.FACE);
         var endCap = qCapEntity(id + "sweep1", CapType.END, EntityType.FACE);
@@ -139,6 +152,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
         targets = definition.splitAll ? ownerFaces : definition.targets;
         var manipulatorDef = {};
 
+        // Creates a manipulator for the offset distance.
         if (definition.createFillet)
         {
 
@@ -165,6 +179,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
             manipulatorDef.linearManip0 = linearManip0;
         }
 
+        // Extends or trims the ends of the sweep when the path is open.
         if (!closedLoop)
         {
             try
@@ -179,7 +194,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
                             "parameter" : vector(0.5, 0.5)
                         });
 
-                // If joint_origin is selected, or if paired connection is selected, create the linear manipulator
+                // Creates a linear manipulator for each end offset.
                 const linearManip1 = linearManipulator({
                             "base" : originPlane1.origin,
                             "direction" : originPlane1.normal,
@@ -245,6 +260,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
                             });
                 }
 
+                // Finds the planes of the end caps.
                 startPlane = evFaceTangentPlane(context, {
                             "face" : startCap,
                             "parameter" : vector(0.5, 0.5)
@@ -266,11 +282,13 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
 
         }
 
+        // Splits the target faces with the sweep.
         opSplitFace(context, id + "splitFace1", {
                     "faceTargets" : targets,
                     "bodyTools" : tools
                 });
 
+        // Separates the split edges into the two tangent chains.
         const splitFaces = qSplitBy(id + "splitFace1", EntityType.FACE, true);
         const splitEdges = qCreatedBy(id + "splitFace1", EntityType.EDGE);
         const loopedEdges = qLoopEdges(splitFaces);
@@ -282,6 +300,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
         const connectedEdgesA = makeRobustQuery(context, qConnectedEdges(context, evaluateQuery(context, tangentEdges)[0], tangentEdges));
         const connectedEdgesB = makeRobustQuery(context, qSubtraction(tangentEdges, connectedEdgesA));
 
+        // Deletes the faces between the chains.
         opDeleteFace(context, id + "deleteFace1", {
                     "deleteFaces" : splitFaces,
                     "includeFillet" : false,
@@ -289,6 +308,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
                     "leaveOpen" : true
                 });
 
+        // Lofts between the two edge chains.
         if (definition.createFillet)
         {
             const adjacentFacesA = qAdjacent(connectedEdgesA, AdjacencyType.EDGE, EntityType.FACE);
@@ -322,6 +342,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
             var endCaps = qNothing();
             var enclosed;
 
+            // Fills the end caps of an open loft.
             if (!closedLoop)
             {
                 const endA = qClosestTo(edges, startPlane.origin);
@@ -356,6 +377,7 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
                 }
             }
 
+            // Encloses the fillet volume and unions it with the original body.
             try
             {
                 opEnclose(context, id + "enclose", {
@@ -385,12 +407,23 @@ export const splitSweep = defineFeature(function(context is Context, id is Id, d
             }
         }
 
+        // Deletes the temporary bodies.
         opDeleteBodies(context, id + "deleteBodies1", {
                     "entities" : toDelete
                 });
 
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the offset distance and end offsets from the dragged manipulators.
+ *
+ * @param definition {map} : The feature definition.
+ * @param newManipulators {map} : New manipulator values keyed by manipulator id.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function manipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
     if (newManipulators["linearManip0"] is map)
@@ -414,6 +447,14 @@ export function manipulatorChange(context is Context, definition is map, newMani
     return definition;
 }
 
+/**
+ * Returns the edges in a query that are connected by vertices to a starting edge.
+ *
+ * @param startingEdge {query} : Edge to start from.
+ * @param queryToSearch {query} : Edges that may be added to the chain.
+ *
+ * @return {query} : Returns the starting edge and the connected edges.
+ */
 export function qConnectedEdges(context, startingEdge, queryToSearch)
 {
     var connectedEdges = startingEdge;

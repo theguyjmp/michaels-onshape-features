@@ -9,12 +9,13 @@
 FeatureScript 1605;
 import(path : "onshape/std/geometry.fs", version : "1605.0");
 
-// CADSharp
+// CADSharp.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
 // References:
 // Multi variable - https://cad.onshape.com/documents/5b149a2e62fd9a4d311d3acf/v/3b9130be6cdda2b90f41a49e/e/9bfaabe7652c8cc78902056b
 
+// Imports an icon, the door part studio and supporting studios.
 icon::import(path : "107e1c27bee91836ca6f6548", version : "baecac10055c82481a228c6a");
 door::import(path : "68881fd32bbdeed0456a30f4", version : "f18c9733ea7dabc9a050f1b0");
 export import(path : "c7c08274a0d273b9a5f5b47d/0e2196c32b0b5b68264fb055/f0868abba1da15c8f6e98137", version : "e4fb18949b9851941fef2cd4");
@@ -31,6 +32,7 @@ annotation {
 export const door = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Name and placement parameters.
         annotation { "Name" : "Name", "Default" : "Door" }
         definition.name is string;
 
@@ -40,6 +42,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
         annotation { "Name" : "Flip placement", "UIHint" : UIHint.PRIMARY_AXIS }
         definition.oppositeDirectionMateAxis1 is boolean;
 
+        // Main door dimension parameters.
         annotation { "Group Name" : "Main", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Door thickness" }
@@ -67,6 +70,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
             // definition.closedComposite is boolean;
         }
 
+        // Rail parameters.
         annotation { "Group Name" : "Rails", "Collapsed By Default" : true }
         {
 
@@ -80,6 +84,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
             isLength(definition.railMiddle, { (inch) : [-1e5, 6, 1e5] } as LengthBoundSpec);
         }
 
+        // Stile parameters.
         annotation { "Group Name" : "Stiles", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Stile qty (middle)" }
@@ -94,6 +99,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
             annotation { "Name" : "Stile width (middle)" }
             isLength(definition.stileMiddle, { (inch) : [-1e5, 6, 1e5] } as LengthBoundSpec);
         }
+        // Panel profile parameters.
         annotation { "Group Name" : "Panel", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Panel profile" }
@@ -135,7 +141,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                 }
 
                 // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
-                // to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
+                // To have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
 
                 annotation { "Name" : "Flip primary axis", "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW], "Default" : true }
                 definition.oppositeDirectionMateAxis is boolean;
@@ -144,6 +150,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                 definition.secondaryAxisType is AxisType;
             }
         }
+        // Jamb and architrave profile parameters.
         annotation { "Group Name" : "Jamb / architrave", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Jamb & architrave" }
@@ -185,7 +192,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                 }
 
                 // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
-                // to have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
+                // To have the flip arrow on the next row use this: "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
 
                 annotation { "Name" : "Flip primary axis", "Default" : false, "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
                 definition.oppositeDirectionMateAxis2 is boolean;
@@ -195,6 +202,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
             }
         }
 
+        // Middle rail parameters.
         annotation { "Name" : "Middle rails", "Item name" : "middle rail", "Item label template" : "Middle rail", "UIHint" : UIHint.COLLAPSE_ARRAY_ITEMS }
         definition.groups is array;
         for (var group in definition.groups)
@@ -218,8 +226,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
             }
         }
 
-        //_______________________________________________________________________
-        //
+        // Suppression parameters.
         annotation { "Group Name" : "Suppress by logic", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Suppress by logic (1 or 0)" }
@@ -231,11 +238,11 @@ export const door = defineFeature(function(context is Context, id is Id, definit
             annotation { "Name" : "Status", "Default" : "Status: Unsuppressed", "UIHint" : [UIHint.READ_ONLY, UIHint.DISPLAY_SHORT] }
             definition.status is string;
         }
-        //_______________________________________________________________________
 
         cadsharpUrlPredicate(definition);
     }
     {
+        // Builds the doors only when not suppressed by logic.
         if (!suppressByLogicFunctionPascoe(id, context, definition).bool)
         {
             const instantiator = newInstantiator(id + "inst1", {});
@@ -274,12 +281,14 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                 }
             }
 
+            // Loops through each selected face to add a door instance.
             const faces = evaluateQuery(context, definition.face);
 
             for (var k = 0; k < size(faces); k += 1)
             {
                 try
                 {
+                    // Finds the bottom and top edges of the face.
                     const evalPlane = evFaceTangentPlane(context, {
                                 "face" : faces[k],
                                 "parameter" : vector(0.5, 0.0)
@@ -292,6 +301,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     const bottomEdge = qClosestTo(closestDownward, evalPlane.origin);
                     const topEdge = qParallelEdges(closestUpward, bottomEdge);
 
+                    // Measures the width and height.
                     const width = evLength(context, {
                                 "entities" : bottomEdge
                             });
@@ -300,11 +310,13 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                                     "side1" : topEdge
                                 }).distance;
 
+                    // Calculates the door position and its mirror plane.
                     const direction = !definition.oppositeDirectionMateAxis1 ? 1 : -1;
                     var newOrigin = planeToWorld3D(evalPlane) * (vector(0 * inch, 0 * inch, (-definition.thickness / 2 - definition.faceOffset) * direction));
                     var newPosition = plane(newOrigin, cross(evalPlane.normal, evalPlane.x), evalPlane.x * direction);
                     mirrorPlanes = append(mirrorPlanes, plane(newPosition.origin, newPosition.x, yAxis(newPosition)));
 
+                    // Adds an instance of the door with the dialog values as its configuration.
                     var q = addInstance(instantiator, door::build,
                     { "configuration" : {
                                 "x" : width,
@@ -366,11 +378,13 @@ export const door = defineFeature(function(context is Context, id is Id, definit
 
             // }
 
+            // Creates the instances.
             instantiate(context, instantiator);
 
             var smallerSurfaces = 0;
             var largestSurfaces = 0;
 
+            // Separates the solids from the sketch surfaces of each door.
             for (var k = 0; k < size(faces); k += 1)
             {
                 const parts = qBodyType(queries[k], BodyType.SOLID);
@@ -382,11 +396,9 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                 toDelete = toDelete == 0 ? nonSolidBodies : qUnion([toDelete, nonSolidBodies]);
             }
 
-            //___________________________________________________________________________________________________________
-            //
-            //                                  Evaluate paths & prepare for transforms
-            //___________________________________________________________________________________________________________
+            // Evaluate paths & prepare for transforms.
 
+            // Sweeps the panel profile.
             if (definition.panelProfile)
             {
                 try
@@ -399,6 +411,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     var instanceNames = [];
                     var transformPlanes = [];
 
+                    // Finds the path edges and profile plane of each panel face.
                     var count = -1;
                     for (var edges in pathFaces)
                     {
@@ -449,10 +462,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                         transformPlanes = append(transformPlanes, normalTangentPlane);
                     }
 
-                    //___________________________________________________________________________________________________________
-                    //
-                    //                                  Patterns profile to each selected path
-                    //___________________________________________________________________________________________________________
+                    // Patterns profile to each selected path.
 
                     const profileFunction = profileFunctionPascoe(id, context,
                         definition.sameStudioBoolean,
@@ -470,10 +480,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
 
                     toDelete = toDelete == 0 ? profileFunction.toDelete : qUnion([toDelete, profileFunction.toDelete]);
 
-                    //___________________________________________________________________________________________________________
-                    //
-                    //                                            Sweeps profiles
-                    //___________________________________________________________________________________________________________
+                    // Sweeps profiles.
 
                     var queryParts;
                     var pairs;
@@ -483,6 +490,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     var count2 = -1;
                     var count3 = -1;
 
+                    // Sweeps each profile and groups the parts in pairs for mirroring.
                     for (var edges in transformPlanes)
                     {
                         count2 = count2 + 1;
@@ -504,12 +512,12 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                             toColor = toColor == 0 ? sweptParts : qUnion([toColor, sweptParts]);
                         }
 
-                        // Check is count is even.
+                        // Checks if the count is even.
                         if (count2 % 2 == 0)
                         {
                             pairs = sweptParts;
                         }
-                        else // If count is odd
+                        else // The count is odd.
                         {
                             count3 = count3 + 1;
                             pairs = qUnion([pairs, sweptParts]);
@@ -525,6 +533,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
 
                     const patternId = id + "pattern"; // Thanks Alex!
 
+                    // Mirrors each pair of panel parts.
                     for (var i = 0; i < size(faces); i += 1)
                     {
                         opPattern(context, patternId + "pattern" + i, {
@@ -535,6 +544,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     }
                 }
             }
+            // Sweeps the jamb and architrave profile.
             if (definition.jambAndArchitrave)
             {
                 try
@@ -548,6 +558,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                     var transformPlanes = [];
 
                     var count = -1;
+                    // Finds the path edges and profile plane of each outer face.
                     for (var edges in pathFaces)
                     {
                         count = count + 1;
@@ -604,10 +615,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                         transformPlanes = append(transformPlanes, normalTangentPlane);
                     }
 
-                    //___________________________________________________________________________________________________________
-                    //
-                    //                                  Patterns profile to each selected path
-                    //___________________________________________________________________________________________________________
+                    // Patterns profile to each selected path.
 
                     const profileFunction = profileFunctionPascoe(id, context,
                         definition.sameStudioBoolean2,
@@ -625,14 +633,12 @@ export const door = defineFeature(function(context is Context, id is Id, definit
 
                     toDelete = toDelete == 0 ? profileFunction.toDelete : qUnion([toDelete, profileFunction.toDelete]);
 
-                    //___________________________________________________________________________________________________________
-                    //
-                    //                                            Sweeps profiles
-                    //___________________________________________________________________________________________________________
+                    // Sweeps profiles.
 
                     var queryParts;
                     var count2 = -1;
 
+                    // Sweeps each profile.
                     for (var edges in transformPlanes)
                     {
                         count2 = count2 + 1;
@@ -659,6 +665,7 @@ export const door = defineFeature(function(context is Context, id is Id, definit
                 }
             }
 
+            // Deletes the temporary bodies and colors the swept parts white.
             if (toDelete != 0)
             {
                 opDeleteBodies(context, id + "Spring_Cleaning", {
@@ -677,6 +684,18 @@ export const door = defineFeature(function(context is Context, id is Id, definit
 
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Applies the CADSharp URL editing logic and updates the suppression status text.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters the user has specified.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);

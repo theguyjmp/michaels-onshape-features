@@ -1,9 +1,11 @@
 FeatureScript 1589;
+// Imports the standard library.
 import(path : "onshape/std/geometry.fs", version : "1589.0");
 
 // Reference point manipulators from Freeform spline by Evan Reese, Thanks Evan!
 // https://cad.onshape.com/documents/cd51f29c6937305f86a9df95/v/434140acea902a64b822f76d/e/27d79de4b4e2ddcdba150ebe
 
+// Names of the bounding box nodes, in the order of the manipulator points.
 const NODE_ID_ARRAY = [
         "Back, bottom, mid", // 0
         "Back, bottom, left", // 1
@@ -53,6 +55,7 @@ export const nodeTransform = defineFeature(function(context is Context, id is Id
         annotation { "Name" : "Same studio entities", "Default" : true }
         definition.sameStudioBoolean is boolean;
 
+        // Entity selection parameters, which depend on where the entities come from.
         if (definition.sameStudioBoolean)
         {
             annotation { "Name" : "Entities", "Filter" : EntityType.BODY }
@@ -85,7 +88,6 @@ export const nodeTransform = defineFeature(function(context is Context, id is Id
             //     definition.otherOriginPlacement is OTHER_ORIGIN_PLACEMENT;
             // }
 
-            //_______________________________________________________________________________
 
             annotation { "Name" : "Offset x" }
             isLength(definition.dx, { (inch) : [-1e5, 0, 1e5] } as LengthBoundSpec);
@@ -93,7 +95,6 @@ export const nodeTransform = defineFeature(function(context is Context, id is Id
             // annotation { "Name" : "Rotate around x axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.PLUS_X } //The default enum selection is PLUS_X
             // definition.rotateX is AxisType;
 
-            //_______________________________________________________________________________
 
             annotation { "Name" : "Offset y" }
             isLength(definition.dy, { (inch) : [-1e5, 0, 1e5] } as LengthBoundSpec);
@@ -101,7 +102,6 @@ export const nodeTransform = defineFeature(function(context is Context, id is Id
             // annotation { "Name" : "Rotate around y axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.PLUS_X } //The default enum selection is PLUS_X
             // definition.rotateY is AxisType;
 
-            //_______________________________________________________________________________
 
             annotation { "Name" : "Offset z" }
             isLength(definition.dz, { (inch) : [-1e5, 0, 1e5] } as LengthBoundSpec);
@@ -109,7 +109,6 @@ export const nodeTransform = defineFeature(function(context is Context, id is Id
             // annotation { "Name" : "Rotate around z axis", "UIHint" : UIHint.MATE_CONNECTOR_AXIS_TYPE, "Default" : AxisType.PLUS_X } //The default enum selection is PLUS_X
             // definition.rotateZ is AxisType;
 
-            //_______________________________________________________________________________
 
         }
         // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
@@ -118,6 +117,7 @@ export const nodeTransform = defineFeature(function(context is Context, id is Id
         // annotation { "Name" : "Flip primary axis", "UIHint" : [UIHint.PRIMARY_AXIS, UIHint.FIRST_IN_ROW] }
         // definition.oppositeDirectionMateAxis is boolean;
 
+        // Manipulator and placement parameters.
         annotation { "Name" : "My Length" }
         isLength(definition.depth, LENGTH_BOUNDS);
 
@@ -138,8 +138,10 @@ export const nodeTransform = defineFeature(function(context is Context, id is Id
 
     }
     {
+        // Copies the bodies to the selected locations.
         const bodies = nodeTransformFunctionPascoe(id, context, definition);
 
+        // Sets a custom property on the copies.
         setProperty(context, {
                 "entities" : bodies,
                 "propertyType" : PropertyType.CUSTOM,
@@ -148,21 +150,28 @@ export const nodeTransform = defineFeature(function(context is Context, id is Id
         });
     });
 
+/**
+ * Copies bodies to each selected location, placed by the chosen bounding box node.
+ * Also adds the node and rotation manipulators.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {query} : Returns the copied bodies.
+ */
 export function nodeTransformFunctionPascoe(id is Id, context is Context, definition)
 {
     var bodies = {};
+    // Creates a plane at the user offset.
     var originPlane = plane(vector(definition.dx, definition.dy, definition.dz), XY_PLANE.normal, XY_PLANE.x);
 
-    //___________________________________________________________________________________________________________
-    //
-    //                                         Prepare other studio bodies
-    //___________________________________________________________________________________________________________
+    // Prepare other studio bodies.
 
     var body;
     var otherStudioProfileOrigin = WORLD_COORD_SYSTEM;
     var nodeVector;
     var nodePlane;
 
+    // Brings in the bodies from another Part Studio.
     if (!definition.sameStudioBoolean)
     {
         const instantiator = newInstantiator(id + "inst", {});
@@ -184,12 +193,10 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
 
     // debug(context, body, DebugColor.BLACK);
 
-    //___________________________________________________________________________________________________________
-    //
-    //                                          Bounding box and nodes
-    //___________________________________________________________________________________________________________
+    // Bounding box and nodes.
 
 
+    // Creates a bounding box around the body.
     const origin = coordSystem(originPlane);
 
     const bbox = evBox3d(context, {
@@ -200,6 +207,7 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
 
     debug(context, bbox, DebugColor.YELLOW);
 
+    // Measures the center and half sizes of the box.
     const bboxCenter = box3dCenter(bbox);
     const bboxX = bbox.maxCorner[0] - bbox.minCorner[0];
     const bboxY = bbox.maxCorner[1] - bbox.minCorner[1];
@@ -208,9 +216,10 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
     const halfY = bboxY / 2;
     const halfZ = bboxZ / 2;
 
-    // The bounding box is divided into three layers, front, middle, back
+    // The bounding box is divided into three layers: front, middle and back.
     // Each layer has a point at each corner and mid point.
 
+    // Creates a point for each node, relative to the box center.
     var node = {};
 
     node.frontCenter = vector(0 * inch, -halfY, 0 * inch);
@@ -250,11 +259,13 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
         nodeArray = append(nodeArray, bboxCenter + point.value);
     }
 
+    // Gets the coordinate system of the rotation manipulator.
     var axisPlane = definition.axisPlane == 0 ? XY_PLANE : definition.axisPlane;
     const axisPlaneZ = vector(axisPlane.normal[0], axisPlane.normal[1], axisPlane.normal[2]) * inch;
     const axisPlaneX = vector(axisPlane.x[0], axisPlane.x[1], axisPlane.x[2]) * inch;
     const axisCoord = coordSystem(XY_PLANE.origin, axisPlaneX, axisPlaneZ);
 
+    // Creates a manipulator to pick the node.
     var pointManip = pointsManipulator({
             "points" : nodeArray,
             "index" : definition.pointIndex
@@ -276,6 +287,7 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
     //         "maxValue" : .5 * inch
     //     });
 
+    // Creates a rotation manipulator that snaps to 90 degree steps.
     var rotManipZ = angularManipulator({
             "axisOrigin" : nodeVector,
             "axisDirection" : axisCoord.zAxis,
@@ -290,20 +302,17 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
                 "rotManipZ" : rotManipZ
             });
 
-    //___________________________________________________________________________________________________________
-    //
-    //                                               Rotate buttons
-    //___________________________________________________________________________________________________________
+    // Rotate buttons.
 
     // Flip & rotate buttons reference: https://cad.onshape.com/documents/12312312345abcabcabcdeff/w/a855e4161c814f2e9ab3698a/e/81869edac6224be29410b2a3
 
+    // Gets the coordinate system of the selected node.
     const c2 = coordSystem(nodePlane); // definition.sameStudioBoolean ? evMateConnector(context, { "mateConnector" : definition.sameStudioBodyOriginMate }) : otherStudioProfileOrigin;
     var xAxis = c2.xAxis;
     var zAxis = c2.zAxis;
     var yAx = yAxis(c2);
 
     // const rotate = rotations(c2, definition.rotateX, definition.rotateY, definition.rotateZ);
-
 
 
     // Rotate body
@@ -323,11 +332,11 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
     //         });
 
 
+    // Creates a mate connector at the selected node.
     opMateConnector(context, id + "mateConnector1", {
                 "coordSystem" : c2,
                 "owner" : evaluateQuery(context, body)[0]
             });
-
 
 
     originPlane = plane(nodeVector, originPlane.normal, originPlane.x);
@@ -344,11 +353,9 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
     // debug(context, originPlane.x, DebugColor.MAGENTA);
     // debug(context, yAxis(originPlane), DebugColor.YELLOW);
 
-    //___________________________________________________________________________________________________________
-    //
-    //                                           Pattern to locations
-    //___________________________________________________________________________________________________________
+    // Pattern to locations.
 
+    // Builds a transform from the node to each location.
     var transformMap = [];
     var transformIdMap = [];
     const locations = evaluateQuery(context, definition.locations);
@@ -356,6 +363,7 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
     for (var i = 0; i < size(locations); i += 1)
     {
         var toPlane;
+        // Uses the mate connector plane, or a world aligned plane at a vertex.
         const isVertex = size(evaluateQuery(context, qEntityFilter(locations[i], EntityType.VERTEX))) == 1;
 
         if (!isVertex)
@@ -380,6 +388,7 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
         transformIdMap = append(transformIdMap, "copy" ~ i);
     }
 
+    // Copies the body to every location.
     opPattern(context, id + "pattern1", {
                 "entities" : body,
                 "transforms" : transformMap,
@@ -387,13 +396,13 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
             });
     bodies = qCreatedBy(id + "pattern1", EntityType.BODY);
 
+    // Removes the original unless it is kept.
     if (!definition.keepOriginal)
     {
         opDeleteBodies(context, id + "deleteBodies1", {
                     "entities" : body
                 });
     }
-
 
 
     // for (var i = 0; i < size(transformToPlanesArray); i += 1)
@@ -408,6 +417,18 @@ export function nodeTransformFunctionPascoe(id is Id, context is Context, defini
     return bodies;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Converts three axis type selections into rotation angles.
+ *
+ * @param c2 : Not used.
+ * @param rotX {AxisType} : Selection for the rotation about X.
+ * @param rotY {AxisType} : Selection for the rotation about Y.
+ * @param rotZ {AxisType} : Selection for the rotation about Z.
+ *
+ * @return {map} : Returns a map with x, y and z angles.
+ */
 function rotations(c2, rotX, rotY, rotZ)
 {
     var rotationMap = {};
@@ -470,6 +491,12 @@ function rotations(c2, rotX, rotY, rotZ)
 }
 
 
+/**
+ * Enum for the origin used by entities from another Part Studio.
+ *
+ * @value PART : Part origin.
+ * @value WORLD : World origin.
+ */
 export enum OTHER_STUDIO_ORIGIN
 {
     annotation { "Name" : "Part origin" }
@@ -478,6 +505,15 @@ export enum OTHER_STUDIO_ORIGIN
     WORLD,
 }
 
+/**
+ * Enum for where the origin sits on the other studio entities.
+ *
+ * @value CENTER : Center.
+ * @value BOTTOM_LEFT : Bottom left.
+ * @value TOP_LEFT : Top left.
+ * @value TOP_RIGHT : Top right.
+ * @value BOTTOM_RIGHT : Bottom right.
+ */
 export enum OTHER_ORIGIN_PLACEMENT
 {
     annotation { "Name" : "Center" }
@@ -493,6 +529,14 @@ export enum OTHER_ORIGIN_PLACEMENT
 }
 
 // Required for flip & rotate buttons
+/**
+ * Required enum for the flip and rotate buttons, sets the secondary axis direction.
+ *
+ * @value PLUS_X : Positive X.
+ * @value PLUS_Y : Positive Y.
+ * @value MINUS_X : Negative X.
+ * @value MINUS_Y : Negative Y.
+ */
 export enum AxisType
 {
     annotation { "Name" : "+X" }
@@ -506,9 +550,20 @@ export enum AxisType
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates the definition when a node or rotation manipulator is used.
+ *
+ * @param definition {map} : The feature definition.
+ * @param newManipulators {map} : The changed manipulators.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function manipulatorChange(context is Context, definition is map, newManipulators is map) returns map
 {
 
+    // Stores the selected node and its name.
     if (newManipulators["pointManip"] is map)
     {
         definition.pointIndex = newManipulators["pointManip"].index;
@@ -522,11 +577,13 @@ export function manipulatorChange(context is Context, definition is map, newMani
     //     definition.shouldFlip = newDepth > 0;
     // }
 
+    // Gets the axes of the rotation manipulator.
     var axisPlane = definition.axisPlane == 0 ? XY_PLANE : definition.axisPlane;
     const axisPlaneZ = vector(axisPlane.normal[0], axisPlane.normal[1], axisPlane.normal[2]) * inch;
     const axisPlaneX = vector(axisPlane.x[0], axisPlane.x[1], axisPlane.x[2]) * inch;
     const axisPlaneOrigin = vector(axisPlane.origin[0], axisPlane.origin[1], axisPlane.origin[2]) * inch;
 
+    // Stores the angle and direction, then rotates the axis plane.
     if (newManipulators["rotManipZ"] is map)
     {
         var newAngle is ValueWithUnits = newManipulators["rotManipZ"].angle;

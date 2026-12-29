@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { stripComments } from './lib/featurescript.mjs';
-import { styleProblems } from './lib/style.mjs';
+import { normalizeDocs, styleProblems } from './lib/style.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -71,7 +71,7 @@ for (const [file, list] of edits) {
     if (removed.has(n)) return;
     push(trailing.has(n) ? stripComments(source).split('\n')[i].trimEnd() + ' ' + trailing.get(n) : line, n);
   });
-  const result = out.join('\n');
+  const result = normalizeDocs(out.join('\n'));
   if (codeLines(result).join('\n') !== codeLines(source).join('\n')) { errors.push(`${file}: code would change`); continue; }
   const problems = styleProblems(result).map(p => { const [n, ...rest] = p.split(':'); return { n: origin[n - 1], text: rest.join(':') }; }).filter(p => p.n >= range[0] && p.n <= range[1]);
   console.log(`${file}: ${list.length} edits, ${problems.length} style problems left`);

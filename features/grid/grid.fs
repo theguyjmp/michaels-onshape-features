@@ -5,12 +5,23 @@
 //_______________________________________________________________________________________________________________________________________________
 
 FeatureScript 2641;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2641.0");
 import(path : "onshape/std/projectiontype.gen.fs", version : "2641.0");
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
+// Imports an icon.
 icon::import(path : "fda26ee8353993161cdbc6c7", version : "e01c8ba37bd1cb7063084782");
 
+/**
+ * Enum for the grid color.
+ *
+ * @value RED : Red.
+ * @value ORANGE : Orange.
+ * @value GREEN : Green.
+ * @value BLUE : Blue.
+ * @value BLACK : Black.
+ */
 export enum GridColor
 {
     annotation { "Name" : "Red" }
@@ -25,6 +36,7 @@ export enum GridColor
     BLACK,
 }
 
+// RGB values of each grid color.
 const COLOR_MAP = {
         GridColor.RED : { "r" : 1, "g" : 0, "b" : 0 },
         GridColor.ORANGE : { "r" : 1, "g" : 0.5, "b" : 0 },
@@ -42,12 +54,14 @@ annotation {
 export const grid = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Appearance and placement parameters.
         annotation { "Name" : "Color", "UIHint" : [UIHint.HORIZONTAL_ENUM, UIHint.REMEMBER_PREVIOUS_VALUE], "Default" : GridColor.BLUE }
         definition.color is GridColor;
 
         annotation { "Name" : "Location", "Filter" : QueryFilterCompound.ALLOWS_PLANE, "MaxNumberOfPicks" : 1, "UIHint" : UIHint.FOCUS_ON_VISIBLE }
         definition.location is Query;
 
+        // Grid size parameters.
         annotation { "Name" : "Spacing", "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
         isLength(definition.spacing, LENGTH_BOUNDS);
 
@@ -60,9 +74,11 @@ export const grid = defineFeature(function(context is Context, id is Id, definit
         annotation { "Name" : "XYZ grids", "UIHint" : UIHint.REMEMBER_PREVIOUS_VALUE }
         definition.xyzGrids is boolean;
 
+        // Adds the CADSharp link to the dialog.
         cadsharpUrlPredicate(definition);
     }
     {
+        // Gets the coordinate system from a planar face or a mate connector.
         var toPattern = qNothing();
         var originCsys;
 
@@ -78,6 +94,7 @@ export const grid = defineFeature(function(context is Context, id is Id, definit
                     });
         }
 
+        // Creates the grid lines in both directions and groups them into a composite part.
         const verticalLines = makeGridLines(id + "vertical", context, originCsys, definition.spacing, definition.gridCount, true);
         const horizontalLines = makeGridLines(id + "horizontal", context, originCsys, definition.spacing, definition.gridCount, false);
         const gridEdges = qUnion([verticalLines, horizontalLines]);
@@ -89,6 +106,7 @@ export const grid = defineFeature(function(context is Context, id is Id, definit
 
         var gridComposite = qCreatedBy(id + "compositePart1", EntityType.BODY);
 
+        // Creates a plane the size of the grid.
         opPlane(context, id + "gridPlane", {
                     "plane" : plane(originCsys),
                     "width" : definition.spacing * definition.gridCount,
@@ -107,6 +125,7 @@ export const grid = defineFeature(function(context is Context, id is Id, definit
                     "transform" : transform(p1, p2)
                 });
 
+        // Colors and names the grid.
         setProperty(context, {
                     "entities" : gridComposite,
                     "propertyType" : PropertyType.APPEARANCE,
@@ -119,6 +138,7 @@ export const grid = defineFeature(function(context is Context, id is Id, definit
                     "value" : "Grid"
                 });
 
+        // Copies the grid onto the other two planes of the coordinate system.
         if (definition.xyzGrids)
         {
             const xy = plane(originCsys);
@@ -134,11 +154,24 @@ export const grid = defineFeature(function(context is Context, id is Id, definit
 
     });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates one set of parallel grid lines by splitting a single edge and patterning it.
+ *
+ * @param origin {CoordSystem} : Coordinate system at the center of the grid.
+ * @param spacing {length} : Distance between grid lines.
+ * @param count {number} : Number of grid cells along each side.
+ * @param isVertical {boolean} : True for vertical lines, false for horizontal lines.
+ *
+ * @return {query} : The grid line bodies.
+ */
 function makeGridLines(id is Id, context is Context, origin is CoordSystem, spacing is ValueWithUnits, count is number, isVertical is boolean) returns map
 {
     const totalLength = count * spacing;
     const halfLength = totalLength / 2;
 
+    // Sets the end points of the first line.
     var points = [
         toWorld(origin, vector(-halfLength, -halfLength, 0 * inch)),
         toWorld(origin, vector(-halfLength, halfLength, 0 * inch))
@@ -156,6 +189,7 @@ function makeGridLines(id is Id, context is Context, origin is CoordSystem, spac
                 "points" : points
             });
 
+    // Sets the pattern direction and count.
     const gridEdge = qCreatedBy(id + "fitSpline1", EntityType.BODY);
     const direction = isVertical ? origin.xAxis : -yAxis(origin);
     const edgeCount = count + 1;
@@ -164,6 +198,7 @@ function makeGridLines(id is Id, context is Context, origin is CoordSystem, spac
 
     // Split edge.
     var parameters = [];
+    // Collects the positions where the crossing lines meet this edge.
     for (var i = 0; i < edgeCount; i += 1)
     {
         if (i == 0 || i == edgeCount - 1) // Skip the first and the last for down stream stability.
@@ -172,11 +207,13 @@ function makeGridLines(id is Id, context is Context, origin is CoordSystem, spac
         parameters = append(parameters, spacing / totalLength * i);
     }
 
+    // Splits the edge at those positions.
     opSplitEdges(context, id + "splitEdges1", {
                 "edges" : gridEdge->qOwnedByBody(EntityType.EDGE),
                 "parameters" : [parameters],
             });
 
+    // Patterns the edge at every inner grid position.
     for (var i = 0; i < edgeCount; i += 1)
     {
         if (i == 0 || i == edgeCount - 1) // Skip the first and the last for down stream stability.
@@ -204,6 +241,18 @@ function makeGridLines(id is Id, context is Context, origin is CoordSystem, spac
     return qUnion([gridEdge, patternedBodies, lastEdge]);
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Selects the top plane as the location when the feature is created without one.
+ *
+ * @param oldDefinition {map} : Definition before the change.
+ * @param definition {map} : Definition after the change.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters set by the user.
+ *
+ * @return {map} : The updated definition.
+ */
 export function myEditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     if (isCreating && isQueryEmpty(context, definition.location))

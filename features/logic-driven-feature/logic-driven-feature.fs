@@ -7,13 +7,17 @@
 
 
 FeatureScript 1837;
+// Imports the standard and geometry libraries.
 export import(path : "onshape/std/common.fs", version : "2878.0");
 export GEO::import(path : "onshape/std/geometry.fs", version : "1837.0");
+// Imports an icon and a description image.
 icon::import(path : "292c29c52b63c6c72bd8e886", version : "3279a28662f683437184561d");
 descImage::import(path : "f121e53b14129197a5d712e1", version : "c4f122849557bf1e18fcdf84");
+// Imports functions for this feature studio.
 export import(path : "c7c08274a0d273b9a5f5b47d/c628767de5ffb422ae5366a5/0abb9be049d15f1839c40841", version : "990eba529c204438588cd6b8");
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
+// Imports the icons of the sub feature types.
 ICON_EXTRUDE::import(path : "2c83b75b331d541175b157a4", version : "71e45e2e3ccb2108196ecd9b");
 ICON_REVOLVE::import(path : "160b0a664125eac198cc2e24", version : "75a3d54430276d1513e69363");
 ICON_SWEEP::import(path : "bfe597e5b25483c5a6e2251a", version : "4b6dc47add54c449dac96d6f");
@@ -30,6 +34,12 @@ ICON_DERIVE::import(path : "20a3d22034f5764d0e2d9088", version : "b6394f5d65636c
 ICON_SUBTRACAT::import(path : "5e97077ec1f3b58d97779892", version : "a68fc99e4a7d3fef31d30399");
 
 
+/**
+ * Enum for what decides whether the feature runs.
+ *
+ * @value EXPRESSION : A typed logic statement.
+ * @value SELECT_FEATURES : The results of selected features.
+ */
 export enum DriveType
 {
     annotation { "Name" : "Expression driven" }
@@ -38,6 +48,14 @@ export enum DriveType
     SELECT_FEATURES
 }
 
+/**
+ * Enum for how the results of the selected features are combined.
+ *
+ * @value IF_ALL_ARE_TRUE : Runs if all features create geometry.
+ * @value IF_ONE_IS_TRUE : Runs if at least one feature creates geometry.
+ * @value IF_ALL_ARE_FALSE : Runs if no feature creates geometry.
+ * @value IF_ONE_IS_FALSE : Runs if at least one feature creates no geometry.
+ */
 export enum SelectionLogic
 {
     annotation { "Name" : "If all are true" }
@@ -50,6 +68,22 @@ export enum SelectionLogic
     IF_ONE_IS_FALSE
 }
 
+/**
+ * Enum for sub feature type.
+ *
+ * @value EXTRUDE : Extrude.
+ * @value REVOLVE : Revolve.
+ * @value SWEEP : Sweep.
+ * @value MIRROR : Mirror.
+ * @value TRANSFORM : Transform.
+ * @value BOOLEAN : Boolean.
+ * @value FILLET : Fillet.
+ * @value DELETE_PART : Delete part.
+ * @value DELETE_FACE : Delete face.
+ * @value MOVE_FACE : Move face.
+ * @value MATE_CONNECTOR : Mate connector.
+ * @value DERIVE : Derive.
+ */
 export enum FeatureType
 {
     annotation { "Name" : "Extrude", "Icon" : ICON_EXTRUDE::BLOB_DATA }
@@ -78,6 +112,7 @@ export enum FeatureType
     DERIVE,
 }
 
+// Default feature name for each sub feature type.
 const FEATURE_NAMES_MAP = {
         FeatureType.EXTRUDE : "Extrude",
         FeatureType.REVOLVE : "Revolve",
@@ -93,6 +128,14 @@ const FEATURE_NAMES_MAP = {
         FeatureType.DERIVE : "Derive",
     };
 
+/**
+ * Enum for the boolean operation applied to the result.
+ *
+ * @value NEW : Keeps the result as new bodies.
+ * @value ADD : Unions the result with the targets.
+ * @value SUBTRACT : Subtracts the result from the targets.
+ * @value Intersect : Intersects the result with the targets.
+ */
 export enum BoolType
 {
     annotation { "Name" : "New" }
@@ -114,6 +157,7 @@ export enum BoolType
 // }
 
 
+// Suffixes that keep the query finder parameters of each selection separate.
 export const suffixExtrude = "Extrude";
 export const suffixRevolve = "Revolve";
 export const suffixSweepProfile = "SweepProfile";
@@ -144,6 +188,7 @@ annotation {
 export const logicDrivenFeature = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Sub feature type parameters.
         annotation { "Name" : "Select feature" }
         definition.featureType is FeatureType;
 
@@ -153,6 +198,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
 
         if (definition.featureType == FeatureType.EXTRUDE)
         {
+            // Extrude parameters.
             annotation { "Name" : "Face to extrude", "Filter" : EntityType.FACE }
             definition.extrudeFaces is Query;
 
@@ -163,6 +209,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.REVOLVE)
         {
+            // Revolve parameters.
             annotation { "Name" : "Faces to revolve", "Filter" : EntityType.FACE }
             definition.revolveEntitites is Query;
 
@@ -179,6 +226,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.SWEEP)
         {
+            // Sweep parameters.
             annotation { "Name" : "Profile to sweep", "Filter" : EntityType.FACE || EntityType.EDGE }
             definition.sweepProfile is Query;
 
@@ -197,6 +245,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.MIRROR)
         {
+            // Mirror parameters.
             annotation { "Name" : "Mirror entities", "Filter" : EntityType.BODY }
             definition.mirrorEntities is Query;
 
@@ -210,6 +259,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.TRANSFORM)
         {
+            // Transform parameters.
             annotation { "Name" : "Entities", "Filter" : EntityType.BODY }
             definition.transformEntities is Query;
 
@@ -230,6 +280,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.BOOLEAN)
         {
+            // Boolean parameters.
             annotation { "Name" : "Boolean tools", "Filter" : EntityType.BODY }
             definition.boolTools is Query;
 
@@ -237,6 +288,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.FILLET)
         {
+            // Fillet parameters.
             annotation { "Name" : "Entities", "Filter" : EntityType.EDGE || EntityType.FACE }
             definition.filletEntities is Query;
 
@@ -256,6 +308,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.DELETE_PART)
         {
+            // Delete part parameters.
             annotation { "Name" : "Entities", "Filter" : EntityType.BODY }
             definition.deleteEntities is Query;
 
@@ -263,6 +316,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.DELETE_FACE)
         {
+            // Delete face parameters.
             annotation { "Name" : "Entities", "Filter" : EntityType.FACE }
             definition.deleteFaceEntities is Query;
 
@@ -279,6 +333,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.MOVE_FACE)
         {
+            // Move face parameters.
             annotation { "Name" : "Move face type" }
             definition.moveFaceType is MoveFaceType;
 
@@ -314,6 +369,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.MATE_CONNECTOR)
         {
+            // Mate connector parameters.
             annotation { "Name" : "Locations", "Filter" : BodyType.MATE_CONNECTOR }
             definition.mCLocations is Query;
 
@@ -342,6 +398,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
         else if (definition.featureType == FeatureType.DERIVE)
         {
+            // Derive parameters.
             annotation { "Name" : "Part Studio" }
             definition.partStudio is PartStudioData;
 
@@ -351,6 +408,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             QFinderPredicate(definition, suffixDerive, "Entities");
         }
 
+        // Boolean, suppression, part property and link parameters.
         if (definition.boolType != BoolType.NEW)
         {
             boolPredicate(definition);
@@ -361,8 +419,10 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         cadsharpUrlPredicate(definition);
     }
     {
+        // Runs the sub feature only if the logic is true.
         if (logicCheck(context, id, definition))
         {
+            // Collects the tools, targets and pattern references for the later steps.
             definition.boolMap = {
                     "tools" : qNothing(),
                     "targets" : qNothing(),
@@ -372,6 +432,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             var entities;
             definition.queriesToTransform = qNothing();
 
+            // Extrudes each selected face.
             if (definition.featureType == FeatureType.EXTRUDE)
             {
                 definition.extrudeFaces = qUnion([definition.extrudeFaces, QFinderFunction(context, definition, suffixExtrude)]);
@@ -391,12 +452,14 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             }
             else if (definition.featureType == FeatureType.REVOLVE)
             {
+                // Revolves the faces about the z axis of the mate connector.
                 const axisCsys = evMateConnector(context, {
                             "mateConnector" : definition.revolveAxis
                         });
 
                 var sign = definition.revolveOppositeDir ? -1 : 1;
 
+                // A negative angle is turned into a positive angle about the flipped axis.
                 if (definition.revolveAngle < 0)
                 {
                     definition.revolveAngle = abs(definition.revolveAngle);
@@ -416,6 +479,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             }
             else if (definition.featureType == FeatureType.SWEEP)
             {
+                // Sweeps the profile along the path.
                 definition.sweepProfile = qUnion([definition.sweepProfile, QFinderFunction(context, definition, suffixSweepProfile)]);
                 definition.sweepPath = qUnion([definition.sweepPath, QFinderFunction(context, definition, suffixSweepPath)]);
                 definition.queriesToTransform = qUnion([definition.queriesToTransform, definition.sweepProfile, definition.sweepPath]);
@@ -431,10 +495,12 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             }
             else if (definition.featureType == FeatureType.MIRROR)
             {
+                // Mirrors the entities across a plane.
                 definition = logicMirror(context, id, definition);
             }
             else if (definition.featureType == FeatureType.TRANSFORM)
             {
+                // Moves or copies the bodies from one mate connector to one or more others.
                 definition.queriesToTransform = qUnion([definition.queriesToTransform, definition.transformEntities, definition.transformFrom, definition.transformTo, QFinderFunction(context, definition, suffixTransformB), QFinderFunction(context, definition, suffixTransformC)]);
 
                 const from = evMateConnector(context, {
@@ -461,6 +527,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
                 var transformEntities = definition.transformEntities;
                 transformEntities = qUnion([transformEntities, QFinderFunction(context, definition, suffixTransformA)]);
 
+                // Copies in place first so that the original is kept.
                 if (definition.transformCopyPart && size(transforms) <= 1)
                 {
                     opPattern(context, id + "patternTransform", {
@@ -472,6 +539,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
                     transformEntities = qCreatedBy(id + "patternTransform", EntityType.BODY);
                 }
 
+                // Transforms once for a single destination, otherwise patterns to each one.
                 if (size(transforms) <= 1)
                 {
                     opTransform(context, id + "transformTransform", {
@@ -492,6 +560,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             }
             else if (definition.featureType == FeatureType.BOOLEAN)
             {
+                // Uses the selected bodies as boolean tools.
                 definition.boolTools = qUnion([definition.boolTools, QFinderFunction(context, definition, suffixBooleanA)]);
                 definition.boolMap.tools = definition.boolTools;
 
@@ -508,6 +577,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             }
             else if (definition.featureType == FeatureType.FILLET)
             {
+                // Fillets the selected edges and faces.
                 definition.filletEntities = qUnion([definition.filletEntities, QFinderFunction(context, definition, suffixFillet)]);
                 definition.queriesToTransform = qUnion([definition.queriesToTransform, definition.filletEntities]);
 
@@ -521,6 +591,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             }
             else if (definition.featureType == FeatureType.DELETE_PART)
             {
+                // Deletes the selected bodies, including the composite parts that contain them.
                 var toDelete = definition.deleteEntities;
                 toDelete = qUnion([toDelete, qOwnerBody(QFinderFunction(context, definition, suffixDeletePart))]);
 
@@ -533,6 +604,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             }
             else if (definition.featureType == FeatureType.DELETE_FACE)
             {
+                // Deletes the selected faces.
                 definition.deleteFaceEntities = qUnion([definition.deleteFaceEntities, QFinderFunction(context, definition, suffixDeleteFace)]);
                 definition.queriesToTransform = qUnion([definition.queriesToTransform, definition.deleteFaceEntities]);
 
@@ -545,6 +617,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             }
             else if (definition.featureType == FeatureType.MOVE_FACE)
             {
+                // Moves faces by offset, translation or rotation.
                 definition.moveFaceEntities = qUnion([definition.moveFaceEntities, QFinderFunction(context, definition, suffixMoveFace)]);
                 definition.queriesToTransform = qUnion([definition.queriesToTransform, definition.moveFaceEntities]);
 
@@ -581,7 +654,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
 
                         definition.moveFaceDistance += distance * sign;
                     }
-                    else // Rotation
+                    else // Rotation.
                     {
                         const dir1 = facePlane.origin - axisLine.origin;
                         const dir2 = mateCSys.origin - axisLine.origin;
@@ -591,6 +664,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
                     }
                 }
 
+                // Offsets the faces, or builds a translation or rotation transform and moves them.
                 if (definition.moveFaceType == MoveFaceType.OFFSET)
                 {
                     opOffsetFace(context, id + "offsetFace1", {
@@ -627,10 +701,12 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             }
             else if (definition.featureType == FeatureType.MATE_CONNECTOR)
             {
+                // Adds a mate connector at each location.
                 definition.mCLocations = qUnion([definition.mCLocations, QFinderFunction(context, definition, suffixMCLocations)]);
                 const evMCLocations = evaluateQuery(context, definition.mCLocations);
                 const qtyMC = size(evMCLocations);
 
+                // Selections found by the query finder replace the manual selections.
                 const qMCOwnerBody = QFinderFunction(context, definition, suffixMCOwnerBody);
                 definition.mCOwnerBody = isQueryEmpty(context, qMCOwnerBody) ? definition.mCOwnerBody : qMCOwnerBody;
 
@@ -642,6 +718,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
 
                 definition.queriesToTransform = qUnion([definition.queriesToTransform, definition.mCLocations, definition.mCOwnerBody, definition.mCPrimaryAxis, definition.mCSecondaryAxis]);
 
+                // Builds the axes of each new mate connector.
                 for (var i = 0; i < qtyMC; i += 1)
                 {
                     const thisMC = evMCLocations[i];
@@ -691,6 +768,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
             }
             else if (definition.featureType == FeatureType.DERIVE)
             {
+                // Instantiates the other part studio at the mate connector.
                 definition.queriesToTransform = qUnion([definition.queriesToTransform, definition.deriveLocation, QFinderFunction(context, definition, suffixDerive)]);
 
                 const instantiator = newInstantiator(id + "inst", {});
@@ -709,6 +787,7 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
                 definition.boolMap.tools = qUnion([definition.boolMap.tools, instantiatedSolids]);
             }
 
+            // Applies the boolean, part properties and pattern transform to the result.
             definition.boolMap.targets = qUnion([definition.targets, QFinderFunction(context, definition, suffixBooleanB)]);
 
             if (definition.boolType != BoolType.NEW &&
@@ -724,12 +803,19 @@ export const logicDrivenFeature = defineFeature(function(context is Context, id 
         }
     });
 
-// Rotate direction vector v around axis (primary) by angle.
-// Works for unitless direction vectors.
+/**
+ * Rotates a direction vector around an axis by an angle. Works for unitless direction vectors.
+ *
+ * @param v {Vector} : Direction to rotate.
+ * @param axis {Vector} : Axis of rotation.
+ * @param angle {angle} : Angle of rotation.
+ *
+ * @return {Vector} : The rotated direction.
+ */
 function rotateAroundAxis(v is Vector, axis is Vector, angle is ValueWithUnits) returns Vector
 {
     var k = normalize(axis);
-    if (norm(k) < 1e-9) // degenerate axis -> no rotation
+    if (norm(k) < 1e-9) // A degenerate axis means no rotation.
         return v;
 
     var c = cos(angle);
@@ -739,16 +825,25 @@ function rotateAroundAxis(v is Vector, axis is Vector, angle is ValueWithUnits) 
     return v * c + cross(k, v) * s + k * (dot(k, v) * (1 - c));
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Defines the suppression settings parameters.
+ *
+ * @param definition {map} : Feature definition.
+ */
 export predicate logicPredicate(definition)
 {
     annotation { "Group Name" : "Suppression settings", "Collapsed By Default" : true }
     {
+        // Name and drive type parameters.
         annotation { "Name" : "Name", "Default" : "Extrude", "UIHint" : [UIHint.ALWAYS_HIDDEN, UIHint.UNCONFIGURABLE, UIHint.VARIABLE_NAME] }
         definition.name is string;
 
         annotation { "Name" : "Operation type", "UIHint" : UIHint.HORIZONTAL_ENUM }
         definition.driveType is DriveType;
 
+        // Logic parameters.
         if (definition.driveType == DriveType.EXPRESSION)
         {
             annotation { "Name" : "Logic statement", "Description" : "Can be logic statement resulting in true or false. Can be binary 1 or 0.", "Default" : "true" }
@@ -768,10 +863,18 @@ export predicate logicPredicate(definition)
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Defines the part property parameters.
+ *
+ * @param definition {map} : Feature definition.
+ */
 export predicate partPropertiesPredicate(definition)
 {
     annotation { "Group Name" : "Part properties", "Collapsed By Default" : true }
     {
+        // Name parameters.
         annotation { "Name" : "Part name" }
         definition.partNameBool is boolean;
 
@@ -781,6 +884,7 @@ export predicate partPropertiesPredicate(definition)
             isAnything(definition.partName);
         }
 
+        // Part number parameters.
         annotation { "Name" : "Part number" }
         definition.partNumberBool is boolean;
 
@@ -790,6 +894,7 @@ export predicate partPropertiesPredicate(definition)
             isAnything(definition.partNumber);
         }
 
+        // Release and BOM parameters.
         annotation { "Name" : "Not revision managed" }
         definition.notRevisionManaged is boolean;
 
@@ -798,8 +903,17 @@ export predicate partPropertiesPredicate(definition)
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the name, part number, revision and BOM properties of the resulting entities.
+ *
+ * @param definition {map} : Feature definition.
+ * @param entities {query} : Bodies to set the properties on.
+ */
 export function partPropertiesFunction(context is Context, id is Id, definition, entities)
 {
+    // Sets the part name.
     if (definition.partNameBool && !isUndefinedOrEmptyString(definition.partName))
     {
         setProperty(context, {
@@ -809,6 +923,7 @@ export function partPropertiesFunction(context is Context, id is Id, definition,
                 });
     }
 
+    // Sets the part number.
     if (definition.partNameBool && !isUndefinedOrEmptyString(definition.partNumber))
     {
         setProperty(context, {
@@ -818,6 +933,7 @@ export function partPropertiesFunction(context is Context, id is Id, definition,
                 });
     }
 
+    // Sets "Not revision managed".
     if (definition.notRevisionManaged)
     {
         setProperty(context, {
@@ -828,6 +944,7 @@ export function partPropertiesFunction(context is Context, id is Id, definition,
                 });
     }
 
+    // Sets "Exclude from BOM".
     if (definition.excludeFromBom)
     {
         setProperty(context, {
@@ -839,8 +956,16 @@ export function partPropertiesFunction(context is Context, id is Id, definition,
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Defines the boolean operation parameters.
+ *
+ * @param definition {map} : Feature definition.
+ */
 export predicate boolPredicate(definition)
 {
+    // Merge parameters.
     if (definition.boolType != BoolType.NEW)
     {
         annotation { "Name" : "Merge with all" }
@@ -862,10 +987,22 @@ export predicate boolPredicate(definition)
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Performs the selected boolean operation between the tools and the targets.
+ *
+ * @param definition {map} : Feature definition.
+ * @param targets {query} : Bodies to merge with.
+ * @param tools {query} : Bodies created or selected by the sub feature.
+ *
+ * @return {query} : Bodies created by the boolean operation.
+ */
 export function boolFunction(context is Context, id is Id, definition, targets, tools) returns Query
 {
     var boolOpType;
 
+    // Picks the operation and adds all other solids when merging with all.
     if (definition.boolType == BoolType.ADD)
     {
         if (definition.mergeWithAll)
@@ -890,6 +1027,7 @@ export function boolFunction(context is Context, id is Id, definition, targets, 
         boolOpType = BooleanOperationType.SUBTRACT_COMPLEMENT;
     }
 
+    // Performs the boolean.
     opBoolean(context, id + "boolean1", {
                 "tools" : tools,
                 "targets" : targets,
@@ -901,10 +1039,20 @@ export function boolFunction(context is Context, id is Id, definition, targets, 
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns whether the sub feature should run, from the logic statement or the selected features.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {boolean} : True if the sub feature should run.
+ */
 export function logicCheck(context is Context, id is Id, definition) returns boolean
 {
     var toReturn;
 
+    // Reads the logic statement, which is a boolean or a 1.
     if (definition.driveType == DriveType.EXPRESSION)
     {
         if (definition.logicStatement is boolean)
@@ -928,7 +1076,7 @@ export function logicCheck(context is Context, id is Id, definition) returns boo
         // Array of sub feature function id's
         // debug(context, fValues, DebugColor.RED);
 
-        // Find if queries return full for any of the features in the list.
+        // Counts the features in the list that do and do not return geometry.
         var countEmpty = 0;
         var countFull = 0;
         const listSize = definition.featureList->size();
@@ -949,6 +1097,7 @@ export function logicCheck(context is Context, id is Id, definition) returns boo
             }
         }
 
+        // Applies the selection logic to the counts.
         if (definition.selectionLogic == SelectionLogic.IF_ALL_ARE_TRUE)
         {
             toReturn = listSize == countFull;
@@ -967,11 +1116,22 @@ export function logicCheck(context is Context, id is Id, definition) returns boo
         }
     }
 
+    // Reverses the result if requested.
     return definition.reverseLogic ? !toReturn : toReturn;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Mirrors the selected entities across a mate connector or planar face.
+ *
+ * @param definition {map} : Feature definition.
+ *
+ * @return {map} : The definition with the mirrored bodies set as boolean tools.
+ */
 function logicMirror(context is Context, id is Id, definition)
 {
+    // Uses the mate connector plane if one is selected, otherwise the plane of the face.
     const mateConnectorCSys = try silent(evMateConnector(context, { "mateConnector" : definition.mirrorPlane }));
 
     var planeResult;
@@ -991,10 +1151,12 @@ function logicMirror(context is Context, id is Id, definition)
     definition.mirrorPlaneCalculated = planeResult;
     const transform = mirrorAcross(planeResult);
 
+    // Adds the query finder results to the selection.
     definition.mirrorEntities = qUnion([definition.mirrorEntities, QFinderFunction(context, definition, suffixMirror)]);
     definition.queriesToTransform = qUnion([definition.queriesToTransform, definition.mirrorEntities]);
     definition.queriesToTransform = qUnion([definition.queriesToTransform, definition.mirrorPlane]);
 
+    // Patterns a mirrored copy and deletes the original if requested.
     opPattern(context, id + "pattern1", {
                 "entities" : definition.mirrorEntities,
                 "transforms" : [mirrorAcross(planeResult)],
@@ -1013,9 +1175,19 @@ function logicMirror(context is Context, id is Id, definition)
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sets the query finder visibility and default values for every selection of the feature.
+ *
+ * @param definition {map} : Current definition.
+ * @param oldDefinition {map} : Definition before the change.
+ *
+ * @return {map} : The updated definition.
+ */
 function setQFinderDefaults(context is Context, definition is map, oldDefinition is map)
 {
-    // Extrude
+    // Extrude.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1043,7 +1215,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixExtrude);
 
-    // Revolve
+    // Revolve.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1127,7 +1299,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixSweepPath);
 
-    // Mirror
+    // Mirror.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1295,7 +1467,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : false
             }, suffixBooleanB);
 
-    // Fillet
+    // Fillet.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1519,7 +1691,7 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
                 "mateConnectors" : true
             }, suffixMCSecondaryAxis);
 
-    // Derive
+    // Derive.
     definition = QFinderSetDefaultsAndVisibility(context, definition, oldDefinition, {
                 "showExclude" : true,
                 "showIncludeConstructionEntities" : false,
@@ -1551,6 +1723,18 @@ function setQFinderDefaults(context is Context, definition is map, oldDefinition
 }
 
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Applies the CADSharp URL editing logic and resets the query finder defaults and name when the feature type changes.
+ *
+ * @param oldDefinition {map} : Definition before the edit.
+ * @param definition {map} : Definition after the edit.
+ * @param isCreating {boolean} : True while the feature is being created.
+ * @param specifiedParameters {map} : Parameters the user has specified.
+ *
+ * @return {map} : Returns the updated definition.
+ */
 export function editLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);

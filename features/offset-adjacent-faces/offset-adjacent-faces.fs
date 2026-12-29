@@ -7,12 +7,14 @@
 
 
 FeatureScript 2296;
+// Imports the standard library.
 import(path : "onshape/std/common.fs", version : "2296.0");
 
 
 // CADSharp
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
+// Imports an icon.
 IconNamespace::import(path : "4004a1f7980bc0268da6f3e3", version : "52a33f12f70fc943e4eee7a3");
 
 annotation {
@@ -25,6 +27,7 @@ annotation {
 export const offsetAdjacentFaces = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Selection parameters.
         annotation { "Name" : "Faces", "Filter" : EntityType.FACE }
         definition.Faces is Query;
 
@@ -32,6 +35,7 @@ export const offsetAdjacentFaces = defineFeature(function(context is Context, id
         definition.hintEdges is Query;
 
 
+        // Offset parameters.
         annotation { "Name" : "Offset" }
         isLength(definition.Offset, { (inch) : [0, 0.125, 1e5] } as LengthBoundSpec);
 
@@ -41,8 +45,10 @@ export const offsetAdjacentFaces = defineFeature(function(context is Context, id
         cadsharpUrlPredicate(definition);
     }
     {
+        // Finds the faces next to the selection.
         var adjacentFaces = qAdjacent(definition.Faces, AdjacencyType.EDGE, EntityType.FACE);
 
+        // Narrows them to the faces indicated by the hint edges.
         if (!isQueryEmpty(context, definition.hintEdges))
         {
 
@@ -54,6 +60,7 @@ export const offsetAdjacentFaces = defineFeature(function(context is Context, id
             adjacentFaces = qIntersection([adjacentFaces, hintFaces]);
         }
 
+        // Highlights the faces and offsets them.
         debug(context, adjacentFaces, DebugColor.CYAN);
 
         opOffsetFace(context, id + "offsetFace1", {

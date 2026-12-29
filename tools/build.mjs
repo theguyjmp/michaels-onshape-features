@@ -1,7 +1,9 @@
 // Generates README.md, catalog.json, tags/*.md and features/*/README.md from features.json, tools/tags.json and the code.
-// Usage: node tools/build.mjs [--check]   (--check writes nothing and fails if anything is stale or untagged)
+// Usage: node tools/build.mjs [--check]   (--check writes nothing and fails if anything is stale, untagged, undocumented or if code changed)
 import fs from 'node:fs';
 import path from 'node:path';
+import { codeHash, stripComments } from './lib/featurescript.mjs';
+import { styleProblems } from './lib/style.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const check = process.argv.includes('--check');
@@ -11,10 +13,6 @@ const rules = Object.entries(JSON.parse(read('tools/tags.json'))).map(([tag, [ab
 const externals = JSON.parse(read('tools/external-documents.json'));
 const errors = [];
 const LIBRARY = { tag: 'function_library', about: 'Reusable functions with no feature or table of their own' };
-
-// Blank out comments, keeping line numbers and strings.
-const stripComments = s => s.replace(/"(?:\\.|[^"\\])*"|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,
-  m => m[0] === '"' ? m : m.replace(/[^\n]/g, ' '));
 
 const fileByElement = new Map(features.flatMap(f => f.studios.filter(s => s.file).map(s => [s.elementId, s.file])));
 const tabByElement = new Map(features.flatMap(f => [...f.studios, ...f.otherTabs].map(t => [t.elementId, { ...t, feature: f }])));
@@ -33,7 +31,10 @@ function resolveImport(target, feature) {
 
 const catalog = features.map(f => {
   const files = f.studios.filter(s => s.file).map(s => {
-    const code = stripComments(read(s.file));
+    const source = read(s.file);
+    if (codeHash(source) !== s.codeHash) errors.push(`${s.file}: code differs from Onshape`);
+    errors.push(...styleProblems(source).map(p => `${s.file}:${p}`));
+    const code = stripComments(source);
     const lines = code.split('\n');
     const tags = {};
     for (const r of rules) {

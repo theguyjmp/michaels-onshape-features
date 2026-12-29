@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [shape.fs](shape.fs) | 227 | [Shape (Pascoe)](https://cad.onshape.com/documents/dccb6d6af4428b3de8f548f1/w/81059adfaccac737aaa37333/e/e91279e6a86f7856901eeb83) |
+| [shape.fs](shape.fs) | 272 | [Shape (Pascoe)](https://cad.onshape.com/documents/dccb6d6af4428b3de8f548f1/w/81059adfaccac737aaa37333/e/e91279e6a86f7856901eeb83) |
 
 Tags: [array_parameters](../../tags/array_parameters.md) · [editing_logic](../../tags/editing_logic.md) · [extrude](../../tags/extrude.md) · [loft](../../tags/loft.md) · [mate_connectors](../../tags/mate_connectors.md) · [measuring](../../tags/measuring.md) · [part_properties](../../tags/part_properties.md) · [sketches](../../tags/sketches.md)
 

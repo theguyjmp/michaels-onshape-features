@@ -12,7 +12,7 @@ Developer: Michael Pascoe · [Open in Onshape](https://cad.onshape.com/documents
 
 | File | Lines | Tab |
 |---|---|---|
-| [texture.fs](texture.fs) | 3263 | [Texture (Pascoe)](https://cad.onshape.com/documents/46897a2d60ade8dbb04077f3/w/fccbf6b94f25f785112ce57e/e/68452f8ffdcc0b0f041ffe43) |
+| [texture.fs](texture.fs) | 3812 | [Texture (Pascoe)](https://cad.onshape.com/documents/46897a2d60ade8dbb04077f3/w/fccbf6b94f25f785112ce57e/e/68452f8ffdcc0b0f041ffe43) |
 
 Tags: [array_parameters](../../tags/array_parameters.md) · [booleans](../../tags/booleans.md) · [curvature_tangency](../../tags/curvature_tangency.md) · [curves_splines](../../tags/curves_splines.md) · [debug_preview](../../tags/debug_preview.md) · [dialog_buttons](../../tags/dialog_buttons.md) · [driven_arrays](../../tags/driven_arrays.md) · [editing_logic](../../tags/editing_logic.md) · [error_messages](../../tags/error_messages.md) · [imported_data](../../tags/imported_data.md) · [manipulators](../../tags/manipulators.md) · [measuring](../../tags/measuring.md) · [patterns](../../tags/patterns.md) · [raycast_collision](../../tags/raycast_collision.md) · [splitting](../../tags/splitting.md)
 

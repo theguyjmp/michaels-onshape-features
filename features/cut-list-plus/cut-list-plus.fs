@@ -13,8 +13,10 @@ FeatureScript 2105;
 // Copyright (c) 2013-Present Onshape Inc.
 
 
+// Imports an icon.
 icon::import(path : "b186a13804634fd48b71cc10", version : "a1175f0bb01c69e49debddee");
 
+// Imports the standard library and the functions this feature uses.
 import(path : "onshape/std/booleanoperationtype.gen.fs", version : "2105.0");
 import(path : "ab1d8cc4e09503bbdec46636", version : "f3f021b25ab8fedbe129b98d");
 export import(path : "12312312345abcabcabcdeff/b61084c68a86eaf27d3b94ce/532a337c28a6fe5a6eacd744", version : "d227bb793dd0fa2074ee56c6");
@@ -34,6 +36,16 @@ export import(path : "cbeb3dcf671e00785597bd76/144bf6a7fdc989e9e28ce5ea/a75ab01d
 import(path : "488de86c47c8a94e6a0ff7bb/186e2d39342bb5ebf603b970/33da9adb161930c55b053b85", version : "bf5ad707ee5e2e8f117c0d7d");
 
 
+/**
+ * Enum for the unit of the lengths in names and descriptions.
+ *
+ * @value INCH : Inches.
+ * @value FOOT : Feet.
+ * @value MILLIMETER : Millimeters.
+ * @value CENTIMETER : Centimeters.
+ * @value METER : Meters.
+ * @value YARD : Yards.
+ */
 export enum UnitsEnum
 {
     annotation { "Name" : "in" }
@@ -52,8 +64,11 @@ export enum UnitsEnum
 
 
 /**
- * @internal
- * Construct a proper column override by injecting necessary defaults.
+ * Creates a complete column override by adding the default values to a partial one.
+ *
+ * @param override {map} : The column override fields. These replace the defaults.
+ *
+ * @return {map} : The override with isFirst, sameFramesAsPrevious and overrideAllFrames filled in.
  */
 export function cutlistColumnOverride(override is map)
 {
@@ -64,9 +79,7 @@ export function cutlistColumnOverride(override is map)
             }, override);
 }
 
-/**
- * Create a cut list from a set of frame selections.
- */
+// Create a cut list from a set of frame selections.
 annotation {
         "Feature Type Name" : "Cut list+",
         "Icon" : icon::BLOB_DATA,
@@ -77,6 +90,7 @@ annotation {
 export const cutlist = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Frame selection parameters.
         annotation { "Name" : "Select all frames" }
         definition.selectAllFrames is boolean;
 
@@ -96,6 +110,7 @@ export const cutlist = defineFeature(function(context is Context, id is Id, defi
         annotation { "Name" : "Frames to exclude", "Filter" : EntityType.BODY }
         definition.framesToExclude is Query;
 
+        // Assembly imposter parameters.
         annotation { "Name" : "Assembly Imposters" }
         definition.assemblyImposters is boolean;
 
@@ -123,6 +138,7 @@ export const cutlist = defineFeature(function(context is Context, id is Id, defi
             }
         }
 
+        // Part name parameters.
         annotation { "Name" : "Generate part names", "Default" : true }
         definition.generatePartNames is boolean;
 
@@ -159,6 +175,7 @@ export const cutlist = defineFeature(function(context is Context, id is Id, defi
             }
         }
 
+        // Part description parameters.
         annotation { "Name" : "Generate part descriptions", "Default" : true }
         definition.generatePartDescriptions is boolean;
 
@@ -195,6 +212,7 @@ export const cutlist = defineFeature(function(context is Context, id is Id, defi
             }
         }
 
+        // Unit, appearance and rounding parameters.
         annotation { "Name" : "Units", "UIHint" : UIHint.SHOW_LABEL }
         definition.units is UnitsEnum;
 
@@ -219,6 +237,7 @@ export const cutlist = defineFeature(function(context is Context, id is Id, defi
             }
         }
 
+        // Column override parameters.
         annotation {
                     "Name" : "Overrides",
                     "Item name" : "Column Override",
@@ -276,6 +295,7 @@ export const cutlist = defineFeature(function(context is Context, id is Id, defi
             columnOverride.value is string;
         }
 
+        // CADSharp link parameters.
         cadsharpUrlPredicate(definition);
     }
     {
@@ -286,12 +306,22 @@ export const cutlist = defineFeature(function(context is Context, id is Id, defi
             columnOverrides : []
         });
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the cut list for the selected frames, then names, describes and colors the bodies.
+ *
+ * @param definition {map} : The feature definition.
+ */
 function doOneCutlist(context is Context, id is Id, definition is map)
 {
     verify(!isInFeaturePattern(context), ErrorStringEnum.FRAME_CUTLIST_NO_FEATURE_PATTERN);
+    // Collects temporary bodies so they can be deleted at the end.
     var bodiesToDelete = new box([]);
+    // Resolves the frame selection and overrides.
     definition = modifyFramesSelection(context, definition);
     definition = adjustFramesAndOverrides(context, definition);
+    // Builds the table and the composite part that carries it.
     const rows = getRows(context, id, definition, bodiesToDelete);
     const columns = getColumns(context, definition, rows);
     const compositeBody = createOpenComposite(context, id, definition.frames, { "rows" : rows, "columns" : columns }, definition.closedComposite);
@@ -300,6 +330,7 @@ function doOneCutlist(context is Context, id is Id, definition is map)
     // Pascoe
     if (definition.generatePartNames || definition.generatePartDescriptions || definition.colorParts)
     {
+        // Sets up the running total length, delimiters and composite text.
         var totalLength = 0 * inch;
         var d = isUndefinedOrEmptyString(definition.nDelimiter) ? " " : definition.nDelimiter;
         var compositeName;
@@ -307,6 +338,7 @@ function doOneCutlist(context is Context, id is Id, definition is map)
         var dd = isUndefinedOrEmptyString(definition.dDelimiter) ? " " : definition.dDelimiter;
         var compositeDescription;
 
+        // Gets the chosen unit and its abbreviation.
         var unitMultiplyer = switch (definition.units) {
                 (UnitsEnum.INCH) : inch,
                 (UnitsEnum.METER) : meter,
@@ -325,6 +357,7 @@ function doOneCutlist(context is Context, id is Id, definition is map)
                 (UnitsEnum.YARD) : "yd",
             };
 
+        // Loops through each row to build the name and description of its parts.
         for (var i = 0; i < size(rows); i += 1)
         {
             const row = rows[i];
@@ -336,6 +369,7 @@ function doOneCutlist(context is Context, id is Id, definition is map)
             const length = roundToPrecision(row.columnIdToCell.Length.value * meter / unitMultiplyer, 3)->toString() ~ unitString;
             totalLength += row.columnIdToCell.Length * row.columnIdToCell.Qty;
 
+            // Formats the angles. Rows without an angle keep the placeholder text.
             var angle1 = "A1Undefined";
             var angle2 = "A2Undefined";
 
@@ -349,6 +383,7 @@ function doOneCutlist(context is Context, id is Id, definition is map)
                 angle2 = roundToPrecision((row.columnIdToCell["Angle 2"].value * radian / degree), 2)->toString() ~ "°";
             }
 
+            // Builds the part name from the selected fields.
             var name = "";
             var nameForComposite = "";
             if (definition.nItemNo)
@@ -368,6 +403,7 @@ function doOneCutlist(context is Context, id is Id, definition is map)
             nameForComposite = addToString(nameForComposite, description, d, definition.nDescription);
             compositeName = nameForComposite;
 
+            // Builds the part description from the selected fields.
             var desc = "";
             var descForComposite = "";
             if (definition.dItemNo)
@@ -390,6 +426,7 @@ function doOneCutlist(context is Context, id is Id, definition is map)
 
 
 
+            // Applies the name, description and color to the parts of the row.
             if (!definition.closedComposite)
             {
 
@@ -422,11 +459,13 @@ function doOneCutlist(context is Context, id is Id, definition is map)
             }
         }
 
+        // Appends the total length to the composite name and description.
         if (definition.nLength)
             compositeName ~= d ~ roundToPrecision(totalLength.value * meter / unitMultiplyer, 3)->toString() ~ unitString;
         if (definition.dLength)
             compositeDescription ~= d ~ roundToPrecision(totalLength.value * meter / unitMultiplyer, 3)->toString() ~ unitString;
 
+        // Applies the name, description and color to the composite part.
         if (definition.generatePartNames)
         {
             setProperty(context, {
@@ -456,6 +495,18 @@ function doOneCutlist(context is Context, id is Id, definition is map)
     }
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Appends a value and its delimiter to a string when the field is turned on.
+ *
+ * @param s {string} : The string to append to.
+ * @param toAdd {string} : The value to add. "Undefined" is used when empty.
+ * @param delimiter {string} : Placed before the value when the string is not empty.
+ * @param activate {boolean} : False leaves the string unchanged.
+ *
+ * @return {string} : The resulting string.
+ */
 function addToString(s, toAdd, delimiter is string, activate is boolean)
 {
     if (activate)
@@ -468,10 +519,21 @@ function addToString(s, toAdd, delimiter is string, activate is boolean)
 }
 
 
-// ========== Adjust inputs ==========
+// Adjust inputs {
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Resolves the frames to include: all frames or the selection, plus the solid bodies of selected features,
+ * minus the excluded bodies.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {map} : The definition with frames updated.
+ */
 function modifyFramesSelection(context is Context, definition is map) returns map
 {
-    // Expand and decompose base frames selection.
+    // Expands and decomposes the base frames selection.
     if (definition.selectAllFrames)
     {
         // Filter carefully to get only the composite body of closed composite frame segments.
@@ -493,17 +555,35 @@ function modifyFramesSelection(context is Context, definition is map) returns ma
     return definition;
 }
 
-// NB: Returns the aggregate length as ValueWithUnits or undefined if any segment has an uncalculatable length (eg spline sweep path with no swept edges)
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the total length and end angles of a closed composite frame.
+ * The length is undefined if any segment has an uncalculatable length (eg spline sweep path with no swept edges).
+ *
+ * @param topLevelId {Id} : The feature id.
+ * @param createCurveId {function} : Returns a new id on each call.
+ * @param frame {query} : The closed composite frame.
+ * @param bodiesToDelete {box} : Collects temporary bodies to delete later.
+ * @param definition {map} : The feature definition.
+ *
+ * @return {{
+ *              @field length {ValueWithUnits} : The sum of the segment lengths, or undefined.
+ *              @field angle1 {ValueWithUnits} : The angle at the starting terminus, or undefined.
+ *              @field angle2 {ValueWithUnits} : The angle at the ending terminus, or undefined.
+ * }}
+ */
 function getClosedCompositeFrameLengthAndAngles(context is Context, topLevelId is Id, createCurveId is function, frame is Query, bodiesToDelete is box, definition) returns map
 {
     const frameSegments = qContainedInCompositeParts(frame);
     var aggregateLength = 0 * meter;
     var startAngle = undefined;
     var endAngle = undefined;
+    // Loops through each segment, adding lengths and keeping the angles at the two ends.
     for (var segment in evaluateQuery(context, frameSegments))
     {
         var lengthAndAngle = getCutlistLengthAndAngles(context, topLevelId, createCurveId(), segment, bodiesToDelete, definition);
-        // if any length is undefined, aggregate length is undefined
+        // If any length is undefined, the aggregate length is undefined.
         aggregateLength = (aggregateLength == undefined || lengthAndAngle.length == undefined)
             ? undefined
             : aggregateLength + lengthAndAngle.length;
@@ -527,14 +607,30 @@ function getClosedCompositeFrameLengthAndAngles(context is Context, topLevelId i
         };
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Checks whether a column override reuses the frames of the override before it.
+ *
+ * @param overrideIndex {number} : The array index of the override.
+ * @param override {map} : The column override.
+ */
 predicate columnOverrideIsSameFramesAsPrevious(overrideIndex is number, override is map)
 {
     overrideIndex != 0; // First selection cannot be same as previous.
     override.sameFramesAsPrevious == true;
 }
 
-// Update definition.frames and each columnOverrides[i].overrideFrames to reflect the exact frames in question, so that
-// downstream code does not need understand all the parameters in question.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Updates definition.frames and each columnOverrides[i].overrideFrames to reflect the exact frames in question,
+ * so that downstream code does not need to understand all the parameters in question.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {map} : The updated definition.
+ */
 function adjustFramesAndOverrides(context is Context, definition is map)
 {
     definition.frames = decomposeNonCutlistCompositesOrderDependent(context, definition.frames);
@@ -570,6 +666,15 @@ function adjustFramesAndOverrides(context is Context, definition is map)
     return definition;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Replaces composites that are not cut lists or closed frame segments with their parts, keeping selection order.
+ *
+ * @param frames {query} : The selected frames.
+ *
+ * @return {query} : The decomposed frames.
+ */
 function decomposeNonCutlistCompositesOrderDependent(context is Context, frames is Query) returns Query
 {
     // For loop is needed rather than set math so that we can maintain the order of the selections while decomposing
@@ -599,7 +704,16 @@ function decomposeNonCutlistCompositesOrderDependent(context is Context, frames 
     return qUnion(framesToUse);
 }
 
-// Same as the above function, but can be accomplished without a for loop if we do not care about the evaluation order.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Replaces composites that are not cut lists with their parts.
+ * The same as the order dependent version, but without a for loop, as evaluation order does not matter here.
+ *
+ * @param frames {query} : The selected frames.
+ *
+ * @return {query} : The decomposed frames.
+ */
 function decomposeNonCutlistCompositesOrderIndependent(frames is Query) returns Query
 {
     const composites = qBodyType(frames, BodyType.COMPOSITE);
@@ -610,25 +724,47 @@ function decomposeNonCutlistCompositesOrderIndependent(frames is Query) returns 
             ]);
 }
 
-// ========== Gather rows ==========
+// Adjust inputs }
 
+// Gather rows {
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the table rows of the cut list.
+ *
+ * @param topLevelId {Id} : The feature id.
+ * @param definition {map} : The feature definition.
+ * @param bodiesToDelete {box} : Collects temporary bodies to delete later.
+ *
+ * @return {array} : Array of table rows.
+ */
 function getRows(context is Context, topLevelId is Id, definition is map, bodiesToDelete is box)
 {
     const frameToRowInfo = buildUngroupedRows(context, definition);
     return groupRows(context, topLevelId, definition, frameToRowInfo, bodiesToDelete);
 }
 
-// Returns a map from individual frames to their row info.  Incorporates information from both the attributes attached
-// to frames, and the column overrides present in the feature.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a map from individual frames to their row info.
+ * Incorporates information from both the attributes attached to frames, and the column overrides present in the feature.
+ *
+ * @param definition {map} : The feature definition.
+ *
+ * @return {map} : Each frame query maps to its index, a groupable flag and its cell data.
+ */
 function buildUngroupedRows(context is Context, definition is map) returns map
 {
     var frameToRowInfo = {};
+    // Creates one row info entry.
     const makeRowInfo = function(index is number, groupable is boolean, data is map)
         {
             return { "index" : index, "groupable" : groupable, "data" : data };
         };
 
-    // == From attribute only ==
+    // From attribute only.
     for (var index, frame in evaluateQuery(context, definition.frames))
     {
         const frameProfileAttribute = try silent(getFrameProfileAttribute(context, frame));
@@ -650,7 +786,7 @@ function buildUngroupedRows(context is Context, definition is map) returns map
         frameToRowInfo[frame] = makeRowInfo(index, true, {});
     }
 
-    // == Incorporate overrides ==
+    // Incorporate overrides.
     for (var index, override in definition.columnOverrides)
     {
         const faultyColumn = { "faultyParameters" : [faultyArrayParameterId("columnOverrides", index, "column")] };
@@ -670,11 +806,22 @@ function buildUngroupedRows(context is Context, definition is map) returns map
     return frameToRowInfo;
 }
 
-// frameToRowInfo comes from `buildUngroupedRows`
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Groups frames with matching row data and geometry and turns each group into a table row.
+ *
+ * @param topLevelId {Id} : The feature id.
+ * @param definition {map} : The feature definition.
+ * @param frameToRowInfo {map} : The result of buildUngroupedRows.
+ * @param bodiesToDelete {box} : Collects temporary bodies to delete later.
+ *
+ * @return {array} : Array of table rows.
+ */
 function groupRows(context is Context, topLevelId is Id, definition is map, frameToRowInfo is map, bodiesToDelete is box) returns array
 {
-    // == Create candidate groups ==
-    // reverse the map to pre-group by similar row data.
+    // Create candidate groups.
+    // Reverses the map to pre-group by similar row data.
     var ungroupables = [];
     var groupableRowDataToFrames = {};
     for (var frame, rowInfo in frameToRowInfo)
@@ -692,11 +839,11 @@ function groupRows(context is Context, topLevelId is Id, definition is map, fram
         groupableRowDataToFrames[rowInfo.data] = append(groupableRowDataToFrames[rowInfo.data], frame);
     }
 
-    // == Determine group membership and sort ==
+    // Determine group membership and sort.
     const unorderedGroups = finalizeGroupMembership(context, topLevelId, ungroupables, values(groupableRowDataToFrames), bodiesToDelete);
     const orderedGroups = sortGroups(frameToRowInfo, unorderedGroups);
 
-    // == Transform into table rows ==
+    // Transform into table rows.
     var tableRows = [];
     const createCurveId = getUnstableIncrementingId(topLevelId + "lengthAndAngle");
 
@@ -706,7 +853,7 @@ function groupRows(context is Context, topLevelId is Id, definition is map, fram
 
         var rowData = frameToRowInfo[group[0]].data; // Safe to use 0 because we partitioned groups by matching row data.
 
-        // = Add additional row data
+        // Adds the additional row data.
         const rowIndex = index + 1;
 
         rowData[CUTLIST_ITEM] = (index + 1);
@@ -735,6 +882,7 @@ function groupRows(context is Context, topLevelId is Id, definition is map, fram
         }
 
         // = Create row with entities from group
+        // Creates a row whose entities are the bodies, edges and faces of the group.
         const allBodies = qUnion(group);
         const edgesAndFaces = qUnion([allBodies, qOwnedByBody(allBodies, EntityType.EDGE), qOwnedByBody(allBodies, EntityType.FACE)]);
         tableRows = append(tableRows, tableRow(rowData, edgesAndFaces));
@@ -742,6 +890,18 @@ function groupRows(context is Context, topLevelId is Id, definition is map, fram
     return tableRows;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Splits the candidate groups by geometry and gives each ungroupable frame its own group.
+ *
+ * @param topLevelId {Id} : The feature id.
+ * @param ungroupables {array} : Array of frame queries that are never grouped.
+ * @param candidateGroups {array} : Arrays of frame queries with matching row data.
+ * @param bodiesToDelete {box} : Collects temporary bodies to delete later.
+ *
+ * @return {array} : Array of groups, each an array of frame queries.
+ */
 function finalizeGroupMembership(context is Context, topLevelId is Id, ungroupables is array, candidateGroups is array, bodiesToDelete is box) returns array
 {
     var groups = [];
@@ -766,6 +926,17 @@ function finalizeGroupMembership(context is Context, topLevelId is Id, ungroupab
     return groups;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Swaps each closed composite frame in a list for a temporary single body.
+ *
+ * @param createId {function} : Returns an id for a frame.
+ * @param frames {array} : Array of frame queries.
+ * @param bodiesToDelete {box} : Collects temporary bodies to delete later.
+ *
+ * @return {array} : Array of frame queries in the same order.
+ */
 function replaceCompositeSegmentsWithBooleanBodies(context is Context, createId is function, frames is array, bodiesToDelete is box) returns array
 {
     var modifiedFrames = [];
@@ -780,17 +951,27 @@ function replaceCompositeSegmentsWithBooleanBodies(context is Context, createId 
     return modifiedFrames;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates a temporary single body from a copy of the segments of a closed composite frame.
+ *
+ * @param tempId {Id} : The id for the temporary operations.
+ * @param frame {query} : The closed composite frame.
+ * @param bodiesToDelete {box} : Receives the new body.
+ *
+ * @return {query} : The unioned body.
+ */
 function createClosedCompositeFrameTemporaryBody(context is Context, tempId is Id, frame is Query, bodiesToDelete is box)
 {
-    // Create a copy
-    // this creates a copy of the composite body and the constituent bodies.
+    // Creates a copy of the composite body and the constituent bodies.
     const patternId = tempId + "pattern";
     opPattern(context, patternId, {
                 "entities" : frame,
                 "transforms" : [identityTransform()],
                 "instanceNames" : ["copy"]
             });
-    // opDeleteBodies dissolves composite bodies but it deletes consituent bodies, so first filter.
+    // opDeleteBodies dissolves composite bodies but it deletes constituent bodies, so first filters.
     const dissolveId = tempId + "dissolve";
     const compositeCopy = qCreatedBy(patternId, EntityType.BODY)->qCompositePartTypeFilter(CompositePartType.CLOSED);
     const segmentCopy = qUnion(evaluateQuery(context, qContainedInCompositeParts(compositeCopy)));
@@ -814,7 +995,18 @@ function createClosedCompositeFrameTemporaryBody(context is Context, tempId is I
 }
 
 
-// Returns an array of arrays where each entry is an array of parts that are geometrically matched to each other.
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns an array of arrays where each entry is an array of parts that are geometrically matched to each other.
+ *
+ * @param topLevelId {Id} : The feature id.
+ * @param booleanIdGenerator {function} : Returns ids for temporary bodies.
+ * @param frames {array} : Array of frame queries.
+ * @param bodiesToDelete {box} : Collects temporary bodies to delete later.
+ *
+ * @return {array} : Array of groups.
+ */
 function groupFramesByGeometry(context is Context, topLevelId is Id, booleanIdGenerator is function, frames is array, bodiesToDelete is box) returns array
 {
     // BEL-206510: Adding multiple composites to replace with composites caused id duplication errors.
@@ -822,8 +1014,10 @@ function groupFramesByGeometry(context is Context, topLevelId is Id, booleanIdGe
         ? booleanIdGenerator
         : getDisambiguatedIncrementingId(context, topLevelId + "tempBooleanBody");
 
+    // Clusters the bodies, using single bodies in place of closed composites.
     const substitutedFrames = replaceCompositeSegmentsWithBooleanBodies(context, createIdFn, frames, bodiesToDelete);
     const clusters = clusterBodies(context, { "bodies" : qUnion(substitutedFrames), "relativeTolerance" : 0.01 });
+    // Maps each cluster of indices back to the original frames.
     var groups = [];
     for (var cluster in clusters)
     {
@@ -836,8 +1030,19 @@ function groupFramesByGeometry(context is Context, topLevelId is Id, booleanIdGe
     return groups;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Sorts the groups by the earliest selection index of their frames.
+ *
+ * @param frameToRowInfo {map} : The result of buildUngroupedRows.
+ * @param unorderedGroups {array} : Array of groups of frame queries.
+ *
+ * @return {array} : The sorted groups.
+ */
 function sortGroups(frameToRowInfo is map, unorderedGroups is array) returns array
 {
+    // Finds the smallest selection index in each group.
     var groupsWithIndexInfo = mapArray(unorderedGroups, function(group)
     {
         var smallestIndex = inf;
@@ -849,6 +1054,7 @@ function sortGroups(frameToRowInfo is map, unorderedGroups is array) returns arr
         return { "group" : group, "smallestIndex" : smallestIndex };
     });
 
+    // Sorts the groups by that index.
     const orderedGroupsWithIndexInfo = sort(groupsWithIndexInfo, function(groupA, groupB)
         {
             return groupA.smallestIndex - groupB.smallestIndex;
@@ -861,6 +1067,14 @@ function sortGroups(frameToRowInfo is map, unorderedGroups is array) returns arr
         });
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Deletes the temporary bodies, if there are any.
+ *
+ * @param cleanupId {Id} : The id for the delete operation.
+ * @param bodiesToDelete {box} : Holds an array of body queries.
+ */
 function cleanUpBodies(context is Context, cleanupId is Id, bodiesToDelete is box)
 {
     if (bodiesToDelete[] != [])
@@ -871,8 +1085,20 @@ function cleanUpBodies(context is Context, cleanupId is Id, bodiesToDelete is bo
     }
 }
 
-// ========== Gather columns ==========
+// Gather rows }
 
+// Gather columns {
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns the table columns for the cells used by the rows, in display order.
+ *
+ * @param definition {map} : The feature definition.
+ * @param rows {array} : Array of table rows.
+ *
+ * @return {array} : Array of table column definitions.
+ */
 function getColumns(context is Context, definition is map, rows is array) returns array
 {
     // Item, Qty, Standard, and Description should come at the beginning of the table, if present.
@@ -889,6 +1115,7 @@ function getColumns(context is Context, definition is map, rows is array) return
         (CUTLIST_ANGLE_1) : { "index" : 1, "seen" : false },
         (CUTLIST_ANGLE_2) : { "index" : 2, "seen" : false }
     };
+    // Records which columns appear in any row.
     var midColumnSet = {};
     for (var row in rows)
     {
@@ -934,20 +1161,36 @@ function getColumns(context is Context, definition is map, rows is array) return
         };
 
     var columns = getSeenColumnNamesInOrder(startColumns);
-    // midColumns are ordered in map iteration order
+    // Adds the middle columns in map iteration order.
     for (var midColumnName, _ in midColumnSet)
     {
         columns = append(columns, midColumnName);
     }
     columns = concatenateArrays([columns, getSeenColumnNamesInOrder(endColumns)]);
 
+    // Creates a column definition for each name.
     return mapArray(columns, function(column)
         {
             return tableColumnDefinition(column, column);
         });
 }
 
-// ========== Finalize ===========
+// Gather columns }
+
+// Finalize {
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Creates the composite part that contains the frames and attaches the cut list table to it.
+ *
+ * @param compositePartId {Id} : The id of the composite part operation.
+ * @param frames {query} : The frames to include.
+ * @param tableData {map} : The columns and rows of the table.
+ * @param closed {boolean} : True makes the composite closed.
+ *
+ * @return {query} : The bodies created by the composite part operation.
+ */
 function createOpenComposite(context is Context, compositePartId is Id, frames is Query, tableData is map, closed is boolean) returns Query
 {
     // Create open composite containing the frames.
@@ -961,9 +1204,21 @@ function createOpenComposite(context is Context, compositePartId is Id, frames i
     return bodyQuery;
 }
 
-// ========== Editing logic =========
+// Finalize }
 
-/** internal */
+// Editing logic {
+
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Marks the first column override and runs the CADSharp URL editing logic.
+ *
+ * @param oldDefinition {map} : The definition before the change.
+ * @param definition {map} : The new definition.
+ * @param isCreating {boolean} : True while the feature is being created.
+ *
+ * @return {map} : The updated definition.
+ */
 export function cutlistEditLogic(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean) returns map
 {
     for (var i, _ in definition.columnOverrides)
@@ -976,3 +1231,5 @@ export function cutlistEditLogic(context is Context, id is Id, oldDefinition is 
 
     return definition;
 }
+
+// Editing logic }

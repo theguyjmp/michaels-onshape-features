@@ -13,6 +13,7 @@ FeatureScript 2599;
 import(path : "onshape/std/common.fs", version : "2599.0");
 
 // CADSharp
+// Imports the CADSharp logo and documentation link functions.
 export import(path : "cbeb3dcf671e00785597bd76/409d65a3744fe434f32bdffc/a75ab01def146a42f55baa7f", version : "381046010d5aea697e433948");
 
 // Custom library function by Alex Kempen.
@@ -21,6 +22,7 @@ import(path : "4c21d0c3c89c0a81aadfdac6/636ff98c3710f0d81fcecbf8/3732a1478a38cc5
 // //Table
 // import(path : "onshape/std/table.fs", version : "1378.0");
 
+// Imports the feature icon.
 icon::import(path : "b2cc0d522c6fa22ed4a4447f", version : "f3212841fad8ee55899307ba");
 
 // Aligned bounding box.
@@ -32,9 +34,17 @@ import(path : "c7c08274a0d273b9a5f5b47d/d2eda0957a9bebd31afb9143/be9004406b5841b
 // Decimal to fraction.
 import(path : "c7c08274a0d273b9a5f5b47d/44d8b2e8b7276dd13435be44/0f412781b1b19b04fbb0b9aa", version : "46678579b063767d508a96a7");
 
+// Names of the variables that pass data from the feature to the table.
 const tableDataVariableName = "MeasureCutListData";
 const tableDataColumnVariableName = "MeasureCutListColumnData";
 
+/**
+ * Enum for the table column a measured side is mapped to.
+ *
+ * @value COLUMN3 : Column 3.
+ * @value COLUMN4 : Column 4.
+ * @value COLUMN5 : Column 5.
+ */
 export enum MapLengths
 {
     annotation { "Name" : "Column 3" }
@@ -45,7 +55,17 @@ export enum MapLengths
     COLUMN5,
 }
 
-/** Unit and label used when sizes are written into part names and descriptions. */
+/**
+ * Enum for the unit and label used when sizes are written into part names and descriptions.
+ *
+ * @value INCH : Inches, labelled in.
+ * @value INCH_MARK : Inches, labelled with a double quote mark.
+ * @value FOOT : Feet, labelled ft.
+ * @value FOOT_MARK : Feet, labelled with a single quote mark.
+ * @value MILLIMETER : Millimeters.
+ * @value CENTIMETER : Centimeters.
+ * @value METER : Meters.
+ */
 export enum SizeUnits
 {
     annotation { "Name" : "Inches (in)" }
@@ -64,7 +84,7 @@ export enum SizeUnits
     METER
 }
 
-/** Per unit choice: the length unit, its suffix, and whether fractional inches apply (inch choices only). */
+// Per unit choice: the length unit, its suffix, and whether fractional inches apply (inch choices only).
 const SIZE_UNIT_FORMAT = {
         SizeUnits.INCH : { "unit" : inch, "suffix" : " in", "fractions" : true },
         SizeUnits.INCH_MARK : { "unit" : inch, "suffix" : "\"", "fractions" : true },
@@ -75,7 +95,7 @@ const SIZE_UNIT_FORMAT = {
         SizeUnits.METER : { "unit" : meter, "suffix" : " m", "fractions" : false }
     };
 
-/** Measure the distance between two sets of entities and set the result to a variable */
+// Measures each cut list item and stores the rows for the custom table.
 annotation { "Feature Type Name" : "Measure cut list",
         "UIHint" : "NO_PREVIEW_PROVIDED",
         "Icon" : icon::BLOB_DATA,
@@ -85,6 +105,7 @@ annotation { "Feature Type Name" : "Measure cut list",
 export const measureList = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
+        // Settings parameters.
         annotation { "Group Name" : "Settings", "Collapsed By Default" : true }
         {
             annotation { "Name" : "Table name", "Default" : "Measure cut list" }
@@ -188,6 +209,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             // }
         }
 
+        // Cut list item parameters.
         annotation {
                     "Name" : "Measure cut list",
                     "Driven query" : "entities",
@@ -200,7 +222,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             annotation { "Name" : "Method", "UIHint" : "HORIZONTAL_ENUM" }
             group.method is Method;
 
-            annotation { "Name" : "Item group name", "Default" : "Loading...", "UIHint" : UIHint.ALWAYS_HIDDEN } // Hidden name to combign itemName and prefix.
+            annotation { "Name" : "Item group name", "Default" : "Loading...", "UIHint" : UIHint.ALWAYS_HIDDEN } // Hidden name that combines itemName and prefix.
             group.name is string;
 
             annotation { "Name" : "Item material", "Default" : "----", "UIHint" : UIHint.ALWAYS_HIDDEN }
@@ -233,6 +255,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             // annotation { "Name" : "Use previous values" }
             // group.usePreviousValues is boolean;
 
+            // Automatic measurement takes a single face or solid body.
             if (group.method == Method.AUTO)
             {
                 annotation { "Name" : "Entities", "Filter" : (EntityType.FACE || EntityType.BODY) && BodyType.SOLID, "MaxNumberOfPicks" : 1 }
@@ -240,10 +263,10 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             }
             else if (group.method == Method.MEASURE)
             {
-                //_______________________________________________________________________
                 annotation { "Name" : "lengthInputReturned", "UIHint" : UIHint.ALWAYS_HIDDEN }
                 group.lengthInputReturned is boolean;
 
+                // Length, width and thickness each take picked entities or a typed value.
                 if (group.lengthInputReturned == false)
                 {
                     annotation { "Name" : "Length", "Filter" : EntityType.FACE || EntityType.EDGE || EntityType.VERTEX, "MaxNumberOfPicks" : 2 }
@@ -259,9 +282,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                 annotation { "Name" : "Measure", "UIHint" : UIHint.OPPOSITE_DIRECTION }
                 group.lengthInputMethod is boolean;
 
-                //_______________________________________________________________________
 
-                //_______________________________________________________________________
                 annotation { "Name" : "widthInputReturned", "UIHint" : UIHint.ALWAYS_HIDDEN }
                 group.widthInputReturned is boolean;
 
@@ -279,9 +300,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
 
                 annotation { "Name" : "Measure", "UIHint" : UIHint.OPPOSITE_DIRECTION }
                 group.widthInputMethod is boolean;
-                //_______________________________________________________________________
 
-                //_______________________________________________________________________
                 annotation { "Name" : "thicknessInputReturned", "UIHint" : UIHint.ALWAYS_HIDDEN }
                 group.thicknessInputReturned is boolean;
 
@@ -299,19 +318,21 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
 
                 annotation { "Name" : "Measure", "UIHint" : UIHint.OPPOSITE_DIRECTION }
                 group.thicknessInputMethod is boolean;
-                //_______________________________________________________________________
             }
         }
 
+        // CADSharp link parameters.
         cadsharpUrlPredicate(definition);
     }
     {
+        // Rows of the table, keyed by row ID.
         var groups = {};
         var g = -1;
         var aBoxResults = undefined;
         var allParts = qNothing();
         var toDelete = qNothing();
 
+        // Collects the part of every item, using the flat pattern copy for sheet metal.
         for (var i = 0; i < size(definition.groups); i += 1)
         {
             const evParts = evaluateQuery(context, definition.groups[i].entities);
@@ -351,11 +372,13 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             allParts = qUnion([allParts, parts]);
         }
 
+        // Groups identical bodies so that quantities can be counted.
         var matchingBodies = qMatchingBodies(context, {
                 "entities" : allParts,
                 "tolerance" : .01
             });
 
+        // Loops through each item to measure it and add its row.
         for (var group in definition.groups)
         {
             g = g + 1;
@@ -403,6 +426,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                     }
                 }
 
+                // Picking a face limits the bounding box to rotation about that face.
                 var rotationType = Rotation.ROTATE_ALL;
 
                 if (size(qEntityFilter(definition.groups[g].entities, EntityType.FACE)) != 0)
@@ -410,6 +434,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                     rotationType = Rotation.ROTATE_Z;
                 }
 
+                // Creates an aligned bounding box to measure the part.
                 aBoxResults = AlignedBoundingBoxFunction(context, id + g, {
                             "xyzOnly" : !definition.createBoundingBox,
                             "inputMethod" : InputMethod.ENTIRE_PART,
@@ -429,6 +454,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             }
 
 
+            // Collects the values of this row in a fixed order.
             var valueArray = [];
             // valueArray[0]  length
             // valueArray[1]  width
@@ -503,11 +529,9 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                                 entity1 = plane1;
                             }
 
-                            //__________________________________________________________________________________________________________________________
 
                             // Reference measure multiple by Jason G, Thanks Jason!
                             // https://cad.onshape.com/documents/ae5a7898d688af24f3831820/v/944bb5d5b4dcf1591689be91/e/d41b87348a35784df8a45f08
-                            //__________________________________________________________________________________________________________________________
                             measure = evDistance(context, {
                                         "side0" : entity0,
                                         "side1" : entity1
@@ -647,6 +671,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             }
 
             // Check for duplicate sizes.
+            // Set when an existing row has the same size.
             var matchKey;
 
             for (var m, value in groups)
@@ -703,6 +728,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
             }
         }
 
+        // Loops through the rows to order, format and apply their values.
         var count = 0;
         for (var group in groups)
         {
@@ -762,7 +788,6 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                 setVariable(context, definition.prefixName ~ "_" ~ groupName ~ count ~ "_" ~ definition.column5, thisArray[2]);
             }
 
-            // ---------------------------------------------------------------------------------------------------------
 
             // Round to precision.
             groups[group.key][0] = round(thisArray[0], definition.roundPrecision);
@@ -778,10 +803,12 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                 groups[group.key][2] = decimalToFractionalInches(thisArray[2], definition.roundPrecision) ~ sizeFormat.suffix;
             }
 
+            // Builds the size text used in part names and descriptions.
             const sizeText = "(" ~ sizeToText(groups[group.key][0], definition.sizeUnits) ~ " X "
                 ~ sizeToText(groups[group.key][1], definition.sizeUnits) ~ " X "
                 ~ sizeToText(groups[group.key][2], definition.sizeUnits) ~ ")";
 
+            // Names the parts after the prefix, item name and size.
             if (definition.setPartNames)
             {
                 setProperty(context, {
@@ -791,6 +818,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
                         });
             }
 
+            // Writes the size, or the row ID, to the part descriptions.
             if (definition.setPartDescriptionsToSize)
             {
                 setProperty(context, {
@@ -820,6 +848,7 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
         valueArray2 = append(valueArray2, definition.column4);
         valueArray2 = append(valueArray2, definition.column5);
 
+        // Appends the column names of this cut list.
         const columnDataArray = getVariable(context, tableDataColumnVariableName, []);
         setVariable(context, tableDataColumnVariableName, append(columnDataArray, valueArray2));
 
@@ -828,6 +857,12 @@ export const measureList = defineFeature(function(context is Context, id is Id, 
         setVariable(context, tableDataVariableName, append(dataArray, groups));
     });
 
+/**
+ * Enum for the measurement method of a cut list item.
+ *
+ * @value AUTO : Measure with a bounding box.
+ * @value MEASURE : Measure picked entities or typed values.
+ */
 export enum Method // Required to create a horizontal tab menu.
 {
     annotation { "Name" : "Auto" }
@@ -836,6 +871,12 @@ export enum Method // Required to create a horizontal tab menu.
     MEASURE,
 }
 
+/**
+ * Enum with measure and manual choices for a horizontal tab menu.
+ *
+ * @value MEASURE : Measure.
+ * @value MANUAL : Manual.
+ */
 export enum Method2 // Required to create a horizontal tab menu.
 {
     annotation { "Name" : "Measure" }
@@ -845,12 +886,19 @@ export enum Method2 // Required to create a horizontal tab menu.
     MANUAL,
 }
 
-//__________________________________________________________________________________________________________________________
 
 // Table code coppied from Neil Cooke's beam feature. Thank you Neil!
 // https://cad.onshape.com/documents/e15c2c668d138f01242d0c80/w/0664d65a957c7bfba7cfbddd/e/2d5660fc1012df9598f00251
-//__________________________________________________________________________________________________________________________
 
+/**
+ * Enum for the table column used for sorting.
+ *
+ * @value id : Id, column 1.
+ * @value quantity : Quantity, column 2.
+ * @value length : X, column 3.
+ * @value width : Y, column 4.
+ * @value thickness : Z, column 5.
+ */
 export enum SORT_COLUMNS
 {
     annotation { "Name" : "Id / Column 1" }
@@ -865,6 +913,12 @@ export enum SORT_COLUMNS
     thickness
 }
 
+/**
+ * Enum for the table sort direction.
+ *
+ * @value ascending : Ascending.
+ * @value descending : Descending.
+ */
 export enum SORT_ORDER
 {
     annotation { "Name" : "Ascending" }
@@ -877,6 +931,7 @@ annotation { "Table Type Name" : "Measure cut list", "Icon" : icon::BLOB_DATA }
 export const cutListTable = defineTable(function(context is Context, definition is map) returns TableArray
     precondition
     {
+        // Sorting parameters.
         annotation { "Name" : "Sort by", "UIHint" : "SHOW_LABEL" }
         definition.sortBy is SORT_COLUMNS;
 
@@ -884,14 +939,15 @@ export const cutListTable = defineTable(function(context is Context, definition 
         definition.sortOrder is SORT_ORDER;
     }
     {
+        // Reads the data stored by every measure cut list feature.
         const dataArray = getVariable(context, tableDataVariableName);
         const columnDataArray = getVariable(context, tableDataColumnVariableName);
         var myTableArray = [];
 
 
+        // Builds one table for each feature.
         for (var i = 0; i < size(dataArray); i += 1)
         {
-            //_________________________________________________________________
             // Gets the measured variables from the feature.
             var variableList = dataArray[i];
             var columnId = columnDataArray[i];
@@ -949,10 +1005,9 @@ export const cutListTable = defineTable(function(context is Context, definition 
 
             // Returns the table
             // return table("Measurements", columns, rows);
-            //_________________________________________________________________
 
 
-
+            // Sorts the rows by the chosen column and direction.
             const order = definition.sortOrder == SORT_ORDER.ascending ? 1 : -1;
 
             rows = sort(rows, function(row1, row2)
@@ -966,7 +1021,16 @@ export const cutListTable = defineTable(function(context is Context, definition 
         return tableArray(myTableArray);
     });
 
-/** A table size as text: fractional sizes are already text, lengths become a decimal in the chosen unit. */
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Returns a table size as text. Fractional sizes are already text, lengths become a decimal in the chosen unit.
+ *
+ * @param value {length} : Length, or text that is already formatted.
+ * @param units {SizeUnits} : Unit and label to write the size in.
+ *
+ * @return {string} : The size with its unit suffix.
+ */
 function sizeToText(value, units is SizeUnits) returns string
 {
     if (value is string)
@@ -975,6 +1039,16 @@ function sizeToText(value, units is SizeUnits) returns string
     return toString(roundToPrecision(value / format.unit, 4)) ~ format.suffix;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Compares two table cell values for sorting.
+ *
+ * @param row1 {map} : First cell value, which can be a number, length, string or cell error.
+ * @param row2 {map} : Second cell value, of the same kind.
+ *
+ * @return {number} : Negative when row1 sorts first, positive when row2 does, zero when equal. Lengths give a length.
+ */
 function sortRows(row1, row2)
 {
     if (row1 is TableCellError)
@@ -1001,10 +1075,24 @@ function sortRows(row1, row2)
     return 1;
 }
 
+/**
+ * INTENDED FOR INTERNAL USE ONLY
+ *
+ * Editing logic that fills item names and materials from the picked parts and syncs the measure toggles.
+ *
+ * @param oldDefinition {map} : Definition before the change.
+ * @param definition {map} : Definition after the change.
+ * @param isCreating {boolean} : Whether the feature is being created.
+ * @param specifiedParameters {map} : Parameters the user has set.
+ *
+ * @return {map} : The updated definition.
+ */
 export function measure(context is Context, id is Id, oldDefinition is map, definition is map, isCreating is boolean, specifiedParameters is map) returns map
 {
+    // Handles the CADSharp link buttons.
     definition = cadsharpUrlFunctionForPreExistingEditLogic(oldDefinition, definition);
 
+    // Copies part names into the item names, or resets them when turned off.
     if (definition.usePartNames)
     {
         if (definition.updatePartNames != oldDefinition.updatePartNames || definition.usePartNames != oldDefinition.usePartNames)
@@ -1030,6 +1118,7 @@ export function measure(context is Context, id is Id, oldDefinition is map, defi
         }
     }
 
+    // Copies part materials into the item materials, or resets them when turned off.
     if (definition.usePartMaterials)
     {
         if (definition.updatePartMaterials != oldDefinition.updatePartMaterials || definition.usePartMaterials != oldDefinition.usePartMaterials)
@@ -1062,6 +1151,7 @@ export function measure(context is Context, id is Id, oldDefinition is map, defi
         }
     }
 
+    // Switches between picked entities and typed values when a measure toggle changes.
     if (arrayParameterChanges(oldDefinition.groups, definition.groups))
     {
         for (var g = 0; g < size(definition.groups); g += 1)
@@ -1085,6 +1175,7 @@ export function measure(context is Context, id is Id, oldDefinition is map, defi
         }
     }
 
+    // Rebuilds the hidden item labels with the prefix and quantity.
     for (var g = 0; g < size(definition.groups); g += 1)
     {
         if (definition.prefixName != "" || definition.prefixName != " " || definition.prefixName != "  ")
@@ -1106,4 +1197,3 @@ export function measure(context is Context, id is Id, oldDefinition is map, defi
 
     return definition;
 }
-
